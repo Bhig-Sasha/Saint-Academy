@@ -1,35 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>School Portal · Warm & Friendly</title>
-  <!-- Rounded, friendly Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saint Academy · Official School Portal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+    rel="stylesheet"
+  />
+
   <style>
-    /* ----- reset & base ----- */
+    :root {
+      --navy: #14243B;
+      --bg: #F3F5F8;
+      --card: #FFFFFF;
+      --text: #18283D;
+      --muted: #718096;
+      --blue: #356BB5;
+      --green: #16845A;
+      --gold: #B77932;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E0;
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    body {
-      background-color: #FFFDF8;   /* warm ivory */
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      color: #2e3b32;
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      padding: 0 1.5rem;
+    html, body {
+      height: 100%;
     }
 
-    /* ----- main container ----- */
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding: 0 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle decorative background shapes */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(80px);
+      opacity: 0.55;
+    }
+
+    body::before {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(53, 107, 181, 0.10) 0%, rgba(53, 107, 181, 0) 70%);
+      top: -180px;
+      left: -160px;
+    }
+
+    body::after {
+      width: 620px;
+      height: 620px;
+      background: radial-gradient(circle, rgba(22, 132, 90, 0.08) 0%, rgba(22, 132, 90, 0) 70%);
+      bottom: -260px;
+      right: -220px;
+    }
+
     .main-container {
-      max-width: 1280px;
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
       margin: 0 auto;
       width: 100%;
       flex: 1;
@@ -37,268 +88,333 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2rem 0 1.5rem;
+      padding: 3rem 0 2rem;
     }
 
-    /* ----- school identity ----- */
+    /* ---------- SCHOOL IDENTITY ---------- */
     .school-header {
-      text-align: center;
-      margin-bottom: 2.2rem;
-    }
-
-    .school-name {
-      font-size: 2.8rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #1e3b2f;
-      text-transform: uppercase;
-      line-height: 1.2;
-    }
-
-    .school-motto {
-      font-size: 1rem;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      color: #6b7f73;
-      text-transform: uppercase;
-      margin-top: 0.4rem;
-      border-bottom: 2px solid #e6ded0;
-      display: inline-block;
-      padding-bottom: 0.5rem;
-    }
-
-    /* ----- welcome message ----- */
-    .welcome {
       text-align: center;
       margin-bottom: 2.5rem;
     }
 
+    .school-name {
+      font-size: 2.9rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .school-motto {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 0.75rem;
+    }
+
+    .portal-badge {
+      display: inline-block;
+      margin-top: 1.1rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 60px;
+      padding: 0.4rem 1.15rem;
+    }
+
+    /* ---------- WELCOME ---------- */
+    .welcome {
+      text-align: center;
+      margin-bottom: 3rem;
+      max-width: 620px;
+    }
+
     .welcome h1 {
       font-size: 2rem;
-      font-weight: 600;
-      color: #1e3b2f;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.65rem;
     }
 
     .welcome p {
-      font-size: 1.2rem;
-      color: #4a5e52;
+      font-size: 1.02rem;
+      color: var(--muted);
       font-weight: 400;
-      max-width: 600px;
-      margin: 0 auto;
     }
 
-    /* ----- portal cards grid ----- */
+    /* ---------- PORTAL CARDS ---------- */
     .portal-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.8rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
       width: 100%;
       margin-bottom: 2.8rem;
     }
 
     .portal-card {
-      background: #ffffff;
-      border-radius: 32px;
-      padding: 2rem 1.8rem 2rem;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.02);
-      border: 1px solid #f0eadb;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 2.2rem 1.9rem 2rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.04), 0 8px 24px rgba(20, 36, 59, 0.05);
       display: flex;
       flex-direction: column;
-      flex: 1 1 260px;
-      max-width: 320px;
-      min-width: 240px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s;
-      cursor: default;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      position: relative;
+    }
+
+    .portal-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 1.9rem;
+      right: 1.9rem;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: transparent;
+      transition: background 0.22s ease;
     }
 
     .portal-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 32px rgba(0, 0, 0, 0.05), 0 6px 12px rgba(0, 0, 0, 0.03);
-      border-color: #d9d0bd;
+      transform: translateY(-5px);
+      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.04), 0 22px 44px rgba(20, 36, 59, 0.09);
+      border-color: var(--border-strong);
     }
 
+    .portal-card.parent:hover::before { background: var(--blue); }
+    .portal-card.staff:hover::before { background: var(--green); }
+    .portal-card.management:hover::before { background: var(--gold); }
+
     .card-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 1.4rem;
-      font-size: 1.8rem;
-      font-weight: 600;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
     .parent .card-icon {
-      background: #eef3fc;
-      color: #4B7FC5;
+      background: #EBF1FB;
+      color: var(--blue);
+      border: 1px solid #D4E1F5;
     }
+
     .staff .card-icon {
-      background: #e6f3ed;
-      color: #328765;
+      background: #E5F4EE;
+      color: var(--green);
+      border: 1px solid #C9E8DB;
     }
+
     .management .card-icon {
-      background: #f8f0e1;
-      color: #B78338;
+      background: #F8F1E6;
+      color: var(--gold);
+      border: 1px solid #EFE1C7;
     }
 
     .portal-card h2 {
-      font-size: 1.5rem;
-      font-weight: 600;
+      font-size: 1.22rem;
+      font-weight: 700;
       letter-spacing: -0.01em;
-      color: #1e2e25;
-      margin-bottom: 0.65rem;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
     }
 
     .portal-card p {
-      font-size: 1rem;
-      color: #556b5e;
-      margin-bottom: 1.8rem;
-      line-height: 1.5;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 1.9rem;
+      line-height: 1.55;
       flex: 1;
     }
 
     .portal-btn {
       display: inline-block;
       text-align: center;
-      padding: 0.9rem 1.4rem;
-      border-radius: 60px;
+      padding: 0.8rem 1.3rem;
+      border-radius: 8px;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.9rem;
       text-decoration: none;
-      transition: background 0.15s ease, color 0.15s ease, border 0.15s ease, box-shadow 0.15s;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
       background: transparent;
       border: 1.5px solid currentColor;
       letter-spacing: 0.01em;
       cursor: pointer;
       width: 100%;
-      box-sizing: border-box;
+      font-family: inherit;
     }
 
     .parent .portal-btn {
-      color: #4B7FC5;
-      border-color: #4B7FC5;
+      color: var(--blue);
+      border-color: var(--blue);
     }
+
     .parent .portal-btn:hover {
-      background: #4B7FC5;
-      color: #ffffff;
-      border-color: #4B7FC5;
+      background: var(--blue);
+      color: #FFFFFF;
+      transform: translateY(-1px);
     }
 
     .staff .portal-btn {
-      color: #328765;
-      border-color: #328765;
+      color: var(--green);
+      border-color: var(--green);
     }
+
     .staff .portal-btn:hover {
-      background: #328765;
-      color: #ffffff;
-      border-color: #328765;
+      background: var(--green);
+      color: #FFFFFF;
+      transform: translateY(-1px);
     }
 
     .management .portal-btn {
-      color: #B78338;
-      border-color: #B78338;
-    }
-    .management .portal-btn:hover {
-      background: #B78338;
-      color: #ffffff;
-      border-color: #B78338;
+      color: var(--gold);
+      border-color: var(--gold);
     }
 
-    /* ----- help text ----- */
+    .management .portal-btn:hover {
+      background: var(--gold);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .portal-btn:focus-visible {
+      outline: 2px solid var(--navy);
+      outline-offset: 3px;
+    }
+
+    /* ---------- HELP NOTE ---------- */
     .help-note {
       text-align: center;
-      font-size: 1rem;
-      color: #526b5f;
-      margin-bottom: 2.2rem;
-      padding: 0.75rem 1.2rem;
-      background: #f9f6ef;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      padding: 0.75rem 1.4rem;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border);
       border-radius: 60px;
-      display: inline-block;
-      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .help-note a {
-      color: #328765;
-      font-weight: 500;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      transition: color 0.15s;
+      color: var(--blue);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.15s ease;
     }
 
     .help-note a:hover {
-      color: #1e5e46;
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
-    /* ----- footer ----- */
+    /* ---------- FOOTER ---------- */
     .footer {
-      text-align: center;
-      padding: 1.8rem 0 1.2rem;
-      font-size: 0.9rem;
-      color: #8a9a8f;
-      border-top: 1px solid #ece6da;
+      position: relative;
+      z-index: 1;
       width: 100%;
-      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
-    /* ----- responsive adjustments ----- */
-    @media (max-width: 820px) {
-      body {
-        padding: 0 1rem;
+    .footer-secure {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #94A3B8;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 980px) {
+      .portal-grid {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .portal-card::before {
+        left: 1.6rem;
+        right: 1.6rem;
       }
 
       .school-name {
-        font-size: 2.2rem;
-      }
-
-      .school-motto {
-        font-size: 0.85rem;
-      }
-
-      .welcome h1 {
-        font-size: 1.8rem;
-      }
-
-      .welcome p {
-        font-size: 1.1rem;
-      }
-
-      .portal-grid {
-        gap: 1.4rem;
+        font-size: 2.4rem;
       }
     }
 
     @media (max-width: 600px) {
+      body {
+        padding: 0 1rem;
+      }
+
       .main-container {
-        padding: 1.5rem 0 1rem;
+        padding: 2rem 0 1.5rem;
       }
 
       .school-name {
         font-size: 1.9rem;
       }
 
+      .school-motto {
+        font-size: 0.68rem;
+        letter-spacing: 0.24em;
+      }
+
+      .portal-badge {
+        font-size: 0.6rem;
+      }
+
       .welcome h1 {
-        font-size: 1.6rem;
+        font-size: 1.55rem;
       }
 
       .welcome p {
-        font-size: 1rem;
+        font-size: 0.92rem;
       }
 
       .portal-card {
-        padding: 1.6rem 1.4rem 1.6rem;
+        padding: 1.7rem 1.5rem 1.6rem;
       }
 
-      .portal-card h2 {
-        font-size: 1.35rem;
+      .portal-card::before {
+        left: 1.5rem;
+        right: 1.5rem;
       }
 
       .help-note {
-        font-size: 0.95rem;
+        font-size: 0.82rem;
         padding: 0.65rem 1rem;
+        border-radius: 14px;
+      }
+
+      .footer {
+        font-size: 0.75rem;
       }
     }
 
@@ -307,103 +423,191 @@
         font-size: 1.6rem;
       }
 
-      .portal-card {
-        min-width: 100%;
+      .portal-card h2 {
+        font-size: 1.1rem;
       }
     }
 
-    /* simple animation on page load (optional, but friendly) */
+    /* ---------- LOAD ANIMATION ---------- */
     .portal-card {
-      animation: gentleRise 0.5s ease-out;
+      animation: gentleRise 0.5s ease-out both;
     }
 
     @keyframes gentleRise {
-      0% { opacity: 0; transform: translateY(10px); }
+      0% { opacity: 0; transform: translateY(12px); }
       100% { opacity: 1; transform: translateY(0); }
     }
 
-    .portal-card:nth-child(1) { animation-delay: 0.05s; }
-    .portal-card:nth-child(2) { animation-delay: 0.15s; }
-    .portal-card:nth-child(3) { animation-delay: 0.25s; }
+    .portal-card:nth-child(1) { animation-delay: 0.06s; }
+    .portal-card:nth-child(2) { animation-delay: 0.14s; }
+    .portal-card:nth-child(3) { animation-delay: 0.22s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .portal-card { animation: none; }
+      .portal-card:hover { transform: none; }
+    }
+
+    /* API-driven identity fallback shimmer */
+    .is-loading .school-name,
+    .is-loading .school-motto {
+      opacity: 0.55;
+      transition: opacity 0.3s ease;
+    }
   </style>
 </head>
-<body>
+
+<body class="is-loading">
   <div class="main-container">
 
-    <!-- School identity -->
+    <!-- School identity (populated from API) -->
     <header class="school-header">
-      <div class="school-name">SCHOOL NAME</div>
-      <div class="school-motto">LEARNING • GROWING • ACHIEVING</div>
+      <div class="school-name" id="schoolName">SAINT ACADEMY</div>
+      <div class="school-motto" id="schoolMotto">EXCELLENCE · KNOWLEDGE · INTEGRITY</div>
+      <div class="portal-badge">Official School Portal</div>
     </header>
 
-    <!-- Friendly welcome -->
+    <!-- Welcome -->
     <div class="welcome">
-      <h1>Welcome to our school!</h1>
-      <p>We're happy to have you here. Choose your portal to get started.</p>
+      <h1>Welcome to Our School Portal</h1>
+      <p>
+        A central platform for parents, staff and school management to access
+        important school services.
+      </p>
     </div>
 
-    <!-- Portal choices – no navbar, just three big cards -->
+    <!-- Portal cards -->
     <div class="portal-grid">
-
-      <!-- Parent card -->
+      <!-- Parent -->
       <div class="portal-card parent">
-        <div class="card-icon">👨‍👩‍👧</div>
-        <h2>I'm a Parent</h2>
-        <p>Check your child's progress, results and school updates.</p>
-        <a href="#" class="portal-btn" role="button">Continue to Parent Portal</a>
+        <div class="card-icon">P</div>
+        <h2>Parent Portal</h2>
+        <p>
+          Access your children's academic records, attendance, fees, timetables
+          and school updates.
+        </p>
+        <a href="/parent/login" class="portal-btn" role="button">
+          Continue to Parent Portal
+        </a>
       </div>
 
-      <!-- Staff card -->
+      <!-- Staff -->
       <div class="portal-card staff">
-        <div class="card-icon">📚</div>
-        <h2>I'm a Staff Member</h2>
-        <p>Access your classes, attendance, lessons and results.</p>
-        <a href="#" class="portal-btn" role="button">Continue to Staff Portal</a>
+        <div class="card-icon">S</div>
+        <h2>Staff Portal</h2>
+        <p>
+          Manage classes, students, attendance, assignments, results and
+          teaching responsibilities.
+        </p>
+        <a href="/staff/login" class="portal-btn" role="button">
+          Continue to Staff Portal
+        </a>
       </div>
 
-      <!-- Management card -->
+      <!-- Management -->
       <div class="portal-card management">
-        <div class="card-icon">🏫</div>
-        <h2>School Management</h2>
-        <p>Manage school activities, students, staff and finances.</p>
-        <a href="#" class="portal-btn" role="button">Continue to Management Portal</a>
+        <div class="card-icon">M</div>
+        <h2>Management Portal</h2>
+        <p>
+          Oversee school operations, administration, finance, academics, staff
+          and reports.
+        </p>
+        <a href="/management/login" class="portal-btn" role="button">
+          Continue to Management Portal
+        </a>
       </div>
     </div>
 
-    <!-- Help note -->
+    <!-- Help -->
     <div class="help-note">
-      Need help accessing your portal? <a href="#" id="contactOffice">Contact the school office</a>.
+      Need assistance accessing your account?
+      <a href="#" id="contactOffice">Contact School Administration</a>
     </div>
-
   </div>
 
   <!-- Footer -->
   <footer class="footer">
-    © 2026 SCHOOL NAME · All rights reserved.
+    <div>© 2026 <span id="footerSchoolName">Saint Academy</span>. All rights reserved.</div>
+    <div class="footer-secure">Secure School Management System</div>
   </footer>
 
-  <!-- friendly tiny JS: a soft alert if someone clicks help (in real life it would open contact) -->
-  <script>
-    (function() {
-      // Just a gentle, non-corporate demo interaction – stays welcoming.
-      const contactLink = document.getElementById('contactOffice');
-      
-      if (contactLink) {
-        contactLink.addEventListener('click', function(e) {
-          e.preventDefault();
-          // Soft friendly notification instead of an alert – but we keep it minimal
-          // and respectful. Could be replaced with actual contact modal.
-          alert('📬 Our school office is happy to help! Call us at (555) 123-4567 or email office@school.edu.');
-        });
+  <script type="module">
+    // ------------------------------------------------------------
+    // CONFIG — read from Vite env vars (no hardcoding)
+    // ------------------------------------------------------------
+    const API_BASE_URL =
+      import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || '';
+
+    // ------------------------------------------------------------
+    // Load school identity from the API
+    // ------------------------------------------------------------
+    async function loadSchoolInfo() {
+      if (!API_BASE_URL) {
+        console.warn(
+          '[Saint Academy] VITE_API_BASE_URL is not set. Using fallback identity.'
+        );
+        document.body.classList.remove('is-loading');
+        return;
       }
 
-      // Optional: make the entire card feel a bit more interactive (just visual)
-      // but we don't want to hijack the buttons – they're real anchors.
-      // For a warm touch, we could add subtle focus styles, but not needed.
-      
-      // Also, we could console log something friendly. Nah, keep it clean.
-      console.log('🌿 Welcome to our school community!');
-    })();
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/school`, {
+          headers: { Accept: 'application/json' },
+        });
+
+        if (!res.ok) throw new Error(`API responded with ${res.status}`);
+
+        const school = await res.json();
+
+        const name = (school.name || 'Saint Academy').toUpperCase();
+        document.getElementById('schoolName').textContent = name;
+        document.getElementById('footerSchoolName').textContent = school.name || 'Saint Academy';
+
+        if (school.motto) {
+          document.getElementById('schoolMotto').textContent = school.motto;
+        }
+      } catch (err) {
+        console.error('[Saint Academy] Failed to load school info:', err);
+      } finally {
+        document.body.classList.remove('is-loading');
+      }
+    }
+
+    // ------------------------------------------------------------
+    // Contact office — uses school contact from API when available
+    // ------------------------------------------------------------
+    async function handleContact(e) {
+      e.preventDefault();
+
+      let phone = '(555) 123-4567';
+      let email = 'office@saintacademy.edu.ng';
+
+      if (API_BASE_URL) {
+        try {
+          const res = await fetch(`${API_BASE_URL}/api/school`);
+          if (res.ok) {
+            const school = await res.json();
+            phone = school.phone || phone;
+            email = school.email || email;
+          }
+        } catch (_) {
+          /* fall back to defaults */
+        }
+      }
+
+      window.alert(
+        `📬 Saint Academy School Administration\n\nPhone: ${phone}\nEmail: ${email}`
+      );
+    }
+
+    // ------------------------------------------------------------
+    // INIT
+    // ------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSchoolInfo();
+      document
+        .getElementById('contactOffice')
+        .addEventListener('click', handleContact);
+    });
   </script>
 </body>
 </html>

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "name": "saint-academy-client",
+  "public": false,
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/parent/login",         "destination": "/parent/login.html" },
+    { "source": "/parent/dashboard",     "destination": "/parent/dashboard.html" },
+    { "source": "/parent/children",      "destination": "/parent/children.html" },
+    { "source": "/parent/academics",     "destination": "/parent/academics.html" },
+    { "source": "/parent/attendance",    "destination": "/parent/attendance.html" },
+    { "source": "/parent/fees",          "destination": "/parent/fees.html" },
+    { "source": "/parent/assignments",   "destination": "/parent/assignments.html" },
+    { "source": "/parent/calendar",      "destination": "/parent/calendar.html" },
+    { "source": "/parent/announcements", "destination": "/parent/announcements.html" },
+    { "source": "/parent/profile",       "destination": "/parent/profile.html" }
+  ],
+  "redirects": [
+    { "source": "/", "destination": "/index.html", "permanent": false },
+    { "source": "/parent", "destination": "/parent/login", "permanent": false },
+    { "source": "/parent/", "destination": "/parent/login", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/parent/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, max-age=0" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(js|css|woff2|woff|ttf|svg|png|jpg|jpeg|webp|ico)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}

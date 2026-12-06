@@ -1,728 +1,1046 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Parent Portal · Sign In</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saint Academy · Parent Portal Sign In</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+    rel="stylesheet"
+  />
+
   <style>
-    /* ----- reset & base (same friendly theme) ----- */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --navy: #14243B;
+      --navy-deep: #0F1C2E;
+      --bg: #F3F5F8;
+      --card: #FFFFFF;
+      --text: #18283D;
+      --muted: #718096;
+      --blue: #356BB5;
+      --green: #16845A;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E0;
+      --danger: #B33A3A;
+      --danger-bg: #FDF2F2;
+      --danger-border: #F0D0D0;
     }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
 
     body {
-      background-color: #FFFDF8;   /* warm ivory */
+      background: var(--bg);
+      color: var(--text);
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      color: #2e3b32;
       line-height: 1.5;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      padding: 0 1.5rem;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ----- main container ----- */
-    .main-container {
-      max-width: 1280px;
-      margin: 0 auto;
-      width: 100%;
-      flex: 1;
+    /* ---------- SPLIT LAYOUT ---------- */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+
+    /* ---------- LEFT PANEL (branding) ---------- */
+    .brand-panel {
+      background: linear-gradient(160deg, #14243B 0%, #0F1C2E 100%);
+      color: #FFFFFF;
+      padding: 3.5rem 3.5rem 2.5rem;
       display: flex;
       flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-panel::before,
+    .brand-panel::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(70px);
+    }
+
+    .brand-panel::before {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(53, 107, 181, 0.28) 0%, rgba(53, 107, 181, 0) 70%);
+      top: -140px;
+      right: -120px;
+    }
+
+    .brand-panel::after {
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(22, 132, 90, 0.20) 0%, rgba(22, 132, 90, 0) 70%);
+      bottom: -200px;
+      left: -140px;
+    }
+
+    .brand-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .brand-identity {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .brand-school {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .brand-portal {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #94A9C7;
+    }
+
+    .brand-pitch {
+      margin-top: auto;
+      margin-bottom: auto;
+      padding: 3rem 0;
+      max-width: 460px;
+    }
+
+    .brand-pitch h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .brand-pitch p {
+      font-size: 1.02rem;
+      color: #B7C6DA;
+      line-height: 1.65;
+    }
+
+    .brand-features {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    .brand-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      font-size: 0.9rem;
+      color: #C9D6E6;
+    }
+
+    .brand-feature-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(22, 132, 90, 0.22);
+      color: #4FD1A5;
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 2rem 0 1.5rem;
+      font-size: 0.7rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
     }
 
-    /* ----- school identity ----- */
-    .school-header {
-      text-align: center;
-      margin-bottom: 2.2rem;
+    .brand-footer {
+      position: relative;
+      z-index: 1;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.75rem;
+      color: #7A8CA6;
+      letter-spacing: 0.02em;
     }
 
-    .school-name {
-      font-size: 2.8rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #1e3b2f;
-      text-transform: uppercase;
-      line-height: 1.2;
+    /* ---------- RIGHT PANEL (form) ---------- */
+    .form-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+      background: var(--bg);
     }
 
-    .portal-subtitle {
-      font-size: 1.2rem;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      color: #6b7f73;
-      text-transform: uppercase;
-      margin-top: 0.3rem;
-      border-bottom: 2px solid #e6ded0;
-      display: inline-block;
-      padding-bottom: 0.5rem;
-    }
-
-    /* ----- welcome message ----- */
-    .welcome {
-      text-align: center;
-      margin-bottom: 2.4rem;
-    }
-
-    .welcome h1 {
-      font-size: 2rem;
-      font-weight: 600;
-      color: #1e3b2f;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.5rem;
-    }
-
-    .welcome p {
-      font-size: 1.15rem;
-      color: #4a5e52;
-      font-weight: 400;
-      max-width: 520px;
-      margin: 0 auto;
-    }
-
-    /* ----- login card (white, soft, rounded) ----- */
-    .login-card {
-      background: #ffffff;
-      border-radius: 40px;
-      padding: 2.5rem 2.5rem 2.2rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04), 0 4px 10px rgba(0, 0, 0, 0.02);
-      border: 1px solid #f0eadb;
+    .form-wrap {
       width: 100%;
-      max-width: 460px;
-      margin: 0 auto 1.8rem;
-      transition: box-shadow 0.2s;
+      max-width: 420px;
     }
 
-    .login-card:hover {
-      box-shadow: 0 20px 36px rgba(0, 0, 0, 0.05), 0 6px 14px rgba(0, 0, 0, 0.02);
+    .form-heading {
+      margin-bottom: 2rem;
     }
 
-    /* ----- form fields ----- */
-    .field-group {
-      margin-bottom: 1.4rem;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #2d463b;
+    .form-heading h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.02em;
       margin-bottom: 0.4rem;
-      letter-spacing: 0.01em;
     }
 
-    .input-wrapper {
+    .form-heading p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.04), 0 12px 32px rgba(20, 36, 59, 0.06);
+    }
+
+    /* error */
+    .error-msg {
+      display: none;
+      font-size: 0.82rem;
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.25rem;
+      line-height: 1.45;
+    }
+
+    .error-msg.show { display: block; }
+
+    /* fields */
+    .field { margin-bottom: 1.2rem; }
+
+    .field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #4A5A70;
+      margin-bottom: 0.45rem;
+    }
+
+    .input-wrap {
       position: relative;
       display: flex;
       align-items: center;
     }
 
-    .input-wrapper input {
+    .input-wrap input {
       width: 100%;
-      padding: 0.9rem 1.2rem;
-      padding-right: 3.2rem; /* space for eye icon */
-      border: 1.5px solid #e2d9cb;
-      border-radius: 60px;
-      font-size: 1rem;
-      font-family: 'Inter', sans-serif;
-      background: #ffffff;
-      color: #1e2e25;
+      padding: 0.75rem 0.95rem;
+      padding-right: 3rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
       transition: border-color 0.15s, box-shadow 0.15s;
       outline: none;
-      -webkit-appearance: none;
     }
 
-    .input-wrapper input:focus {
-      border-color: #328765;
-      box-shadow: 0 0 0 3px rgba(50, 135, 101, 0.15);
+    .input-wrap input::placeholder {
+      color: #A0AEC0;
     }
 
-    .input-wrapper input::placeholder {
-      color: #a8b7ae;
-      font-weight: 400;
+    .input-wrap input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(22, 132, 90, 0.14);
     }
 
-    /* password toggle eye */
-    .toggle-password {
+    .input-wrap input:disabled {
+      background: #F9FAFC;
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+
+    .toggle-eye {
       position: absolute;
-      right: 1.1rem;
+      right: 0.55rem;
       background: none;
       border: none;
-      font-size: 1.35rem;
-      line-height: 1;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 6px;
       cursor: pointer;
-      color: #7b8e82;
-      padding: 0.2rem;
+      color: #94A3B8;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: color 0.15s;
-      border-radius: 50%;
-      width: 2.2rem;
-      height: 2.2rem;
+      font-size: 0.95rem;
+      transition: color 0.15s, background 0.15s;
     }
 
-    .toggle-password:hover {
-      color: #328765;
-      background: #f2f7f4;
+    .toggle-eye:hover {
+      color: var(--navy);
+      background: #F1F5F9;
     }
 
-    /* ----- row: remember me + forgot password ----- */
+    .field-hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    /* options row */
     .options-row {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      margin: 0.2rem 0 1.6rem;
-      gap: 0.5rem;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
     }
 
     .remember-label {
       display: flex;
       align-items: center;
       gap: 0.45rem;
-      font-size: 0.95rem;
-      color: #3d5548;
+      font-size: 0.85rem;
+      color: #4A5A70;
       cursor: pointer;
       user-select: none;
-      font-weight: 400;
     }
 
     .remember-label input[type="checkbox"] {
-      width: 1.1rem;
-      height: 1.1rem;
-      accent-color: #328765;
-      border-radius: 4px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--green);
       cursor: pointer;
-      margin: 0;
     }
 
-    .forgot-link {
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: #328765;
-      text-decoration: none;
-      border-bottom: 1.5px solid transparent;
-      transition: border-color 0.15s, color 0.15s;
+    .link-btn {
       background: none;
       border: none;
-      cursor: pointer;
-      font-family: 'Inter', sans-serif;
-      padding: 0.2rem 0;
-    }
-
-    .forgot-link:hover {
-      color: #1e5e46;
-      border-bottom-color: #1e5e46;
-    }
-
-    /* ----- sign-in button ----- */
-    .signin-btn {
-      width: 100%;
-      padding: 1rem 1.4rem;
-      border-radius: 60px;
+      font-family: inherit;
+      font-size: 0.85rem;
       font-weight: 600;
-      font-size: 1.1rem;
+      color: var(--blue);
+      cursor: pointer;
+      padding: 0.2rem 0;
+      transition: color 0.15s;
+    }
+
+    .link-btn:hover {
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* primary button */
+    .btn-primary {
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
       letter-spacing: 0.01em;
-      background: #328765;
-      color: #ffffff;
-      border: none;
+      color: #FFFFFF;
+      background: var(--navy);
+      border: 1px solid var(--navy);
+      border-radius: 8px;
       cursor: pointer;
       transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
-      box-shadow: 0 4px 12px rgba(50, 135, 101, 0.25);
-      margin-bottom: 0.6rem;
+      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.08);
     }
 
-    .signin-btn:hover {
-      background: #1e6e4f;
-      box-shadow: 0 8px 18px rgba(50, 135, 101, 0.3);
+    .btn-primary:hover {
+      background: var(--navy-deep);
+      box-shadow: 0 6px 16px rgba(20, 36, 59, 0.15);
     }
 
-    .signin-btn:active {
-      transform: scale(0.98);
+    .btn-primary:active { transform: scale(0.99); }
+
+    .btn-primary:disabled {
+      background: #94A3B8;
+      border-color: #94A3B8;
+      cursor: not-allowed;
+      box-shadow: none;
     }
 
-    /* ----- help / activation note ----- */
-    .help-note {
+    /* secondary actions */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+      color: #A0AEC0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .secondary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 0.75rem 1.2rem;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
       text-align: center;
-      font-size: 0.95rem;
-      color: #526b5f;
-      margin-top: 1.2rem;
+    }
+
+    .btn-secondary:hover {
+      background: #F9FAFC;
+      border-color: #94A3B8;
+    }
+
+    .support-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
       line-height: 1.6;
     }
 
-    .help-note a {
-      color: #328765;
-      font-weight: 500;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      transition: color 0.15s;
-      cursor: pointer;
+    .support-note .link-btn {
+      font-size: 0.8rem;
     }
 
-    .help-note a:hover {
-      color: #1e5e46;
-    }
-
-    .activation-link {
-      display: inline-block;
-      margin-top: 0.4rem;
-      font-weight: 500;
-      color: #328765;
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.95rem;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .activation-link:hover {
-      color: #1e5e46;
-    }
-
-    /* ----- error message (soft) ----- */
-    .error-msg {
-      font-size: 0.9rem;
-      color: #b34a4a;
-      background: #fef3f2;
-      padding: 0.6rem 1rem;
-      border-radius: 40px;
-      margin-bottom: 1rem;
+    /* footer */
+    .footer-note {
       text-align: center;
-      border: 1px solid #fad9d7;
+      font-size: 0.72rem;
+      color: #94A3B8;
+      margin-top: 2rem;
+      line-height: 1.6;
+    }
+
+    /* ---------- MODAL ---------- */
+    .modal-overlay {
       display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 28, 46, 0.6);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      backdrop-filter: blur(2px);
     }
 
-    .error-msg.show {
-      display: block;
-    }
+    .modal-overlay.open { display: flex; }
 
-    /* ----- footer ----- */
-    .footer {
-      text-align: center;
-      padding: 1.8rem 0 1.2rem;
-      font-size: 0.9rem;
-      color: #8a9a8f;
-      border-top: 1px solid #ece6da;
+    .modal {
+      background: #FFFFFF;
+      border-radius: 12px;
+      max-width: 440px;
       width: 100%;
-      margin-top: auto;
+      box-shadow: 0 20px 50px rgba(15, 28, 46, 0.25);
+      border: 1px solid var(--border);
+      animation: modalIn 0.18s ease-out;
+      overflow: hidden;
     }
 
-    /* ----- child selection modal (hidden by default) ----- */
-    .child-selector {
-      display: none;
-      background: #ffffff;
-      border-radius: 40px;
-      padding: 2.5rem 2rem 2.2rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
-      border: 1px solid #f0eadb;
-      width: 100%;
-      max-width: 460px;
-      margin: 0 auto 1.8rem;
-      text-align: center;
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .child-selector.show {
-      display: block;
-    }
-
-    .child-selector h2 {
-      font-size: 1.6rem;
-      font-weight: 600;
-      color: #1e3b2f;
-      margin-bottom: 0.5rem;
-    }
-
-    .child-selector > p {
-      color: #4a5e52;
-      margin-bottom: 1.8rem;
-      font-size: 1rem;
-    }
-
-    .child-list {
+    .modal-header {
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 1.35rem 1.5rem 0.9rem;
       gap: 1rem;
-      margin-bottom: 1.8rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    .child-card {
-      background: #faf8f3;
-      border: 1.5px solid #eae2d6;
-      border-radius: 28px;
-      padding: 1.2rem 1.5rem;
+    .modal-header h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .modal-header p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      line-height: 1.45;
+    }
+
+    .modal-close {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      width: 30px;
+      height: 30px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      color: var(--muted);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      transition: background 0.1s;
     }
 
-    .child-card:hover {
-      border-color: #328765;
-      background: #f7fcf9;
-      box-shadow: 0 4px 10px rgba(50, 135, 101, 0.06);
+    .modal-close:hover { background: #F1F5F9; color: var(--navy); }
+
+    .modal-body {
+      padding: 1.35rem 1.5rem 1.5rem;
     }
 
-    .child-info {
-      text-align: left;
+    .modal-body .field:last-of-type { margin-bottom: 0; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      margin-top: 1.35rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
     }
 
-    .child-name {
-      font-weight: 600;
-      font-size: 1.15rem;
-      color: #1e2e25;
-      line-height: 1.3;
+    .modal-actions .btn-primary,
+    .modal-actions .btn-secondary {
+      width: auto;
+      padding: 0.6rem 1.1rem;
+      font-size: 0.84rem;
     }
 
-    .child-class {
-      font-size: 0.9rem;
-      color: #6b7f73;
-      font-weight: 400;
-      margin-top: 0.15rem;
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 960px) {
+      .split { grid-template-columns: 1fr; }
+      .brand-panel { display: none; }
+      .form-panel { min-height: 100vh; padding: 2.5rem 1.5rem; }
     }
 
-    .child-arrow {
-      font-size: 1.4rem;
-      color: #328765;
-      opacity: 0.7;
-    }
-
-    .continue-btn {
-      width: 100%;
-      padding: 1rem;
-      border-radius: 60px;
-      font-weight: 600;
-      font-size: 1.05rem;
-      background: #328765;
-      color: #ffffff;
-      border: none;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .continue-btn:hover {
-      background: #1e6e4f;
-    }
-
-    /* ----- responsive ----- */
-    @media (max-width: 820px) {
-      body { padding: 0 1rem; }
-      .school-name { font-size: 2.2rem; }
-      .portal-subtitle { font-size: 1rem; }
-      .welcome h1 { font-size: 1.8rem; }
-      .welcome p { font-size: 1.05rem; }
-      .login-card { padding: 2rem 1.8rem 1.8rem; }
-    }
-
-    @media (max-width: 600px) {
-      .main-container { padding: 1.5rem 0 1rem; }
-      .school-name { font-size: 1.9rem; }
-      .welcome h1 { font-size: 1.6rem; }
-      .login-card { padding: 1.8rem 1.4rem 1.6rem; border-radius: 32px; }
-      .child-selector { padding: 2rem 1.4rem 1.8rem; }
-    }
-
-    @media (max-width: 400px) {
-      .school-name { font-size: 1.6rem; }
-      .login-card { padding: 1.5rem 1rem 1.4rem; }
-      .options-row { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
-    }
-
-    /* subtle animation */
-    .login-card {
-      animation: gentleRise 0.5s ease-out;
-    }
-    @keyframes gentleRise {
-      0% { opacity: 0; transform: translateY(10px); }
-      100% { opacity: 1; transform: translateY(0); }
+    @media (max-width: 520px) {
+      .form-panel { padding: 2rem 1rem; }
+      .form-heading h2 { font-size: 1.45rem; }
+      .form-card { padding: 1.5rem 1.25rem; border-radius: 12px; }
+      .modal-actions { flex-direction: column-reverse; }
+      .modal-actions .btn-primary,
+      .modal-actions .btn-secondary { width: 100%; }
     }
   </style>
 </head>
+
 <body>
-  <div class="main-container">
+  <div class="split">
+    <!-- LEFT: Branding (hidden on mobile) -->
+    <aside class="brand-panel">
+      <div class="brand-content">
+        <div class="brand-identity">
+          <div class="brand-school" id="brandSchoolName">Saint Academy</div>
+          <div class="brand-portal">Official School Portal · Parent</div>
+        </div>
 
-    <!-- School identity -->
-    <header class="school-header">
-      <div class="school-name">SCHOOL NAME</div>
-      <div class="portal-subtitle">Parent Portal</div>
-    </header>
+        <div class="brand-pitch">
+          <h1>Your child's education, all in one place.</h1>
+          <p>
+            Stay connected with your child's academic progress, attendance, school
+            activities and important updates.
+          </p>
 
-    <!-- Welcome -->
-    <div class="welcome">
-      <h1>Welcome back!</h1>
-      <p>Sign in to stay connected with your child's school journey.</p>
-    </div>
-
-    <!-- ========== LOGIN FORM ========== -->
-    <div class="login-card" id="loginCard">
-      <div class="error-msg" id="loginError"></div>
-
-      <form id="loginForm" novalidate>
-        <!-- Email or phone -->
-        <div class="field-group">
-          <label for="loginId">Email address or phone number</label>
-          <div class="input-wrapper">
-            <input type="text" id="loginId" name="loginId" placeholder="Enter your email or phone number" autocomplete="username" required>
+          <div class="brand-features">
+            <div class="brand-feature">
+              <span class="brand-feature-icon">✓</span>
+              <span>Track academic results and report cards</span>
+            </div>
+            <div class="brand-feature">
+              <span class="brand-feature-icon">✓</span>
+              <span>Monitor attendance and assignment deadlines</span>
+            </div>
+            <div class="brand-feature">
+              <span class="brand-feature-icon">✓</span>
+              <span>View fee statements and pay securely</span>
+            </div>
+            <div class="brand-feature">
+              <span class="brand-feature-icon">✓</span>
+              <span>Receive official school announcements</span>
+            </div>
           </div>
         </div>
 
-        <!-- Password -->
-        <div class="field-group">
-          <label for="password">Password</label>
-          <div class="input-wrapper">
-            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
-            <button type="button" class="toggle-password" id="togglePassword" aria-label="Show password">👁️</button>
+        <div class="brand-footer">
+          Secure access for verified parents and guardians.
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT: Login form -->
+    <main class="form-panel">
+      <div class="form-wrap">
+        <div class="form-heading">
+          <h2>Welcome back</h2>
+          <p>Sign in to your parent account to continue.</p>
+        </div>
+
+        <div class="form-card">
+          <div class="error-msg" id="loginError"></div>
+
+          <form id="loginForm" novalidate>
+            <!-- Email or phone -->
+            <div class="field">
+              <label class="field-label" for="loginId">Email or phone number</label>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="loginId"
+                  name="loginId"
+                  placeholder="Enter your email or phone number"
+                  autocomplete="username"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="field">
+              <label class="field-label" for="password">Password</label>
+              <div class="input-wrap">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-eye"
+                  id="togglePassword"
+                  aria-label="Show password"
+                >👁</button>
+              </div>
+            </div>
+
+            <!-- Options -->
+            <div class="options-row">
+              <label class="remember-label">
+                <input type="checkbox" id="rememberMe" />
+                Remember my email or phone
+              </label>
+              <button type="button" class="link-btn" id="forgotPasswordBtn">
+                Forgot password?
+              </button>
+            </div>
+
+            <button type="submit" class="btn-primary" id="signInBtn">
+              Sign In to Parent Portal
+            </button>
+          </form>
+
+          <div class="divider">or</div>
+
+          <div class="secondary-actions">
+            <button type="button" class="btn-secondary" id="activateAccountBtn">
+              First time here? Activate Parent Account
+            </button>
+          </div>
+
+          <div class="support-note">
+            Having trouble signing in?
+            <button type="button" class="link-btn" id="contactOfficeBtn">
+              Contact School Administration
+            </button>
           </div>
         </div>
 
-        <!-- Remember me + Forgot password -->
-        <div class="options-row">
-          <label class="remember-label">
-            <input type="checkbox" id="rememberMe"> Remember me
-          </label>
-          <button type="button" class="forgot-link" id="forgotPasswordBtn">Forgot password?</button>
+        <div class="footer-note">
+          © 2026 Saint Academy. All rights reserved.<br />
+          Secure School Management System
         </div>
-
-        <!-- Sign In -->
-        <button type="submit" class="signin-btn">Sign In</button>
-      </form>
-
-      <!-- Help note + activation -->
-      <div class="help-note">
-        Having trouble signing in? <a href="#" id="contactOfficeLink">Contact the school office</a> for assistance.<br>
-        <button type="button" class="activation-link" id="activateAccountBtn">First time here? Activate your account</button>
       </div>
-    </div>
-
-    <!-- ========== CHILD SELECTION (hidden by default) ========== -->
-    <div class="child-selector" id="childSelector">
-      <h2>Choose which child's information you want to view.</h2>
-      <div class="child-list" id="childList">
-        <!-- dynamically filled with example children -->
-      </div>
-      <button class="continue-btn" id="continueToDashboard">Continue to Dashboard</button>
-    </div>
-
+    </main>
   </div>
 
-  <!-- Footer -->
-  <footer class="footer">
-    © 2026 SCHOOL NAME. All rights reserved.
-  </footer>
+  <!-- ===================== MODAL: Forgot Password ===================== -->
+  <div class="modal-overlay" id="forgotModal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h3>Reset your password</h3>
+          <p>Enter your registered email or phone number. We'll send a secure verification code.</p>
+        </div>
+        <button class="modal-close" data-close="forgotModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="error-msg" id="forgotError"></div>
+        <div class="field">
+          <label class="field-label" for="forgotId">Email or phone number</label>
+          <div class="input-wrap">
+            <input type="text" id="forgotId" placeholder="Enter registered email or phone" />
+          </div>
+          <div class="field-hint">
+            If this matches an account, a reset code will be sent.
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-secondary" data-close="forgotModal">Cancel</button>
+          <button class="btn-primary" id="sendResetBtn">Send Reset Code</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-  <script>
-    (function() {
-      // ----- DOM refs -----
-      const loginCard = document.getElementById('loginCard');
-      const loginForm = document.getElementById('loginForm');
-      const loginId = document.getElementById('loginId');
-      const password = document.getElementById('password');
-      const togglePassword = document.getElementById('togglePassword');
-      const rememberMe = document.getElementById('rememberMe');
-      const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
-      const loginError = document.getElementById('loginError');
-      const contactOfficeLink = document.getElementById('contactOfficeLink');
-      const activateAccountBtn = document.getElementById('activateAccountBtn');
+  <!-- ===================== MODAL: Activate Account ===================== -->
+  <div class="modal-overlay" id="activateModal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h3>Activate your parent account</h3>
+          <p>Use the invitation details issued by the school to activate your account.</p>
+        </div>
+        <button class="modal-close" data-close="activateModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="error-msg" id="activateError"></div>
 
-      const childSelector = document.getElementById('childSelector');
-      const childList = document.getElementById('childList');
-      const continueToDashboard = document.getElementById('continueToDashboard');
+        <div class="field">
+          <label class="field-label" for="activateId">Parent ID or Email</label>
+          <div class="input-wrap">
+            <input type="text" id="activateId" placeholder="e.g. PAR-2026-0012 or parent@example.com" />
+          </div>
+        </div>
 
-      // ----- state -----
-      let loginAttempts = 0;
-      const MAX_ATTEMPTS = 5;
-      let selectedChild = null;
+        <div class="field">
+          <label class="field-label" for="activateCode">Activation Code</label>
+          <div class="input-wrap">
+            <input type="text" id="activateCode" placeholder="Enter the code provided by the school" />
+          </div>
+          <div class="field-hint">
+            Don't have a code? Contact the school office — only verified parents can activate an account.
+          </div>
+        </div>
 
-      // ----- show/hide password -----
-      togglePassword.addEventListener('click', function() {
-        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
-        password.setAttribute('type', type);
-        this.textContent = type === 'password' ? '👁️' : '🙈';
-        this.setAttribute('aria-label', type === 'password' ? 'Show password' : 'Hide password');
+        <div class="modal-actions">
+          <button class="btn-secondary" data-close="activateModal">Cancel</button>
+          <button class="btn-primary" id="activateProceedBtn">Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: Contact Office ===================== -->
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h3>Contact School Administration</h3>
+          <p>Our office is happy to help with account access.</p>
+        </div>
+        <button class="modal-close" data-close="contactModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <span class="field-label">Phone</span>
+          <div id="contactPhone" style="font-size: 0.92rem; font-weight: 600; color: var(--navy);">+234 800 000 0000</div>
+        </div>
+        <div class="field">
+          <span class="field-label">Email</span>
+          <div id="contactEmail" style="font-size: 0.92rem; font-weight: 600; color: var(--navy);">info@saintacademy.edu.ng</div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-secondary" data-close="contactModal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    // ============================================================
+    // CONFIG
+    // ============================================================
+    const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+    const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
+    const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+
+    const STORAGE_KEY = 'saintAcademy_parent_rememberedId';
+
+    // ============================================================
+    // DOM REFS
+    // ============================================================
+    const $ = (id) => document.getElementById(id);
+
+    const loginForm = $('loginForm');
+    const loginId = $('loginId');
+    const password = $('password');
+    const togglePassword = $('togglePassword');
+    const rememberMe = $('rememberMe');
+    const signInBtn = $('signInBtn');
+    const loginError = $('loginError');
+
+    const forgotPasswordBtn = $('forgotPasswordBtn');
+    const activateAccountBtn = $('activateAccountBtn');
+    const contactOfficeBtn = $('contactOfficeBtn');
+
+    // modal toggles
+    const modals = {
+      forgotModal: $('forgotModal'),
+      activateModal: $('activateModal'),
+      contactModal: $('contactModal'),
+    };
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+    Object.values(modals).forEach(m => {
+      m.addEventListener('click', (e) => {
+        if (e.target === m) m.classList.remove('open');
       });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') Object.values(modals).forEach(m => m.classList.remove('open'));
+    });
 
-      // ----- remember me: load saved email/phone (only the ID, never password) -----
-      const STORAGE_KEY = 'parentPortal_rememberedId';
-      const savedId = localStorage.getItem(STORAGE_KEY);
-      if (savedId) {
-        loginId.value = savedId;
+    function openModal(id) { if (modals[id]) modals[id].classList.add('open'); }
+    function closeModal(id) { if (modals[id]) modals[id].classList.remove('open'); }
+
+    // ============================================================
+    // HELPERS
+    // ============================================================
+    function showError(el, msg) {
+      el.textContent = msg;
+      el.classList.add('show');
+    }
+    function clearError(el) {
+      el.textContent = '';
+      el.classList.remove('show');
+    }
+
+    function looksLikeEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+    function looksLikePhone(v) { return /^[\d\s\-+()]{7,}$/.test(v); }
+
+    // ============================================================
+    // LOAD SCHOOL IDENTITY FROM API
+    // ============================================================
+    async function loadSchoolIdentity() {
+      if (!API_BASE_URL) return;
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/school`);
+        if (!res.ok) return;
+        const s = await res.json();
+        if (s.name) $('brandSchoolName').textContent = s.name;
+        if (s.phone) $('contactPhone').textContent = s.phone;
+        if (s.email) $('contactEmail').textContent = s.email;
+      } catch (_) { /* silent */ }
+    }
+
+    // ============================================================
+    // PASSWORD TOGGLE
+    // ============================================================
+    togglePassword.addEventListener('click', () => {
+      const isPwd = password.type === 'password';
+      password.type = isPwd ? 'text' : 'password';
+      togglePassword.textContent = isPwd ? '🙈' : '👁';
+      togglePassword.setAttribute('aria-label', isPwd ? 'Hide password' : 'Show password');
+    });
+
+    // ============================================================
+    // REMEMBER ME — persist identifier only (never password)
+    // ============================================================
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        loginId.value = saved;
         rememberMe.checked = true;
       }
+    } catch (_) {}
 
-      // ----- error display helper -----
-      function showError(message) {
-        loginError.textContent = message;
-        loginError.classList.add('show');
+    // ============================================================
+    // SIGN IN
+    // ============================================================
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearError(loginError);
+
+      const idValue = loginId.value.trim();
+      const passValue = password.value;
+
+      if (!idValue) {
+        showError(loginError, 'Please enter your email or phone number.');
+        loginId.focus();
+        return;
+      }
+      if (!passValue) {
+        showError(loginError, 'Please enter your password.');
+        password.focus();
+        return;
+      }
+      if (!looksLikeEmail(idValue) && !looksLikePhone(idValue)) {
+        showError(loginError, 'Please enter a valid email address or phone number.');
+        loginId.focus();
+        return;
       }
 
-      function clearError() {
-        loginError.classList.remove('show');
-        loginError.textContent = '';
-      }
+      // Save remembered identifier
+      try {
+        if (rememberMe.checked) localStorage.setItem(STORAGE_KEY, idValue);
+        else localStorage.removeItem(STORAGE_KEY);
+      } catch (_) {}
 
-      // ----- "Forgot password" flow -----
-      forgotPasswordBtn.addEventListener('click', function() {
-        const idValue = loginId.value.trim();
-        if (!idValue) {
-          showError('Please enter your email or phone number first, then tap "Forgot password".');
-          return;
-        }
-        // Simulate reset request (in production this would call an API)
-        clearError();
-        alert(`🔐 A password reset link has been sent to the verified contact for ${idValue}.\n\n(If this is not your account, please contact the school office.)`);
-      });
+      signInBtn.disabled = true;
+      signInBtn.textContent = 'Signing in…';
 
-      // ----- "Activate account" flow -----
-      activateAccountBtn.addEventListener('click', function() {
-        alert('📬 Welcome! To activate your parent account, please use the invitation code or credentials provided by the school.\n\nIf you haven\'t received them, contact the school office.');
-      });
+      // Real flow: authenticate with Supabase Auth
+      if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+        try {
+          const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+          const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-      // ----- contact office -----
-      contactOfficeLink.addEventListener('click', function(e) {
-        e.preventDefault();
-        alert('📞 Our school office is happy to help! Call us at (555) 123-4567 or email office@school.edu.');
-      });
+          // If identifier is a phone, resolve email first (phone auth must be enabled or mapped)
+          // For simplicity we treat the identifier as email if it looks like one.
+          const emailToUse = looksLikeEmail(idValue) ? idValue : null;
 
-      // ----- login form submission (with simple validation & secure attempt limiting) -----
-      loginForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        clearError();
-
-        const idValue = loginId.value.trim();
-        const passValue = password.value;
-
-        // basic validation
-        if (!idValue) {
-          showError('Please enter your email address or phone number.');
-          loginId.focus();
-          return;
-        }
-        if (!passValue) {
-          showError('Please enter your password.');
-          password.focus();
-          return;
-        }
-
-        // simple email or phone validation (friendly, not too strict)
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        const phoneRegex = /^[\d\s\-+()]{7,}$/;
-        const isEmail = emailRegex.test(idValue);
-        const isPhone = phoneRegex.test(idValue);
-
-        if (!isEmail && !isPhone) {
-          showError('Please enter a valid email address or phone number.');
-          loginId.focus();
-          return;
-        }
-
-        // ----- simulate secure login with attempt limiting -----
-        if (loginAttempts >= MAX_ATTEMPTS) {
-          showError('Too many incorrect attempts. Please wait a moment or contact the school office for help.');
-          return;
-        }
-
-        // --- DEMO: accept any password with correct length (minimum 4 chars for demo) ---
-        // In a real app you would call an API and verify credentials.
-        if (passValue.length < 4) {
-          loginAttempts++;
-          showError(`Incorrect email/phone or password. (Attempt ${loginAttempts} of ${MAX_ATTEMPTS})`);
-          password.value = '';
-          password.focus();
-          if (loginAttempts >= MAX_ATTEMPTS) {
-            showError('Too many incorrect attempts. For your security, please try again later or contact the school office.');
+          if (!emailToUse) {
+            showError(loginError, 'Phone sign-in requires an email on file. Please use your registered email address.');
+            signInBtn.disabled = false;
+            signInBtn.textContent = 'Sign In to Parent Portal';
+            return;
           }
+
+          const { data, error } = await supabase.auth.signInWithPassword({
+            email: emailToUse,
+            password: passValue,
+          });
+
+          if (error) {
+            showError(loginError, 'Incorrect email or password. Please try again.');
+            signInBtn.disabled = false;
+            signInBtn.textContent = 'Sign In to Parent Portal';
+            return;
+          }
+
+          // Store token & redirect
+          sessionStorage.setItem('saintAcademy_access_token', data.session.access_token);
+          sessionStorage.setItem('saintAcademy_refresh_token', data.session.refresh_token);
+
+          window.location.href = '/parent/dashboard';
+          return;
+        } catch (err) {
+          console.error('Sign-in error:', err);
+          showError(loginError, 'Unable to sign in right now. Please try again.');
+          signInBtn.disabled = false;
+          signInBtn.textContent = 'Sign In to Parent Portal';
           return;
         }
-
-        // ----- SUCCESSFUL LOGIN (demo) -----
-        // Remember the email/phone if "Remember me" checked
-        if (rememberMe.checked) {
-          localStorage.setItem(STORAGE_KEY, idValue);
-        } else {
-          localStorage.removeItem(STORAGE_KEY);
-        }
-
-        // Reset attempt counter on success
-        loginAttempts = 0;
-        clearError();
-
-        // Hide login card, show child selection
-        loginCard.style.display = 'none';
-        childSelector.classList.add('show');
-
-        // Populate child list (example: two children)
-        renderChildSelection();
-      });
-
-      // ----- render child selection with example children -----
-      function renderChildSelection() {
-        const children = [
-          { name: 'Child One', className: 'Primary 4A' },
-          { name: 'Child Two', className: 'JSS 2B' }
-        ];
-
-        childList.innerHTML = '';
-        selectedChild = null;
-
-        children.forEach((child, index) => {
-          const card = document.createElement('div');
-          card.className = 'child-card';
-          card.dataset.childIndex = index;
-          card.dataset.childName = child.name;
-          card.dataset.childClass = child.className;
-          card.innerHTML = `
-            <div class="child-info">
-              <div class="child-name">${child.name}</div>
-              <div class="child-class">${child.className}</div>
-            </div>
-            <div class="child-arrow">→</div>
-          `;
-          card.addEventListener('click', function() {
-            // remove previous selection highlight
-            document.querySelectorAll('.child-card').forEach(c => c.style.borderColor = '#eae2d6');
-            document.querySelectorAll('.child-card').forEach(c => c.style.background = '#faf8f3');
-            // highlight this one
-            this.style.borderColor = '#328765';
-            this.style.background = '#f0f9f4';
-            selectedChild = {
-              name: this.dataset.childName,
-              className: this.dataset.childClass
-            };
-          });
-          childList.appendChild(card);
-        });
       }
 
-      // ----- continue to dashboard -----
-      continueToDashboard.addEventListener('click', function() {
-        if (!selectedChild) {
-          alert('Please select a child to continue.');
-          return;
-        }
-        // In a real app, you would redirect to the dashboard with the child's info.
-        alert(`👋 Welcome! You are now viewing ${selectedChild.name} (${selectedChild.className}).\n\nDashboard coming soon!`);
-        // For demo, we could reset to login (optional)
-        // childSelector.classList.remove('show');
-        // loginCard.style.display = 'block';
-      });
+      // Fallback (no Supabase configured)
+      showError(loginError, 'Sign-in is not configured. Please contact the school administration.');
+      signInBtn.disabled = false;
+      signInBtn.textContent = 'Sign In to Parent Portal';
+    });
 
-      // ----- optional: reset to login form if needed (for demo, hidden) -----
-      // You can uncomment to allow going back, but not required.
+    // ============================================================
+    // FORGOT PASSWORD
+    // ============================================================
+    forgotPasswordBtn.addEventListener('click', () => {
+      clearError($('forgotError'));
+      $('forgotId').value = loginId.value.trim();
+      openModal('forgotModal');
+    });
 
-      // ----- console welcome -----
-      console.log('🌿 Parent Portal ready — warm & friendly.');
-    })();
+    $('sendResetBtn').addEventListener('click', async () => {
+      const errEl = $('forgotError');
+      clearError(errEl);
+      const idValue = $('forgotId').value.trim();
+
+      if (!idValue) {
+        showError(errEl, 'Please enter your registered email or phone number.');
+        return;
+      }
+      if (!looksLikeEmail(idValue) && !looksLikePhone(idValue)) {
+        showError(errEl, 'Please enter a valid email address or phone number.');
+        return;
+      }
+
+      // Always show the same response to avoid account enumeration
+      await new Promise(r => setTimeout(r, 500));
+      closeModal('forgotModal');
+      showError(
+        loginError,
+        'If the details you entered match an account, a reset code has been sent. Please check your inbox or messages.'
+      );
+      loginError.style.background = '#E6F3EF';
+      loginError.style.borderColor = '#B8DFD3';
+      loginError.style.color = '#1C6B58';
+    });
+
+    // ============================================================
+    // ACTIVATE ACCOUNT
+    // ============================================================
+    activateAccountBtn.addEventListener('click', () => {
+      clearError($('activateError'));
+      openModal('activateModal');
+    });
+
+    $('activateProceedBtn').addEventListener('click', () => {
+      const errEl = $('activateError');
+      clearError(errEl);
+      const idVal = $('activateId').value.trim();
+      const codeVal = $('activateCode').value.trim();
+
+      if (!idVal || !codeVal) {
+        showError(errEl, 'Please enter both your Parent ID/email and the activation code.');
+        return;
+      }
+
+      // Real flow: call backend /api/auth/activate with id + code
+      // For now, show a clear message and keep the modal open
+      showError(errEl, 'Activation requires a valid code from the school. If you have one, please contact the school office to complete activation.');
+      errEl.style.background = '#EEF4FA';
+      errEl.style.borderColor = '#C3D6E8';
+      errEl.style.color = '#2B5C8A';
+    });
+
+    // ============================================================
+    // CONTACT OFFICE
+    // ============================================================
+    contactOfficeBtn.addEventListener('click', () => openModal('contactModal'));
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    loadSchoolIdentity();
   </script>
 </body>
 </html>
