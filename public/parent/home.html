@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Name · Parent Portal</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background-color: #F3F5F8;
+      color: #25364B;
+      display: flex;
+      min-height: 100vh;
+      line-height: 1.4;
+    }
+
+    /* ---------- SIDEBAR ---------- */
+    .sidebar {
+      width: 280px;
+      background-color: #172B45;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding: 1.75rem 0 1.5rem 0;
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .sidebar-header {
+      padding: 0 1.5rem 1.5rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .school-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .portal-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #A0B8D4;
+      margin-top: 0.25rem;
+    }
+
+    .nav-section {
+      margin-top: 1.75rem;
+    }
+
+    .nav-section-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #728095;
+      padding: 0 1.5rem 0.6rem 1.5rem;
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 0.6rem 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 450;
+      color: #C9D6E6;
+      cursor: default;
+      transition: background 0.1s;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-item.active {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-left-color: #267C67;
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    .nav-item:hover {
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-icon {
+      width: 20px;
+      margin-right: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.8;
+    }
+
+    .account-section {
+      margin-top: auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* ---------- MAIN CONTENT ---------- */
+    .main {
+      flex: 1;
+      padding: 2rem 2.5rem 2rem 2.5rem;
+      overflow-y: auto;
+    }
+
+    .page-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #172B45;
+      letter-spacing: -0.01em;
+    }
+
+    .page-subhead {
+      font-size: 0.9rem;
+      color: #728095;
+      margin-top: 0.25rem;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+      margin-bottom: 2rem;
+    }
+
+    /* Welcome */
+    .welcome-line {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #25364B;
+      margin-bottom: 0.5rem;
+    }
+
+    .welcome-line span {
+      font-weight: 400;
+      color: #5A6C84;
+      margin-left: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    /* Stats row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #728095;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 650;
+      color: #172B45;
+      line-height: 1.2;
+    }
+
+    .stat-value .currency {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #25364B;
+      margin-right: 2px;
+    }
+
+    .stat-sub {
+      font-size: 0.8rem;
+      color: #728095;
+      margin-top: 0.35rem;
+    }
+
+    /* Two-column layout for students + fees */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .panel {
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 6px;
+      padding: 1.5rem 1.5rem 1.25rem 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #172B45;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-action {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #267C67;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      cursor: default;
+    }
+
+    /* Student list */
+    .student-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .student-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid #EDF0F4;
+    }
+
+    .student-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .student-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .student-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #25364B;
+    }
+
+    .student-class {
+      font-size: 0.8rem;
+      color: #728095;
+      font-weight: 400;
+    }
+
+    .student-status {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+
+    .status-present {
+      background: #E6F3EF;
+      color: #1C6B58;
+    }
+
+    .status-absent {
+      background: #FDF2F2;
+      color: #B33A3A;
+    }
+
+    /* Fee summary */
+    .fee-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #EDF0F4;
+      font-size: 0.9rem;
+    }
+
+    .fee-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .fee-label {
+      color: #5A6C84;
+      font-weight: 400;
+    }
+
+    .fee-value {
+      font-weight: 550;
+      color: #25364B;
+    }
+
+    .fee-total {
+      margin-top: 0.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #DCE2E9;
+      font-weight: 650;
+      font-size: 1rem;
+    }
+
+    .fee-total .fee-label {
+      font-weight: 600;
+      color: #172B45;
+    }
+
+    .fee-total .fee-value {
+      color: #172B45;
+      font-size: 1.2rem;
+    }
+
+    .outstanding-highlight {
+      color: #B33A3A;
+    }
+
+    /* Notices */
+    .notices-panel {
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 6px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      margin-bottom: 2rem;
+    }
+
+    .notice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .notice-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #EDF0F4;
+    }
+
+    .notice-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .notice-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #25364B;
+    }
+
+    .notice-desc {
+      font-size: 0.85rem;
+      color: #5A6C84;
+      line-height: 1.45;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid #DCE2E9;
+      padding-top: 1.5rem;
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: #728095;
+    }
+
+    .footer-copy {
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .footer-note {
+      font-style: italic;
+      color: #9AA8BA;
+    }
+
+    /* --- Student ID tags (identification system) --- */
+    .student-id-tag {
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: #728095;
+      letter-spacing: 0.3px;
+      margin-left: 0.5rem;
+      background: #F3F5F8;
+      padding: 0.15rem 0.5rem;
+      border-radius: 12px;
+      border: 1px solid #DCE2E9;
+      display: inline-block;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .student-row .student-name .student-id-tag {
+      font-size: 0.6rem;
+      padding: 0.1rem 0.4rem;
+    }
+
+    /* tiny icons */
+    .icon-small {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      opacity: 0.7;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* responsive */
+    @media (max-width: 1024px) {
+      .sidebar {
+        width: 240px;
+      }
+      .main {
+        padding: 1.5rem;
+      }
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        padding: 1rem 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .sidebar-header {
+        border-bottom: none;
+        padding: 0 1rem;
+      }
+      .nav-section {
+        margin-top: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .nav-section-title {
+        display: none;
+      }
+      .nav-list {
+        display: flex;
+        flex-wrap: wrap;
+      }
+      .nav-item {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.8rem;
+        border-left: none;
+      }
+      .account-section {
+        margin-top: 0;
+        border-top: none;
+        padding-top: 0;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .stats-row {
+        gap: 0.75rem;
+      }
+      .stat-card {
+        padding: 1rem;
+      }
+      .stat-value {
+        font-size: 1.5rem;
+      }
+      .footer {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .main {
+        padding: 1rem;
+      }
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+      .student-row {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="school-name">School Name</div>
+      <div class="portal-label">Parent Portal</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Main Menu</div>
+      <ul class="nav-list">
+        <li class="nav-item active">
+          <span class="nav-icon">◈</span> Dashboard
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> My Children
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Academic Records
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Attendance
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Fees &amp; Payments
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Assignments
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Timetable
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Announcements
+        </li>
+      </ul>
+    </div>
+
+    <div class="nav-section account-section">
+      <div class="nav-section-title">Account</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> My Account
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Sign Out
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <div class="page-title">Dashboard</div>
+    <div class="page-subhead">Parent account overview</div>
+
+    <!-- Welcome -->
+    <div class="welcome-line">
+      Welcome, Mr. Troger
+      <span>Here is the latest information concerning your linked students.</span>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Linked students</div>
+        <div class="stat-value">03</div>
+        <div class="stat-sub">Active enrolments</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Outstanding fees</div>
+        <div class="stat-value"><span class="currency">₦</span>35,000</div>
+        <div class="stat-sub">Across all children</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Attendance this term</div>
+        <div class="stat-value">94%</div>
+        <div class="stat-sub">Aggregate family average</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pending assignments</div>
+        <div class="stat-value">02</div>
+        <div class="stat-sub">To be submitted</div>
+      </div>
+    </div>
+
+    <!-- TWO COLUMN: STUDENTS + FEE SUMMARY -->
+    <div class="two-col">
+      <!-- LINKED STUDENTS -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Linked Students</span>
+          <span class="panel-action">View all</span>
+        </div>
+        <div class="student-list">
+          <!-- John -->
+          <div class="student-row">
+            <div class="student-info">
+              <div class="student-name">
+                John Troger
+                <span class="student-id-tag">ID: STU-2024-001</span>
+              </div>
+              <div class="student-class">Primary 4A</div>
+            </div>
+            <span class="student-status status-present">Present</span>
+          </div>
+          <!-- Mary -->
+          <div class="student-row">
+            <div class="student-info">
+              <div class="student-name">
+                Mary Troger
+                <span class="student-id-tag">ID: STU-2024-002</span>
+              </div>
+              <div class="student-class">JSS 2B</div>
+            </div>
+            <span class="student-status status-present">Present</span>
+          </div>
+          <!-- David -->
+          <div class="student-row">
+            <div class="student-info">
+              <div class="student-name">
+                David Troger
+                <span class="student-id-tag">ID: STU-2024-003</span>
+              </div>
+              <div class="student-class">Primary 1A</div>
+            </div>
+            <span class="student-status status-absent">Absent</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEE SUMMARY -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Fee Summary</span>
+          <span class="panel-action">Statements</span>
+        </div>
+        <div class="fee-row">
+          <span class="fee-label">Total assessed</span>
+          <span class="fee-value">₦270,000</span>
+        </div>
+        <div class="fee-row">
+          <span class="fee-label">Total paid</span>
+          <span class="fee-value">₦235,000</span>
+        </div>
+        <div class="fee-row fee-total">
+          <span class="fee-label">Outstanding</span>
+          <span class="fee-value outstanding-highlight">₦35,000</span>
+        </div>
+        <!-- individual student fee breakdown kept minimal, but we indicate via separate statements -->
+        <div style="margin-top: 1rem; font-size: 0.75rem; color: #728095; border-top: 1px solid #EDF0F4; padding-top: 0.9rem;">
+          Separate statements available per student · Combined family summary shown above.
+        </div>
+      </div>
+    </div>
+
+    <!-- RECENT SCHOOL NOTICES -->
+    <div class="notices-panel">
+      <div class="panel-header" style="margin-bottom: 0.5rem;">
+        <span class="panel-title">Recent School Notices</span>
+        <span class="panel-action">All announcements</span>
+      </div>
+      <div class="notice-list">
+        <div class="notice-item">
+          <div class="notice-title">Second-term examination timetable</div>
+          <div class="notice-desc">The examination timetable is now available for download.</div>
+        </div>
+        <div class="notice-item">
+          <div class="notice-title">Parents' meeting</div>
+          <div class="notice-desc">Please check the school announcement for meeting details.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-copy">© 2026 SCHOOL NAME · Parent Information System</div>
+      <div class="footer-note">Concept preview. Sample names, fees and statistics are illustrative, not real school records.</div>
+    </footer>
+  </main>
+
+</body>
+</html>

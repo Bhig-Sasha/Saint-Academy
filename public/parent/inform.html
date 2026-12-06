@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Name · Announcements</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background-color: #F3F5F8;
+      color: #25364B;
+      display: flex;
+      min-height: 100vh;
+      line-height: 1.4;
+    }
+
+    /* ---------- SIDEBAR ---------- */
+    .sidebar {
+      width: 280px;
+      background-color: #172B45;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding: 1.75rem 0 1.5rem 0;
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .sidebar-header {
+      padding: 0 1.5rem 1.5rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .school-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .portal-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #A0B8D4;
+      margin-top: 0.25rem;
+    }
+
+    .nav-section {
+      margin-top: 1.75rem;
+    }
+
+    .nav-section-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #728095;
+      padding: 0 1.5rem 0.6rem 1.5rem;
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 0.6rem 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 450;
+      color: #C9D6E6;
+      cursor: pointer;
+      transition: background 0.1s;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-item.active {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-left-color: #267C67;
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    .nav-item:hover {
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-icon {
+      width: 20px;
+      margin-right: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.8;
+      font-size: 0.8rem;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background: #267C67;
+      color: #FFFFFF;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: 10px;
+      letter-spacing: 0.2px;
+    }
+
+    .account-section {
+      margin-top: auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* ---------- MAIN ---------- */
+    .main {
+      flex: 1;
+      padding: 2rem 2.5rem 2rem 2.5rem;
+      overflow-y: auto;
+    }
+
+    .breadcrumb {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #728095;
+      margin-bottom: 0.5rem;
+    }
+
+    .breadcrumb span {
+      color: #A0B8D4;
+      margin: 0 0.3rem;
+    }
+
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: #172B45;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.25rem;
+    }
+
+    .page-subhead {
+      font-size: 0.9rem;
+      color: #728095;
+      margin-bottom: 1.75rem;
+      font-weight: 400;
+      max-width: 680px;
+    }
+
+    /* stats */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      max-width: 780px;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 6px;
+      padding: 1.15rem 1.5rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #728095;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 650;
+      color: #172B45;
+      line-height: 1.2;
+    }
+
+    .stat-value.unread-val { color: #267C67; }
+
+    .stat-sub {
+      font-size: 0.75rem;
+      color: #728095;
+      margin-top: 0.2rem;
+    }
+
+    /* filter toolbar */
+    .filter-toolbar {
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 6px;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-pill {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 550;
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid #DCE2E9;
+      background: #FFFFFF;
+      color: #5A6C84;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+      transition: background 0.1s, border-color 0.1s, color 0.1s;
+    }
+
+    .filter-pill:hover {
+      border-color: #B8C5D4;
+      background: #FAFBFC;
+    }
+
+    .filter-pill.active {
+      background: #172B45;
+      border-color: #172B45;
+      color: #FFFFFF;
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 4px;
+      padding: 0.4rem 0.9rem;
+      width: 280px;
+      max-width: 100%;
+    }
+
+    .search-wrap input {
+      border: none;
+      outline: none;
+      font-size: 0.82rem;
+      width: 100%;
+      color: #25364B;
+      background: transparent;
+      font-family: inherit;
+    }
+
+    .search-wrap input::placeholder {
+      color: #A0B8D4;
+      font-weight: 400;
+    }
+
+    .search-icon {
+      font-size: 0.85rem;
+      color: #728095;
+      margin-right: 0.5rem;
+      font-weight: 600;
+    }
+
+    /* panel */
+    .panel {
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 1.5rem 1rem 1.5rem;
+      border-bottom: 1px solid #EDF0F4;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #172B45;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-meta {
+      font-size: 0.75rem;
+      color: #728095;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+
+    /* pinned / important announcements */
+    .pinned-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pinned-item {
+      display: flex;
+      gap: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid #EDF0F4;
+      transition: background 0.1s;
+      cursor: pointer;
+    }
+
+    .pinned-item:last-child { border-bottom: none; }
+    .pinned-item:hover { background: #FAFBFC; }
+
+    .pinned-flags {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.4rem;
+      flex-shrink: 0;
+      min-width: 110px;
+    }
+
+    .priority-tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 3px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .priority-urgent { background: #FDF2F2; color: #B33A3A; border: 1px solid #F0D0D0; }
+    .priority-important { background: #FBF4E6; color: #8A6A1F; border: 1px solid #EADCB8; }
+
+    .pinned-date {
+      font-size: 0.68rem;
+      color: #728095;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+
+    .pinned-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .pinned-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #172B45;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .unread-dot {
+      width: 7px;
+      height: 7px;
+      background: #267C67;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .pinned-snippet {
+      font-size: 0.82rem;
+      color: #5A6C84;
+      line-height: 1.5;
+    }
+
+    .pinned-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.25rem;
+    }
+
+    .pinned-sender {
+      font-size: 0.72rem;
+      color: #728095;
+      font-weight: 500;
+    }
+
+    .read-link {
+      font-size: 0.75rem;
+      font-weight: 550;
+      color: #267C67;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      background: none;
+      border: none;
+      font-family: inherit;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .read-link:hover { text-decoration: underline; }
+
+    /* announcement directory list */
+    .announce-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .announce-row {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #EDF0F4;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+
+    .announce-row:last-child { border-bottom: none; }
+    .announce-row:hover { background: #FAFBFC; }
+    .announce-row.unread { background: #F9FCFB; }
+
+    .announce-cat {
+      flex-shrink: 0;
+      min-width: 76px;
+      padding-top: 0.1rem;
+    }
+
+    .cat-chip {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.18rem 0.5rem;
+      border-radius: 3px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border: 1px solid #DCE2E9;
+      background: #F9FAFC;
+      color: #5A6C84;
+    }
+
+    .cat-academic { background: #EEF4FA; color: #2B5C8A; border-color: #C3D6E8; }
+    .cat-finance { background: #FBF4E6; color: #8A6A1F; border-color: #EADCB8; }
+    .cat-events { background: #F2EEFA; color: #5B3F8A; border-color: #D8CCEA; }
+    .cat-general { background: #F3F5F8; color: #5A6C84; border-color: #DCE2E9; }
+
+    .announce-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      min-width: 0;
+    }
+
+    .announce-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #172B45;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .announce-snippet {
+      font-size: 0.78rem;
+      color: #728095;
+      line-height: 1.45;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .announce-meta {
+      font-size: 0.7rem;
+      color: #A0B8D4;
+      font-weight: 500;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.15rem;
+    }
+
+    .announce-date {
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      color: #728095;
+      font-weight: 500;
+      white-space: nowrap;
+      padding-top: 0.15rem;
+    }
+
+    /* notification centre */
+    .notif-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .notif-row {
+      display: flex;
+      gap: 1rem;
+      padding: 0.95rem 1.5rem;
+      border-bottom: 1px solid #EDF0F4;
+      align-items: flex-start;
+    }
+
+    .notif-row:last-child { border-bottom: none; }
+    .notif-row.unread { background: #F9FCFB; }
+
+    .notif-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: #F3F5F8;
+      border: 1px solid #DCE2E9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #728095;
+      flex-shrink: 0;
+    }
+
+    .notif-icon.icon-academic { background: #EEF4FA; color: #2B5C8A; border-color: #C3D6E8; }
+    .notif-icon.icon-finance { background: #FBF4E6; color: #8A6A1F; border-color: #EADCB8; }
+    .notif-icon.icon-events { background: #F2EEFA; color: #5B3F8A; border-color: #D8CCEA; }
+
+    .notif-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      min-width: 0;
+    }
+
+    .notif-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #172B45;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .notif-student {
+      font-size: 0.72rem;
+      color: #728095;
+      font-weight: 450;
+    }
+
+    .notif-time {
+      font-size: 0.68rem;
+      color: #A0B8D4;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding-top: 0.15rem;
+    }
+
+    .new-chip {
+      font-size: 0.55rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+      background: #267C67;
+      color: #FFFFFF;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* notification preferences */
+    .prefs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      padding: 1.5rem;
+    }
+
+    .pref-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid #DCE2E9;
+      border-radius: 5px;
+      background: #FAFBFC;
+    }
+
+    .pref-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .pref-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #172B45;
+    }
+
+    .pref-desc {
+      font-size: 0.72rem;
+      color: #728095;
+      line-height: 1.4;
+    }
+
+    /* toggle switch */
+    .toggle {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-track {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #DCE2E9;
+      border-radius: 22px;
+      transition: background 0.15s;
+    }
+
+    .toggle-track::before {
+      content: "";
+      position: absolute;
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      transition: transform 0.15s;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .toggle input:checked + .toggle-track {
+      background: #267C67;
+    }
+
+    .toggle input:checked + .toggle-track::before {
+      transform: translateX(18px);
+    }
+
+    .toggle input:disabled + .toggle-track {
+      background: #B8C5D4;
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
+
+    .toggle input:disabled + .toggle-track::before {
+      background: #F3F5F8;
+    }
+
+    .pref-locked-note {
+      font-size: 0.63rem;
+      color: #A0B8D4;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* empty state */
+    .empty-state {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: #728095;
+      font-size: 0.9rem;
+      font-weight: 450;
+    }
+
+    /* footer */
+    .footer {
+      border-top: 1px solid #DCE2E9;
+      padding-top: 1.5rem;
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: #728095;
+    }
+
+    .footer-copy {
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .footer-note {
+      font-style: italic;
+      color: #9AA8BA;
+    }
+
+    /* ---------- MODAL ---------- */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 43, 69, 0.55);
+      z-index: 1000;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2.5rem 1.5rem;
+      overflow-y: auto;
+      backdrop-filter: blur(1px);
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: #FFFFFF;
+      border-radius: 8px;
+      max-width: 760px;
+      width: 100%;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+      border: 1px solid #DCE2E9;
+      animation: modalIn 0.15s ease-out;
+      margin: auto;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 1.5rem 1.75rem 1rem 1.75rem;
+      border-bottom: 1px solid #EDF0F4;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      background: #FFFFFF;
+      border-radius: 8px 8px 0 0;
+      z-index: 2;
+    }
+
+    .modal-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #172B45;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .modal-subtitle {
+      font-size: 0.78rem;
+      color: #728095;
+      font-weight: 450;
+      letter-spacing: 0.2px;
+    }
+
+    .modal-close {
+      background: none;
+      border: 1px solid #DCE2E9;
+      border-radius: 4px;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #728095;
+      font-size: 1.1rem;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: background 0.1s;
+    }
+
+    .modal-close:hover { background: #F3F5F8; color: #172B45; }
+
+    .modal-body {
+      padding: 1.5rem 1.75rem 1.75rem 1.75rem;
+      max-height: calc(100vh - 220px);
+      overflow-y: auto;
+    }
+
+    .modal-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid #EDF0F4;
+      font-size: 0.78rem;
+      color: #5A6C84;
+    }
+
+    .modal-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .modal-meta-item strong {
+      color: #172B45;
+      font-weight: 600;
+    }
+
+    .modal-message {
+      font-size: 0.9rem;
+      color: #25364B;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    .attachments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .attachment-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid #DCE2E9;
+      border-radius: 4px;
+      background: #FAFBFC;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.1s, border-color 0.1s;
+    }
+
+    .attachment-item:hover {
+      background: #FFFFFF;
+      border-color: #B8C5D4;
+    }
+
+    .attachment-icon {
+      font-size: 0.9rem;
+      color: #267C67;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .attachment-name {
+      font-weight: 550;
+      color: #25364B;
+      flex: 1;
+    }
+
+    .attachment-size {
+      font-size: 0.7rem;
+      color: #728095;
+      font-weight: 450;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #EDF0F4;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 550;
+      padding: 0.55rem 1.2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+      transition: background 0.1s, opacity 0.1s;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary { background: #172B45; color: #FFFFFF; border-color: #172B45; }
+    .btn-primary:hover { background: #0F1F33; }
+
+    .btn-secondary { background: #FFFFFF; color: #25364B; border-color: #DCE2E9; }
+    .btn-secondary:hover { background: #F3F5F8; }
+
+    /* responsive */
+    @media (max-width: 1024px) {
+      .sidebar { width: 240px; }
+      .main { padding: 1.5rem; }
+      .prefs-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        padding: 1rem 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .sidebar-header { border-bottom: none; padding: 0 1rem; }
+      .nav-section { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; }
+      .nav-section-title { display: none; }
+      .nav-list { display: flex; flex-wrap: wrap; }
+      .nav-item { padding: 0.5rem 0.9rem; font-size: 0.8rem; border-left: none; }
+      .account-section { margin-top: 0; border-top: none; padding-top: 0; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .filter-toolbar { flex-direction: column; align-items: stretch; }
+      .search-wrap { width: 100%; }
+      .pinned-item { flex-direction: column; gap: 0.5rem; }
+      .pinned-flags { flex-direction: row; align-items: center; }
+      .announce-row { flex-wrap: wrap; }
+      .footer { flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+      .modal-overlay { padding: 1rem 0.75rem; }
+      .modal-body { max-height: calc(100vh - 140px); }
+    }
+
+    @media (max-width: 480px) {
+      .main { padding: 1rem; }
+      .stats-row { grid-template-columns: 1fr; }
+      .panel-header { flex-direction: column; align-items: flex-start; }
+      .prefs-grid { grid-template-columns: 1fr; }
+      .announce-snippet { white-space: normal; }
+      .modal-actions { flex-direction: column; }
+      .modal-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="school-name">School Name</div>
+      <div class="portal-label">Parent Portal</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Main Menu</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Dashboard
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> My Children
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Academic Records
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Attendance
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Fees &amp; Payments
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Assignments
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Timetable
+        </li>
+        <li class="nav-item active">
+          <span class="nav-icon">◈</span> Announcements
+          <span class="nav-badge" id="sidebarUnreadBadge">3</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="nav-section account-section">
+      <div class="nav-section-title">Account</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> My Account
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Sign Out
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="breadcrumb">Parent Portal <span>/</span> School Communication</div>
+    <h1 class="page-title">Announcements</h1>
+    <p class="page-subhead">Official school communications, notifications and important updates for your family.</p>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Total Announcements</div>
+        <div class="stat-value" id="statTotal">12</div>
+        <div class="stat-sub">Published to your account</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Unread Messages</div>
+        <div class="stat-value unread-val" id="statUnread">3</div>
+        <div class="stat-sub">Awaiting your attention</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Urgent Notices</div>
+        <div class="stat-value" id="statUrgent">1</div>
+        <div class="stat-sub">Priority communications</div>
+      </div>
+    </div>
+
+    <!-- Filter toolbar -->
+    <div class="filter-toolbar">
+      <div class="filter-pills" id="filterPills">
+        <button class="filter-pill active" data-cat="all">All</button>
+        <button class="filter-pill" data-cat="Academic">Academic</button>
+        <button class="filter-pill" data-cat="Finance">Finance</button>
+        <button class="filter-pill" data-cat="Events">Events</button>
+        <button class="filter-pill" data-cat="General">General</button>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" placeholder="Search announcements" autocomplete="off">
+      </div>
+    </div>
+
+    <!-- Important / pinned announcements -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Important Announcements</span>
+        <span class="panel-meta" id="pinnedMeta">2 Notices</span>
+      </div>
+      <div class="pinned-list" id="pinnedList">
+        <!-- injected by JS -->
+      </div>
+    </div>
+
+    <!-- All announcements directory -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">All Announcements</span>
+        <span class="panel-meta" id="announceMeta">12 Records</span>
+      </div>
+      <div class="announce-list" id="announceList">
+        <!-- injected by JS -->
+      </div>
+    </div>
+
+    <!-- Notification centre -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Recent Notifications</span>
+        <span class="panel-meta" id="notifMeta">4 Notifications</span>
+      </div>
+      <div class="notif-list" id="notifList">
+        <!-- injected by JS -->
+      </div>
+    </div>
+
+    <!-- Notification preferences -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Notification Preferences</span>
+        <span class="panel-meta">Channels</span>
+      </div>
+      <div class="prefs-grid">
+        <div class="pref-item">
+          <div class="pref-info">
+            <span class="pref-title">Portal Notifications</span>
+            <span class="pref-desc">Announcements and updates inside your dashboard.</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked disabled>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+        <div class="pref-item">
+          <div class="pref-info">
+            <span class="pref-title">Email</span>
+            <span class="pref-desc">Announcements, receipts and important updates.</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="prefEmail" checked>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+        <div class="pref-item">
+          <div class="pref-info">
+            <span class="pref-title">SMS</span>
+            <span class="pref-desc">Urgent notices and essential reminders.</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="prefSms" checked>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+        <div class="pref-item">
+          <div class="pref-info">
+            <span class="pref-title">Push Notifications</span>
+            <span class="pref-desc">Real-time alerts via the school mobile app.</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="prefPush">
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+        <div class="pref-item" style="grid-column: 1 / -1; background: #F9FAFC; border-style: dashed;">
+          <div class="pref-info">
+            <span class="pref-title">Critical School Alerts</span>
+            <span class="pref-desc">Emergency and safety notices are always delivered and cannot be disabled.</span>
+          </div>
+          <span class="pref-locked-note">Always On</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-copy">© 2026 SCHOOL NAME · Parent Portal</div>
+      <div class="footer-note">Illustrative page preview with sample announcements and notifications.</div>
+    </footer>
+  </main>
+
+  <!-- MODAL: Announcement detail -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-title" id="modalTitle">Announcement</div>
+          <div class="modal-subtitle" id="modalSubtitle">School communication</div>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Close announcement">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================================================================
+    // HELPERS
+    // ==================================================================
+    function formatDate(iso) {
+      const d = new Date(iso);
+      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function formatDateTime(iso) {
+      const d = new Date(iso);
+      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) +
+        ' · ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // ==================================================================
+    // DATA — announcements (each targeted by audience)
+    // ==================================================================
+    // Audience values: 'all', 'level:Primary', 'level:JSS', 'class:Primary 4A', etc.
+    // For this demo the parent's linked students are John (Primary 4A), Mary (JSS 2B), David (Primary 1A)
+    const linkedStudents = [
+      { id: 'STU-2023-001', fullName: 'John A. Smith', class: 'Primary 4A', level: 'Primary' },
+      { id: 'STU-2024-018', fullName: 'Mary A. Smith', class: 'JSS 2B', level: 'JSS' },
+      { id: 'STU-2025-032', fullName: 'David A. Smith', class: 'Primary 1A', level: 'Primary' }
+    ];
+
+    const announcements = [
+      {
+        id: 'ANN-001',
+        title: 'Resumption Date for Second Term',
+        category: 'General',
+        priority: 'Urgent',
+        pinned: true,
+        published: '2026-12-01T08:00:00',
+        sender: 'School Management',
+        audience: 'all',
+        audienceLabel: 'All parents and students',
+        unread: true,
+        message: 'All students are expected to resume for the second term on Monday, 12 January 2027. Parents are advised to complete all necessary preparations, including fee payments and the purchase of required textbooks.\n\nPlease note that the school gates will open from 7:00 AM. Students arriving after 8:00 AM will be marked late.\n\nWe wish all families a restful holiday and look forward to welcoming our students back.',
+        attachments: [
+          { name: 'Second_Term_Calendar_2027.pdf', size: '320 KB' }
+        ],
+        relatedAction: null
+      },
+      {
+        id: 'ANN-002',
+        title: 'Parents and Teachers Meeting',
+        category: 'Events',
+        priority: 'Important',
+        pinned: true,
+        published: '2026-11-29T10:30:00',
+        sender: "Principal's Office",
+        audience: 'all',
+        audienceLabel: 'All parents',
+        unread: true,
+        message: 'Parents are invited to attend the scheduled meeting with teachers to discuss students\' academic progress.\n\nThe meeting will take place on Saturday, 13 December 2026, from 9:00 AM to 1:00 PM in the school main hall.\n\nAgenda:\n• Review of first-term results\n• Discussion of individual student progress\n• Second-term preparation and expectations\n• Open question-and-answer session\n\nPlease confirm your attendance through the school office.',
+        attachments: [
+          { name: 'PTM_Agenda_Dec_2026.pdf', size: '210 KB' }
+        ],
+        relatedAction: null
+      },
+      {
+        id: 'ANN-003',
+        title: 'First-Term Examination Results Published',
+        category: 'Academic',
+        priority: 'Important',
+        published: '2026-11-28T14:00:00',
+        sender: 'Academic Office',
+        audience: 'all',
+        audienceLabel: 'All parents',
+        unread: true,
+        message: 'The first-term examination results for all classes have been published. Parents may now view and download their children\'s report cards through the Academic Records section of the Parent Portal.\n\nIf you have any questions about the results, please contact the class teacher during the scheduled parents\' meeting.',
+        attachments: [],
+        relatedAction: 'View Academic Records'
+      },
+      {
+        id: 'ANN-004',
+        title: 'Second-Term Fee Payment Reminder',
+        category: 'Finance',
+        priority: 'Important',
+        published: '2026-11-26T09:15:00',
+        sender: 'Bursary Department',
+        audience: 'all',
+        audienceLabel: 'All parents',
+        unread: false,
+        message: 'This is a reminder that second-term fees are due by 10 January 2027. Parents are encouraged to make payments early to avoid the late payment surcharge.\n\nPayments can be made through the Fees & Payments section of the Parent Portal or at the school bursary. Please ensure that payments are made against each child\'s individual fee account.',
+        attachments: [],
+        relatedAction: 'Make a Payment'
+      },
+      {
+        id: 'ANN-005',
+        title: 'Inter-House Sports Competition',
+        category: 'Events',
+        priority: 'Normal',
+        published: '2026-11-24T11:00:00',
+        sender: 'Sports Department',
+        audience: 'all',
+        audienceLabel: 'All parents',
+        unread: false,
+        message: 'The annual inter-house sports competition will take place on Friday, 5 December 2026, starting at 8:00 AM on the school sports field.\n\nParents are warmly invited to attend and support their children. Students should come in their house sports colours.\n\nRefreshments will be available on-site.',
+        attachments: [
+          { name: 'Inter_House_Sports_Schedule.pdf', size: '185 KB' }
+        ],
+        relatedAction: null
+      },
+      {
+        id: 'ANN-006',
+        title: 'Examination Timetable Update — JSS Classes',
+        category: 'Academic',
+        priority: 'Important',
+        published: '2026-11-22T08:45:00',
+        sender: 'Academic Office',
+        audience: 'level:JSS',
+        audienceLabel: 'JSS students and parents',
+        unread: false,
+        message: 'The second-term examination timetable for JSS classes has been updated. Please note the following changes:\n\n• JSS 2 Mathematics examination moved from 9 December to 11 December 2026\n• JSS 2 Basic Science examination moved to 12 December 2026\n\nThe revised timetable is available for download. Students should ensure they are prepared for the new dates.',
+        attachments: [
+          { name: 'JSS_Exam_Timetable_Revised.pdf', size: '265 KB' }
+        ],
+        relatedAction: 'View Timetable'
+      },
+      {
+        id: 'ANN-007',
+        title: 'Primary 4A Reading Challenge',
+        category: 'Academic',
+        priority: 'Normal',
+        published: '2026-11-20T13:20:00',
+        sender: 'Mrs. B. Eze — Class Teacher',
+        audience: 'class:Primary 4A',
+        audienceLabel: 'Primary 4A students and parents',
+        unread: false,
+        message: 'Dear Parents of Primary 4A,\n\nWe are launching a reading challenge for the holiday period. Each student is encouraged to read at least five books and submit a short summary for each.\n\nStories may be fiction or non-fiction. Summaries should be handwritten in the reading journal.\n\nHappy reading!',
+        attachments: [
+          { name: 'Reading_Challenge_Guide.pdf', size: '150 KB' }
+        ],
+        relatedAction: null
+      },
+      {
+        id: 'ANN-008',
+        title: 'School Bus Route Change — Ikoyi Route',
+        category: 'General',
+        priority: 'Important',
+        published: '2026-11-18T16:30:00',
+        sender: 'Transport Department',
+        audience: 'all',
+        audienceLabel: 'All parents',
+        unread: false,
+        message: 'Please be informed that the Ikoyi bus route will be adjusted effective 25 November 2026 due to road construction.\n\nThe new pickup points are:\n• Ikoyi Roundabout — 6:45 AM\n• Awolowo Road Junction — 7:00 AM\n• Falomo Bus Stop — 7:15 AM\n\nParents using this route should take note of the revised times.',
+        attachments: [
+          { name: 'Revised_Ikoyi_Route.pdf', size: '140 KB' }
+        ],
+        relatedAction: null
+      },
+      {
+        id: 'ANN-009',
+        title: 'Science Fair Project Submission',
+        category: 'Academic',
+        priority: 'Normal',
+        published: '2026-11-15T10:00:00',
+        sender: 'Science Department',
+        audience: 'all',
+        audienceLabel: 'All parents',
+        unread: false,
+        message: 'All students participating in the annual science fair should submit their project proposals by 28 November 2026. Proposals should include the project title, hypothesis, materials required, and a brief methodology.\n\nProjects will be displayed during the science fair on 15 January 2027.',
+        attachments: [],
+        relatedAction: null
+      },
+      {
+        id: 'ANN-010',
+        title: 'Christmas Carol Service',
+        category: 'Events',
+        priority: 'Normal',
+        published: '2026-11-12T09:00:00',
+        sender: 'School Management',
+        audience: 'all',
+        audienceLabel: 'All parents',
+        unread: false,
+        message: 'The annual Christmas Carol Service will be held on Friday, 19 December 2026, at 4:00 PM in the school auditorium.\n\nParents, students, and staff are invited to join us for an evening of carols, readings, and reflection. Refreshments will be served afterwards.\n\nWe look forward to celebrating together.',
+        attachments: [],
+        relatedAction: null
+      },
+      {
+        id: 'ANN-011',
+        title: 'First-Term Progress Reports — Primary 1A',
+        category: 'Academic',
+        priority: 'Normal',
+        published: '2026-11-10T11:30:00',
+        sender: 'Mrs. F. Adeleke — Class Teacher',
+        audience: 'class:Primary 1A',
+        audienceLabel: 'Primary 1A students and parents',
+        unread: false,
+        message: 'Dear Parents of Primary 1A,\n\nProgress reports for the first term are now available for collection from the class teacher. Please review the developmental assessment and contact me if you would like to discuss any aspect of your child\'s progress.\n\nThank you for your continued support.',
+        attachments: [],
+        relatedAction: 'View Academic Records'
+      },
+      {
+        id: 'ANN-012',
+        title: 'Library Book Return Reminder',
+        category: 'General',
+        priority: 'Normal',
+        published: '2026-11-08T08:15:00',
+        sender: 'Library Department',
+        audience: 'all',
+        audienceLabel: 'All parents',
+        unread: false,
+        message: 'As the term draws to a close, we kindly remind all students to return borrowed library books by 10 December 2026. Books not returned by this date will be recorded as outstanding and may attract a replacement charge.\n\nThank you for helping us maintain the library collection.',
+        attachments: [],
+        relatedAction: null
+      }
+    ];
+
+    // ==================================================================
+    // AUDIENCE FILTERING — parents only see announcements intended for their account/children
+    // ==================================================================
+    function isVisibleToParent(ann) {
+      if (ann.audience === 'all') return true;
+      const parts = ann.audience.split(':');
+      const type = parts[0];
+      const value = parts[1];
+      if (type === 'level') {
+        return linkedStudents.some(s => s.level === value);
+      }
+      if (type === 'class') {
+        return linkedStudents.some(s => s.class === value);
+      }
+      return false;
+    }
+
+    const visibleAnnouncements = announcements.filter(isVisibleToParent);
+
+    // ==================================================================
+    // NOTIFICATIONS DATA (each tied to a specific student)
+    // ==================================================================
+    const notifications = [
+      {
+        id: 'NTF-001',
+        type: 'academic',
+        title: 'Academic result published',
+        studentId: 'STU-2023-001',
+        timeLabel: 'Today, 9:15 AM',
+        unread: true,
+        announcementId: 'ANN-003'
+      },
+      {
+        id: 'NTF-002',
+        type: 'finance',
+        title: 'Fee payment reminder',
+        studentId: 'STU-2024-018',
+        timeLabel: 'Yesterday',
+        unread: true,
+        announcementId: 'ANN-004'
+      },
+      {
+        id: 'NTF-003',
+        type: 'academic',
+        title: 'Examination timetable updated',
+        studentId: 'STU-2025-032',
+        timeLabel: '2 days ago',
+        unread: true,
+        announcementId: 'ANN-006'
+      },
+      {
+        id: 'NTF-004',
+        type: 'academic',
+        title: 'New message from class teacher',
+        studentId: 'STU-2023-001',
+        timeLabel: '3 days ago',
+        unread: false,
+        announcementId: 'ANN-007'
+      }
+    ];
+
+    function getStudent(id) {
+      return linkedStudents.find(s => s.id === id);
+    }
+
+    // ==================================================================
+    // STATE
+    // ==================================================================
+    const state = {
+      category: 'all',
+      search: ''
+    };
+
+    // ==================================================================
+    // STATS
+    // ==================================================================
+    function renderStats() {
+      const total = visibleAnnouncements.length;
+      const unread = visibleAnnouncements.filter(a => a.unread).length;
+      const urgent = visibleAnnouncements.filter(a => a.priority === 'Urgent').length;
+
+      document.getElementById('statTotal').textContent = String(total).padStart(2, '0');
+      document.getElementById('statUnread').textContent = String(unread).padStart(2, '0');
+      document.getElementById('statUrgent').textContent = String(urgent).padStart(2, '0');
+
+      const badge = document.getElementById('sidebarUnreadBadge');
+      if (unread > 0) {
+        badge.textContent = unread;
+        badge.style.display = '';
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    // ==================================================================
+    // PINNED / IMPORTANT ANNOUNCEMENTS
+    // ==================================================================
+    const pinnedList = document.getElementById('pinnedList');
+    const pinnedMeta = document.getElementById('pinnedMeta');
+
+    function renderPinned() {
+      const pinned = visibleAnnouncements
+        .filter(a => a.pinned)
+        .sort((a, b) => new Date(b.published) - new Date(a.published));
+
+      pinnedMeta.textContent = pinned.length + ' Notice' + (pinned.length !== 1 ? 's' : '');
+
+      if (pinned.length === 0) {
+        pinnedList.innerHTML = `<div class="empty-state">No pinned announcements at this time.</div>`;
+        return;
+      }
+
+      pinnedList.innerHTML = pinned.map(a => {
+        const prioClass = a.priority === 'Urgent' ? 'priority-urgent' : 'priority-important';
+        const catClass = 'cat-' + a.category.toLowerCase();
+        return `
+          <div class="pinned-item" onclick="openAnnouncement('${a.id}')">
+            <div class="pinned-flags">
+              <span class="priority-tag ${prioClass}">${a.priority}</span>
+              <span class="pinned-date">${formatDate(a.published)}</span>
+            </div>
+            <div class="pinned-body">
+              <div class="pinned-title">
+                ${a.unread ? '<span class="unread-dot"></span>' : ''}
+                ${a.title}
+              </div>
+              <div class="pinned-snippet">${a.message.split('\n')[0]}</div>
+              <div class="pinned-footer">
+                <span class="pinned-sender">Posted by: ${a.sender}</span>
+                <span class="read-link">Read full announcement →</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================================================================
+    // ALL ANNOUNCEMENTS DIRECTORY
+    // ==================================================================
+    const announceList = document.getElementById('announceList');
+    const announceMeta = document.getElementById('announceMeta');
+    const searchInput = document.getElementById('searchInput');
+
+    function getFilteredAnnouncements() {
+      const term = state.search.trim().toLowerCase();
+      return visibleAnnouncements.filter(a => {
+        if (state.category !== 'all' && a.category !== state.category) return false;
+        if (term) {
+          const haystack = (a.title + ' ' + a.message + ' ' + a.sender + ' ' + a.category).toLowerCase();
+          if (!haystack.includes(term)) return false;
+        }
+        return true;
+      }).sort((a, b) => new Date(b.published) - new Date(a.published));
+    }
+
+    function renderAnnouncements() {
+      const filtered = getFilteredAnnouncements();
+      announceMeta.textContent = filtered.length + ' Record' + (filtered.length !== 1 ? 's' : '');
+
+      if (filtered.length === 0) {
+        announceList.innerHTML = `<div class="empty-state">No announcements match your search or filter.</div>`;
+        return;
+      }
+
+      announceList.innerHTML = filtered.map(a => {
+        const catClass = 'cat-' + a.category.toLowerCase();
+        const snippet = a.message.split('\n')[0];
+        return `
+          <div class="announce-row ${a.unread ? 'unread' : ''}" onclick="openAnnouncement('${a.id}')">
+            <div class="announce-cat">
+              <span class="cat-chip ${catClass}">${a.category}</span>
+            </div>
+            <div class="announce-main">
+              <div class="announce-title">
+                ${a.unread ? '<span class="unread-dot"></span>' : ''}
+                ${a.title}
+              </div>
+              <div class="announce-snippet">${snippet}</div>
+              <div class="announce-meta">
+                <span>${a.sender}</span>
+                <span>·</span>
+                <span>${a.audienceLabel}</span>
+              </div>
+            </div>
+            <div class="announce-date">${formatDate(a.published)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================================================================
+    // NOTIFICATIONS CENTRE
+    // ==================================================================
+    const notifList = document.getElementById('notifList');
+    const notifMeta = document.getElementById('notifMeta');
+
+    function renderNotifications() {
+      // Only show notifications for announcements visible to this parent
+      const visibleNotifs = notifications.filter(n => {
+        const ann = announcements.find(a => a.id === n.announcementId);
+        return ann ? isVisibleToParent(ann) : false;
+      });
+
+      notifMeta.textContent = visibleNotifs.length + ' Notification' + (visibleNotifs.length !== 1 ? 's' : '');
+
+      if (visibleNotifs.length === 0) {
+        notifList.innerHTML = `<div class="empty-state">No recent notifications.</div>`;
+        return;
+      }
+
+      notifList.innerHTML = visibleNotifs.map(n => {
+        const student = getStudent(n.studentId);
+        const typeClass = 'icon-' + n.type;
+        const iconLetter = n.type === 'academic' ? 'A' : n.type === 'finance' ? '₦' : 'E';
+        return `
+          <div class="notif-row ${n.unread ? 'unread' : ''}" onclick="openAnnouncement('${n.announcementId}')" style="cursor:pointer;">
+            <div class="notif-icon ${typeClass}">${iconLetter}</div>
+            <div class="notif-main">
+              <div class="notif-title">
+                ${n.title}
+                ${n.unread ? '<span class="new-chip">New</span>' : ''}
+              </div>
+              <div class="notif-student">${student ? student.fullName + ' · ' + student.class : ''}</div>
+            </div>
+            <div class="notif-time">${n.timeLabel}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================================================================
+    // FILTER PILLS
+    // ==================================================================
+    document.getElementById('filterPills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      state.category = btn.dataset.cat;
+      renderAnnouncements();
+    });
+
+    // search
+    searchInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderAnnouncements();
+    });
+
+    // ==================================================================
+    // MODAL — ANNOUNCEMENT DETAILS
+    // ==================================================================
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalBody = document.getElementById('modalBody');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalClose = document.getElementById('modalClose');
+
+    function openAnnouncement(announcementId) {
+      const a = announcements.find(x => x.id === announcementId);
+      if (!a) return;
+      if (!isVisibleToParent(a)) return;
+
+      // Mark as read
+      if (a.unread) {
+        a.unread = false;
+        renderStats();
+        renderPinned();
+        renderAnnouncements();
+        // Mark related notifications as read
+        notifications.forEach(n => {
+          if (n.announcementId === a.id) n.unread = false;
+        });
+        renderNotifications();
+      }
+
+      modalTitle.textContent = a.title;
+      modalSubtitle.textContent = `${a.category} · ${formatDate(a.published)}`;
+
+      const prioClass = a.priority === 'Urgent' ? 'priority-urgent' : a.priority === 'Important' ? 'priority-important' : '';
+      const prioHtml = a.priority !== 'Normal'
+        ? `<span class="priority-tag ${prioClass}">${a.priority}</span>`
+        : '';
+
+      const attachmentsHtml = a.attachments.length
+        ? a.attachments.map(att => `
+            <div class="attachment-item" onclick="alert('Downloading ${att.name}...')">
+              <span class="attachment-icon">📎</span>
+              <span class="attachment-name">${att.name}</span>
+              <span class="attachment-size">${att.size}</span>
+            </div>
+          `).join('')
+        : `<div style="font-size:0.82rem; color:#728095; font-style:italic;">No attachments.</div>`;
+
+      const actionHtml = a.relatedAction
+        ? `<div style="margin-top:1.25rem; padding:0.85rem 1rem; background:#F9FAFC; border:1px solid #DCE2E9; border-left:3px solid #267C67; border-radius:4px; font-size:0.82rem; color:#5A6C84;">
+             <strong style="color:#172B45;">Related action:</strong> ${a.relatedAction}
+             <button class="btn btn-secondary" style="margin-left:0.75rem; padding:0.35rem 0.9rem; font-size:0.75rem;" onclick="alert('Opening ${a.relatedAction}...')">Open</button>
+           </div>`
+        : '';
+
+      modalBody.innerHTML = `
+        <div class="modal-meta-strip">
+          ${prioHtml}
+          <div class="modal-meta-item"><strong>Published:</strong> ${formatDateTime(a.published)}</div>
+          <div class="modal-meta-item"><strong>From:</strong> ${a.sender}</div>
+          <div class="modal-meta-item"><strong>Audience:</strong> ${a.audienceLabel}</div>
+        </div>
+
+        <div class="modal-message">${a.message}</div>
+
+        ${a.attachments.length ? `
+          <div style="margin-top:1.5rem;">
+            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.9px; color:#172B45; padding-bottom:0.5rem; border-bottom:1px solid #DCE2E9; margin-bottom:0.75rem;">Attachments</div>
+            <div class="attachments-list">${attachmentsHtml}</div>
+          </div>
+        ` : ''}
+
+        ${actionHtml}
+
+        <div class="modal-actions">
+          <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+        </div>
+      `;
+
+      modalOverlay.classList.add('open');
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('open');
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal();
+    });
+
+    // ==================================================================
+    // NOTIFICATION PREFERENCES (toggles)
+    // ==================================================================
+    ['prefEmail', 'prefSms', 'prefPush'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('change', () => {
+          // In a real system this would persist to the server.
+          // We simply confirm the change here.
+        });
+      }
+    });
+
+    // ==================================================================
+    // INIT
+    // ==================================================================
+    function renderAll() {
+      renderStats();
+      renderPinned();
+      renderAnnouncements();
+      renderNotifications();
+    }
+
+    renderAll();
+
+    // expose globally
+    window.openAnnouncement = openAnnouncement;
+    window.closeModal = closeModal;
+  </script>
+</body>
+</html>

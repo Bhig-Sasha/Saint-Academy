@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Name · Attendance</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background-color: #F3F5F8;
+      color: #25364B;
+      display: flex;
+      min-height: 100vh;
+      line-height: 1.4;
+    }
+
+    /* ---------- SIDEBAR ---------- */
+    .sidebar {
+      width: 280px;
+      background-color: #172B45;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding: 1.75rem 0 1.5rem 0;
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .sidebar-header {
+      padding: 0 1.5rem 1.5rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .school-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .portal-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #A0B8D4;
+      margin-top: 0.25rem;
+    }
+
+    .nav-section {
+      margin-top: 1.75rem;
+    }
+
+    .nav-section-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #728095;
+      padding: 0 1.5rem 0.6rem 1.5rem;
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 0.6rem 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 450;
+      color: #C9D6E6;
+      cursor: pointer;
+      transition: background 0.1s;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-item.active {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-left-color: #267C67;
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    .nav-item:hover {
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-icon {
+      width: 20px;
+      margin-right: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.8;
+      font-size: 0.8rem;
+    }
+
+    .account-section {
+      margin-top: auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* ---------- MAIN ---------- */
+    .main {
+      flex: 1;
+      padding: 2rem 2.5rem 2rem 2.5rem;
+      overflow-y: auto;
+    }
+
+    .breadcrumb {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #728095;
+      margin-bottom: 0.5rem;
+    }
+
+    .breadcrumb span {
+      color: #A0B8D4;
+      margin: 0 0.3rem;
+    }
+
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: #172B45;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.25rem;
+    }
+
+    .page-subhead {
+      font-size: 0.9rem;
+      color: #728095;
+      margin-bottom: 1.75rem;
+      font-weight: 400;
+      max-width: 640px;
+    }
+
+    /* stats */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      max-width: 780px;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 6px;
+      padding: 1.15rem 1.5rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #728095;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 650;
+      color: #172B45;
+      line-height: 1.2;
+    }
+
+    .stat-sub {
+      font-size: 0.75rem;
+      color: #728095;
+      margin-top: 0.2rem;
+    }
+
+    /* filter bar */
+    .filter-bar {
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 6px;
+      padding: 1.15rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: flex-end;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      min-width: 160px;
+    }
+
+    .filter-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #728095;
+    }
+
+    .filter-select {
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: #25364B;
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 4px;
+      padding: 0.5rem 2rem 0.5rem 0.75rem;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%23728095%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.65rem center;
+      background-size: 9px;
+      min-width: 150px;
+    }
+
+    .filter-select:focus {
+      outline: 2px solid #267C67;
+      outline-offset: 1px;
+      border-color: #267C67;
+    }
+
+    /* panel */
+    .panel {
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 1.5rem 1rem 1.5rem;
+      border-bottom: 1px solid #EDF0F4;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #172B45;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-meta {
+      font-size: 0.75rem;
+      color: #728095;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+
+    .subhead-strip {
+      padding: 0.75rem 1.5rem 0.25rem 1.5rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #728095;
+      background: #F9FAFC;
+      border-bottom: 1px solid #DCE2E9;
+    }
+
+    /* attendance summary cards */
+    .attendance-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      padding: 1.5rem;
+    }
+
+    .attendance-card {
+      border: 1px solid #DCE2E9;
+      border-radius: 6px;
+      padding: 1.25rem;
+      background: #FFFFFF;
+    }
+
+    .attendance-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .attendance-student-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #172B45;
+      letter-spacing: -0.01em;
+    }
+
+    .attendance-student-class {
+      font-size: 0.72rem;
+      color: #728095;
+      font-weight: 450;
+      margin-top: 0.1rem;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 0.63rem;
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
+      border-radius: 20px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .pill-present { background: #E6F3EF; color: #1C6B58; }
+    .pill-absent { background: #FDF2F2; color: #B33A3A; }
+    .pill-late { background: #FBF4E6; color: #8A6A1F; }
+
+    .attendance-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .att-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .att-stat-label {
+      font-size: 0.63rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #728095;
+      font-weight: 600;
+    }
+
+    .att-stat-value {
+      font-size: 1.15rem;
+      font-weight: 650;
+      color: #172B45;
+      line-height: 1.2;
+    }
+
+    .att-rate-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .rate-bar-track {
+      flex: 1;
+      height: 6px;
+      background: #EDF0F4;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .rate-bar-fill {
+      height: 100%;
+      background: #267C67;
+      border-radius: 3px;
+    }
+
+    .rate-value {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #172B45;
+      min-width: 42px;
+      text-align: right;
+    }
+
+    .view-link {
+      font-size: 0.78rem;
+      font-weight: 550;
+      color: #267C67;
+      text-decoration: none;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: opacity 0.1s;
+      background: none;
+      border: none;
+      font-family: inherit;
+      padding: 0;
+    }
+
+    .view-link:hover {
+      opacity: 0.75;
+      text-decoration: underline;
+    }
+
+    .view-link .arrow { font-size: 0.9rem; font-weight: 400; }
+
+    /* daily log table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 720px;
+    }
+
+    table.log-table thead th {
+      text-align: left;
+      padding: 0.8rem 1.5rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #728095;
+      background: #F9FAFC;
+      border-bottom: 1px solid #DCE2E9;
+      white-space: nowrap;
+    }
+
+    table.log-table tbody td {
+      padding: 0.8rem 1.5rem;
+      border-bottom: 1px solid #EDF0F4;
+      vertical-align: middle;
+      color: #25364B;
+    }
+
+    table.log-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.log-table tbody tr:hover {
+      background-color: #FAFBFC;
+    }
+
+    .log-student-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .log-student-name {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #172B45;
+    }
+
+    .log-student-class {
+      font-size: 0.7rem;
+      color: #728095;
+      font-weight: 450;
+    }
+
+    /* status guide */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      padding: 1.5rem;
+    }
+
+    .guide-item {
+      border: 1px solid #DCE2E9;
+      border-radius: 5px;
+      padding: 0.9rem 1rem;
+      background: #FAFBFC;
+    }
+
+    .guide-item-title {
+      font-size: 0.78rem;
+      font-weight: 650;
+      color: #172B45;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .guide-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-present { background: #267C67; }
+    .dot-absent { background: #B33A3A; }
+    .dot-late { background: #C99A3A; }
+    .dot-excused { background: #2B5C8A; }
+
+    .guide-item-desc {
+      font-size: 0.75rem;
+      color: #5A6C84;
+      line-height: 1.45;
+    }
+
+    /* empty state */
+    .empty-state {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: #728095;
+      font-size: 0.9rem;
+      font-weight: 450;
+    }
+
+    /* footer */
+    .footer {
+      border-top: 1px solid #DCE2E9;
+      padding-top: 1.5rem;
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: #728095;
+    }
+
+    .footer-copy {
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .footer-note {
+      font-style: italic;
+      color: #9AA8BA;
+    }
+
+    /* ---------- MODAL ---------- */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 43, 69, 0.55);
+      z-index: 1000;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2.5rem 1.5rem;
+      overflow-y: auto;
+      backdrop-filter: blur(1px);
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: #FFFFFF;
+      border-radius: 8px;
+      max-width: 860px;
+      width: 100%;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+      border: 1px solid #DCE2E9;
+      animation: modalIn 0.15s ease-out;
+      margin: auto;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 1.5rem 1.75rem 1rem 1.75rem;
+      border-bottom: 1px solid #EDF0F4;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      background: #FFFFFF;
+      border-radius: 8px 8px 0 0;
+      z-index: 2;
+    }
+
+    .modal-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #172B45;
+      letter-spacing: -0.01em;
+    }
+
+    .modal-subtitle {
+      font-size: 0.78rem;
+      color: #728095;
+      font-weight: 450;
+      letter-spacing: 0.2px;
+    }
+
+    .modal-close {
+      background: none;
+      border: 1px solid #DCE2E9;
+      border-radius: 4px;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #728095;
+      font-size: 1.1rem;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: background 0.1s;
+    }
+
+    .modal-close:hover { background: #F3F5F8; color: #172B45; }
+
+    .modal-body {
+      padding: 1.5rem 1.75rem 1.75rem 1.75rem;
+      max-height: calc(100vh - 220px);
+      overflow-y: auto;
+    }
+
+    /* modal summary strip */
+    .modal-summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-summary-item {
+      background: #F9FAFC;
+      border: 1px solid #DCE2E9;
+      border-radius: 4px;
+      padding: 0.7rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .modal-summary-label {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #728095;
+      font-weight: 600;
+    }
+
+    .modal-summary-value {
+      font-size: 1.1rem;
+      font-weight: 650;
+      color: #172B45;
+      line-height: 1.2;
+    }
+
+    .detail-section-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #172B45;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #DCE2E9;
+      margin-bottom: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .detail-section-title:first-of-type { margin-top: 0; }
+
+    table.detail-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    table.detail-table th {
+      text-align: left;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #728095;
+      font-weight: 700;
+      padding: 0.5rem 0.6rem;
+      border-bottom: 1px solid #DCE2E9;
+      background: #F9FAFC;
+    }
+
+    table.detail-table td {
+      padding: 0.55rem 0.6rem;
+      border-bottom: 1px solid #EDF0F4;
+      color: #25364B;
+      font-weight: 450;
+    }
+
+    table.detail-table tr:last-child td { border-bottom: none; }
+
+    .badge-status {
+      display: inline-block;
+      font-size: 0.63rem;
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
+      border-radius: 20px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .badge-present { background: #E6F3EF; color: #1C6B58; }
+    .badge-absent { background: #FDF2F2; color: #B33A3A; }
+    .badge-late { background: #FBF4E6; color: #8A6A1F; }
+    .badge-excused { background: #EEF4FA; color: #2B5C8A; }
+
+    .absence-note {
+      margin-top: 1.5rem;
+      padding: 0.85rem 1rem;
+      background: #F9FAFC;
+      border: 1px dashed #DCE2E9;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      color: #5A6C84;
+      line-height: 1.5;
+    }
+
+    .absence-note strong { color: #172B45; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #EDF0F4;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 550;
+      padding: 0.55rem 1.2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+      transition: background 0.1s, opacity 0.1s;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary { background: #172B45; color: #FFFFFF; border-color: #172B45; }
+    .btn-primary:hover { background: #0F1F33; }
+
+    .btn-secondary { background: #FFFFFF; color: #25364B; border-color: #DCE2E9; }
+    .btn-secondary:hover { background: #F3F5F8; }
+
+    /* responsive */
+    @media (max-width: 1024px) {
+      .sidebar { width: 240px; }
+      .main { padding: 1.5rem; }
+      .attendance-cards { grid-template-columns: 1fr 1fr; }
+      .guide-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        padding: 1rem 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .sidebar-header { border-bottom: none; padding: 0 1rem; }
+      .nav-section { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; }
+      .nav-section-title { display: none; }
+      .nav-list { display: flex; flex-wrap: wrap; }
+      .nav-item { padding: 0.5rem 0.9rem; font-size: 0.8rem; border-left: none; }
+      .account-section { margin-top: 0; border-top: none; padding-top: 0; }
+      .attendance-cards { grid-template-columns: 1fr; }
+      .guide-grid { grid-template-columns: 1fr 1fr; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .modal-summary { grid-template-columns: 1fr 1fr; }
+      .footer { flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+      .filter-bar { gap: 1rem; }
+      .filter-group { min-width: 130px; flex: 1; }
+      .modal-overlay { padding: 1rem 0.75rem; }
+      .modal-body { max-height: calc(100vh - 140px); }
+    }
+
+    @media (max-width: 480px) {
+      .main { padding: 1rem; }
+      .stats-row { grid-template-columns: 1fr; }
+      .panel-header { flex-direction: column; align-items: flex-start; }
+      .guide-grid { grid-template-columns: 1fr; }
+      .modal-summary { grid-template-columns: 1fr 1fr; }
+      .attendance-stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="school-name">School Name</div>
+      <div class="portal-label">Parent Portal</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Main Menu</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Dashboard
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> My Children
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Academic Records
+        </li>
+        <li class="nav-item active">
+          <span class="nav-icon">◈</span> Attendance
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Fees &amp; Payments
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Assignments
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Timetable
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Announcements
+        </li>
+      </ul>
+    </div>
+
+    <div class="nav-section account-section">
+      <div class="nav-section-title">Account</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> My Account
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Sign Out
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="breadcrumb">Parent Portal <span>/</span> Students</div>
+    <h1 class="page-title">Attendance</h1>
+    <p class="page-subhead">Monitor attendance, punctuality and absence records for all your children.</p>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Attendance Rate</div>
+        <div class="stat-value" id="statRate">94.2%</div>
+        <div class="stat-sub">Family aggregate</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Absences</div>
+        <div class="stat-value" id="statAbsences">13</div>
+        <div class="stat-sub">Across all children</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Late Arrivals</div>
+        <div class="stat-value" id="statLate">06</div>
+        <div class="stat-sub">Across all children</div>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label class="filter-label" for="filterStudent">Student</label>
+        <select class="filter-select" id="filterStudent">
+          <option value="all">All Children</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label" for="filterSession">Academic Session</label>
+        <select class="filter-select" id="filterSession">
+          <option value="2026/2027">2026/2027</option>
+          <option value="2025/2026">2025/2026</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label" for="filterTerm">Term</label>
+        <select class="filter-select" id="filterTerm">
+          <option value="First Term">First Term</option>
+          <option value="Second Term">Second Term</option>
+          <option value="Third Term">Third Term</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Attendance summary by student -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Attendance Summary by Student</span>
+        <span class="panel-meta" id="summaryMeta">3 Students</span>
+      </div>
+      <div class="subhead-strip">Student Attendance Records</div>
+      <div class="attendance-cards" id="attendanceCards">
+        <!-- cards injected by JS -->
+      </div>
+    </div>
+
+    <!-- Recent daily attendance log -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Recent Attendance Records</span>
+        <span class="panel-meta" id="logMeta">Daily Attendance Log</span>
+      </div>
+      <div class="table-wrap">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Date</th>
+              <th>Arrival</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="logTableBody">
+            <!-- rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Attendance Status Guide -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Attendance Status Guide</span>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-item">
+          <div class="guide-item-title"><span class="guide-dot dot-present"></span> Present</div>
+          <div class="guide-item-desc">Student attended school.</div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-title"><span class="guide-dot dot-absent"></span> Absent</div>
+          <div class="guide-item-desc">Student did not attend.</div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-title"><span class="guide-dot dot-late"></span> Late</div>
+          <div class="guide-item-desc">Student arrived after the permitted time.</div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-title"><span class="guide-dot dot-excused"></span> Excused</div>
+          <div class="guide-item-desc">Absence approved by the school.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-copy">© 2026 SCHOOL NAME · Parent Portal</div>
+      <div class="footer-note">Illustrative layout and sample attendance data.</div>
+    </footer>
+  </main>
+
+  <!-- MODAL: Individual Attendance History -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-title" id="modalTitle">Attendance History</div>
+          <div class="modal-subtitle" id="modalSubtitle">Detailed daily records</div>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Close attendance history">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================================================================
+    // DATA
+    // ==================================================================
+    // Helper to generate daily records for a term (e.g., 50 school days)
+    function generateDailyRecords(termStartDate, totalDays, presentDays, absentDays, lateDays, excusedDays, absentDates, lateDates, excusedDates) {
+      const records = [];
+      const start = new Date(termStartDate);
+      let d = new Date(start);
+      let schoolDays = 0;
+      const statuses = [];
+
+      // Build status array in order: present, absent, late, excused counts
+      // For simplicity we'll distribute by date generation and use provided specific dates
+      // We'll use a deterministic mapping: first create list of dates
+      const dateList = [];
+      while (schoolDays < totalDays) {
+        // Skip weekends
+        const dayOfWeek = d.getDay();
+        if (dayOfWeek !== 0 && dayOfWeek !== 6) {
+          dateList.push(new Date(d));
+          schoolDays++;
+        }
+        d.setDate(d.getDate() + 1);
+      }
+
+      // Now assign statuses based on provided counts and specific dates
+      const absentSet = new Set(absentDates);
+      const lateSet = new Set(lateDates);
+      const excusedSet = new Set(excusedDates);
+
+      let remainingPresent = presentDays;
+      let remainingAbsent = absentDays - absentSet.size;
+      let remainingLate = lateDays - lateSet.size;
+      let remainingExcused = excusedDays - excusedSet.size;
+
+      // First pass: assign explicit dates
+      const assigned = {};
+      dateList.forEach(dt => {
+        const key = dt.toISOString().slice(0, 10);
+        if (absentSet.has(key)) {
+          assigned[key] = { status: 'Absent', arrival: null };
+        } else if (lateSet.has(key)) {
+          assigned[key] = { status: 'Late', arrival: '07:52 AM' };
+        } else if (excusedSet.has(key)) {
+          assigned[key] = { status: 'Excused', arrival: null };
+        }
+      });
+
+      // Second pass: fill remaining slots
+      dateList.forEach(dt => {
+        const key = dt.toISOString().slice(0, 10);
+        if (assigned[key]) return;
+        if (remainingPresent > 0) {
+          assigned[key] = { status: 'Present', arrival: '07:30 AM' };
+          remainingPresent--;
+        } else if (remainingLate > 0) {
+          assigned[key] = { status: 'Late', arrival: '07:50 AM' };
+          remainingLate--;
+        } else if (remainingAbsent > 0) {
+          assigned[key] = { status: 'Absent', arrival: null };
+          remainingAbsent--;
+        } else if (remainingExcused > 0) {
+          assigned[key] = { status: 'Excused', arrival: null };
+          remainingExcused--;
+        } else {
+          assigned[key] = { status: 'Present', arrival: '07:30 AM' };
+        }
+      });
+
+      // Build records array
+      dateList.forEach(dt => {
+        const key = dt.toISOString().slice(0, 10);
+        const info = assigned[key];
+        records.push({
+          date: key,
+          day: dt.toLocaleDateString('en-GB', { weekday: 'long' }),
+          arrival: info.arrival,
+          status: info.status
+        });
+      });
+
+      return records;
+    }
+
+    // Students with attendance data
+    const students = [
+      {
+        id: 'STU-2023-001',
+        fullName: 'John A. Smith',
+        admissionNo: 'SCH/2023/001',
+        class: 'Primary 4A',
+        currentStatus: 'Present',
+        attendanceByTerm: {
+          '2026/2027-First Term': {
+            present: 48, absent: 2, late: 1, excused: 0, total: 51,
+            rate: 96,
+            records: generateDailyRecords('2026-09-01', 51, 48, 2, 1, 0,
+              ['2026-12-02'], ['2026-12-03'], [])
+          },
+          '2026/2027-Second Term': {
+            present: 0, absent: 0, late: 0, excused: 0, total: 0,
+            rate: 0, records: []
+          },
+          '2025/2026-Third Term': {
+            present: 44, absent: 4, late: 2, excused: 1, total: 51,
+            rate: 88,
+            records: generateDailyRecords('2025-04-01', 51, 44, 4, 2, 1,
+              ['2025-05-10', '2025-05-20', '2025-06-01', '2025-06-15'],
+              ['2025-05-05', '2025-05-25'], ['2025-06-10'])
+          }
+        }
+      },
+      {
+        id: 'STU-2024-018',
+        fullName: 'Mary A. Smith',
+        admissionNo: 'SCH/2024/018',
+        class: 'JSS 2B',
+        currentStatus: 'Present',
+        attendanceByTerm: {
+          '2026/2027-First Term': {
+            present: 46, absent: 4, late: 2, excused: 1, total: 53,
+            rate: 92,
+            records: generateDailyRecords('2026-09-01', 53, 46, 4, 2, 1,
+              ['2026-10-05', '2026-10-19', '2026-11-10', '2026-11-24'],
+              ['2026-09-15', '2026-10-12'], ['2026-11-05'])
+          },
+          '2026/2027-Second Term': {
+            present: 0, absent: 0, late: 0, excused: 0, total: 0,
+            rate: 0, records: []
+          }
+        }
+      },
+      {
+        id: 'STU-2025-032',
+        fullName: 'David A. Smith',
+        admissionNo: 'SCH/2025/032',
+        class: 'Primary 1A',
+        currentStatus: 'Absent',
+        attendanceByTerm: {
+          '2026/2027-First Term': {
+            present: 44, absent: 7, late: 3, excused: 2, total: 56,
+            rate: 86,
+            records: generateDailyRecords('2026-09-01', 56, 44, 7, 3, 2,
+              ['2026-09-10', '2026-09-22', '2026-10-08', '2026-10-20', '2026-11-03', '2026-11-17', '2026-12-04'],
+              ['2026-09-18', '2026-10-27', '2026-11-20'], ['2026-10-14', '2026-11-11'])
+          }
+        }
+      }
+    ];
+
+    // Compute aggregate stats
+    function computeAggregate() {
+      let totalPresent = 0, totalAbsent = 0, totalLate = 0, totalExcused = 0, totalDays = 0;
+      students.forEach(s => {
+        Object.entries(s.attendanceByTerm).forEach(([key, data]) => {
+          // Only include current session/term for stats? We'll show overall for all terms
+          totalPresent += data.present;
+          totalAbsent += data.absent;
+          totalLate += data.late;
+          totalExcused += data.excused;
+          totalDays += data.total;
+        });
+      });
+      const rate = totalDays > 0 ? ((totalPresent + totalLate * 0.5 + totalExcused * 0.8) / totalDays * 100).toFixed(1) : '0.0';
+      // Simpler: rate = (present + late*0.5) / total * 100 ? But we'll use a straightforward present/total for now adjusted
+      const attendanceRate = totalDays > 0 ? ((totalPresent / totalDays) * 100).toFixed(1) : '0.0';
+      return {
+        rate: attendanceRate,
+        absences: totalAbsent,
+        late: totalLate
+      };
+    }
+
+    const agg = computeAggregate();
+    document.getElementById('statRate').textContent = agg.rate + '%';
+    document.getElementById('statAbsences').textContent = String(agg.absences).padStart(2, '0');
+    document.getElementById('statLate').textContent = String(agg.late).padStart(2, '0');
+
+    // Populate student filter
+    const filterStudent = document.getElementById('filterStudent');
+    students.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s.id;
+      opt.textContent = s.fullName + ' — ' + s.class;
+      filterStudent.appendChild(opt);
+    });
+
+    const filterSession = document.getElementById('filterSession');
+    const filterTerm = document.getElementById('filterTerm');
+    const attendanceCards = document.getElementById('attendanceCards');
+    const logTableBody = document.getElementById('logTableBody');
+    const summaryMeta = document.getElementById('summaryMeta');
+    const logMeta = document.getElementById('logMeta');
+
+    // ==================================================================
+    // RENDER ATTENDANCE CARDS
+    // ==================================================================
+    function renderAttendanceCards() {
+      const studentFilter = filterStudent.value;
+      const session = filterSession.value;
+      const term = filterTerm.value;
+      const key = session + '-' + term;
+
+      const filtered = studentFilter === 'all'
+        ? students
+        : students.filter(s => s.id === studentFilter);
+
+      summaryMeta.textContent = filtered.length + ' Student' + (filtered.length !== 1 ? 's' : '');
+
+      const cards = filtered.map(s => {
+        const data = s.attendanceByTerm[key];
+        if (!data || data.total === 0) {
+          return `
+            <div class="attendance-card">
+              <div class="attendance-card-head">
+                <div>
+                  <div class="attendance-student-name">${s.fullName}</div>
+                  <div class="attendance-student-class">${s.class}</div>
+                </div>
+                <span class="status-pill pill-absent">No Data</span>
+              </div>
+              <div class="empty-state" style="padding:1rem 0; font-size:0.8rem;">No attendance recorded for this period.</div>
+            </div>
+          `;
+        }
+        const present = data.present;
+        const absent = data.absent;
+        const late = data.late;
+        const excused = data.excused;
+        const rate = data.rate;
+        // Determine current status for this term from most recent record
+        let currentStatus = 'Present';
+        if (data.records && data.records.length > 0) {
+          // Most recent record is last in array (since generated chronologically)
+          const last = data.records[data.records.length - 1];
+          currentStatus = last.status;
+        }
+        const pillClass = currentStatus === 'Present' ? 'pill-present' : currentStatus === 'Absent' ? 'pill-absent' : currentStatus === 'Late' ? 'pill-late' : 'pill-absent';
+
+        return `
+          <div class="attendance-card">
+            <div class="attendance-card-head">
+              <div>
+                <div class="attendance-student-name">${s.fullName}</div>
+                <div class="attendance-student-class">${s.class}</div>
+              </div>
+              <span class="status-pill ${pillClass}">${currentStatus}</span>
+            </div>
+            <div class="attendance-stats-grid">
+              <div class="att-stat">
+                <span class="att-stat-label">Present</span>
+                <span class="att-stat-value">${present}</span>
+              </div>
+              <div class="att-stat">
+                <span class="att-stat-label">Absent</span>
+                <span class="att-stat-value">${absent}</span>
+              </div>
+              <div class="att-stat">
+                <span class="att-stat-label">Late</span>
+                <span class="att-stat-value">${late}</span>
+              </div>
+              <div class="att-stat">
+                <span class="att-stat-label">Excused</span>
+                <span class="att-stat-value">${excused}</span>
+              </div>
+            </div>
+            <div class="att-rate-bar">
+              <div class="rate-bar-track">
+                <div class="rate-bar-fill" style="width:${rate}%;"></div>
+              </div>
+              <span class="rate-value">${rate}%</span>
+            </div>
+            <button class="view-link" onclick="openAttendanceHistory('${s.id}','${session}','${term}')">
+              View attendance history <span class="arrow">→</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      attendanceCards.innerHTML = cards;
+    }
+
+    // ==================================================================
+    // RENDER RECENT DAILY LOG (last 4 records across all filtered students)
+    // ==================================================================
+    function renderRecentLog() {
+      const studentFilter = filterStudent.value;
+      const session = filterSession.value;
+      const term = filterTerm.value;
+      const key = session + '-' + term;
+
+      const filtered = studentFilter === 'all'
+        ? students
+        : students.filter(s => s.id === studentFilter);
+
+      // Collect all records across filtered students for this term
+      let allRecords = [];
+      filtered.forEach(s => {
+        const data = s.attendanceByTerm[key];
+        if (data && data.records) {
+          data.records.forEach(r => {
+            allRecords.push({
+              student: s,
+              ...r
+            });
+          });
+        }
+      });
+
+      // Sort by date descending, then take last 4 (most recent)
+      allRecords.sort((a, b) => new Date(b.date) - new Date(a.date));
+      const recent = allRecords.slice(0, 4);
+
+      logMeta.textContent = recent.length + ' Recent Record' + (recent.length !== 1 ? 's' : '');
+
+      if (recent.length === 0) {
+        logTableBody.innerHTML = `
+          <tr><td colspan="4" class="empty-state">No attendance records for the selected filters.</td></tr>
+        `;
+        return;
+      }
+
+      logTableBody.innerHTML = recent.map(r => {
+        const pillClass = r.status === 'Present' ? 'badge-present'
+          : r.status === 'Absent' ? 'badge-absent'
+          : r.status === 'Late' ? 'badge-late' : 'badge-excused';
+        const dateFormatted = new Date(r.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        return `
+          <tr>
+            <td>
+              <div class="log-student-cell">
+                <span class="log-student-name">${r.student.fullName}</span>
+                <span class="log-student-class">${r.student.class}</span>
+              </div>
+            </td>
+            <td>${dateFormatted}</td>
+            <td>${r.arrival || '—'}</td>
+            <td><span class="badge-status ${pillClass}">${r.status}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderAttendanceCards();
+      renderRecentLog();
+    }
+
+    // initial render
+    renderAll();
+
+    // filter listeners
+    filterStudent.addEventListener('change', renderAll);
+    filterSession.addEventListener('change', renderAll);
+    filterTerm.addEventListener('change', renderAll);
+
+    // ==================================================================
+    // MODAL: INDIVIDUAL ATTENDANCE HISTORY
+    // ==================================================================
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalBody = document.getElementById('modalBody');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalClose = document.getElementById('modalClose');
+
+    function openAttendanceHistory(studentId, session, term) {
+      const student = students.find(s => s.id === studentId);
+      if (!student) return;
+      const key = session + '-' + term;
+      const data = student.attendanceByTerm[key];
+
+      modalTitle.textContent = 'Attendance History';
+      modalSubtitle.textContent = `${student.fullName} · ${session} · ${term}`;
+
+      if (!data || data.total === 0) {
+        modalBody.innerHTML = `
+          <div class="empty-state">No attendance records for this student in the selected term.</div>
+        `;
+        modalOverlay.classList.add('open');
+        return;
+      }
+
+      const attPct = data.rate;
+      const records = data.records || [];
+
+      // Build daily table rows
+      const rows = records.map(r => {
+        const pillClass = r.status === 'Present' ? 'badge-present'
+          : r.status === 'Absent' ? 'badge-absent'
+          : r.status === 'Late' ? 'badge-late' : 'badge-excused';
+        const dateFormatted = new Date(r.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+        return `
+          <tr>
+            <td>${dateFormatted}</td>
+            <td>${r.day}</td>
+            <td>${r.arrival || '—'}</td>
+            <td><span class="badge-status ${pillClass}">${r.status}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      // Build absence reasons if any (sample)
+      const absenceRecords = records.filter(r => r.status === 'Absent');
+      const absenceReasonRows = absenceRecords.length
+        ? absenceRecords.slice(0, 5).map(r => {
+            const dateFormatted = new Date(r.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+            return `<tr><td>${dateFormatted}</td><td>Notified by parent</td><td>Approved</td></tr>`;
+          }).join('')
+        : `<tr><td colspan="3" style="text-align:center; color:#728095; padding:0.75rem;">No absence records.</td></tr>`;
+
+      // Build late arrival rows
+      const lateRecords = records.filter(r => r.status === 'Late');
+      const lateRows = lateRecords.length
+        ? lateRecords.map(r => {
+            const dateFormatted = new Date(r.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+            return `<tr><td>${dateFormatted}</td><td>${r.arrival}</td><td>Late arrival</td></tr>`;
+          }).join('')
+        : `<tr><td colspan="3" style="text-align:center; color:#728095; padding:0.75rem;">No late arrivals.</td></tr>`;
+
+      // Monthly summary (group by month)
+      const monthlyMap = {};
+      records.forEach(r => {
+        const d = new Date(r.date);
+        const monthKey = d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+        if (!monthlyMap[monthKey]) {
+          monthlyMap[monthKey] = { present: 0, absent: 0, late: 0, excused: 0, total: 0 };
+        }
+        monthlyMap[monthKey].total++;
+        if (r.status === 'Present') monthlyMap[monthKey].present++;
+        else if (r.status === 'Absent') monthlyMap[monthKey].absent++;
+        else if (r.status === 'Late') monthlyMap[monthKey].late++;
+        else if (r.status === 'Excused') monthlyMap[monthKey].excused++;
+      });
+
+      const monthlyRows = Object.entries(monthlyMap).map(([month, m]) => {
+        const rate = m.total > 0 ? Math.round((m.present / m.total) * 100) : 0;
+        return `<tr>
+          <td>${month}</td>
+          <td>${m.present}</td>
+          <td>${m.absent}</td>
+          <td>${m.late}</td>
+          <td>${m.excused}</td>
+          <td>${rate}%</td>
+        </tr>`;
+      }).join('');
+
+      modalBody.innerHTML = `
+        <!-- Summary strip -->
+        <div class="modal-summary">
+          <div class="modal-summary-item">
+            <span class="modal-summary-label">Present</span>
+            <span class="modal-summary-value">${data.present}</span>
+          </div>
+          <div class="modal-summary-item">
+            <span class="modal-summary-label">Absent</span>
+            <span class="modal-summary-value">${data.absent}</span>
+          </div>
+          <div class="modal-summary-item">
+            <span class="modal-summary-label">Late</span>
+            <span class="modal-summary-value">${data.late}</span>
+          </div>
+          <div class="modal-summary-item">
+            <span class="modal-summary-label">Attendance Rate</span>
+            <span class="modal-summary-value">${attPct}%</span>
+          </div>
+        </div>
+
+        <!-- Daily records -->
+        <div class="detail-section-title">Daily Attendance Records</div>
+        <table class="detail-table">
+          <thead><tr><th>Date</th><th>Day</th><th>Arrival</th><th>Status</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+
+        <!-- Monthly summary -->
+        <div class="detail-section-title">Monthly Attendance Summary</div>
+        <table class="detail-table">
+          <thead><tr><th>Month</th><th>Present</th><th>Absent</th><th>Late</th><th>Excused</th><th>Rate</th></tr></thead>
+          <tbody>${monthlyRows}</tbody>
+        </table>
+
+        <!-- Absence history -->
+        <div class="detail-section-title">Absence History</div>
+        <table class="detail-table">
+          <thead><tr><th>Date</th><th>Reason</th><th>Status</th></tr></thead>
+          <tbody>${absenceReasonRows}</tbody>
+        </table>
+
+        <!-- Late arrival records -->
+        <div class="detail-section-title">Late Arrival Records</div>
+        <table class="detail-table">
+          <thead><tr><th>Date</th><th>Arrival</th><th>Note</th></tr></thead>
+          <tbody>${lateRows}</tbody>
+        </table>
+
+        <div class="absence-note">
+          <strong>Note:</strong> Parents may submit an absence notification for the school's review. Official attendance records cannot be modified by parents.
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-secondary" onclick="alert('Downloading attendance report PDF...')">Download Report</button>
+          <button class="btn btn-primary" onclick="alert('Sending to printer...')">Print Report</button>
+          <button class="btn btn-secondary" onclick="alert('Absence notification form opened...')">Notify Absence</button>
+        </div>
+      `;
+
+      modalOverlay.classList.add('open');
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('open');
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal();
+    });
+
+    // expose globally
+    window.openAttendanceHistory = openAttendanceHistory;
+  </script>
+</body>
+</html>

@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Name · Academic Records</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background-color: #F3F5F8;
+      color: #25364B;
+      display: flex;
+      min-height: 100vh;
+      line-height: 1.4;
+    }
+
+    /* ---------- SIDEBAR ---------- */
+    .sidebar {
+      width: 280px;
+      background-color: #172B45;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding: 1.75rem 0 1.5rem 0;
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .sidebar-header {
+      padding: 0 1.5rem 1.5rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .school-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .portal-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #A0B8D4;
+      margin-top: 0.25rem;
+    }
+
+    .nav-section {
+      margin-top: 1.75rem;
+    }
+
+    .nav-section-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #728095;
+      padding: 0 1.5rem 0.6rem 1.5rem;
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 0.6rem 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 450;
+      color: #C9D6E6;
+      cursor: pointer;
+      transition: background 0.1s;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-item.active {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-left-color: #267C67;
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    .nav-item:hover {
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-icon {
+      width: 20px;
+      margin-right: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.8;
+      font-size: 0.8rem;
+    }
+
+    .account-section {
+      margin-top: auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* ---------- MAIN ---------- */
+    .main {
+      flex: 1;
+      padding: 2rem 2.5rem 2rem 2.5rem;
+      overflow-y: auto;
+    }
+
+    .breadcrumb {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #728095;
+      margin-bottom: 0.5rem;
+    }
+
+    .breadcrumb span {
+      color: #A0B8D4;
+      margin: 0 0.3rem;
+    }
+
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: #172B45;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.25rem;
+    }
+
+    .page-subhead {
+      font-size: 0.9rem;
+      color: #728095;
+      margin-bottom: 1.75rem;
+      font-weight: 400;
+      max-width: 640px;
+    }
+
+    /* stats */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      max-width: 520px;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 6px;
+      padding: 1.15rem 1.5rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #728095;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 650;
+      color: #172B45;
+      line-height: 1.2;
+    }
+
+    .stat-sub {
+      font-size: 0.75rem;
+      color: #728095;
+      margin-top: 0.2rem;
+    }
+
+    /* filter bar */
+    .filter-bar {
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 6px;
+      padding: 1.15rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: flex-end;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      min-width: 160px;
+    }
+
+    .filter-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #728095;
+    }
+
+    .filter-select {
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: #25364B;
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 4px;
+      padding: 0.5rem 2rem 0.5rem 0.75rem;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%23728095%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.65rem center;
+      background-size: 9px;
+      min-width: 150px;
+    }
+
+    .filter-select:focus {
+      outline: 2px solid #267C67;
+      outline-offset: 1px;
+      border-color: #267C67;
+    }
+
+    /* panel */
+    .panel {
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      margin-bottom: 2rem;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 1.5rem 1rem 1.5rem;
+      border-bottom: 1px solid #EDF0F4;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #172B45;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-meta {
+      font-size: 0.75rem;
+      color: #728095;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+
+    /* records table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.records-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 860px;
+    }
+
+    table.records-table thead th {
+      text-align: left;
+      padding: 0.8rem 1.5rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #728095;
+      background: #F9FAFC;
+      border-bottom: 1px solid #DCE2E9;
+      white-space: nowrap;
+    }
+
+    table.records-table tbody td {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #EDF0F4;
+      vertical-align: middle;
+      color: #25364B;
+    }
+
+    table.records-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.records-table tbody tr:hover {
+      background-color: #FAFBFC;
+    }
+
+    .student-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .student-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #172B45;
+      letter-spacing: -0.01em;
+    }
+
+    .student-meta {
+      font-size: 0.72rem;
+      color: #728095;
+      font-weight: 450;
+      letter-spacing: 0.2px;
+    }
+
+    .avg-display {
+      font-size: 1.1rem;
+      font-weight: 650;
+      color: #172B45;
+      line-height: 1.2;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #172B45;
+      background: #F3F5F8;
+      border: 1px solid #DCE2E9;
+      border-radius: 4px;
+      padding: 0.2rem 0.7rem;
+      min-width: 36px;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    .grade-badge.grade-a { background: #E6F3EF; color: #1C6B58; border-color: #B8DFD3; }
+    .grade-badge.grade-b { background: #EEF4FA; color: #2B5C8A; border-color: #C3D6E8; }
+    .grade-badge.grade-c { background: #FBF4E6; color: #8A6A1F; border-color: #EADCB8; }
+
+    .status-published {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 20px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      background: #E6F3EF;
+      color: #1C6B58;
+      white-space: nowrap;
+    }
+
+    .view-link {
+      font-size: 0.78rem;
+      font-weight: 550;
+      color: #267C67;
+      text-decoration: none;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: opacity 0.1s;
+    }
+
+    .view-link:hover {
+      opacity: 0.75;
+      text-decoration: underline;
+    }
+
+    .view-link .arrow { font-size: 0.9rem; font-weight: 400; }
+
+    .empty-row td {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: #728095;
+      font-size: 0.9rem;
+      font-weight: 450;
+    }
+
+    /* documents section */
+    .documents-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .doc-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 6px;
+      padding: 1.35rem 1.5rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+
+    .doc-card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #172B45;
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.01em;
+    }
+
+    .doc-card-desc {
+      font-size: 0.82rem;
+      color: #5A6C84;
+      line-height: 1.5;
+      margin-bottom: 0.85rem;
+    }
+
+    .doc-card-meta {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #267C67;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+
+    .doc-card-meta:hover { text-decoration: underline; }
+
+    /* footer */
+    .footer {
+      border-top: 1px solid #DCE2E9;
+      padding-top: 1.5rem;
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: #728095;
+    }
+
+    .footer-copy {
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .footer-note {
+      font-style: italic;
+      color: #9AA8BA;
+    }
+
+    /* ---------- MODAL: REPORT CARD ---------- */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 43, 69, 0.55);
+      z-index: 1000;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2.5rem 1.5rem;
+      overflow-y: auto;
+      backdrop-filter: blur(1px);
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: #FFFFFF;
+      border-radius: 8px;
+      max-width: 900px;
+      width: 100%;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+      border: 1px solid #DCE2E9;
+      animation: modalIn 0.15s ease-out;
+      margin: auto;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 1.5rem 1.75rem 1rem 1.75rem;
+      border-bottom: 1px solid #EDF0F4;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      background: #FFFFFF;
+      border-radius: 8px 8px 0 0;
+      z-index: 2;
+    }
+
+    .modal-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #172B45;
+      letter-spacing: -0.01em;
+    }
+
+    .modal-subtitle {
+      font-size: 0.78rem;
+      color: #728095;
+      font-weight: 450;
+      letter-spacing: 0.2px;
+    }
+
+    .modal-close {
+      background: none;
+      border: 1px solid #DCE2E9;
+      border-radius: 4px;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #728095;
+      font-size: 1.1rem;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: background 0.1s;
+    }
+
+    .modal-close:hover { background: #F3F5F8; color: #172B45; }
+
+    .modal-body {
+      padding: 1.5rem 1.75rem 1.75rem 1.75rem;
+      max-height: calc(100vh - 220px);
+      overflow-y: auto;
+    }
+
+    /* report card formal layout */
+    .report-card {
+      border: 1px solid #DCE2E9;
+      border-radius: 4px;
+      padding: 1.5rem;
+      background: #FFFFFF;
+    }
+
+    .report-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid #172B45;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .report-school {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .report-school-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #172B45;
+    }
+
+    .report-school-detail {
+      font-size: 0.72rem;
+      color: #728095;
+      font-weight: 450;
+      letter-spacing: 0.2px;
+    }
+
+    .report-doc-type {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #267C67;
+      border: 1px solid #B8DFD3;
+      background: #E6F3EF;
+      border-radius: 4px;
+      padding: 0.35rem 0.8rem;
+      white-space: nowrap;
+    }
+
+    .report-bio {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .report-photo {
+      width: 80px;
+      height: 80px;
+      background: #F3F5F8;
+      border: 1px solid #DCE2E9;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #A0B8D4;
+      letter-spacing: 0.5px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .report-bio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem 1.5rem;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .bio-item { display: flex; flex-direction: column; gap: 0.1rem; }
+
+    .bio-label {
+      font-size: 0.63rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #728095;
+      font-weight: 600;
+    }
+
+    .bio-value {
+      font-weight: 550;
+      color: #25364B;
+      font-size: 0.85rem;
+    }
+
+    .report-section-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #172B45;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #DCE2E9;
+      margin-bottom: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .report-table th {
+      text-align: left;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #728095;
+      font-weight: 700;
+      padding: 0.5rem 0.6rem;
+      border-bottom: 1px solid #DCE2E9;
+      background: #F9FAFC;
+    }
+
+    .report-table td {
+      padding: 0.55rem 0.6rem;
+      border-bottom: 1px solid #EDF0F4;
+      color: #25364B;
+      font-weight: 450;
+    }
+
+    .report-table tr:last-child td { border-bottom: none; }
+
+    .report-table .grade { font-weight: 700; color: #172B45; }
+
+    .report-table tfoot td {
+      border-top: 1px solid #DCE2E9;
+      border-bottom: none;
+      padding-top: 0.7rem;
+      font-weight: 650;
+      color: #172B45;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .summary-item {
+      background: #F9FAFC;
+      border: 1px solid #DCE2E9;
+      border-radius: 4px;
+      padding: 0.7rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .summary-label {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #728095;
+      font-weight: 600;
+    }
+
+    .summary-value {
+      font-size: 1.1rem;
+      font-weight: 650;
+      color: #172B45;
+      line-height: 1.2;
+    }
+
+    .remarks-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .remark-box {
+      border: 1px solid #DCE2E9;
+      border-radius: 4px;
+      padding: 0.85rem 1rem;
+    }
+
+    .remark-box-label {
+      font-size: 0.63rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #728095;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .remark-box-text {
+      font-size: 0.82rem;
+      color: #25364B;
+      line-height: 1.5;
+      font-style: italic;
+    }
+
+    .signature-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #DCE2E9;
+      flex-wrap: wrap;
+    }
+
+    .signature-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-width: 160px;
+    }
+
+    .signature-line {
+      border-bottom: 1px solid #25364B;
+      height: 1.5rem;
+      width: 100%;
+    }
+
+    .signature-label {
+      font-size: 0.63rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #728095;
+      font-weight: 600;
+    }
+
+    .promotion-note {
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: #25364B;
+      background: #F9FAFC;
+      border: 1px dashed #DCE2E9;
+      border-radius: 4px;
+      padding: 0.7rem 1rem;
+    }
+
+    .promotion-note strong { color: #172B45; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #EDF0F4;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 550;
+      padding: 0.55rem 1.2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+      transition: background 0.1s, opacity 0.1s;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: #172B45;
+      color: #FFFFFF;
+      border-color: #172B45;
+    }
+
+    .btn-primary:hover { background: #0F1F33; }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: #25364B;
+      border-color: #DCE2E9;
+    }
+
+    .btn-secondary:hover { background: #F3F5F8; }
+
+    /* responsive */
+    @media (max-width: 1024px) {
+      .sidebar { width: 240px; }
+      .main { padding: 1.5rem; }
+      .report-bio-grid { grid-template-columns: repeat(2, 1fr); }
+      .summary-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        padding: 1rem 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .sidebar-header { border-bottom: none; padding: 0 1rem; }
+      .nav-section { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; }
+      .nav-section-title { display: none; }
+      .nav-list { display: flex; flex-wrap: wrap; }
+      .nav-item { padding: 0.5rem 0.9rem; font-size: 0.8rem; border-left: none; }
+      .account-section { margin-top: 0; border-top: none; padding-top: 0; }
+      .documents-grid { grid-template-columns: 1fr; }
+      .remarks-block { grid-template-columns: 1fr; }
+      .report-bio { flex-direction: column; }
+      .summary-strip { grid-template-columns: 1fr 1fr; }
+      .filter-bar { gap: 1rem; }
+      .filter-group { min-width: 130px; flex: 1; }
+      .footer { flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .modal-overlay { padding: 1rem 0.75rem; }
+      .modal-body { max-height: calc(100vh - 140px); }
+    }
+
+    @media (max-width: 480px) {
+      .main { padding: 1rem; }
+      .stats-row { grid-template-columns: 1fr; }
+      .panel-header { flex-direction: column; align-items: flex-start; }
+      .report-bio-grid { grid-template-columns: 1fr; }
+      .summary-strip { grid-template-columns: 1fr; }
+      .signature-row { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="school-name">School Name</div>
+      <div class="portal-label">Parent Portal</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Main Menu</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Dashboard
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> My Children
+        </li>
+        <li class="nav-item active">
+          <span class="nav-icon">◈</span> Academic Records
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Attendance
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Fees &amp; Payments
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Assignments
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Timetable
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Announcements
+        </li>
+      </ul>
+    </div>
+
+    <div class="nav-section account-section">
+      <div class="nav-section-title">Account</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> My Account
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Sign Out
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="breadcrumb">Parent Portal <span>/</span> Academics</div>
+    <h1 class="page-title">Academic Records</h1>
+    <p class="page-subhead">Access your children's academic history, examination results and report cards.</p>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Total Students</div>
+        <div class="stat-value" id="statStudents">03</div>
+        <div class="stat-sub">Linked to your account</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Published Results</div>
+        <div class="stat-value" id="statResults">08</div>
+        <div class="stat-sub">Across all sessions</div>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label class="filter-label" for="filterStudent">Select Student</label>
+        <select class="filter-select" id="filterStudent">
+          <option value="all">All Children</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label" for="filterSession">Academic Session</label>
+        <select class="filter-select" id="filterSession">
+          <option value="2026/2027">2026/2027</option>
+          <option value="2025/2026">2025/2026</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label" for="filterTerm">Term</label>
+        <select class="filter-select" id="filterTerm">
+          <option value="First Term">First Term</option>
+          <option value="Second Term">Second Term</option>
+          <option value="Third Term">Third Term</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Results panel -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Examination Results</span>
+        <span class="panel-meta" id="resultsMeta">3 Records</span>
+      </div>
+      <div style="padding: 0.75rem 1.5rem 0.25rem 1.5rem; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: #728095; background: #F9FAFC; border-bottom: 1px solid #DCE2E9;">
+        Published Academic Results
+      </div>
+      <div class="table-wrap">
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Class</th>
+              <th>Session / Term</th>
+              <th>Average</th>
+              <th>Grade</th>
+              <th>Status</th>
+              <th style="text-align:right;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="resultsTableBody">
+            <!-- rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Documents section -->
+    <div class="documents-grid">
+      <div class="doc-card">
+        <div class="doc-card-title">Official Term Report Cards</div>
+        <div class="doc-card-desc">Published reports for each child. Formal school report documents with subject scores, teacher and principal remarks.</div>
+        <span class="doc-card-meta" onclick="alert('Opening official report cards archive...')">View archive →</span>
+      </div>
+      <div class="doc-card">
+        <div class="doc-card-title">Academic History</div>
+        <div class="doc-card-desc">Previous sessions and terms. Review subject performance, promotion history and historical remarks.</div>
+        <span class="doc-card-meta" onclick="alert('Opening academic history archive...')">View history →</span>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-copy">© 2026 SCHOOL NAME · Parent Portal</div>
+      <div class="footer-note">Concept preview — sample records and figures are illustrative.</div>
+    </footer>
+  </main>
+
+  <!-- MODAL: Report Card -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-title" id="modalTitle">Official Report Card</div>
+          <div class="modal-subtitle" id="modalSubtitle">Published academic record</div>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Close report card">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- report card injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================================================================
+    // DATA — students and their published academic records
+    // ==================================================================
+    const students = [
+      {
+        id: 'STU-2023-001',
+        admissionNo: 'SCH/2023/001',
+        fullName: 'John A. Smith',
+        class: 'Primary 4A',
+        gender: 'Male',
+        dob: '12 March 2015',
+        photoInitials: 'JS',
+        results: [
+          {
+            session: '2026/2027',
+            term: 'First Term',
+            average: 82,
+            grade: 'A',
+            position: '3rd of 32',
+            attendance: { present: 88, total: 94 },
+            subjects: [
+              { subject: 'Mathematics', ca: 28, exam: 62, total: 90, grade: 'A' },
+              { subject: 'English Language', ca: 25, exam: 55, total: 80, grade: 'B' },
+              { subject: 'Basic Science', ca: 27, exam: 58, total: 85, grade: 'A' },
+              { subject: 'Social Studies', ca: 24, exam: 50, total: 74, grade: 'B' }
+            ],
+            teacherRemark: 'A consistent and diligent pupil. John demonstrates strong numeracy skills and participates actively in class activities.',
+            principalRemark: 'Good performance. Continue to maintain this standard in the next term.',
+            promotion: 'Promoted to Primary 4B',
+            reportType: 'primary',
+            status: 'Published'
+          },
+          {
+            session: '2025/2026',
+            term: 'Third Term',
+            average: 78,
+            grade: 'B',
+            position: '7th of 30',
+            attendance: { present: 84, total: 92 },
+            subjects: [
+              { subject: 'Mathematics', ca: 26, exam: 54, total: 80, grade: 'B' },
+              { subject: 'English Language', ca: 24, exam: 52, total: 76, grade: 'B' },
+              { subject: 'Basic Science', ca: 25, exam: 55, total: 80, grade: 'B' },
+              { subject: 'Social Studies', ca: 23, exam: 51, total: 74, grade: 'B' }
+            ],
+            teacherRemark: 'John has shown steady improvement. Keep up the effort.',
+            principalRemark: 'Satisfactory result. Greater focus is encouraged.',
+            promotion: 'Promoted to Primary 4A',
+            reportType: 'primary',
+            status: 'Published'
+          }
+        ]
+      },
+      {
+        id: 'STU-2024-018',
+        admissionNo: 'SCH/2024/018',
+        fullName: 'Mary A. Smith',
+        class: 'JSS 2B',
+        gender: 'Female',
+        dob: '05 August 2012',
+        photoInitials: 'MS',
+        results: [
+          {
+            session: '2026/2027',
+            term: 'First Term',
+            average: 76,
+            grade: 'B',
+            position: '5th of 28',
+            attendance: { present: 90, total: 94 },
+            subjects: [
+              { subject: 'Mathematics', ca: 30, exam: 65, total: 95, grade: 'A' },
+              { subject: 'English Language', ca: 28, exam: 60, total: 88, grade: 'A' },
+              { subject: 'Integrated Science', ca: 26, exam: 54, total: 80, grade: 'B' },
+              { subject: 'Business Studies', ca: 27, exam: 59, total: 86, grade: 'A' }
+            ],
+            teacherRemark: 'Mary is a focused and well-behaved student. Her analytical skills are commendable.',
+            principalRemark: 'Very good result. Maintain the discipline and effort.',
+            promotion: 'Promoted to JSS 3A',
+            reportType: 'secondary',
+            status: 'Published'
+          },
+          {
+            session: '2025/2026',
+            term: 'Third Term',
+            average: 81,
+            grade: 'A',
+            position: '2nd of 28',
+            attendance: { present: 88, total: 92 },
+            subjects: [
+              { subject: 'Mathematics', ca: 30, exam: 66, total: 96, grade: 'A' },
+              { subject: 'English Language', ca: 29, exam: 62, total: 91, grade: 'A' },
+              { subject: 'Integrated Science', ca: 27, exam: 58, total: 85, grade: 'A' },
+              { subject: 'Business Studies', ca: 26, exam: 56, total: 82, grade: 'A' }
+            ],
+            teacherRemark: 'An outstanding performance throughout the term.',
+            principalRemark: 'Excellent result. A model for other students.',
+            promotion: 'Promoted to JSS 2B',
+            reportType: 'secondary',
+            status: 'Published'
+          }
+        ]
+      },
+      {
+        id: 'STU-2025-032',
+        admissionNo: 'SCH/2025/032',
+        fullName: 'David A. Smith',
+        class: 'Primary 1A',
+        gender: 'Male',
+        dob: '22 November 2018',
+        photoInitials: 'DS',
+        results: [
+          {
+            session: '2026/2027',
+            term: 'First Term',
+            average: 88,
+            grade: 'A',
+            position: '1st of 24',
+            attendance: { present: 85, total: 94 },
+            subjects: [
+              { subject: 'Numeracy', ca: 28, exam: 60, total: 88, grade: 'A' },
+              { subject: 'Literacy', ca: 26, exam: 58, total: 84, grade: 'A' },
+              { subject: 'Creative Arts', ca: 29, exam: 62, total: 91, grade: 'A' }
+            ],
+            teacherRemark: 'David is an enthusiastic learner with excellent foundational skills.',
+            principalRemark: 'Excellent result. Highly commendable.',
+            promotion: 'Promoted to Primary 1B',
+            reportType: 'primary',
+            status: 'Published'
+          },
+          {
+            session: '2026/2027',
+            term: 'Second Term',
+            average: null,
+            grade: null,
+            position: null,
+            attendance: null,
+            subjects: [],
+            teacherRemark: '',
+            principalRemark: '',
+            promotion: '',
+            reportType: 'nursery',
+            status: 'Pending'
+          }
+        ]
+      }
+    ];
+
+    // published count = all results with status Published
+    const publishedResults = students.reduce((acc, s) => acc + s.results.filter(r => r.status === 'Published').length, 0);
+    document.getElementById('statStudents').textContent = String(students.length).padStart(2, '0');
+    document.getElementById('statResults').textContent = String(publishedResults).padStart(2, '0');
+
+    // populate student filter
+    const filterStudent = document.getElementById('filterStudent');
+    students.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s.id;
+      opt.textContent = s.fullName + ' — ' + s.class;
+      filterStudent.appendChild(opt);
+    });
+
+    const filterSession = document.getElementById('filterSession');
+    const filterTerm = document.getElementById('filterTerm');
+    const resultsTableBody = document.getElementById('resultsTableBody');
+    const resultsMeta = document.getElementById('resultsMeta');
+
+    // ==================================================================
+    // RENDER RESULTS TABLE
+    // ==================================================================
+    function renderResults() {
+      const studentFilter = filterStudent.value;
+      const sessionFilter = filterSession.value;
+      const termFilter = filterTerm.value;
+
+      // Flatten results with student reference
+      let rows = [];
+      students.forEach(s => {
+        s.results.forEach(r => {
+          if (r.status !== 'Published') return; // only published results
+          if (studentFilter !== 'all' && s.id !== studentFilter) return;
+          if (r.session !== sessionFilter) return;
+          if (r.term !== termFilter) return;
+
+          rows.push({
+            student: s,
+            result: r
+          });
+        });
+      });
+
+      resultsMeta.textContent = rows.length + ' Record' + (rows.length !== 1 ? 's' : '');
+
+      if (rows.length === 0) {
+        resultsTableBody.innerHTML = `
+          <tr class="empty-row">
+            <td colspan="7">No published results match the selected filters.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      resultsTableBody.innerHTML = rows.map(({ student, result }) => {
+        const avg = result.average !== null ? result.average + '%' : '—';
+        const grade = result.grade || '—';
+        const gradeClass = grade === 'A' ? 'grade-a' : grade === 'B' ? 'grade-b' : grade === 'C' ? 'grade-c' : '';
+        return `
+          <tr>
+            <td>
+              <div class="student-cell">
+                <span class="student-name">${student.fullName}</span>
+                <span class="student-meta">Adm: ${student.admissionNo}</span>
+              </div>
+            </td>
+            <td>${student.class}</td>
+            <td>${result.session} · ${result.term}</td>
+            <td><span class="avg-display">${avg}</span></td>
+            <td><span class="grade-badge ${gradeClass}">${grade}</span></td>
+            <td><span class="status-published">${result.status}</span></td>
+            <td style="text-align:right;">
+              <a class="view-link" data-student-id="${student.id}" data-session="${result.session}" data-term="${result.term}" onclick="openReportCard('${student.id}','${result.session}','${result.term}')">
+                View result / Report card <span class="arrow">→</span>
+              </a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // initial render
+    renderResults();
+
+    // filter listeners
+    filterStudent.addEventListener('change', renderResults);
+    filterSession.addEventListener('change', renderResults);
+    filterTerm.addEventListener('change', renderResults);
+
+    // ==================================================================
+    // REPORT CARD MODAL
+    // ==================================================================
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalBody = document.getElementById('modalBody');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalClose = document.getElementById('modalClose');
+
+    function openReportCard(studentId, session, term) {
+      const student = students.find(s => s.id === studentId);
+      if (!student) return;
+      const result = student.results.find(r => r.session === session && r.term === term);
+      if (!result) return;
+
+      // If nursery-type report (developmental assessment), render differently
+      const isNursery = result.reportType === 'nursery';
+
+      modalTitle.textContent = isNursery ? 'Developmental Assessment Report' : 'Official Report Card';
+      modalSubtitle.textContent = `${student.fullName} · ${session} · ${term}`;
+
+      if (isNursery) {
+        modalBody.innerHTML = renderNurseryReport(student, result);
+      } else {
+        modalBody.innerHTML = renderStandardReport(student, result);
+      }
+
+      modalOverlay.classList.add('open');
+    }
+
+    function renderStandardReport(student, result) {
+      const att = result.attendance;
+      const attPct = att ? Math.round((att.present / att.total) * 100) : null;
+
+      const subjectRows = result.subjects.map(s => `
+        <tr>
+          <td>${s.subject}</td>
+          <td>${s.ca}</td>
+          <td>${s.exam}</td>
+          <td>${s.total}</td>
+          <td class="grade">${s.grade}</td>
+        </tr>
+      `).join('');
+
+      const totalMarks = result.subjects.reduce((sum, s) => sum + s.total, 0);
+      const totalCA = result.subjects.reduce((sum, s) => sum + s.ca, 0);
+      const totalExam = result.subjects.reduce((sum, s) => sum + s.exam, 0);
+      const subjectCount = result.subjects.length;
+      const computedAvg = subjectCount ? Math.round(totalMarks / subjectCount) : result.average;
+
+      return `
+        <div class="report-card">
+          <!-- HEAD -->
+          <div class="report-head">
+            <div class="report-school">
+              <div class="report-school-name">School Name</div>
+              <div class="report-school-detail">123 Education Avenue, Lagos, Nigeria</div>
+              <div class="report-school-detail">Tel: +234 800 000 0000 · info@schoolname.edu.ng</div>
+            </div>
+            <div class="report-doc-type">Term Report Card</div>
+          </div>
+
+          <!-- BIO -->
+          <div class="report-bio">
+            <div class="report-photo">${student.photoInitials}</div>
+            <div class="report-bio-grid">
+              <div class="bio-item"><span class="bio-label">Student Name</span><span class="bio-value">${student.fullName}</span></div>
+              <div class="bio-item"><span class="bio-label">Admission No.</span><span class="bio-value">${student.admissionNo}</span></div>
+              <div class="bio-item"><span class="bio-label">Class / Arm</span><span class="bio-value">${student.class}</span></div>
+              <div class="bio-item"><span class="bio-label">Session</span><span class="bio-value">${result.session}</span></div>
+              <div class="bio-item"><span class="bio-label">Term</span><span class="bio-value">${result.term}</span></div>
+              <div class="bio-item"><span class="bio-label">Gender</span><span class="bio-value">${student.gender}</span></div>
+            </div>
+          </div>
+
+          <!-- SUBJECT TABLE -->
+          <div class="report-section-title">Subject Performance</div>
+          <table class="report-table">
+            <thead>
+              <tr><th>Subject</th><th>CA (30)</th><th>Exam (70)</th><th>Total (100)</th><th>Grade</th></tr>
+            </thead>
+            <tbody>
+              ${subjectRows}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td>Total</td>
+                <td>${totalCA}</td>
+                <td>${totalExam}</td>
+                <td>${totalMarks}</td>
+                <td>—</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <!-- SUMMARY -->
+          <div class="summary-strip">
+            <div class="summary-item">
+              <span class="summary-label">Overall Average</span>
+              <span class="summary-value">${computedAvg}%</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Grade</span>
+              <span class="summary-value">${result.grade}</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Position</span>
+              <span class="summary-value">${result.position || '—'}</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Attendance</span>
+              <span class="summary-value">${attPct !== null ? attPct + '%' : '—'}</span>
+            </div>
+          </div>
+
+          <!-- REMARKS -->
+          <div class="remarks-block">
+            <div class="remark-box">
+              <div class="remark-box-label">Class Teacher's Remarks</div>
+              <div class="remark-box-text">"${result.teacherRemark || '—'}"</div>
+            </div>
+            <div class="remark-box">
+              <div class="remark-box-label">Principal's Remarks</div>
+              <div class="remark-box-text">"${result.principalRemark || '—'}"</div>
+            </div>
+          </div>
+
+          <!-- PROMOTION -->
+          <div class="promotion-note">
+            <strong>Promotion Status:</strong> ${result.promotion || '—'}
+          </div>
+
+          <!-- SIGNATURES -->
+          <div class="signature-row">
+            <div class="signature-item">
+              <div class="signature-line"></div>
+              <div class="signature-label">Class Teacher</div>
+            </div>
+            <div class="signature-item">
+              <div class="signature-line"></div>
+              <div class="signature-label">Principal</div>
+            </div>
+            <div class="signature-item">
+              <div class="signature-line"></div>
+              <div class="signature-label">School Stamp</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-secondary" onclick="alert('Downloading report card PDF...')">Download PDF</button>
+          <button class="btn btn-primary" onclick="alert('Sending to printer...')">Print Report</button>
+        </div>
+      `;
+    }
+
+    function renderNurseryReport(student, result) {
+      return `
+        <div class="report-card">
+          <div class="report-head">
+            <div class="report-school">
+              <div class="report-school-name">School Name</div>
+              <div class="report-school-detail">123 Education Avenue, Lagos, Nigeria</div>
+              <div class="report-school-detail">Tel: +234 800 000 0000 · info@schoolname.edu.ng</div>
+            </div>
+            <div class="report-doc-type">Developmental Assessment</div>
+          </div>
+
+          <div class="report-bio">
+            <div class="report-photo">${student.photoInitials}</div>
+            <div class="report-bio-grid">
+              <div class="bio-item"><span class="bio-label">Student Name</span><span class="bio-value">${student.fullName}</span></div>
+              <div class="bio-item"><span class="bio-label">Admission No.</span><span class="bio-value">${student.admissionNo}</span></div>
+              <div class="bio-item"><span class="bio-label">Class</span><span class="bio-value">${student.class}</span></div>
+              <div class="bio-item"><span class="bio-label">Session</span><span class="bio-value">${result.session}</span></div>
+              <div class="bio-item"><span class="bio-label">Term</span><span class="bio-value">${result.term}</span></div>
+              <div class="bio-item"><span class="bio-label">Status</span><span class="bio-value">${result.status}</span></div>
+            </div>
+          </div>
+
+          <div class="report-section-title">Developmental Areas</div>
+          <p style="font-size:0.85rem; color:#5A6C84; line-height:1.6; margin-bottom:1rem;">
+            This developmental assessment report is designed for early years pupils. It focuses on holistic development rather than percentage grading.
+          </p>
+
+          <table class="report-table">
+            <thead><tr><th>Developmental Area</th><th>Observation</th><th>Rating</th></tr></thead>
+            <tbody>
+              <tr><td>Language &amp; Communication</td><td>Expresses ideas clearly and listens attentively</td><td class="grade">Meeting Expectations</td></tr>
+              <tr><td>Numeracy &amp; Problem Solving</td><td>Recognises numbers and simple patterns</td><td class="grade">Developing</td></tr>
+              <tr><td>Social &amp; Emotional Development</td><td>Interacts well with peers and shows empathy</td><td class="grade">Meeting Expectations</td></tr>
+              <tr><td>Physical Development</td><td>Demonstrates age-appropriate motor skills</td><td class="grade">Exceeding</td></tr>
+              <tr><td>Creative Expression</td><td>Enjoys drawing, music and imaginative play</td><td class="grade">Meeting Expectations</td></tr>
+            </tbody>
+          </table>
+
+          <div class="remarks-block">
+            <div class="remark-box">
+              <div class="remark-box-label">Teacher's Observations</div>
+              <div class="remark-box-text">"${result.teacherRemark || 'Continued positive development observed across all areas.'}"</div>
+            </div>
+            <div class="remark-box">
+              <div class="remark-box-label">Principal's Remarks</div>
+              <div class="remark-box-text">"${result.principalRemark || 'A promising learner. We look forward to continued growth.'}"</div>
+            </div>
+          </div>
+
+          <div class="promotion-note">
+            <strong>Progression:</strong> ${result.promotion || 'Continued to next developmental stage'}
+          </div>
+
+          <div class="signature-row">
+            <div class="signature-item">
+              <div class="signature-line"></div>
+              <div class="signature-label">Class Teacher</div>
+            </div>
+            <div class="signature-item">
+              <div class="signature-line"></div>
+              <div class="signature-label">Head of Early Years</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-secondary" onclick="alert('Downloading assessment report PDF...')">Download PDF</button>
+          <button class="btn btn-primary" onclick="alert('Sending to printer...')">Print Report</button>
+        </div>
+      `;
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('open');
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal();
+    });
+
+    // expose globally
+    window.openReportCard = openReportCard;
+  </script>
+</body>
+</html>

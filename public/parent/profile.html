@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Name · My Profile &amp; Account Settings</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background-color: #F3F5F8;
+      color: #25364B;
+      display: flex;
+      min-height: 100vh;
+      line-height: 1.4;
+    }
+
+    /* ---------- SIDEBAR ---------- */
+    .sidebar {
+      width: 280px;
+      background-color: #172B45;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding: 1.75rem 0 1.5rem 0;
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .sidebar-header {
+      padding: 0 1.5rem 1.5rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .school-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .portal-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #A0B8D4;
+      margin-top: 0.25rem;
+    }
+
+    .nav-section {
+      margin-top: 1.75rem;
+    }
+
+    .nav-section-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #728095;
+      padding: 0 1.5rem 0.6rem 1.5rem;
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 0.6rem 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 450;
+      color: #C9D6E6;
+      cursor: pointer;
+      transition: background 0.1s;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-item.active {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-left-color: #267C67;
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    .nav-item:hover {
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-icon {
+      width: 20px;
+      margin-right: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.8;
+      font-size: 0.8rem;
+    }
+
+    .account-section {
+      margin-top: auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* ---------- MAIN ---------- */
+    .main {
+      flex: 1;
+      padding: 2rem 2.5rem 2rem 2.5rem;
+      overflow-y: auto;
+    }
+
+    .breadcrumb {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #728095;
+      margin-bottom: 0.5rem;
+    }
+
+    .breadcrumb span {
+      color: #A0B8D4;
+      margin: 0 0.3rem;
+    }
+
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: #172B45;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.75rem;
+    }
+
+    /* ---------- PROFILE SUMMARY ---------- */
+    .profile-summary {
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 6px;
+      padding: 1.75rem;
+      display: flex;
+      gap: 1.75rem;
+      align-items: flex-start;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      flex-wrap: wrap;
+    }
+
+    .profile-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 6px;
+      background: #172B45;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+      border: 1px solid #0F1F33;
+      user-select: none;
+    }
+
+    .profile-summary-main {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .profile-name-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-name {
+      font-size: 1.4rem;
+      font-weight: 650;
+      color: #172B45;
+      letter-spacing: -0.01em;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.63rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      background: #E6F3EF;
+      color: #1C6B58;
+      border: 1px solid #B8DFD3;
+    }
+
+    .verified-badge .check {
+      font-size: 0.72rem;
+    }
+
+    .profile-role {
+      font-size: 0.85rem;
+      color: #728095;
+      font-weight: 450;
+    }
+
+    .profile-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 2rem;
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid #EDF0F4;
+    }
+
+    .profile-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .profile-meta-label {
+      font-size: 0.63rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #728095;
+      font-weight: 600;
+    }
+
+    .profile-meta-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #25364B;
+      letter-spacing: 0.1px;
+    }
+
+    .profile-summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    /* ---------- SETTINGS CARDS ---------- */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .settings-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      overflow: hidden;
+    }
+
+    .settings-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid #EDF0F4;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .settings-card-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .settings-card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #172B45;
+      letter-spacing: -0.01em;
+    }
+
+    .settings-card-desc {
+      font-size: 0.78rem;
+      color: #728095;
+      font-weight: 450;
+    }
+
+    .settings-card-body {
+      padding: 1.25rem 1.5rem 1.5rem 1.5rem;
+    }
+
+    /* ---------- DETAIL GRID (personal / contact) ---------- */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem 2rem;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid #EDF0F4;
+    }
+
+    .detail-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .detail-label {
+      font-size: 0.63rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #728095;
+      font-weight: 600;
+    }
+
+    .detail-value {
+      font-size: 0.88rem;
+      font-weight: 550;
+      color: #25364B;
+      word-break: break-word;
+    }
+
+    .detail-value.muted {
+      color: #A0B8D4;
+      font-style: italic;
+      font-weight: 450;
+    }
+
+    .preferred-chip {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 3px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      background: #EEF4FA;
+      color: #2B5C8A;
+      border: 1px solid #C3D6E8;
+      margin-left: 0.4rem;
+    }
+
+    /* ---------- FORM ELEMENTS ---------- */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #728095;
+    }
+
+    .form-input, .form-select {
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: #25364B;
+      background: #FFFFFF;
+      border: 1px solid #DCE2E9;
+      border-radius: 4px;
+      padding: 0.55rem 0.75rem;
+      width: 100%;
+    }
+
+    .form-select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%23728095%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.65rem center;
+      background-size: 9px;
+      padding-right: 2rem;
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: 2px solid #267C67;
+      outline-offset: 1px;
+      border-color: #267C67;
+    }
+
+    .form-input:disabled {
+      background: #F9FAFC;
+      color: #728095;
+      cursor: not-allowed;
+    }
+
+    .form-hint {
+      font-size: 0.7rem;
+      color: #728095;
+      margin-top: 0.15rem;
+      line-height: 1.4;
+    }
+
+    .form-hint.warning {
+      color: #B33A3A;
+      font-weight: 500;
+    }
+
+    .password-requirements {
+      list-style: none;
+      margin-top: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .password-requirements li {
+      font-size: 0.72rem;
+      color: #728095;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .password-requirements li::before {
+      content: "○";
+      font-size: 0.6rem;
+      color: #A0B8D4;
+    }
+
+    .password-requirements li.met {
+      color: #1C6B58;
+      font-weight: 550;
+    }
+
+    .password-requirements li.met::before {
+      content: "●";
+      color: #267C67;
+    }
+
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 550;
+      padding: 0.55rem 1.2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+      transition: background 0.1s, opacity 0.1s;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: #172B45;
+      color: #FFFFFF;
+      border-color: #172B45;
+    }
+
+    .btn-primary:hover { background: #0F1F33; }
+
+    .btn-primary:disabled {
+      background: #A0B8D4;
+      border-color: #A0B8D4;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: #25364B;
+      border-color: #DCE2E9;
+    }
+
+    .btn-secondary:hover { background: #F3F5F8; }
+
+    .btn-ghost {
+      background: none;
+      color: #267C67;
+      border: none;
+      padding: 0.3rem 0.5rem;
+      font-weight: 550;
+      font-size: 0.78rem;
+    }
+
+    .btn-ghost:hover { text-decoration: underline; }
+
+    .btn-danger-outline {
+      background: #FFFFFF;
+      color: #B33A3A;
+      border-color: #F0D0D0;
+    }
+
+    .btn-danger-outline:hover { background: #FDF2F2; }
+
+    .btn-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    /* ---------- TOGGLE SWITCH ---------- */
+    .pref-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid #EDF0F4;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .pref-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.1rem;
+      border-bottom: 1px solid #EDF0F4;
+      background: #FFFFFF;
+    }
+
+    .pref-item:last-child { border-bottom: none; }
+
+    .pref-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .pref-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #172B45;
+    }
+
+    .pref-desc {
+      font-size: 0.74rem;
+      color: #728095;
+      line-height: 1.4;
+    }
+
+    .pref-locked {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .pref-locked-badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 3px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      background: #F3F5F8;
+      color: #5A6C84;
+      border: 1px solid #DCE2E9;
+      white-space: nowrap;
+    }
+
+    .toggle {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-track {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #DCE2E9;
+      border-radius: 22px;
+      transition: background 0.15s;
+    }
+
+    .toggle-track::before {
+      content: "";
+      position: absolute;
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      transition: transform 0.15s;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .toggle input:checked + .toggle-track {
+      background: #267C67;
+    }
+
+    .toggle input:checked + .toggle-track::before {
+      transform: translateX(18px);
+    }
+
+    .toggle input:disabled + .toggle-track {
+      background: #B8C5D4;
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
+
+    .toggle input:disabled + .toggle-track::before {
+      background: #F3F5F8;
+    }
+
+    .critical-note {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: #F9FAFC;
+      border: 1px solid #DCE2E9;
+      border-left: 3px solid #B33A3A;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      color: #5A6C84;
+      line-height: 1.5;
+    }
+
+    .critical-note strong { color: #172B45; }
+
+    /* ---------- SECURITY SESSIONS ---------- */
+    .session-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .session-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid #DCE2E9;
+      border-radius: 5px;
+      background: #FAFBFC;
+      flex-wrap: wrap;
+    }
+
+    .session-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .session-device {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #172B45;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .current-chip {
+      font-size: 0.58rem;
+      font-weight: 700;
+      padding: 0.12rem 0.45rem;
+      border-radius: 3px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      background: #E6F3EF;
+      color: #1C6B58;
+      border: 1px solid #B8DFD3;
+    }
+
+    .session-meta {
+      font-size: 0.72rem;
+      color: #728095;
+      font-weight: 450;
+    }
+
+    /* ---------- PRIVACY / ACCOUNT ACTIONS ---------- */
+    .account-actions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .account-action-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid #DCE2E9;
+      border-radius: 5px;
+      background: #FFFFFF;
+      flex-wrap: wrap;
+    }
+
+    .account-action-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 200px;
+    }
+
+    .account-action-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #172B45;
+    }
+
+    .account-action-desc {
+      font-size: 0.73rem;
+      color: #728095;
+      line-height: 1.4;
+    }
+
+    /* ---------- LINKED CHILDREN MINI ---------- */
+    .linked-children-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .linked-child-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid #DCE2E9;
+      border-radius: 4px;
+      background: #FAFBFC;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .linked-child-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .linked-child-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #172B45;
+    }
+
+    .linked-child-meta {
+      font-size: 0.7rem;
+      color: #728095;
+      font-weight: 450;
+    }
+
+    .linked-child-relation {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
+      border-radius: 3px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      background: #EEF4FA;
+      color: #2B5C8A;
+      border: 1px solid #C3D6E8;
+      white-space: nowrap;
+    }
+
+    /* ---------- SAVE BAR ---------- */
+    .save-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid #EDF0F4;
+      flex-wrap: wrap;
+    }
+
+    /* ---------- MODAL ---------- */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 43, 69, 0.55);
+      z-index: 1000;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2.5rem 1.5rem;
+      overflow-y: auto;
+      backdrop-filter: blur(1px);
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: #FFFFFF;
+      border-radius: 8px;
+      max-width: 620px;
+      width: 100%;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+      border: 1px solid #DCE2E9;
+      animation: modalIn 0.15s ease-out;
+      margin: auto;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 1.5rem 1.75rem 1rem 1.75rem;
+      border-bottom: 1px solid #EDF0F4;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      background: #FFFFFF;
+      border-radius: 8px 8px 0 0;
+      z-index: 2;
+    }
+
+    .modal-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #172B45;
+      letter-spacing: -0.01em;
+    }
+
+    .modal-subtitle {
+      font-size: 0.78rem;
+      color: #728095;
+      font-weight: 450;
+    }
+
+    .modal-close {
+      background: none;
+      border: 1px solid #DCE2E9;
+      border-radius: 4px;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #728095;
+      font-size: 1.1rem;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: background 0.1s;
+    }
+
+    .modal-close:hover { background: #F3F5F8; color: #172B45; }
+
+    .modal-body {
+      padding: 1.5rem 1.75rem 1.75rem 1.75rem;
+      max-height: calc(100vh - 220px);
+      overflow-y: auto;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #EDF0F4;
+      flex-wrap: wrap;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      border-top: 1px solid #DCE2E9;
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: #728095;
+    }
+
+    .footer-copy {
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .footer-note {
+      font-style: italic;
+      color: #9AA8BA;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1024px) {
+      .sidebar { width: 240px; }
+      .main { padding: 1.5rem; }
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        padding: 1rem 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .sidebar-header { border-bottom: none; padding: 0 1rem; }
+      .nav-section { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; }
+      .nav-section-title { display: none; }
+      .nav-list { display: flex; flex-wrap: wrap; }
+      .nav-item { padding: 0.5rem 0.9rem; font-size: 0.8rem; border-left: none; }
+      .account-section { margin-top: 0; border-top: none; padding-top: 0; }
+      .profile-summary { flex-direction: column; }
+      .profile-summary-actions { flex-direction: row; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer { flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+      .modal-overlay { padding: 1rem 0.75rem; }
+      .modal-body { max-height: calc(100vh - 140px); }
+    }
+
+    @media (max-width: 480px) {
+      .main { padding: 1rem; }
+      .settings-card-header { flex-direction: column; align-items: flex-start; }
+      .settings-card-body { padding: 1rem; }
+      .save-bar { flex-direction: column; }
+      .save-bar .btn { width: 100%; }
+      .account-action-row { flex-direction: column; align-items: flex-start; }
+      .modal-actions { flex-direction: column; }
+      .modal-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="school-name">School Name</div>
+      <div class="portal-label">Parent Portal</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Main Menu</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Dashboard
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> My Children
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Academic Records
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Attendance
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Fees &amp; Payments
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Assignments
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Timetable &amp; Calendar
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Announcements
+        </li>
+      </ul>
+    </div>
+
+    <div class="nav-section account-section">
+      <div class="nav-section-title">Account</div>
+      <ul class="nav-list">
+        <li class="nav-item active">
+          <span class="nav-icon">◈</span> My Account
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon">◈</span> Sign Out
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="breadcrumb">Parent Portal <span>/</span> Account Settings</div>
+    <h1 class="page-title">My Profile</h1>
+
+    <!-- PROFILE SUMMARY -->
+    <div class="profile-summary">
+      <div class="profile-avatar" id="profileAvatar">JS</div>
+      <div class="profile-summary-main">
+        <div class="profile-name-row">
+          <span class="profile-name" id="summaryName">Mr. John Smith</span>
+          <span class="verified-badge"><span class="check">✓</span> Verified Account</span>
+        </div>
+        <div class="profile-role">Parent / Guardian</div>
+        <div class="profile-meta-row">
+          <div class="profile-meta-item">
+            <span class="profile-meta-label">Parent ID</span>
+            <span class="profile-meta-value" id="summaryParentId">PAR-2026-0012</span>
+          </div>
+          <div class="profile-meta-item">
+            <span class="profile-meta-label">Linked Children</span>
+            <span class="profile-meta-value"><span id="summaryChildCount">3</span> Students</span>
+          </div>
+          <div class="profile-meta-item">
+            <span class="profile-meta-label">Primary Email</span>
+            <span class="profile-meta-value" id="summaryEmail">parent@example.com</span>
+          </div>
+          <div class="profile-meta-item">
+            <span class="profile-meta-label">Relationship</span>
+            <span class="profile-meta-value" id="summaryRelationship">Father</span>
+          </div>
+        </div>
+      </div>
+      <div class="profile-summary-actions">
+        <button class="btn btn-secondary" onclick="openPhotoModal()">Change Photo</button>
+        <button class="btn btn-primary" onclick="openSectionModal('personal')">Edit Profile</button>
+      </div>
+    </div>
+
+    <!-- SETTINGS SECTIONS -->
+    <div class="settings-grid">
+
+      <!-- PERSONAL INFORMATION -->
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div class="settings-card-title-group">
+            <span class="settings-card-title">Personal Information</span>
+            <span class="settings-card-desc">Manage your registered personal details</span>
+          </div>
+          <button class="btn btn-secondary" onclick="openSectionModal('personal')">Edit</button>
+        </div>
+        <div class="settings-card-body">
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-label">Full Name</span>
+              <span class="detail-value" id="piFullName">John Smith</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Title</span>
+              <span class="detail-value" id="piTitle">Mr.</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Gender</span>
+              <span class="detail-value" id="piGender">Male</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Date of Birth</span>
+              <span class="detail-value" id="piDob">15 March 1980</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Relationship</span>
+              <span class="detail-value" id="piRelationship">Father</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Occupation</span>
+              <span class="detail-value" id="piOccupation">Business Owner</span>
+            </div>
+            <div class="detail-item full">
+              <span class="detail-label">Residential Address</span>
+              <span class="detail-value" id="piAddress">12 Example Street, Lekki Phase 1, Lagos</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Parent ID</span>
+              <span class="detail-value" id="piParentId">PAR-2026-0012</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT INFORMATION -->
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div class="settings-card-title-group">
+            <span class="settings-card-title">Contact Information</span>
+            <span class="settings-card-desc">Email address and phone number used by the school</span>
+          </div>
+          <button class="btn btn-secondary" onclick="openSectionModal('contact')">Edit</button>
+        </div>
+        <div class="settings-card-body">
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-label">Primary Phone</span>
+              <span class="detail-value" id="ciPrimaryPhone">0803 123 4567</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Alternative Phone</span>
+              <span class="detail-value" id="ciAltPhone">0812 987 6543</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Email Address</span>
+              <span class="detail-value" id="ciEmail">parent@example.com</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">WhatsApp Number</span>
+              <span class="detail-value" id="ciWhatsapp">0803 123 4567</span>
+            </div>
+            <div class="detail-item full">
+              <span class="detail-label">Preferred Contact Method</span>
+              <span class="detail-value"><span id="ciPreferred">SMS</span><span class="preferred-chip">Primary</span></span>
+            </div>
+          </div>
+          <div class="critical-note">
+            <strong>Verification required:</strong> Changing your email address or phone number requires OTP verification. A confirmation code will be sent to your current registered contact details.
+          </div>
+        </div>
+      </div>
+
+      <!-- PASSWORD & SECURITY -->
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div class="settings-card-title-group">
+            <span class="settings-card-title">Password &amp; Security</span>
+            <span class="settings-card-desc">Keep your account secure with a strong password and session monitoring</span>
+          </div>
+        </div>
+        <div class="settings-card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="currentPassword">Current Password</label>
+              <input class="form-input" type="password" id="currentPassword" placeholder="Enter current password" autocomplete="current-password">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newPassword">New Password</label>
+              <input class="form-input" type="password" id="newPassword" placeholder="Enter new password" autocomplete="new-password">
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="confirmPassword">Confirm New Password</label>
+              <input class="form-input" type="password" id="confirmPassword" placeholder="Re-enter new password" autocomplete="new-password">
+            </div>
+            <div class="form-group full">
+              <span class="form-label">Password Requirements</span>
+              <ul class="password-requirements" id="pwdReqs">
+                <li id="reqLength">At least 8 characters</li>
+                <li id="reqUpper">One uppercase letter</li>
+                <li id="reqNumber">One number</li>
+                <li id="reqSpecial">One special character</li>
+              </ul>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="updatePwdBtn" onclick="updatePassword()">Update Password</button>
+          </div>
+
+          <div style="margin-top:1.75rem; padding-top:1.25rem; border-top:1px solid #EDF0F4;">
+            <div style="font-size:0.85rem; font-weight:600; color:#172B45; margin-bottom:0.35rem;">Additional Security</div>
+            <div style="font-size:0.75rem; color:#728095; margin-bottom:0.75rem;">Two-factor authentication, active sessions and login activity.</div>
+            <div class="session-list" id="sessionList">
+              <!-- injected by JS -->
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-secondary" onclick="alert('Signing out of all other devices...')">Sign Out Other Devices</button>
+              <button class="btn btn-secondary" onclick="alert('Opening recent login activity...')">View Login Activity</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTIFICATION PREFERENCES -->
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div class="settings-card-title-group">
+            <span class="settings-card-title">Notification Preferences</span>
+            <span class="settings-card-desc">Manage how you receive normal school notifications</span>
+          </div>
+        </div>
+        <div class="settings-card-body">
+          <div class="pref-list">
+            <div class="pref-item">
+              <div class="pref-info">
+                <span class="pref-title">Email Notifications</span>
+                <span class="pref-desc">Receive school updates and circulars by email.</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="prefEmail" checked>
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="pref-item">
+              <div class="pref-info">
+                <span class="pref-title">SMS Notifications</span>
+                <span class="pref-desc">Receive text message alerts for important notices.</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="prefSms" checked>
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="pref-item">
+              <div class="pref-info">
+                <span class="pref-title">Portal Notifications</span>
+                <span class="pref-desc">Receive alerts inside your parent account.</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="prefPortal" checked>
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="pref-item">
+              <div class="pref-info">
+                <span class="pref-title">Assignment Reminders</span>
+                <span class="pref-desc">Receive reminders about upcoming assignment deadlines.</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="prefAssignments" checked>
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="pref-item">
+              <div class="pref-info">
+                <span class="pref-title">Fee Reminders</span>
+                <span class="pref-desc">Receive payment and outstanding balance reminders.</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="prefFees" checked>
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="pref-item">
+              <div class="pref-info">
+                <span class="pref-title">Event Reminders</span>
+                <span class="pref-desc">Receive reminders about upcoming school activities.</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="prefEvents">
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="pref-item">
+              <div class="pref-info">
+                <span class="pref-title">Critical School Alerts</span>
+                <span class="pref-desc">Emergency, safety and essential school notices.</span>
+              </div>
+              <div class="pref-locked">
+                <span class="pref-locked-badge">Always On</span>
+                <label class="toggle">
+                  <input type="checkbox" checked disabled>
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="critical-note">
+            <strong>Note:</strong> Critical security alerts and essential school notices cannot be disabled. Optional notification preferences can be adjusted at any time.
+          </div>
+          <div class="save-bar">
+            <button class="btn btn-primary" onclick="savePreferences()">Save Preferences</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRIVACY & ACCOUNT MANAGEMENT -->
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div class="settings-card-title-group">
+            <span class="settings-card-title">Privacy &amp; Account Management</span>
+            <span class="settings-card-desc">Linked children, account corrections and access control</span>
+          </div>
+        </div>
+        <div class="settings-card-body">
+          <div style="font-size:0.85rem; font-weight:600; color:#172B45; margin-bottom:0.25rem;">Linked Children</div>
+          <div style="font-size:0.75rem; color:#728095; margin-bottom:0.35rem;">Students officially linked to your verified parent account.</div>
+          <div class="linked-children-list" id="linkedChildrenList">
+            <!-- injected by JS -->
+          </div>
+
+          <div style="font-size:0.85rem; font-weight:600; color:#172B45; margin-top:1.75rem; margin-bottom:0.75rem;">Account Actions</div>
+          <div class="account-actions-list">
+            <div class="account-action-row">
+              <div class="account-action-info">
+                <span class="account-action-title">Request Account Information Correction</span>
+                <span class="account-action-desc">Submit a request to correct registered parent details.</span>
+              </div>
+              <button class="btn btn-secondary" onclick="alert('Opening correction request form...')">Request</button>
+            </div>
+            <div class="account-action-row">
+              <div class="account-action-info">
+                <span class="account-action-title">Request Guardian Change</span>
+                <span class="account-action-desc">Request a change of registered parent or guardian details.</span>
+              </div>
+              <button class="btn btn-secondary" onclick="alert('Opening guardian change request form...')">Request</button>
+            </div>
+            <div class="account-action-row">
+              <div class="account-action-info">
+                <span class="account-action-title">View Privacy Policy</span>
+                <span class="account-action-desc">Read the school's data protection and privacy policy.</span>
+              </div>
+              <button class="btn btn-secondary" onclick="alert('Opening privacy policy document...')">View</button>
+            </div>
+            <div class="account-action-row">
+              <div class="account-action-info">
+                <span class="account-action-title">Sign Out of All Devices</span>
+                <span class="account-action-desc">End all active sessions on other devices for security.</span>
+              </div>
+              <button class="btn btn-secondary" onclick="signOutAllDevices()">Sign Out</button>
+            </div>
+            <div class="account-action-row" style="border-color:#F0D0D0;">
+              <div class="account-action-info">
+                <span class="account-action-title">Request Account Deactivation</span>
+                <span class="account-action-desc">Deactivation requests are reviewed by the school administration.</span>
+              </div>
+              <button class="btn btn-danger-outline" onclick="requestDeactivation()">Request</button>
+            </div>
+          </div>
+          <div class="critical-note">
+            <strong>Important:</strong> Parents cannot independently remove a child from the school's official records. All changes to student records or parent-guardian linkage require school administration review.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-copy">© 2026 SCHOOL NAME · Parent Portal</div>
+      <div class="footer-note">Illustrative account settings; sample data shown.</div>
+    </footer>
+  </main>
+
+  <!-- MODAL: EDIT SECTION (Personal / Contact) -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-title" id="modalTitle">Edit</div>
+          <div class="modal-subtitle" id="modalSubtitle">Update information</div>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================================================================
+    // PROFILE DATA
+    // ==================================================================
+    const profile = {
+      title: 'Mr.',
+      fullName: 'John Smith',
+      gender: 'Male',
+      dob: '1980-03-15',
+      relationship: 'Father',
+      occupation: 'Business Owner',
+      address: '12 Example Street, Lekki Phase 1, Lagos',
+      parentId: 'PAR-2026-0012',
+      primaryPhone: '0803 123 4567',
+      altPhone: '0812 987 6543',
+      email: 'parent@example.com',
+      whatsapp: '0803 123 4567',
+      preferredContact: 'SMS'
+    };
+
+    const linkedStudents = [
+      { id: 'STU-2023-001', fullName: 'John A. Smith', class: 'Primary 4A', admissionNo: 'SCH/2023/001', relationship: 'Father' },
+      { id: 'STU-2024-018', fullName: 'Mary A. Smith', class: 'JSS 2B', admissionNo: 'SCH/2024/018', relationship: 'Father' },
+      { id: 'STU-2025-032', fullName: 'David A. Smith', class: 'Primary 1A', admissionNo: 'SCH/2025/032', relationship: 'Father' }
+    ];
+
+    const activeSessions = [
+      { id: 'SES-001', device: 'Chrome — Windows 11', location: 'Lagos, Nigeria', lastActive: 'Active now', current: true },
+      { id: 'SES-002', device: 'Safari — iPhone 14', location: 'Lagos, Nigeria', lastActive: '2 hours ago', current: false },
+      { id: 'SES-003', device: 'Edge — Windows 10', location: 'Abuja, Nigeria', lastActive: 'Yesterday, 14:32', current: false }
+    ];
+
+    // ==================================================================
+    // HELPERS
+    // ==================================================================
+    function getInitials(name) {
+      return name.split(' ').filter(Boolean).map(n => n[0]).slice(0, 2).join('').toUpperCase();
+    }
+
+    function formatDob(iso) {
+      const d = new Date(iso + 'T00:00:00');
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function updateSummary() {
+      document.getElementById('profileAvatar').textContent = getInitials(profile.fullName);
+      document.getElementById('summaryName').textContent = profile.title + ' ' + profile.fullName;
+      document.getElementById('summaryParentId').textContent = profile.parentId;
+      document.getElementById('summaryChildCount').textContent = linkedStudents.length;
+      document.getElementById('summaryEmail').textContent = profile.email;
+      document.getElementById('summaryRelationship').textContent = profile.relationship;
+    }
+
+    // ==================================================================
+    // RENDER PERSONAL INFORMATION
+    // ==================================================================
+    function renderPersonal() {
+      document.getElementById('piFullName').textContent = profile.fullName;
+      document.getElementById('piTitle').textContent = profile.title;
+      document.getElementById('piGender').textContent = profile.gender;
+      document.getElementById('piDob').textContent = formatDob(profile.dob);
+      document.getElementById('piRelationship').textContent = profile.relationship;
+      document.getElementById('piOccupation').textContent = profile.occupation;
+      document.getElementById('piAddress').textContent = profile.address;
+      document.getElementById('piParentId').textContent = profile.parentId;
+    }
+
+    // ==================================================================
+    // RENDER CONTACT INFORMATION
+    // ==================================================================
+    function renderContact() {
+      document.getElementById('ciPrimaryPhone').textContent = profile.primaryPhone;
+      document.getElementById('ciAltPhone').textContent = profile.altPhone;
+      document.getElementById('ciEmail').textContent = profile.email;
+      document.getElementById('ciWhatsapp').textContent = profile.whatsapp;
+      document.getElementById('ciPreferred').textContent = profile.preferredContact;
+    }
+
+    // ==================================================================
+    // RENDER SESSIONS
+    // ==================================================================
+    function renderSessions() {
+      const list = document.getElementById('sessionList');
+      list.innerHTML = activeSessions.map(s => `
+        <div class="session-item">
+          <div class="session-info">
+            <div class="session-device">
+              ${s.device}
+              ${s.current ? '<span class="current-chip">This Device</span>' : ''}
+            </div>
+            <div class="session-meta">${s.location} · ${s.lastActive}</div>
+          </div>
+          ${s.current ? '' : `<button class="btn btn-ghost" onclick="alert('Signing out of ${s.device}...')">Sign Out</button>`}
+        </div>
+      `).join('');
+    }
+
+    // ==================================================================
+    // RENDER LINKED CHILDREN
+    // ==================================================================
+    function renderLinkedChildren() {
+      const list = document.getElementById('linkedChildrenList');
+      list.innerHTML = linkedStudents.map(s => `
+        <div class="linked-child-row">
+          <div class="linked-child-info">
+            <span class="linked-child-name">${s.fullName}</span>
+            <span class="linked-child-meta">${s.class} · Adm: ${s.admissionNo}</span>
+          </div>
+          <span class="linked-child-relation">${s.relationship}</span>
+        </div>
+      `).join('');
+    }
+
+    // ==================================================================
+    // MODAL MANAGEMENT
+    // ==================================================================
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalBody = document.getElementById('modalBody');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalClose = document.getElementById('modalClose');
+
+    function openSectionModal(section) {
+      if (section === 'personal') {
+        modalTitle.textContent = 'Edit Personal Information';
+        modalSubtitle.textContent = 'Changes to some fields may require school verification';
+        modalBody.innerHTML = `
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="editTitle">Title</label>
+              <select class="form-select" id="editTitle">
+                <option ${profile.title === 'Mr.' ? 'selected' : ''}>Mr.</option>
+                <option ${profile.title === 'Mrs.' ? 'selected' : ''}>Mrs.</option>
+                <option ${profile.title === 'Miss' ? 'selected' : ''}>Miss</option>
+                <option ${profile.title === 'Dr.' ? 'selected' : ''}>Dr.</option>
+                <option ${profile.title === 'Chief' ? 'selected' : ''}>Chief</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editFullName">Full Name</label>
+              <input class="form-input" type="text" id="editFullName" value="${profile.fullName}">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editGender">Gender</label>
+              <select class="form-select" id="editGender">
+                <option ${profile.gender === 'Male' ? 'selected' : ''}>Male</option>
+                <option ${profile.gender === 'Female' ? 'selected' : ''}>Female</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editDob">Date of Birth</label>
+              <input class="form-input" type="date" id="editDob" value="${profile.dob}">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editRelationship">Relationship to Student</label>
+              <select class="form-select" id="editRelationship">
+                <option ${profile.relationship === 'Father' ? 'selected' : ''}>Father</option>
+                <option ${profile.relationship === 'Mother' ? 'selected' : ''}>Mother</option>
+                <option ${profile.relationship === 'Guardian' ? 'selected' : ''}>Guardian</option>
+                <option ${profile.relationship === 'Other' ? 'selected' : ''}>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editOccupation">Occupation</label>
+              <input class="form-input" type="text" id="editOccupation" value="${profile.occupation}">
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="editAddress">Residential Address</label>
+              <input class="form-input" type="text" id="editAddress" value="${profile.address}">
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="editParentId">Parent ID (read-only)</label>
+              <input class="form-input" type="text" id="editParentId" value="${profile.parentId}" disabled>
+              <span class="form-hint">Parent ID is assigned by the school and cannot be changed.</span>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="savePersonal()">Save Changes</button>
+          </div>
+        `;
+      } else if (section === 'contact') {
+        modalTitle.textContent = 'Edit Contact Information';
+        modalSubtitle.textContent = 'Email and phone changes require OTP verification';
+        modalBody.innerHTML = `
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="editPrimaryPhone">Primary Phone</label>
+              <input class="form-input" type="tel" id="editPrimaryPhone" value="${profile.primaryPhone}">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editAltPhone">Alternative Phone</label>
+              <input class="form-input" type="tel" id="editAltPhone" value="${profile.altPhone}">
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="editEmail">Email Address</label>
+              <input class="form-input" type="email" id="editEmail" value="${profile.email}">
+              <span class="form-hint warning">A verification code will be sent to your current email before this change is applied.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editWhatsapp">WhatsApp Number</label>
+              <input class="form-input" type="tel" id="editWhatsapp" value="${profile.whatsapp}">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editPreferred">Preferred Contact Method</label>
+              <select class="form-select" id="editPreferred">
+                <option ${profile.preferredContact === 'SMS' ? 'selected' : ''}>SMS</option>
+                <option ${profile.preferredContact === 'Email' ? 'selected' : ''}>Email</option>
+                <option ${profile.preferredContact === 'WhatsApp' ? 'selected' : ''}>WhatsApp</option>
+                <option ${profile.preferredContact === 'Phone Call' ? 'selected' : ''}>Phone Call</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveContact()">Save &amp; Send OTP</button>
+          </div>
+        `;
+      }
+      modalOverlay.classList.add('open');
+    }
+
+    function openPhotoModal() {
+      modalTitle.textContent = 'Change Profile Photo';
+      modalSubtitle.textContent = 'Upload a clear, recent photograph';
+      modalBody.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:1rem; align-items:center; padding:1rem 0;">
+          <div class="profile-avatar" style="width:120px; height:120px; font-size:2.5rem;">${getInitials(profile.fullName)}</div>
+          <div style="font-size:0.82rem; color:#728095; text-align:center; max-width:320px;">Your profile photo is visible only to you and authorised school staff. Supported formats: JPG, PNG. Maximum size: 2 MB.</div>
+          <input type="file" id="photoInput" accept="image/*" style="display:none;">
+          <button class="btn btn-secondary" onclick="document.getElementById('photoInput').click()">Choose File</button>
+          <span class="form-hint" id="photoFileName">No file selected</span>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="alert('Photo uploaded for review.'); closeModal();">Upload Photo</button>
+        </div>
+      `;
+      modalOverlay.classList.add('open');
+      setTimeout(() => {
+        const input = document.getElementById('photoInput');
+        if (input) {
+          input.addEventListener('change', () => {
+            const nameEl = document.getElementById('photoFileName');
+            if (nameEl) nameEl.textContent = input.files[0] ? input.files[0].name : 'No file selected';
+          });
+        }
+      }, 50);
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('open');
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal();
+    });
+
+    // ==================================================================
+    // SAVE HANDLERS
+    // ==================================================================
+    function savePersonal() {
+      profile.title = document.getElementById('editTitle').value;
+      profile.fullName = document.getElementById('editFullName').value.trim() || profile.fullName;
+      profile.gender = document.getElementById('editGender').value;
+      profile.dob = document.getElementById('editDob').value;
+      profile.relationship = document.getElementById('editRelationship').value;
+      profile.occupation = document.getElementById('editOccupation').value.trim();
+      profile.address = document.getElementById('editAddress').value.trim();
+
+      updateSummary();
+      renderPersonal();
+      closeModal();
+      // toast-ish feedback
+      setTimeout(() => alert('Personal information updated successfully.'), 50);
+    }
+
+    function saveContact() {
+      const newEmail = document.getElementById('editEmail').value.trim();
+      const newPhone = document.getElementById('editPrimaryPhone').value.trim();
+      const emailChanged = newEmail !== profile.email;
+      const phoneChanged = newPhone !== profile.primaryPhone;
+
+      profile.primaryPhone = newPhone;
+      profile.altPhone = document.getElementById('editAltPhone').value.trim();
+      profile.whatsapp = document.getElementById('editWhatsapp').value.trim();
+      profile.preferredContact = document.getElementById('editPreferred').value;
+
+      if (emailChanged || phoneChanged) {
+        // Simulate OTP verification
+        closeModal();
+        promptOTP(newEmail, newPhone);
+      } else {
+        profile.email = newEmail;
+        updateSummary();
+        renderContact();
+        closeModal();
+        setTimeout(() => alert('Contact information updated successfully.'), 50);
+      }
+    }
+
+    function promptOTP(newEmail, newPhone) {
+      modalTitle.textContent = 'Verify Contact Change';
+      modalSubtitle.textContent = 'Enter the 6-digit code sent to your current registered contact';
+      modalBody.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="critical-note" style="border-left-color:#2B5C8A; background:#EEF4FA;">
+            A verification code has been sent to your current registered email and phone. Enter the code below to confirm the change.
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="otpInput">Verification Code</label>
+            <input class="form-input" type="text" id="otpInput" placeholder="Enter 6-digit code" maxlength="6" style="letter-spacing:0.4em; font-size:1.1rem; text-align:center;">
+            <span class="form-hint">For demo: any 6-digit code will be accepted.</span>
+          </div>
+          <div style="font-size:0.78rem; color:#728095;">
+            Requested changes:<br>
+            ${newEmail !== profile.email ? `• Email: <strong>${profile.email}</strong> → <strong>${newEmail}</strong><br>` : ''}
+            ${newPhone !== profile.primaryPhone ? `• Phone: <strong>${profile.primaryPhone}</strong> → <strong>${newPhone}</strong>` : ''}
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="confirmOTP('${newEmail.replace(/'/g, "\\'")}','${newPhone.replace(/'/g, "\\'")}')">Verify &amp; Update</button>
+        </div>
+      `;
+      modalOverlay.classList.add('open');
+    }
+
+    function confirmOTP(newEmail, newPhone) {
+      const code = document.getElementById('otpInput').value.trim();
+      if (code.length !== 6 || !/^\d{6}$/.test(code)) {
+        alert('Please enter a valid 6-digit verification code.');
+        return;
+      }
+      profile.email = newEmail;
+      profile.primaryPhone = newPhone;
+      updateSummary();
+      renderContact();
+      closeModal();
+      setTimeout(() => alert('Contact information verified and updated successfully.'), 50);
+    }
+
+    // ==================================================================
+    // PASSWORD
+    // ==================================================================
+    const currentPassword = document.getElementById('currentPassword');
+    const newPassword = document.getElementById('newPassword');
+    const confirmPassword = document.getElementById('confirmPassword');
+    const updatePwdBtn = document.getElementById('updatePwdBtn');
+    const reqLength = document.getElementById('reqLength');
+    const reqUpper = document.getElementById('reqUpper');
+    const reqNumber = document.getElementById('reqNumber');
+    const reqSpecial = document.getElementById('reqSpecial');
+
+    function checkPassword() {
+      const val = newPassword.value;
+      const hasLength = val.length >= 8;
+      const hasUpper = /[A-Z]/.test(val);
+      const hasNumber = /\d/.test(val);
+      const hasSpecial = /[^A-Za-z0-9]/.test(val);
+
+      reqLength.classList.toggle('met', hasLength);
+      reqUpper.classList.toggle('met', hasUpper);
+      reqNumber.classList.toggle('met', hasNumber);
+      reqSpecial.classList.toggle('met', hasSpecial);
+
+      const confirmOk = val.length > 0 && val === confirmPassword.value;
+      const currentOk = currentPassword.value.length > 0;
+      updatePwdBtn.disabled = !(hasLength && hasUpper && hasNumber && hasSpecial && confirmOk && currentOk);
+    }
+
+    [currentPassword, newPassword, confirmPassword].forEach(el => {
+      el.addEventListener('input', checkPassword);
+    });
+
+    function updatePassword() {
+      if (updatePwdBtn.disabled) return;
+      // Simulate server verification + reset
+      currentPassword.value = '';
+      newPassword.value = '';
+      confirmPassword.value = '';
+      checkPassword();
+      setTimeout(() => alert('Password updated successfully. You will remain signed in on this device.'), 50);
+    }
+
+    // ==================================================================
+    // NOTIFICATION PREFERENCES
+    // ==================================================================
+    function savePreferences() {
+      const prefs = {
+        email: document.getElementById('prefEmail').checked,
+        sms: document.getElementById('prefSms').checked,
+        portal: document.getElementById('prefPortal').checked,
+        assignments: document.getElementById('prefAssignments').checked,
+        fees: document.getElementById('prefFees').checked,
+        events: document.getElementById('prefEvents').checked
+      };
+      // In a real system this would POST to the server.
+      setTimeout(() => alert('Notification preferences saved.'), 50);
+    }
+
+    // ==================================================================
+    // ACCOUNT ACTIONS
+    // ==================================================================
+    function signOutAllDevices() {
+      activeSessions.forEach(s => { if (!s.current) s.lastActive = 'Signed out'; });
+      renderSessions();
+      setTimeout(() => alert('All other devices have been signed out.'), 50);
+    }
+
+    function requestDeactivation() {
+      if (confirm('Request account deactivation? Your request will be reviewed by the school administration. This will not remove your children from school records.')) {
+        setTimeout(() => alert('Deactivation request submitted. The school administration will contact you.'), 50);
+      }
+    }
+
+    // ==================================================================
+    // INIT
+    // ==================================================================
+    function renderAll() {
+      updateSummary();
+      renderPersonal();
+      renderContact();
+      renderSessions();
+      renderLinkedChildren();
+      checkPassword();
+    }
+
+    renderAll();
+
+    // expose globally
+    window.openSectionModal = openSectionModal;
+    window.openPhotoModal = openPhotoModal;
+    window.closeModal = closeModal;
+    window.savePersonal = savePersonal;
+    window.saveContact = saveContact;
+    window.confirmOTP = confirmOTP;
+    window.updatePassword = updatePassword;
+    window.savePreferences = savePreferences;
+    window.signOutAllDevices = signOutAllDevices;
+    window.requestDeactivation = requestDeactivation;
+  </script>
+</body>
+</html>
