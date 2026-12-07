@@ -4,66 +4,85 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saint Academy · Parent Portal Sign In</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
-    rel="stylesheet"
-  />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
+    /* ============================================================
+       MIDNIGHT BLUE & SKY — Design System
+       ========================================================= */
+
     :root {
       --navy: #142B4A;
-      --navy-deep: #0E1E34;
-      --royal: #3478C8;
-      --royal-hover: #2963A8;
-      --cyan: #35B9C5;
-      --cyan-soft: rgba(53, 185, 197, 0.16);
-      --bg: #F2F6FB;
-      --card: #FFFFFF;
-      --text: #18283D;
-      --muted: #718096;
+      --navy-deep: #0B1B31;
       --blue: #3478C8;
-      --green: #16845A;
+      --blue-hover: #2B66AE;
+      --cyan: #35B9C5;
+      --cyan-bg: #E6F7F9;
+      --cyan-border: #B8E5EA;
+      --bg: #F2F6FB;
+      --card: #fff;
+      --text: #18283D;
+      --muted: #6B7C93;
       --border: #E2E8F0;
       --border-strong: #CBD5E0;
       --danger: #B33A3A;
       --danger-bg: #FDF2F2;
       --danger-border: #F0D0D0;
-      --info-bg: #EBF3FC;
-      --info-border: #C3D9F2;
-      --info-text: #255A99;
-      --success-bg: #E6F6F7;
-      --success-border: #B6E4E8;
-      --success-text: #156C75;
+      --info: #2B5C8A;
+      --info-bg: #E8F0FB;
+      --info-border: #C3D6E8;
+      --ok: #1E7A83;
+      --ease: cubic-bezier(.22,1,.36,1);
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-    html, body { height: 100%; }
+    html, body {
+      height: 100%;
+    }
 
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       line-height: 1.5;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ---------- SPLIT LAYOUT ---------- */
+    button, input {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    /* ============================================================
+       SPLIT LAYOUT
+       ========================================================= */
+
     .split {
       display: grid;
       grid-template-columns: 1fr 1fr;
       min-height: 100vh;
     }
 
-    /* ---------- LEFT PANEL (branding) ---------- */
+    /* ============================================================
+       LEFT PANEL — BRANDING
+       ========================================================= */
+
     .brand-panel {
-      background: linear-gradient(160deg, #142B4A 0%, #0E1E34 100%);
-      color: #FFFFFF;
-      padding: 3.5rem 3.5rem 2.5rem;
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+      color: #fff;
+      padding: 3rem 3.25rem 2.25rem;
       display: flex;
       flex-direction: column;
       position: relative;
@@ -76,13 +95,13 @@
       position: absolute;
       border-radius: 50%;
       pointer-events: none;
-      filter: blur(70px);
+      filter: blur(75px);
     }
 
     .brand-panel::before {
       width: 420px;
       height: 420px;
-      background: radial-gradient(circle, rgba(52, 120, 200, 0.34) 0%, rgba(52, 120, 200, 0) 70%);
+      background: radial-gradient(circle, rgba(52,120,200,.35) 0%, rgba(52,120,200,0) 70%);
       top: -140px;
       right: -120px;
     }
@@ -90,7 +109,7 @@
     .brand-panel::after {
       width: 460px;
       height: 460px;
-      background: radial-gradient(circle, rgba(53, 185, 197, 0.24) 0%, rgba(53, 185, 197, 0) 70%);
+      background: radial-gradient(circle, rgba(53,185,197,.25) 0%, rgba(53,185,197,0) 70%);
       bottom: -200px;
       left: -140px;
     }
@@ -103,44 +122,53 @@
       height: 100%;
     }
 
-    .brand-identity {
+    .brand-top {
       display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
+      align-items: center;
+      gap: .85rem;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      box-shadow: 0 8px 20px rgba(53,185,197,.35);
+      flex-shrink: 0;
     }
 
     .brand-school {
-      font-size: 1.5rem;
       font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-size: 1.15rem;
+      letter-spacing: -.01em;
     }
 
     .brand-portal {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: #9BB4D4;
+      font-size: .76rem;
+      color: #7EB8E8;
+      font-weight: 500;
     }
 
     .brand-pitch {
-      margin-top: auto;
-      margin-bottom: auto;
-      padding: 3rem 0;
+      margin: auto 0;
+      padding: 2.5rem 0;
       max-width: 460px;
+      animation: rise .7s var(--ease) both;
     }
 
     .brand-pitch h1 {
-      font-size: 2.4rem;
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.25rem;
+      font-size: 2.25rem;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -.025em;
+      margin-bottom: 1.1rem;
     }
 
     .brand-pitch p {
-      font-size: 1.02rem;
+      font-size: .98rem;
       color: #C2D3E8;
       line-height: 1.65;
     }
@@ -148,109 +176,142 @@
     .brand-features {
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
-      margin-top: 2rem;
+      gap: .85rem;
+      margin-top: 1.85rem;
     }
 
     .brand-feature {
       display: flex;
-      align-items: flex-start;
-      gap: 0.85rem;
-      font-size: 0.9rem;
+      align-items: center;
+      gap: .8rem;
+      font-size: .9rem;
       color: #D2E0F2;
     }
 
     .brand-feature-icon {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      background: var(--cyan-soft);
-      border: 1px solid rgba(53, 185, 197, 0.35);
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(53,185,197,.16);
+      border: 1px solid rgba(53,185,197,.35);
       color: var(--cyan);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.72rem;
-      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: .72rem;
       flex-shrink: 0;
-      margin-top: 1px;
     }
 
     .brand-footer {
       position: relative;
       z-index: 1;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.11);
-      font-size: 0.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,.1);
+      font-size: .78rem;
       color: #849EBF;
-      letter-spacing: 0.02em;
     }
 
-    /* ---------- RIGHT PANEL (form) ---------- */
+    /* ============================================================
+       RIGHT PANEL — SIGN-IN FORM
+       ========================================================= */
+
     .form-panel {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 3rem 2rem;
+      padding: 2.5rem 2rem;
       background: var(--bg);
     }
 
     .form-wrap {
       width: 100%;
       max-width: 420px;
+      animation: rise .65s var(--ease) both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px) scale(.99); }
+      to { opacity: 1; transform: none; }
     }
 
     .form-heading {
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
     }
 
     .form-heading h2 {
       font-size: 1.65rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--navy);
-      letter-spacing: -0.02em;
-      margin-bottom: 0.4rem;
+      letter-spacing: -.02em;
+      margin-bottom: .3rem;
     }
 
     .form-heading p {
-      font-size: 0.92rem;
+      font-size: .9rem;
       color: var(--muted);
     }
 
     .form-card {
+      position: relative;
+      overflow: hidden;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 2rem;
-      box-shadow: 0 1px 2px rgba(20, 43, 74, 0.04), 0 12px 32px rgba(20, 43, 74, 0.06);
+      border-radius: 16px;
+      padding: 1.85rem;
+      box-shadow: 0 14px 32px -18px rgba(20,43,74,.25);
     }
 
-    /* error */
-    .error-msg {
+    .form-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+
+    .notice {
       display: none;
-      font-size: 0.82rem;
+      font-size: .82rem;
+      padding: .75rem .95rem;
+      border-radius: 10px;
+      margin-bottom: 1.15rem;
+      line-height: 1.45;
+      border: 1px solid transparent;
+    }
+
+    .notice.show {
+      display: block;
+    }
+
+    .notice.error {
       color: var(--danger);
       background: var(--danger-bg);
-      border: 1px solid var(--danger-border);
-      padding: 0.7rem 1rem;
-      border-radius: 8px;
-      margin-bottom: 1.25rem;
-      line-height: 1.45;
+      border-color: var(--danger-border);
     }
 
-    .error-msg.show { display: block; }
+    .notice.success {
+      color: var(--ok);
+      background: var(--cyan-bg);
+      border-color: var(--cyan-border);
+    }
 
-    /* fields */
-    .field { margin-bottom: 1.2rem; }
+    .notice.info {
+      color: var(--info);
+      background: var(--info-bg);
+      border-color: var(--info-border);
+    }
+
+    .field {
+      margin-bottom: 1.15rem;
+    }
 
     .field-label {
       display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-size: .78rem;
+      font-weight: 600;
       color: var(--navy);
-      margin-bottom: 0.45rem;
+      margin-bottom: .4rem;
     }
 
     .input-wrap {
@@ -261,76 +322,78 @@
 
     .input-wrap input {
       width: 100%;
-      padding: 0.75rem 0.95rem;
-      padding-right: 3rem;
-      font-family: inherit;
-      font-size: 0.92rem;
+      padding: .72rem .9rem;
+      padding-right: 2.75rem;
+      font-size: .9rem;
       color: var(--text);
-      background: var(--card);
+      background: #fff;
       border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      transition: border-color 0.15s, box-shadow 0.15s;
-      outline: none;
+      border-radius: 10px;
+      transition: border-color .2s, box-shadow .2s;
     }
 
     .input-wrap input::placeholder {
       color: var(--muted);
     }
 
+    .input-wrap input:hover {
+      border-color: var(--blue);
+    }
+
     .input-wrap input:focus {
-      border-color: var(--royal);
-      box-shadow: 0 0 0 3px rgba(52, 120, 200, 0.16);
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(52,120,200,.15);
     }
 
     .input-wrap input:disabled {
       background: var(--bg);
       cursor: not-allowed;
-      opacity: 0.75;
+      opacity: .75;
     }
 
     .toggle-eye {
       position: absolute;
-      right: 0.55rem;
+      right: .5rem;
       background: none;
       border: none;
-      width: 2rem;
-      height: 2rem;
-      border-radius: 6px;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 8px;
       cursor: pointer;
       color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-      transition: color 0.15s, background 0.15s;
+      display: grid;
+      place-items: center;
+      font-size: .88rem;
+      transition: color .2s, background .2s;
     }
 
     .toggle-eye:hover {
-      color: var(--royal);
+      color: var(--blue);
       background: var(--info-bg);
     }
 
     .field-hint {
-      font-size: 0.72rem;
+      font-size: .74rem;
       color: var(--muted);
-      margin-top: 0.35rem;
+      margin-top: .35rem;
+      line-height: 1.4;
     }
 
-    /* options row */
     .options-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
+      gap: .75rem;
+      margin-bottom: 1.35rem;
       flex-wrap: wrap;
     }
 
     .remember-label {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
-      font-size: 0.85rem;
+      gap: .45rem;
+      font-size: .84rem;
       color: var(--text);
       cursor: pointer;
       user-select: none;
@@ -339,70 +402,70 @@
     .remember-label input[type="checkbox"] {
       width: 15px;
       height: 15px;
-      accent-color: var(--royal);
+      accent-color: var(--blue);
       cursor: pointer;
     }
 
     .link-btn {
       background: none;
       border: none;
-      font-family: inherit;
-      font-size: 0.85rem;
+      font-size: .84rem;
       font-weight: 600;
-      color: var(--royal);
+      color: var(--blue);
       cursor: pointer;
-      padding: 0.2rem 0;
-      transition: color 0.15s;
+      padding: .15rem 0;
+      transition: color .2s;
     }
 
     .link-btn:hover {
-      color: var(--royal-hover);
+      color: var(--blue-hover);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
-    /* primary button */
-    .btn-primary {
+    .btn {
       width: 100%;
-      padding: 0.85rem 1.2rem;
-      font-family: inherit;
-      font-size: 0.92rem;
+      padding: .8rem 1.2rem;
+      font-size: .9rem;
       font-weight: 600;
-      letter-spacing: 0.01em;
-      color: #FFFFFF;
-      background: var(--navy);
-      border: 1px solid var(--navy);
-      border-radius: 8px;
+      border-radius: 10px;
       cursor: pointer;
-      transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
-      box-shadow: 0 1px 2px rgba(20, 43, 74, 0.08);
+      border: 1px solid transparent;
+      transition: background .2s, border-color .2s, color .2s, transform .15s, box-shadow .2s;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: var(--navy);
+      border-color: var(--navy);
     }
 
     .btn-primary:hover {
       background: var(--navy-deep);
-      box-shadow: 0 6px 16px rgba(20, 43, 74, 0.16);
+      box-shadow: 0 8px 18px -8px rgba(20,43,74,.45);
     }
 
-    .btn-primary:active { transform: scale(0.99); }
+    .btn-primary:active {
+      transform: scale(.99);
+    }
 
     .btn-primary:disabled {
-      background: #94A3B8;
-      border-color: #94A3B8;
+      background: #A0B8D4;
+      border-color: #A0B8D4;
       cursor: not-allowed;
       box-shadow: none;
     }
 
-    /* secondary actions */
     .divider {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      margin: 1.5rem 0;
+      gap: .75rem;
+      margin: 1.35rem 0;
       color: var(--muted);
-      font-size: 0.72rem;
+      font-size: .74rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: .06em;
     }
 
     .divider::before,
@@ -413,174 +476,192 @@
       background: var(--border);
     }
 
-    .secondary-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-
     .btn-secondary {
-      width: 100%;
-      padding: 0.75rem 1.2rem;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
       color: var(--navy);
-      background: var(--card);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
-      text-align: center;
+      background: #fff;
+      border-color: var(--border-strong);
+      font-size: .86rem;
+      padding: .72rem 1.1rem;
     }
 
     .btn-secondary:hover {
-      background: var(--info-bg);
-      border-color: var(--royal);
-      color: var(--royal);
+      background: var(--bg);
+      border-color: var(--blue);
+      color: var(--blue);
     }
 
     .support-note {
       text-align: center;
-      font-size: 0.8rem;
+      font-size: .8rem;
       color: var(--muted);
-      margin-top: 1.5rem;
+      margin-top: 1.35rem;
       line-height: 1.6;
     }
 
     .support-note .link-btn {
-      font-size: 0.8rem;
+      font-size: .8rem;
     }
 
-    /* footer */
     .footer-note {
       text-align: center;
-      font-size: 0.72rem;
+      font-size: .74rem;
       color: var(--muted);
-      margin-top: 2rem;
+      margin-top: 1.65rem;
       line-height: 1.6;
     }
 
-    /* ---------- MODAL ---------- */
+    /* ============================================================
+       MODALS
+       ========================================================= */
+
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(14, 30, 52, 0.6);
-      z-index: 1000;
+      background: rgba(11,27,49,.55);
+      backdrop-filter: blur(4px);
+      z-index: 1500;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
-      backdrop-filter: blur(2px);
+      padding: 1.25rem;
+      overflow-y: auto;
     }
 
-    .modal-overlay.open { display: flex; }
+    .modal-overlay.open {
+      display: flex;
+    }
 
     .modal {
-      background: var(--card);
-      border-radius: 12px;
+      position: relative;
+      background: #fff;
+      border-radius: 18px;
       max-width: 440px;
       width: 100%;
-      box-shadow: 0 20px 50px rgba(14, 30, 52, 0.25);
+      box-shadow: 0 30px 60px rgba(11,27,49,.35);
       border: 1px solid var(--border);
-      animation: modalIn 0.18s ease-out;
+      animation: modalIn .25s var(--ease);
       overflow: hidden;
     }
 
     @keyframes modalIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(12px) scale(.97); }
+      to { opacity: 1; transform: none; }
     }
 
     .modal-header {
+      position: relative;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      padding: 1.35rem 1.5rem 0.9rem;
+      padding: 1.35rem 1.5rem .95rem;
       gap: 1rem;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #EDF0F4;
+    }
+
+    .modal-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
     }
 
     .modal-header h3 {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: var(--navy);
-      letter-spacing: -0.01em;
     }
 
     .modal-header p {
-      font-size: 0.8rem;
+      font-size: .8rem;
       color: var(--muted);
-      margin-top: 0.25rem;
+      margin-top: .2rem;
       line-height: 1.45;
     }
 
     .modal-close {
-      background: none;
+      width: 34px;
+      height: 34px;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      width: 30px;
-      height: 30px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: #fff;
+      border-radius: 10px;
       cursor: pointer;
       color: var(--muted);
-      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
-      transition: background 0.1s, color 0.1s;
+      transition: transform .3s var(--ease), background .2s, color .2s;
     }
 
-    .modal-close:hover { background: var(--bg); color: var(--navy); }
+    .modal-close:hover {
+      background: var(--bg);
+      color: var(--navy);
+      transform: rotate(90deg);
+    }
 
     .modal-body {
       padding: 1.35rem 1.5rem 1.5rem;
     }
 
-    .modal-body .field:last-of-type { margin-bottom: 0; }
+    .modal-body .field:last-of-type {
+      margin-bottom: 0;
+    }
 
     .modal-actions {
       display: flex;
       justify-content: flex-end;
-      gap: 0.6rem;
+      gap: .6rem;
       margin-top: 1.35rem;
-      padding-top: 1.1rem;
-      border-top: 1px solid var(--border);
+      padding-top: 1.05rem;
+      border-top: 1px solid #EDF0F4;
     }
 
-    .modal-actions .btn-primary,
-    .modal-actions .btn-secondary {
+    .modal-actions .btn {
       width: auto;
-      padding: 0.6rem 1.1rem;
-      font-size: 0.84rem;
+      padding: .6rem 1.1rem;
+      font-size: .84rem;
     }
 
-    /* ---------- RESPONSIVE ---------- */
+    /* ============================================================
+       RESPONSIVE
+       ========================================================= */
+
     @media (max-width: 960px) {
       .split { grid-template-columns: 1fr; }
       .brand-panel { display: none; }
-      .form-panel { min-height: 100vh; padding: 2.5rem 1.5rem; }
+      .form-panel { min-height: 100vh; padding: 2rem 1.25rem; }
     }
 
     @media (max-width: 520px) {
-      .form-panel { padding: 2rem 1rem; }
+      .form-panel { padding: 1.5rem 1rem; }
       .form-heading h2 { font-size: 1.45rem; }
-      .form-card { padding: 1.5rem 1.25rem; border-radius: 12px; }
+      .form-card { padding: 1.45rem 1.15rem; border-radius: 14px; }
       .modal-actions { flex-direction: column-reverse; }
-      .modal-actions .btn-primary,
-      .modal-actions .btn-secondary { width: 100%; }
+      .modal-actions .btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: .001ms !important;
+        transition-delay: 0s !important;
+      }
     }
   </style>
 </head>
-
 <body>
   <div class="split">
-    <!-- LEFT: Branding (hidden on mobile) -->
+    <!-- LEFT: Branding -->
     <aside class="brand-panel">
       <div class="brand-content">
-        <div class="brand-identity">
-          <div class="brand-school" id="brandSchoolName">Saint Academy</div>
-          <div class="brand-portal">Official School Portal · Parent</div>
+        <div class="brand-top">
+          <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div>
+            <div class="brand-school" id="brandSchoolName">Saint Academy</div>
+            <div class="brand-portal">Official school portal · Parent</div>
+          </div>
         </div>
 
         <div class="brand-pitch">
@@ -592,19 +673,19 @@
 
           <div class="brand-features">
             <div class="brand-feature">
-              <span class="brand-feature-icon">✓</span>
+              <span class="brand-feature-icon"><i class="fa-solid fa-check"></i></span>
               <span>Track academic results and report cards</span>
             </div>
             <div class="brand-feature">
-              <span class="brand-feature-icon">✓</span>
+              <span class="brand-feature-icon"><i class="fa-solid fa-check"></i></span>
               <span>Monitor attendance and assignment deadlines</span>
             </div>
             <div class="brand-feature">
-              <span class="brand-feature-icon">✓</span>
+              <span class="brand-feature-icon"><i class="fa-solid fa-check"></i></span>
               <span>View fee statements and pay securely</span>
             </div>
             <div class="brand-feature">
-              <span class="brand-feature-icon">✓</span>
+              <span class="brand-feature-icon"><i class="fa-solid fa-check"></i></span>
               <span>Receive official school announcements</span>
             </div>
           </div>
@@ -616,7 +697,7 @@
       </div>
     </aside>
 
-    <!-- RIGHT: Login form -->
+    <!-- RIGHT: Sign-in form -->
     <main class="form-panel">
       <div class="form-wrap">
         <div class="form-heading">
@@ -625,10 +706,9 @@
         </div>
 
         <div class="form-card">
-          <div class="error-msg" id="loginError"></div>
+          <div class="notice error" id="loginNotice" role="alert"></div>
 
           <form id="loginForm" novalidate>
-            <!-- Email or phone -->
             <div class="field">
               <label class="field-label" for="loginId">Email or phone number</label>
               <div class="input-wrap">
@@ -643,7 +723,6 @@
               </div>
             </div>
 
-            <!-- Password -->
             <div class="field">
               <label class="field-label" for="password">Password</label>
               <div class="input-wrap">
@@ -660,11 +739,10 @@
                   class="toggle-eye"
                   id="togglePassword"
                   aria-label="Show password"
-                >👁</button>
+                ><i class="fa-regular fa-eye"></i></button>
               </div>
             </div>
 
-            <!-- Options -->
             <div class="options-row">
               <label class="remember-label">
                 <input type="checkbox" id="rememberMe" />
@@ -675,23 +753,21 @@
               </button>
             </div>
 
-            <button type="submit" class="btn-primary" id="signInBtn">
-              Sign In to Parent Portal
+            <button type="submit" class="btn btn-primary" id="signInBtn">
+              Sign in to Parent Portal
             </button>
           </form>
 
           <div class="divider">or</div>
 
-          <div class="secondary-actions">
-            <button type="button" class="btn-secondary" id="activateAccountBtn">
-              First time here? Activate Parent Account
-            </button>
-          </div>
+          <button type="button" class="btn btn-secondary" id="activateAccountBtn">
+            First time here? Activate parent account
+          </button>
 
           <div class="support-note">
             Having trouble signing in?
             <button type="button" class="link-btn" id="contactOfficeBtn">
-              Contact School Administration
+              Contact school administration
             </button>
           </div>
         </div>
@@ -704,18 +780,18 @@
     </main>
   </div>
 
-  <!-- ===================== MODAL: Forgot Password ===================== -->
+  <!-- MODAL: Forgot Password -->
   <div class="modal-overlay" id="forgotModal">
-    <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
       <div class="modal-header">
         <div>
-          <h3>Reset your password</h3>
+          <h3 id="forgotTitle">Reset your password</h3>
           <p>Enter your registered email or phone number. We'll send a secure verification code.</p>
         </div>
-        <button class="modal-close" data-close="forgotModal" aria-label="Close">✕</button>
+        <button class="modal-close" type="button" data-close="forgotModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body">
-        <div class="error-msg" id="forgotError"></div>
+        <div class="notice error" id="forgotNotice" role="alert"></div>
         <div class="field">
           <label class="field-label" for="forgotId">Email or phone number</label>
           <div class="input-wrap">
@@ -726,35 +802,33 @@
           </div>
         </div>
         <div class="modal-actions">
-          <button class="btn-secondary" data-close="forgotModal">Cancel</button>
-          <button class="btn-primary" id="sendResetBtn">Send Reset Code</button>
+          <button class="btn btn-secondary" type="button" data-close="forgotModal">Cancel</button>
+          <button class="btn btn-primary" type="button" id="sendResetBtn">Send reset code</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ===================== MODAL: Activate Account ===================== -->
+  <!-- MODAL: Activate Account -->
   <div class="modal-overlay" id="activateModal">
-    <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="activateTitle">
       <div class="modal-header">
         <div>
-          <h3>Activate your parent account</h3>
+          <h3 id="activateTitle">Activate your parent account</h3>
           <p>Use the invitation details issued by the school to activate your account.</p>
         </div>
-        <button class="modal-close" data-close="activateModal" aria-label="Close">✕</button>
+        <button class="modal-close" type="button" data-close="activateModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body">
-        <div class="error-msg" id="activateError"></div>
-
+        <div class="notice error" id="activateNotice" role="alert"></div>
         <div class="field">
-          <label class="field-label" for="activateId">Parent ID or Email</label>
+          <label class="field-label" for="activateId">Parent ID or email</label>
           <div class="input-wrap">
             <input type="text" id="activateId" placeholder="e.g. PAR-2026-0012 or parent@example.com" />
           </div>
         </div>
-
         <div class="field">
-          <label class="field-label" for="activateCode">Activation Code</label>
+          <label class="field-label" for="activateCode">Activation code</label>
           <div class="input-wrap">
             <input type="text" id="activateCode" placeholder="Enter the code provided by the school" />
           </div>
@@ -762,54 +836,48 @@
             Don't have a code? Contact the school office — only verified parents can activate an account.
           </div>
         </div>
-
         <div class="modal-actions">
-          <button class="btn-secondary" data-close="activateModal">Cancel</button>
-          <button class="btn-primary" id="activateProceedBtn">Continue</button>
+          <button class="btn btn-secondary" type="button" data-close="activateModal">Cancel</button>
+          <button class="btn btn-primary" type="button" id="activateProceedBtn">Continue</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ===================== MODAL: Contact Office ===================== -->
+  <!-- MODAL: Contact Office -->
   <div class="modal-overlay" id="contactModal">
-    <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
       <div class="modal-header">
         <div>
-          <h3>Contact School Administration</h3>
+          <h3 id="contactTitle">Contact school administration</h3>
           <p>Our office is happy to help with account access.</p>
         </div>
-        <button class="modal-close" data-close="contactModal" aria-label="Close">✕</button>
+        <button class="modal-close" type="button" data-close="contactModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body">
         <div class="field">
           <span class="field-label">Phone</span>
-          <div id="contactPhone" style="font-size: 0.92rem; font-weight: 600; color: var(--navy);">+234 800 000 0000</div>
+          <div id="contactPhone" style="font-size:.92rem; font-weight:700; color:var(--navy);">+234 800 000 0000</div>
         </div>
         <div class="field">
           <span class="field-label">Email</span>
-          <div id="contactEmail" style="font-size: 0.92rem; font-weight: 600; color: var(--navy);">info@saintacademy.edu.ng</div>
+          <div id="contactEmail" style="font-size:.92rem; font-weight:700; color:var(--navy);">info@saintacademy.edu.ng</div>
         </div>
         <div class="modal-actions">
-          <button class="btn-secondary" data-close="contactModal">Close</button>
+          <button class="btn btn-secondary" type="button" data-close="contactModal">Close</button>
         </div>
       </div>
     </div>
   </div>
 
   <script type="module">
-    // ============================================================
     // CONFIG
-    // ============================================================
     const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
     const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
-
     const STORAGE_KEY = 'saintAcademy_parent_rememberedId';
 
-    // ============================================================
     // DOM REFS
-    // ============================================================
     const $ = (id) => document.getElementById(id);
 
     const loginForm = $('loginForm');
@@ -818,13 +886,12 @@
     const togglePassword = $('togglePassword');
     const rememberMe = $('rememberMe');
     const signInBtn = $('signInBtn');
-    const loginError = $('loginError');
+    const loginNotice = $('loginNotice');
 
     const forgotPasswordBtn = $('forgotPasswordBtn');
     const activateAccountBtn = $('activateAccountBtn');
     const contactOfficeBtn = $('contactOfficeBtn');
 
-    // modal toggles
     const modals = {
       forgotModal: $('forgotModal'),
       activateModal: $('activateModal'),
@@ -843,27 +910,35 @@
       if (e.key === 'Escape') Object.values(modals).forEach(m => m.classList.remove('open'));
     });
 
-    function openModal(id) { if (modals[id]) modals[id].classList.add('open'); }
-    function closeModal(id) { if (modals[id]) modals[id].classList.remove('open'); }
+    function openModal(id) {
+      if (modals[id]) modals[id].classList.add('open');
+    }
 
-    // ============================================================
+    function closeModal(id) {
+      if (modals[id]) modals[id].classList.remove('open');
+    }
+
     // HELPERS
-    // ============================================================
-    function showError(el, msg) {
+    function showNotice(el, msg, tone = 'error') {
       el.textContent = msg;
-      el.classList.add('show');
+      el.classList.remove('error', 'success', 'info');
+      el.classList.add(tone, 'show');
     }
-    function clearError(el) {
+
+    function clearNotice(el) {
       el.textContent = '';
-      el.classList.remove('show');
+      el.classList.remove('show', 'error', 'success', 'info');
     }
 
-    function looksLikeEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-    function looksLikePhone(v) { return /^[\d\s\-+()]{7,}$/.test(v); }
+    function looksLikeEmail(v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    }
 
-    // ============================================================
-    // LOAD SCHOOL IDENTITY FROM API
-    // ============================================================
+    function looksLikePhone(v) {
+      return /^[\d\s\-+()]{7,}$/.test(v);
+    }
+
+    // LOAD SCHOOL IDENTITY
     async function loadSchoolIdentity() {
       if (!API_BASE_URL) return;
       try {
@@ -873,22 +948,20 @@
         if (s.name) $('brandSchoolName').textContent = s.name;
         if (s.phone) $('contactPhone').textContent = s.phone;
         if (s.email) $('contactEmail').textContent = s.email;
-      } catch (_) { /* silent */ }
+      } catch (_) {}
     }
 
-    // ============================================================
     // PASSWORD TOGGLE
-    // ============================================================
     togglePassword.addEventListener('click', () => {
       const isPwd = password.type === 'password';
       password.type = isPwd ? 'text' : 'password';
-      togglePassword.textContent = isPwd ? '🙈' : '👁';
+      togglePassword.innerHTML = isPwd
+        ? '<i class="fa-regular fa-eye-slash"></i>'
+        : '<i class="fa-regular fa-eye"></i>';
       togglePassword.setAttribute('aria-label', isPwd ? 'Hide password' : 'Show password');
     });
 
-    // ============================================================
-    // REMEMBER ME — persist identifier only (never password)
-    // ============================================================
+    // REMEMBER ME (identifier only)
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
@@ -897,33 +970,30 @@
       }
     } catch (_) {}
 
-    // ============================================================
     // SIGN IN
-    // ============================================================
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      clearError(loginError);
+      clearNotice(loginNotice);
 
       const idValue = loginId.value.trim();
       const passValue = password.value;
 
       if (!idValue) {
-        showError(loginError, 'Please enter your email or phone number.');
+        showNotice(loginNotice, 'Please enter your email or phone number.', 'error');
         loginId.focus();
         return;
       }
       if (!passValue) {
-        showError(loginError, 'Please enter your password.');
+        showNotice(loginNotice, 'Please enter your password.', 'error');
         password.focus();
         return;
       }
       if (!looksLikeEmail(idValue) && !looksLikePhone(idValue)) {
-        showError(loginError, 'Please enter a valid email address or phone number.');
+        showNotice(loginNotice, 'Please enter a valid email address or phone number.', 'error');
         loginId.focus();
         return;
       }
 
-      // Save remembered identifier
       try {
         if (rememberMe.checked) localStorage.setItem(STORAGE_KEY, idValue);
         else localStorage.removeItem(STORAGE_KEY);
@@ -932,20 +1002,16 @@
       signInBtn.disabled = true;
       signInBtn.textContent = 'Signing in…';
 
-      // Real flow: authenticate with Supabase Auth
       if (SUPABASE_URL && SUPABASE_ANON_KEY) {
         try {
           const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
           const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-          // If identifier is a phone, resolve email first (phone auth must be enabled or mapped)
-          // For simplicity we treat the identifier as email if it looks like one.
           const emailToUse = looksLikeEmail(idValue) ? idValue : null;
-
           if (!emailToUse) {
-            showError(loginError, 'Phone sign-in requires an email on file. Please use your registered email address.');
+            showNotice(loginNotice, 'Phone sign-in requires an email on file. Please use your registered email address.', 'error');
             signInBtn.disabled = false;
-            signInBtn.textContent = 'Sign In to Parent Portal';
+            signInBtn.textContent = 'Sign in to Parent Portal';
             return;
           }
 
@@ -955,13 +1021,12 @@
           });
 
           if (error) {
-            showError(loginError, 'Incorrect email or password. Please try again.');
+            showNotice(loginNotice, 'Incorrect email or password. Please try again.', 'error');
             signInBtn.disabled = false;
-            signInBtn.textContent = 'Sign In to Parent Portal';
+            signInBtn.textContent = 'Sign in to Parent Portal';
             return;
           }
 
-          // Store token & redirect
           sessionStorage.setItem('saintAcademy_access_token', data.session.access_token);
           sessionStorage.setItem('saintAcademy_refresh_token', data.session.refresh_token);
 
@@ -969,89 +1034,76 @@
           return;
         } catch (err) {
           console.error('Sign-in error:', err);
-          showError(loginError, 'Unable to sign in right now. Please try again.');
+          showNotice(loginNotice, 'Unable to sign in right now. Please try again.', 'error');
           signInBtn.disabled = false;
-          signInBtn.textContent = 'Sign In to Parent Portal';
+          signInBtn.textContent = 'Sign in to Parent Portal';
           return;
         }
       }
 
-      // Fallback (no Supabase configured)
-      showError(loginError, 'Sign-in is not configured. Please contact the school administration.');
+      showNotice(loginNotice, 'Sign-in is not configured. Please contact the school administration.', 'error');
       signInBtn.disabled = false;
-      signInBtn.textContent = 'Sign In to Parent Portal';
+      signInBtn.textContent = 'Sign in to Parent Portal';
     });
 
-    // ============================================================
     // FORGOT PASSWORD
-    // ============================================================
     forgotPasswordBtn.addEventListener('click', () => {
-      clearError($('forgotError'));
+      clearNotice($('forgotNotice'));
       $('forgotId').value = loginId.value.trim();
       openModal('forgotModal');
     });
 
     $('sendResetBtn').addEventListener('click', async () => {
-      const errEl = $('forgotError');
-      clearError(errEl);
+      const errEl = $('forgotNotice');
+      clearNotice(errEl);
       const idValue = $('forgotId').value.trim();
 
       if (!idValue) {
-        showError(errEl, 'Please enter your registered email or phone number.');
+        showNotice(errEl, 'Please enter your registered email or phone number.', 'error');
         return;
       }
       if (!looksLikeEmail(idValue) && !looksLikePhone(idValue)) {
-        showError(errEl, 'Please enter a valid email address or phone number.');
+        showNotice(errEl, 'Please enter a valid email address or phone number.', 'error');
         return;
       }
 
-      // Always show the same response to avoid account enumeration
-      await new Promise(r => setTimeout(r, 500));
+      await new Promise(r => setTimeout(r, 450));
       closeModal('forgotModal');
-      showError(
-        loginError,
-        'If the details you entered match an account, a reset code has been sent. Please check your inbox or messages.'
+      showNotice(
+        loginNotice,
+        'If the details you entered match an account, a reset code has been sent. Please check your inbox or messages.',
+        'success'
       );
-      loginError.style.background = 'var(--success-bg)';
-      loginError.style.borderColor = 'var(--success-border)';
-      loginError.style.color = 'var(--success-text)';
     });
 
-    // ============================================================
     // ACTIVATE ACCOUNT
-    // ============================================================
     activateAccountBtn.addEventListener('click', () => {
-      clearError($('activateError'));
+      clearNotice($('activateNotice'));
       openModal('activateModal');
     });
 
     $('activateProceedBtn').addEventListener('click', () => {
-      const errEl = $('activateError');
-      clearError(errEl);
+      const errEl = $('activateNotice');
+      clearNotice(errEl);
       const idVal = $('activateId').value.trim();
       const codeVal = $('activateCode').value.trim();
 
       if (!idVal || !codeVal) {
-        showError(errEl, 'Please enter both your Parent ID/email and the activation code.');
+        showNotice(errEl, 'Please enter both your Parent ID/email and the activation code.', 'error');
         return;
       }
 
-      // Real flow: call backend /api/auth/activate with id + code
-      // For now, show a clear message and keep the modal open
-      showError(errEl, 'Activation requires a valid code from the school. If you have one, please contact the school office to complete activation.');
-      errEl.style.background = 'var(--info-bg)';
-      errEl.style.borderColor = 'var(--info-border)';
-      errEl.style.color = 'var(--info-text)';
+      showNotice(
+        errEl,
+        'Activation requires a valid code from the school. If you have one, please contact the school office to complete activation.',
+        'info'
+      );
     });
 
-    // ============================================================
     // CONTACT OFFICE
-    // ============================================================
     contactOfficeBtn.addEventListener('click', () => openModal('contactModal'));
 
-    // ============================================================
     // INIT
-    // ============================================================
     loadSchoolIdentity();
   </script>
 </body>
