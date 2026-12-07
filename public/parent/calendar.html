@@ -1,265 +1,466 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>School Name · School Calendar &amp; Events</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saint Academy · Timetable &amp; Calendar</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+    :root {
+      --navy: #14243B;
+      --navy-deep: #0F1C2E;
+      --bg: #F3F5F8;
+      --card: #FFFFFF;
+      --text: #18283D;
+      --muted: #718096;
+      --green: #16845A;
+      --blue: #356BB5;
+      --gold: #B77932;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E0;
+      --danger: #B33A3A;
+      --danger-bg: #FDF2F2;
+      --danger-border: #F0D0D0;
+      --success-bg: #E6F3EF;
+      --success-border: #B8DFD3;
+      --success-text: #1C6B58;
+      --warning-bg: #FBF4E6;
+      --warning-text: #8A6A1F;
+      --warning-border: #EADCB8;
+      --info-bg: #EEF4FA;
+      --info-text: #2B5C8A;
+      --info-border: #C3D6E8;
+      --purple-bg: #F2EEFA;
+      --purple-text: #5B3F8A;
+      --purple-border: #D8CCEA;
+      --sidebar-w: 270px;
+      --sidebar-w-mobile: 260px;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
     }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
 
     body {
-      background-color: #F3F5F8;
-      color: #25364B;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
       display: flex;
       min-height: 100vh;
-      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    /* ---------- SIDEBAR ---------- */
+    /* ============================================================
+       SIDEBAR & OVERLAY
+    ============================================================ */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 28, 46, 0.55);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
+      z-index: 998;
+    }
+    .sidebar-overlay.active { opacity: 1; visibility: visible; }
+
     .sidebar {
-      width: 280px;
-      background-color: #172B45;
+      width: var(--sidebar-w);
+      background: linear-gradient(180deg, #14243B 0%, #0F1C2E 100%);
       color: #FFFFFF;
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
       padding: 1.75rem 0 1.5rem 0;
-      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.03);
+      box-shadow: 2px 0 8px rgba(15, 28, 46, 0.06);
+      transition: transform 0.35s var(--ease), width 0.35s var(--ease);
+      z-index: 999;
     }
 
     .sidebar-header {
       padding: 0 1.5rem 1.5rem 1.5rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
     }
-
+    .sidebar-header-text { min-width: 0; }
     .school-name {
-      font-size: 1.25rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: #FFFFFF;
+      line-height: 1.25;
     }
-
     .portal-label {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: #A0B8D4;
-      margin-top: 0.25rem;
-    }
-
-    .nav-section {
-      margin-top: 1.75rem;
-    }
-
-    .nav-section-title {
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       font-weight: 600;
-      letter-spacing: 1.2px;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #728095;
-      padding: 0 1.5rem 0.6rem 1.5rem;
+      color: #94A9C7;
+      margin-top: 0.3rem;
     }
-
-    .nav-list {
-      list-style: none;
+    .sidebar-close {
+      display: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #C9D6E6;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease);
     }
+    .sidebar-close:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
 
+    .nav-section { margin-top: 1.5rem; }
+    .nav-section-title {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #7A8CA6;
+      padding: 0 1.5rem 0.55rem 1.5rem;
+    }
+    .nav-list { list-style: none; }
     .nav-item {
       display: flex;
       align-items: center;
-      padding: 0.6rem 1.5rem;
-      font-size: 0.9rem;
+      padding: 0.62rem 1.5rem;
+      font-size: 0.87rem;
       font-weight: 450;
       color: #C9D6E6;
       cursor: pointer;
-      transition: background 0.1s;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease);
       border-left: 3px solid transparent;
+      text-decoration: none;
+      position: relative;
     }
-
+    .nav-item:hover { background-color: rgba(255, 255, 255, 0.05); color: #FFFFFF; }
     .nav-item.active {
       background-color: rgba(255, 255, 255, 0.08);
-      border-left-color: #267C67;
+      border-left-color: var(--green);
       color: #FFFFFF;
       font-weight: 500;
     }
-
-    .nav-item:hover {
-      background-color: rgba(255, 255, 255, 0.04);
-    }
-
-    .nav-icon {
+    .nav-item .nav-icon {
       width: 20px;
-      margin-right: 0.75rem;
+      margin-right: 0.8rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      opacity: 0.8;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
+      opacity: 0.85;
+      transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
     }
+    .nav-item:hover .nav-icon { transform: scale(1.08); opacity: 1; }
+    .nav-item.active .nav-icon { opacity: 1; color: #4FD1A5; }
 
     .account-section {
       margin-top: auto;
-      padding-top: 1.5rem;
+      padding-top: 1.25rem;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* ---------- MAIN ---------- */
+    /* ============================================================
+       HEADER BAR
+    ============================================================ */
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 2rem;
+      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.04);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      transition: padding 0.3s var(--ease);
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+      flex: 1;
+    }
+    .hamburger {
+      display: none;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .hamburger:hover { background: #F3F5F8; border-color: var(--border-strong); }
+    .topbar-titles { display: flex; flex-direction: column; min-width: 0; }
+    .topbar-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-subtitle {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+    .topbar-session {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: #F3F5F8;
+      border: 1px solid var(--border-strong);
+      border-radius: 60px;
+      padding: 0.3rem 0.75rem;
+      white-space: nowrap;
+    }
+    .topbar-signout {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+      flex-shrink: 0;
+    }
+    .topbar-signout:hover {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+    .topbar-signout i { font-size: 0.9rem; }
+
+    /* ============================================================
+       MAIN
+    ============================================================ */
     .main {
       flex: 1;
       padding: 2rem 2.5rem 2rem 2.5rem;
       overflow-y: auto;
+      min-width: 0;
+      transition: padding 0.3s var(--ease);
+      animation: fadeInUp 0.5s var(--ease) both;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .breadcrumb {
       font-size: 0.72rem;
       font-weight: 500;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #728095;
+      color: var(--muted);
       margin-bottom: 0.5rem;
     }
-
-    .breadcrumb span {
-      color: #A0B8D4;
-      margin: 0 0.3rem;
-    }
+    .breadcrumb span { color: #A0B8D4; margin: 0 0.3rem; }
 
     .page-title {
-      font-size: 1.75rem;
-      font-weight: 600;
-      color: #172B45;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
       letter-spacing: -0.01em;
       margin-bottom: 0.25rem;
     }
-
     .page-subhead {
-      font-size: 0.9rem;
-      color: #728095;
+      font-size: 0.88rem;
+      color: var(--muted);
       margin-bottom: 1.75rem;
       font-weight: 400;
       max-width: 680px;
     }
 
-    /* stats */
+    /* ============================================================
+       SKELETON
+    ============================================================ */
+    .sk {
+      background: linear-gradient(90deg, #E8ECF2 0%, #F4F6FA 50%, #E8ECF2 100%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite ease-in-out;
+      border-radius: 6px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .sk-line { height: 0.8rem; }
+    .sk-w-20 { width: 20%; } .sk-w-30 { width: 30%; } .sk-w-40 { width: 40%; }
+    .sk-w-50 { width: 50%; } .sk-w-60 { width: 60%; } .sk-w-70 { width: 70%; }
+    .sk-w-80 { width: 80%; } .sk-w-90 { width: 90%; }
+    .sk-mb-8 { margin-bottom: 0.5rem; } .sk-mb-12 { margin-bottom: 0.75rem; }
+    .page-content { display: none; }
+    .page-content.loaded { display: block; }
+    .page-skeleton.hidden { display: none; }
+
+    /* ============================================================
+       STATS
+    ============================================================ */
     .stats-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-      max-width: 780px;
-      margin-bottom: 2rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+      margin-bottom: 1.75rem;
     }
-
     .stat-card {
-      background: #FFFFFF;
-      border: 1px solid #DCE2E9;
-      border-radius: 6px;
-      padding: 1.15rem 1.5rem;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.03);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+      animation: cardRise 0.45s var(--ease) both;
     }
-
+    .stat-card:nth-child(1) { animation-delay: 0.05s; }
+    .stat-card:nth-child(2) { animation-delay: 0.1s; }
+    .stat-card:nth-child(3) { animation-delay: 0.15s; }
+    .stat-card:nth-child(4) { animation-delay: 0.2s; }
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(20, 36, 59, 0.06);
+      border-color: var(--border-strong);
+    }
     .stat-label {
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.68rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #728095;
+      letter-spacing: 0.06em;
+      color: var(--muted);
       margin-bottom: 0.3rem;
     }
-
     .stat-value {
       font-size: 2rem;
-      font-weight: 650;
-      color: #172B45;
+      font-weight: 700;
+      color: var(--navy);
       line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
     }
-
     .stat-sub {
       font-size: 0.75rem;
-      color: #728095;
+      color: var(--muted);
       margin-top: 0.2rem;
     }
 
-    /* filter toolbar */
-    .filter-toolbar {
-      background: #FFFFFF;
-      border: 1px solid #DCE2E9;
-      border-radius: 6px;
-      padding: 1rem 1.5rem;
+    /* ============================================================
+       FILTER BAR
+    ============================================================ */
+    .filter-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.5rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
-      align-items: center;
-      justify-content: space-between;
+      gap: 1.5rem;
+      align-items: flex-end;
       margin-bottom: 1.5rem;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.03);
+      animation: cardRise 0.5s var(--ease) both;
+      animation-delay: 0.1s;
     }
-
-    .filter-pills {
+    .filter-group {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .filter-pill {
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 550;
-      padding: 0.4rem 0.9rem;
-      border-radius: 20px;
-      border: 1px solid #DCE2E9;
-      background: #FFFFFF;
-      color: #5A6C84;
-      cursor: pointer;
-      letter-spacing: 0.2px;
-      transition: background 0.1s, border-color 0.1s, color 0.1s;
-    }
-
-    .filter-pill:hover {
-      border-color: #B8C5D4;
-      background: #FAFBFC;
-    }
-
-    .filter-pill.active {
-      background: #172B45;
-      border-color: #172B45;
-      color: #FFFFFF;
-    }
-
-    .download-cal {
-      font-size: 0.78rem;
-      font-weight: 550;
-      color: #267C67;
-      cursor: pointer;
-      text-decoration: none;
-      white-space: nowrap;
-      background: none;
-      border: none;
-      font-family: inherit;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
+      flex-direction: column;
       gap: 0.3rem;
+      min-width: 160px;
+    }
+    .filter-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .filter-select {
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--text);
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.5rem 2rem 0.5rem 0.75rem;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%23728095%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.65rem center;
+      background-size: 9px;
+      min-width: 150px;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(22, 132, 90, 0.12);
     }
 
-    .download-cal:hover { text-decoration: underline; }
-
-    /* panel */
+    /* ============================================================
+       PANEL
+    ============================================================ */
     .panel {
-      background: #FFFFFF;
-      border: 1px solid #DCE2E9;
-      border-radius: 6px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.03);
       margin-bottom: 1.5rem;
       overflow: hidden;
+      animation: cardRise 0.5s var(--ease) both;
+      animation-delay: 0.15s;
     }
-
     .panel-header {
       display: flex;
       justify-content: space-between;
@@ -269,37 +470,45 @@
       flex-wrap: wrap;
       gap: 0.75rem;
     }
-
     .panel-title {
       font-size: 1rem;
-      font-weight: 600;
-      color: #172B45;
+      font-weight: 700;
+      color: var(--navy);
       letter-spacing: -0.01em;
     }
-
     .panel-meta {
       font-size: 0.75rem;
-      color: #728095;
+      color: var(--muted);
       font-weight: 500;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.02em;
+    }
+    .subhead-strip {
+      padding: 0.7rem 1.5rem 0.6rem 1.5rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: #F9FAFC;
+      border-bottom: 1px solid var(--border);
     }
 
-    /* two-column layout: calendar + upcoming */
+    /* ============================================================
+       CALENDAR LAYOUT
+    ============================================================ */
     .calendar-layout {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 1.5rem;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.35rem;
       margin-bottom: 1.5rem;
+      animation: cardRise 0.5s var(--ease) both;
+      animation-delay: 0.15s;
     }
-
     @media (max-width: 1100px) {
       .calendar-layout { grid-template-columns: 1fr; }
     }
 
-    /* ---------- CALENDAR ---------- */
-    .calendar-panel {
-      margin-bottom: 0;
-    }
+    .cal-panel { margin-bottom: 0; }
 
     .cal-nav {
       display: flex;
@@ -308,43 +517,31 @@
       padding: 1.1rem 1.5rem;
       border-bottom: 1px solid #EDF0F4;
     }
-
     .cal-month-title {
       font-size: 1.05rem;
-      font-weight: 650;
-      color: #172B45;
+      font-weight: 700;
+      color: var(--navy);
       letter-spacing: -0.01em;
     }
-
-    .cal-nav-buttons {
-      display: flex;
-      gap: 0.4rem;
-    }
-
+    .cal-nav-buttons { display: flex; gap: 0.4rem; }
     .cal-nav-btn {
       width: 30px;
       height: 30px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid #DCE2E9;
-      border-radius: 4px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
       background: #FFFFFF;
       color: #5A6C84;
       cursor: pointer;
       font-size: 0.85rem;
       font-family: inherit;
-      transition: background 0.1s, border-color 0.1s;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
     }
+    .cal-nav-btn:hover { background: #F3F5F8; border-color: var(--border-strong); }
 
-    .cal-nav-btn:hover {
-      background: #F3F5F8;
-      border-color: #B8C5D4;
-    }
-
-    .cal-grid {
-      padding: 0 1rem 1.25rem 1rem;
-    }
+    .cal-grid { padding: 0 1rem 1.25rem 1rem; }
 
     .cal-weekdays {
       display: grid;
@@ -352,21 +549,18 @@
       text-align: center;
       padding: 0.75rem 0 0.5rem 0;
     }
-
     .cal-weekday {
       font-size: 0.65rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #728095;
+      letter-spacing: 0.06em;
+      color: var(--muted);
     }
-
     .cal-days {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 2px;
     }
-
     .cal-day {
       position: relative;
       aspect-ratio: 1 / 1;
@@ -377,53 +571,43 @@
       padding-top: 0.4rem;
       font-size: 0.8rem;
       font-weight: 500;
-      color: #25364B;
-      border-radius: 4px;
+      color: var(--text);
+      border-radius: 6px;
       cursor: default;
       border: 1px solid transparent;
       user-select: none;
       min-height: 38px;
     }
-
-    .cal-day.outside {
-      color: #C4CEDB;
-      font-weight: 400;
-    }
-
+    .cal-day.outside { color: #C4CEDB; font-weight: 400; }
     .cal-day.has-event {
       background: #F9FCFB;
       border-color: #E2EDE9;
       cursor: pointer;
       font-weight: 600;
-      color: #172B45;
+      color: var(--navy);
     }
-
     .cal-day.has-event:hover {
       background: #EAF4F1;
       border-color: #B8DFD3;
     }
-
     .cal-day.today {
-      border: 1.5px solid #267C67;
+      border: 1.5px solid var(--green);
       font-weight: 700;
     }
-
     .cal-day.selected {
-      background: #172B45;
+      background: var(--navy);
       color: #FFFFFF;
-      border-color: #172B45;
+      border-color: var(--navy);
     }
-
     .cal-day.selected .event-dot { background: #FFFFFF; }
 
     .event-dot {
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: #267C67;
+      background: var(--green);
       margin-top: 3px;
     }
-
     .event-dot.dot-meeting { background: #2B5C8A; }
     .event-dot.dot-sports { background: #8A6A1F; }
     .event-dot.dot-holiday { background: #B33A3A; }
@@ -439,73 +623,266 @@
       font-size: 0.72rem;
       color: #5A6C84;
     }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
+    .legend-item { display: flex; align-items: center; gap: 0.4rem; }
     .legend-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       display: inline-block;
     }
-
-    .legend-dot.legend-academic { background: #267C67; }
+    .legend-dot.legend-academic { background: var(--green); }
     .legend-dot.legend-meeting { background: #2B5C8A; }
     .legend-dot.legend-sports { background: #8A6A1F; }
     .legend-dot.legend-holiday { background: #B33A3A; }
     .legend-dot.legend-cultural { background: #5B3F8A; }
 
-    /* ---------- UPCOMING EVENTS ---------- */
-    .upcoming-list {
+    /* ============================================================
+       SELECTED DATE PANEL
+    ============================================================ */
+    .selected-panel { margin-bottom: 0; }
+
+    .selected-head {
+      padding: 1.25rem 1.5rem 1rem 1.5rem;
+      border-bottom: 1px solid #EDF0F4;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .selected-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+    .selected-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 0.15rem;
+    }
+    .today-chip {
+      display: inline-block;
+      font-size: 0.58rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .selected-body {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+    .day-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .day-card-head {
+      background: #F9FAFC;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .day-student {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--navy);
+    }
+    .day-class {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .day-type-chip {
+      display: inline-block;
+      font-size: 0.58rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--info-bg);
+      color: var(--info-text);
+      border: 1px solid var(--info-border);
+    }
+    .day-row-list {
       display: flex;
       flex-direction: column;
     }
+    .day-row {
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid #EDF0F4;
+      font-size: 0.82rem;
+    }
+    .day-row:last-child { border-bottom: none; }
+    .day-row-time {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .day-row-subject {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .day-row-room {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .day-type-chip.exam {
+      background: var(--purple-bg);
+      color: var(--purple-text);
+      border-color: var(--purple-border);
+    }
 
+    /* ============================================================
+       TIMETABLES SECTION
+    ============================================================ */
+    .timetable-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.35rem;
+    }
+    @media (max-width: 860px) {
+      .timetable-grid { grid-template-columns: 1fr; }
+    }
+
+    .tt-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.03);
+      overflow: hidden;
+    }
+    .tt-header {
+      padding: 1.15rem 1.5rem;
+      border-bottom: 1px solid #EDF0F4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .tt-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .tt-meta {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #F3F5F8;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0.15rem 0.6rem;
+    }
+    .tt-list { display: flex; flex-direction: column; }
+    .tt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.5rem;
+      border-bottom: 1px solid #EDF0F4;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .tt-row:last-child { border-bottom: none; }
+    .tt-row:hover { background: #FAFBFC; }
+    .tt-student-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+    .tt-student-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--navy);
+    }
+    .tt-student-class {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .tt-link {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--green);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      background: none;
+      border: none;
+      font-family: inherit;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .tt-link:hover { color: var(--navy); text-decoration: underline; }
+
+    /* ============================================================
+       UPCOMING EVENTS
+    ============================================================ */
+    .upcoming-list { display: flex; flex-direction: column; }
     .event-item {
       display: flex;
       gap: 1rem;
       padding: 1rem 1.5rem;
       border-bottom: 1px solid #EDF0F4;
       cursor: pointer;
-      transition: background 0.1s;
+      transition: background 0.2s var(--ease);
       align-items: flex-start;
     }
-
     .event-item:last-child { border-bottom: none; }
     .event-item:hover { background: #FAFBFC; }
-
     .event-date-badge {
       flex-shrink: 0;
       width: 54px;
       text-align: center;
-      border: 1px solid #DCE2E9;
-      border-radius: 5px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
       overflow: hidden;
       background: #FFFFFF;
     }
-
     .event-date-month {
       font-size: 0.58rem;
       font-weight: 700;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: #FFFFFF;
-      background: #172B45;
+      background: var(--navy);
       padding: 0.2rem 0;
     }
-
     .event-date-day {
       font-size: 1.25rem;
-      font-weight: 650;
-      color: #172B45;
+      font-weight: 700;
+      color: var(--navy);
       padding: 0.25rem 0;
       line-height: 1.2;
+      font-variant-numeric: tabular-nums;
     }
-
     .event-body {
       flex: 1;
       display: flex;
@@ -513,107 +890,135 @@
       gap: 0.2rem;
       min-width: 0;
     }
-
     .event-title {
       font-size: 0.9rem;
       font-weight: 600;
-      color: #172B45;
+      color: var(--navy);
       letter-spacing: -0.01em;
     }
-
     .event-meta {
       font-size: 0.75rem;
-      color: #728095;
+      color: var(--muted);
       font-weight: 450;
       display: flex;
       gap: 0.75rem;
       flex-wrap: wrap;
     }
-
     .event-cat-chip {
       display: inline-block;
       font-size: 0.58rem;
       font-weight: 700;
       padding: 0.15rem 0.5rem;
-      border-radius: 3px;
-      letter-spacing: 0.5px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       white-space: nowrap;
-      border: 1px solid #DCE2E9;
+      border: 1px solid var(--border);
       background: #F9FAFC;
       color: #5A6C84;
       align-self: flex-start;
     }
-
-    .cat-academic { background: #E6F3EF; color: #1C6B58; border-color: #B8DFD3; }
-    .cat-meeting { background: #EEF4FA; color: #2B5C8A; border-color: #C3D6E8; }
-    .cat-sports { background: #FBF4E6; color: #8A6A1F; border-color: #EADCB8; }
-    .cat-holiday { background: #FDF2F2; color: #B33A3A; border-color: #F0D0D0; }
-    .cat-cultural { background: #F2EEFA; color: #5B3F8A; border-color: #D8CCEA; }
-    .cat-activity { background: #F3F5F8; color: #5A6C84; border-color: #DCE2E9; }
+    .cat-academic { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+    .cat-meeting { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+    .cat-sports { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
+    .cat-holiday { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .cat-cultural { background: var(--purple-bg); color: var(--purple-text); border-color: var(--purple-border); }
+    .cat-activity { background: #F3F5F8; color: #5A6C84; border-color: var(--border); }
 
     .empty-state {
-      padding: 2.5rem 1.5rem;
+      padding: 2rem 1.5rem;
       text-align: center;
-      color: #728095;
+      color: var(--muted);
       font-size: 0.9rem;
       font-weight: 450;
     }
 
-    /* footer */
+    /* ============================================================
+       TOOLS SECTION
+    ============================================================ */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+    .tool-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #FAFBFC;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .tool-btn:hover { background: #FFFFFF; border-color: var(--border-strong); }
+    .tool-btn i {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      background: var(--success-bg);
+      color: var(--success-text);
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
     .footer {
-      border-top: 1px solid #DCE2E9;
-      padding-top: 1.5rem;
-      margin-top: 1rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.35rem;
+      margin-top: 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.75rem;
-      color: #728095;
+      font-size: 0.72rem;
+      color: var(--muted);
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
+    .footer-copy { text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
 
-    .footer-copy {
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .footer-note {
-      font-style: italic;
-      color: #9AA8BA;
-    }
-
-    /* ---------- MODAL ---------- */
+    /* ============================================================
+       MODALS
+    ============================================================ */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(23, 43, 69, 0.55);
+      background: rgba(15, 28, 46, 0.55);
       z-index: 1000;
       align-items: flex-start;
       justify-content: center;
       padding: 2.5rem 1.5rem;
       overflow-y: auto;
-      backdrop-filter: blur(1px);
+      backdrop-filter: blur(2px);
     }
-
     .modal-overlay.open { display: flex; }
-
     .modal {
       background: #FFFFFF;
-      border-radius: 8px;
-      max-width: 700px;
+      border-radius: 12px;
+      max-width: 720px;
       width: 100%;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
-      border: 1px solid #DCE2E9;
-      animation: modalIn 0.15s ease-out;
+      box-shadow: 0 20px 50px rgba(15, 28, 46, 0.25);
+      border: 1px solid var(--border);
+      animation: modalIn 0.2s var(--ease);
       margin: auto;
     }
-
     @keyframes modalIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-
     .modal-header {
       display: flex;
       justify-content: space-between;
@@ -624,56 +1029,42 @@
       position: sticky;
       top: 0;
       background: #FFFFFF;
-      border-radius: 8px 8px 0 0;
+      border-radius: 12px 12px 0 0;
       z-index: 2;
     }
-
-    .modal-title-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
+    .modal-title-group { display: flex; flex-direction: column; gap: 0.25rem; }
     .modal-title {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: #172B45;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
       letter-spacing: -0.01em;
-      line-height: 1.3;
     }
-
     .modal-subtitle {
       font-size: 0.78rem;
-      color: #728095;
+      color: var(--muted);
       font-weight: 450;
-      letter-spacing: 0.2px;
     }
-
     .modal-close {
       background: none;
-      border: 1px solid #DCE2E9;
-      border-radius: 4px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       width: 32px;
       height: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      color: #728095;
-      font-size: 1.1rem;
-      line-height: 1;
+      color: var(--muted);
+      font-size: 0.95rem;
       flex-shrink: 0;
-      transition: background 0.1s;
+      transition: background 0.2s var(--ease);
     }
-
-    .modal-close:hover { background: #F3F5F8; color: #172B45; }
-
+    .modal-close:hover { background: #F3F5F8; color: var(--navy); }
     .modal-body {
       padding: 1.5rem 1.75rem 1.75rem 1.75rem;
       max-height: calc(100vh - 220px);
       overflow-y: auto;
     }
-
     .event-detail-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -683,197 +1074,255 @@
       padding-bottom: 1.25rem;
       border-bottom: 1px solid #EDF0F4;
     }
-
-    .detail-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.1rem;
-    }
-
+    .detail-item { display: flex; flex-direction: column; gap: 0.1rem; }
     .detail-label {
-      font-size: 0.63rem;
+      font-size: 0.62rem;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #728095;
-      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
     }
-
-    .detail-value {
-      font-weight: 550;
-      color: #25364B;
-      font-size: 0.85rem;
-    }
-
+    .detail-value { font-weight: 550; color: var(--text); font-size: 0.85rem; }
     .event-description {
       font-size: 0.88rem;
-      color: #25364B;
+      color: var(--text);
       line-height: 1.65;
       white-space: pre-line;
     }
-
     .detail-section-title {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: #172B45;
+      letter-spacing: 0.08em;
+      color: var(--navy);
       padding-bottom: 0.5rem;
-      border-bottom: 1px solid #DCE2E9;
+      border-bottom: 1px solid var(--border);
       margin-bottom: 0.75rem;
       margin-top: 1.5rem;
     }
-
     .detail-section-title:first-of-type { margin-top: 0; }
-
-    .attachments-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
+    .attachments-list { display: flex; flex-direction: column; gap: 0.5rem; }
     .attachment-item {
       display: flex;
       align-items: center;
       gap: 0.65rem;
       padding: 0.6rem 0.9rem;
-      border: 1px solid #DCE2E9;
-      border-radius: 4px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
       background: #FAFBFC;
       font-size: 0.82rem;
       cursor: pointer;
-      transition: background 0.1s, border-color 0.1s;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
     }
-
-    .attachment-item:hover {
-      background: #FFFFFF;
-      border-color: #B8C5D4;
-    }
-
-    .attachment-icon {
-      font-size: 0.9rem;
-      color: #267C67;
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-
-    .attachment-name {
-      font-weight: 550;
-      color: #25364B;
-      flex: 1;
-    }
-
-    .attachment-size {
-      font-size: 0.7rem;
-      color: #728095;
-      font-weight: 450;
-    }
-
+    .attachment-item:hover { background: #FFFFFF; border-color: var(--border-strong); }
+    .attachment-icon { font-size: 0.9rem; color: var(--green); flex-shrink: 0; }
+    .attachment-name { font-weight: 550; color: var(--text); flex: 1; }
+    .attachment-size { font-size: 0.7rem; color: var(--muted); font-weight: 450; }
     .modal-actions {
       display: flex;
       justify-content: flex-end;
-      gap: 0.75rem;
+      gap: 0.65rem;
       margin-top: 1.5rem;
       padding-top: 1.25rem;
       border-top: 1px solid #EDF0F4;
       flex-wrap: wrap;
     }
-
     .btn {
       font-family: inherit;
       font-size: 0.82rem;
-      font-weight: 550;
-      padding: 0.55rem 1.2rem;
-      border-radius: 4px;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
       cursor: pointer;
-      letter-spacing: 0.2px;
-      transition: background 0.1s, opacity 0.1s;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
       border: 1px solid transparent;
+      white-space: nowrap;
     }
-
-    .btn-primary { background: #172B45; color: #FFFFFF; border-color: #172B45; }
-    .btn-primary:hover { background: #0F1F33; }
-
-    .btn-secondary { background: #FFFFFF; color: #25364B; border-color: #DCE2E9; }
+    .btn-primary { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+    .btn-primary:hover { background: var(--navy-deep); }
+    .btn-secondary { background: #FFFFFF; color: var(--navy); border-color: var(--border-strong); }
     .btn-secondary:hover { background: #F3F5F8; }
+    .btn-danger { background: var(--danger); color: #FFFFFF; border-color: var(--danger); }
+    .btn-danger:hover { background: #9A2F2F; border-color: #9A2F2F; }
 
-    /* responsive */
-    @media (max-width: 1024px) {
-      .sidebar { width: 240px; }
+    /* Sign-out modal */
+    .signout-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 28, 46, 0.55);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s var(--ease), visibility 0.25s var(--ease);
+      z-index: 2000;
+    }
+    .signout-overlay.open { opacity: 1; visibility: visible; }
+    .signout-modal {
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(15, 28, 46, 0.25);
+      max-width: 400px;
+      width: 100%;
+      padding: 1.5rem 1.5rem 1.35rem 1.5rem;
+      transform: translateY(8px) scale(0.98);
+      transition: transform 0.25s var(--ease);
+    }
+    .signout-overlay.open .signout-modal { transform: translateY(0) scale(1); }
+    .signout-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      margin-bottom: 0.9rem;
+      border: 1px solid var(--danger-border);
+    }
+    .signout-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.35rem;
+    }
+    .signout-text {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 1.35rem;
+    }
+    .signout-actions { display: flex; justify-content: flex-end; gap: 0.6rem; flex-wrap: wrap; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1100px) {
+      :root { --sidebar-w: 230px; }
       .main { padding: 1.5rem; }
+      .topbar { padding: 0.85rem 1.5rem; }
       .stats-row { grid-template-columns: 1fr 1fr; }
     }
-
-    @media (max-width: 768px) {
+    @media (max-width: 820px) {
       body { flex-direction: column; }
+      .topbar { padding: 0.75rem 1rem; }
+      .hamburger { display: inline-flex; }
       .sidebar {
-        width: 100%;
-        padding: 1rem 0;
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: var(--sidebar-w-mobile);
+        max-width: 85vw;
+        transform: translateX(-100%);
+        box-shadow: 6px 0 24px rgba(15, 28, 46, 0.25);
+        padding: 1.25rem 0 1.25rem 0;
+        overflow-y: auto;
       }
-      .sidebar-header { border-bottom: none; padding: 0 1rem; }
-      .nav-section { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; }
-      .nav-section-title { display: none; }
-      .nav-list { display: flex; flex-wrap: wrap; }
-      .nav-item { padding: 0.5rem 0.9rem; font-size: 0.8rem; border-left: none; }
-      .account-section { margin-top: 0; border-top: none; padding-top: 0; }
-      .stats-row { grid-template-columns: 1fr 1fr; }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-close { display: inline-flex; }
+      .sidebar-header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0 1.25rem 1.25rem 1.25rem;
+      }
+      .nav-section { margin-top: 1.25rem; }
+      .nav-section-title { padding: 0 1.25rem 0.55rem 1.25rem; }
+      .nav-item { padding: 0.7rem 1.25rem; font-size: 0.88rem; }
+      .account-section {
+        margin-top: 1.25rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 1rem;
+      }
+      .main { padding: 1.25rem 1rem 1.5rem 1rem; width: 100%; }
+      .topbar-session { display: none; }
+      .stats-row { gap: 0.75rem; }
+      .stat-card { padding: 1rem; }
+      .stat-value { font-size: 1.5rem; }
+      .filter-bar { gap: 1rem; }
+      .filter-group { min-width: 130px; flex: 1; }
       .event-detail-grid { grid-template-columns: 1fr; }
-      .footer { flex-direction: column; gap: 0.5rem; align-items: flex-start; }
-      .filter-toolbar { flex-direction: column; align-items: stretch; }
-      .cal-day { min-height: 34px; font-size: 0.75rem; }
+      .footer { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
       .modal-overlay { padding: 1rem 0.75rem; }
       .modal-body { max-height: calc(100vh - 140px); }
+      .day-row { grid-template-columns: 90px 1fr auto; gap: 0.5rem; padding: 0.6rem 0.85rem; }
     }
-
     @media (max-width: 480px) {
-      .main { padding: 1rem; }
       .stats-row { grid-template-columns: 1fr; }
-      .panel-header { flex-direction: column; align-items: flex-start; }
+      .panel-header, .tt-header { flex-direction: column; align-items: flex-start; }
       .cal-day { min-height: 30px; font-size: 0.7rem; padding-top: 0.25rem; }
       .event-date-badge { width: 46px; }
       .event-date-day { font-size: 1.05rem; }
       .modal-actions { flex-direction: column; }
       .modal-actions .btn { width: 100%; }
+      .page-title { font-size: 1.3rem; }
+      .tools-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
     }
   </style>
 </head>
-<body>
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+  <!-- ========== SIDEBAR ========== -->
+  <aside class="sidebar" id="sidebar" aria-label="Parent portal navigation">
     <div class="sidebar-header">
-      <div class="school-name">School Name</div>
-      <div class="portal-label">Parent Portal</div>
+      <div class="sidebar-header-text">
+        <div class="school-name">Saint Academy</div>
+        <div class="portal-label">Parent Portal</div>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
     </div>
 
     <div class="nav-section">
       <div class="nav-section-title">Main Menu</div>
       <ul class="nav-list">
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Dashboard
+        <li class="nav-item" onclick="location.href='/parent/home'">
+          <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
+          Dashboard
         </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> My Children
+        <li class="nav-item" onclick="location.href='/parent/student'">
+          <span class="nav-icon"><i class="fa-solid fa-children"></i></span>
+          My Children
         </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Academic Records
+        <li class="nav-item" onclick="location.href='/parent/records'">
+          <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+          Academic Records
         </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Attendance
+        <li class="nav-item" onclick="location.href='/parent/attendance'">
+          <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
+          Attendance
         </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Fees &amp; Payments
+        <li class="nav-item" onclick="location.href='/parent/fees'">
+          <span class="nav-icon"><i class="fa-solid fa-naira-sign"></i></span>
+          Fees &amp; Payments
         </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Assignments
+        <li class="nav-item" onclick="location.href='/parent/assignment'">
+          <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
+          Assignments
         </li>
         <li class="nav-item active">
-          <span class="nav-icon">◈</span> Timetable &amp; Calendar
+          <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
+          Timetable &amp; Calendar
         </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Announcements
+        <li class="nav-item" onclick="location.href='/parent/inform'">
+          <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
+          Announcements
         </li>
       </ul>
     </div>
@@ -881,109 +1330,233 @@
     <div class="nav-section account-section">
       <div class="nav-section-title">Account</div>
       <ul class="nav-list">
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> My Account
-        </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Sign Out
+        <li class="nav-item" onclick="location.href='/parent/profile'">
+          <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span>
+          My Account
         </li>
       </ul>
     </div>
   </aside>
 
-  <!-- MAIN -->
-  <main class="main">
-    <div class="breadcrumb">Parent Portal <span>/</span> Calendar &amp; Events</div>
-    <h1 class="page-title">School Calendar</h1>
-    <p class="page-subhead">Important school dates, academic activities, holidays, meetings, examinations, sports and special programmes.</p>
+  <!-- ========== PAGE COLUMN ========== -->
+  <div style="flex:1; display:flex; flex-direction:column; min-width:0;">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="topbar-titles">
+          <span class="topbar-title" id="topbarParentName">Parent</span>
+          <span class="topbar-subtitle">Saint Academy · Parent Portal</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-session" id="sessionBadge">Session · —</span>
+        <button class="topbar-signout" id="topbarSignOut" aria-label="Sign out" title="Sign out">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </header>
 
-    <!-- Stats -->
-    <div class="stats-row">
-      <div class="stat-card">
-        <div class="stat-label">Session</div>
-        <div class="stat-value" style="font-size:1.5rem;">2026/2027</div>
-        <div class="stat-sub">Academic session</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Scheduled Events</div>
-        <div class="stat-value" id="statTotal">18</div>
-        <div class="stat-sub">Published to your account</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Upcoming This Month</div>
-        <div class="stat-value" id="statUpcoming">4</div>
-        <div class="stat-sub">December 2026</div>
-      </div>
-    </div>
+    <main class="main">
+      <div class="breadcrumb">Parent Portal <span>/</span> Timetable &amp; Calendar</div>
+      <h1 class="page-title">Timetable &amp; Calendar</h1>
+      <p class="page-subhead">Academic schedules and school activities</p>
 
-    <!-- Filter toolbar -->
-    <div class="filter-toolbar">
-      <div class="filter-pills" id="filterPills">
-        <button class="filter-pill active" data-cat="all">All Categories</button>
-        <button class="filter-pill" data-cat="Academic">Academic</button>
-        <button class="filter-pill" data-cat="Meeting">Meeting</button>
-        <button class="filter-pill" data-cat="Sports">Sports</button>
-        <button class="filter-pill" data-cat="Cultural">Cultural</button>
-        <button class="filter-pill" data-cat="Holiday">Holiday</button>
-        <button class="filter-pill" data-cat="School activities">School Activities</button>
-      </div>
-      <button class="download-cal" onclick="alert('Downloading school calendar PDF...')">⬇ Download Calendar</button>
-    </div>
-
-    <!-- Calendar + Upcoming layout -->
-    <div class="calendar-layout">
-      <!-- MONTHLY CALENDAR -->
-      <div class="panel calendar-panel">
-        <div class="cal-nav">
-          <span class="cal-month-title" id="calMonthTitle">December 2026</span>
-          <div class="cal-nav-buttons">
-            <button class="cal-nav-btn" id="calPrev" aria-label="Previous month">‹</button>
-            <button class="cal-nav-btn" id="calNext" aria-label="Next month">›</button>
+      <!-- SKELETON -->
+      <div class="page-skeleton" id="pageSkeleton">
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="sk sk-line sk-w-60 sk-mb-8"></div>
+            <div class="sk" style="height:1.8rem; width:40%; margin-bottom:0.35rem;"></div>
+            <div class="sk sk-line sk-w-40"></div>
+          </div>
+          <div class="stat-card">
+            <div class="sk sk-line sk-w-60 sk-mb-8"></div>
+            <div class="sk" style="height:1.8rem; width:40%; margin-bottom:0.35rem;"></div>
+            <div class="sk sk-line sk-w-40"></div>
+          </div>
+          <div class="stat-card">
+            <div class="sk sk-line sk-w-60 sk-mb-8"></div>
+            <div class="sk" style="height:1.8rem; width:40%; margin-bottom:0.35rem;"></div>
+            <div class="sk sk-line sk-w-40"></div>
+          </div>
+          <div class="stat-card">
+            <div class="sk sk-line sk-w-60 sk-mb-8"></div>
+            <div class="sk" style="height:1.8rem; width:40%; margin-bottom:0.35rem;"></div>
+            <div class="sk sk-line sk-w-40"></div>
           </div>
         </div>
-        <div class="cal-grid">
-          <div class="cal-weekdays">
-            <span class="cal-weekday">Mon</span>
-            <span class="cal-weekday">Tue</span>
-            <span class="cal-weekday">Wed</span>
-            <span class="cal-weekday">Thu</span>
-            <span class="cal-weekday">Fri</span>
-            <span class="cal-weekday">Sat</span>
-            <span class="cal-weekday">Sun</span>
-          </div>
-          <div class="cal-days" id="calDays">
-            <!-- injected by JS -->
-          </div>
+        <div class="filter-bar">
+          <div class="sk sk-line sk-w-20" style="height:2rem;"></div>
+          <div class="sk sk-line sk-w-20" style="height:2rem;"></div>
+          <div class="sk sk-line sk-w-20" style="height:2rem;"></div>
         </div>
-        <div class="cal-legend">
-          <span class="legend-item"><span class="legend-dot legend-academic"></span> Academic</span>
-          <span class="legend-item"><span class="legend-dot legend-meeting"></span> Meeting</span>
-          <span class="legend-item"><span class="legend-dot legend-sports"></span> Sports</span>
-          <span class="legend-item"><span class="legend-dot legend-holiday"></span> Holiday</span>
-          <span class="legend-item"><span class="legend-dot legend-cultural"></span> Cultural</span>
+        <div class="calendar-layout">
+          <div class="sk" style="height:420px; border-radius:10px;"></div>
+          <div class="sk" style="height:420px; border-radius:10px;"></div>
         </div>
       </div>
 
-      <!-- UPCOMING EVENTS -->
-      <div class="panel" style="margin-bottom:0;">
-        <div class="panel-header">
-          <span class="panel-title">Upcoming Events</span>
-          <span class="panel-meta" id="upcomingMeta">4 Events</span>
+      <!-- CONTENT -->
+      <div class="page-content" id="pageContent">
+        <!-- Stats -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-label">Session</div>
+            <div class="stat-value" style="font-size:1.35rem;" id="statSession">—</div>
+            <div class="stat-sub">Academic session</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Children</div>
+            <div class="stat-value" id="statChildren">—</div>
+            <div class="stat-sub">Linked students</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Exam Schedules</div>
+            <div class="stat-value" id="statExams">—</div>
+            <div class="stat-sub">Published exams</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Upcoming Events</div>
+            <div class="stat-value" id="statEvents">—</div>
+            <div class="stat-sub">School-wide</div>
+          </div>
         </div>
-        <div class="upcoming-list" id="upcomingList">
-          <!-- injected by JS -->
+
+        <!-- Filter bar -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label class="filter-label" for="filterStudent">Student</label>
+            <select class="filter-select" id="filterStudent">
+              <option value="all">All Children</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="filterSession">Session</label>
+            <select class="filter-select" id="filterSession"></select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="filterTerm">Term</label>
+            <select class="filter-select" id="filterTerm">
+              <option value="First Term">First Term</option>
+              <option value="Second Term">Second Term</option>
+              <option value="Third Term">Third Term</option>
+            </select>
+          </div>
         </div>
+
+        <!-- Calendar + Selected Date -->
+        <div class="calendar-layout">
+          <div class="panel cal-panel">
+            <div class="cal-nav">
+              <span class="cal-month-title" id="calMonthTitle">—</span>
+              <div class="cal-nav-buttons">
+                <button class="cal-nav-btn" id="calPrev" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="cal-nav-btn" id="calNext" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+            </div>
+            <div class="cal-grid">
+              <div class="cal-weekdays">
+                <span class="cal-weekday">Mon</span>
+                <span class="cal-weekday">Tue</span>
+                <span class="cal-weekday">Wed</span>
+                <span class="cal-weekday">Thu</span>
+                <span class="cal-weekday">Fri</span>
+                <span class="cal-weekday">Sat</span>
+                <span class="cal-weekday">Sun</span>
+              </div>
+              <div class="cal-days" id="calDays"></div>
+            </div>
+            <div class="cal-legend">
+              <span class="legend-item"><span class="legend-dot legend-academic"></span> Academic</span>
+              <span class="legend-item"><span class="legend-dot legend-meeting"></span> Meeting</span>
+              <span class="legend-item"><span class="legend-dot legend-sports"></span> Sports</span>
+              <span class="legend-item"><span class="legend-dot legend-holiday"></span> Holiday</span>
+              <span class="legend-item"><span class="legend-dot legend-cultural"></span> Cultural</span>
+            </div>
+          </div>
+
+          <div class="panel selected-panel">
+            <div class="selected-head">
+              <div>
+                <div class="selected-title" id="selectedTitle">Select a date</div>
+                <div class="selected-meta" id="selectedMeta">Pick a day from the calendar to see what's happening.</div>
+              </div>
+              <span class="today-chip" id="todayChip" style="display:none;">Today</span>
+            </div>
+            <div class="selected-body" id="selectedBody">
+              <div class="empty-state">No date selected. Click a highlighted day on the calendar.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timetables -->
+        <div class="timetable-grid" style="margin-bottom:1.5rem;">
+          <div class="tt-panel">
+            <div class="tt-header">
+              <div>
+                <div class="tt-title">Class Timetables</div>
+                <div class="panel-meta" style="font-size:0.7rem; margin-top:0.15rem;" id="classTtMeta">—</div>
+              </div>
+            </div>
+            <div class="tt-list" id="classTtList"></div>
+          </div>
+
+          <div class="tt-panel">
+            <div class="tt-header">
+              <div>
+                <div class="tt-title">Examination Timetables</div>
+                <div class="panel-meta" style="font-size:0.7rem; margin-top:0.15rem;" id="examTtMeta">—</div>
+              </div>
+            </div>
+            <div class="tt-list" id="examTtList"></div>
+          </div>
+        </div>
+
+        <!-- Upcoming Events -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Upcoming School Events</span>
+            <span class="panel-meta" id="upcomingMeta">— Events</span>
+          </div>
+          <div class="upcoming-list" id="upcomingList"></div>
+        </div>
+
+        <!-- Tools -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Download &amp; Print</span>
+            <span class="panel-meta">Tools</span>
+          </div>
+          <div class="tools-grid">
+            <button class="tool-btn" onclick="alert('Downloading class timetable PDF...')">
+              <i class="fa-solid fa-file-pdf"></i>
+              Download class timetable
+            </button>
+            <button class="tool-btn" onclick="alert('Downloading exam timetable PDF...')">
+              <i class="fa-solid fa-file-pdf"></i>
+              Download exam timetable
+            </button>
+            <button class="tool-btn" onclick="window.print()">
+              <i class="fa-solid fa-print"></i>
+              Print selected schedule
+            </button>
+            <button class="tool-btn" onclick="alert('Downloading full academic calendar...')">
+              <i class="fa-solid fa-calendar-days"></i>
+              Download academic calendar
+            </button>
+          </div>
+        </div>
+
+        <footer class="footer">
+          <div class="footer-copy">© 2026 Saint Academy</div>
+        </footer>
       </div>
-    </div>
+    </main>
+  </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="footer-copy">© 2026 SCHOOL NAME · Parent Portal</div>
-      <div class="footer-note">Illustrative calendar layout and event markers.</div>
-    </footer>
-  </main>
-
-  <!-- MODAL: Event Details -->
+  <!-- ========== EVENT MODAL ========== -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
@@ -991,206 +1564,67 @@
           <div class="modal-title" id="modalTitle">Event Details</div>
           <div class="modal-subtitle" id="modalSubtitle">School event information</div>
         </div>
-        <button class="modal-close" id="modalClose" aria-label="Close event details">✕</button>
+        <button class="modal-close" id="modalClose" aria-label="Close event details">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
-      <div class="modal-body" id="modalBody">
-        <!-- injected by JS -->
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========== SIGN-OUT MODAL ========== -->
+  <div class="signout-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
+    <div class="signout-modal">
+      <div class="signout-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+      <div class="signout-title" id="signOutTitle">Sign out of Parent Portal?</div>
+      <div class="signout-text">
+        You will be returned to the login page and will need to sign in again to access your account.
+      </div>
+      <div class="signout-actions">
+        <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+        <button class="btn btn-danger" id="modalConfirm">Sign Out</button>
       </div>
     </div>
   </div>
 
-  <script>
-    // ==================================================================
-    // DATA — events with audience targeting
-    // ==================================================================
-    // Parent's linked students
-    const linkedStudents = [
-      { id: 'STU-2023-001', fullName: 'John A. Smith', class: 'Primary 4A', level: 'Primary' },
-      { id: 'STU-2024-018', fullName: 'Mary A. Smith', class: 'JSS 2B', level: 'JSS' },
-      { id: 'STU-2025-032', fullName: 'David A. Smith', class: 'Primary 1A', level: 'Primary' }
-    ];
+  <script type="module">
+    // ============================================================
+    // CONFIG
+    // ============================================================
+    const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+    const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
+    const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 
-    // Event data. audience values:
-    // 'all', 'level:Primary', 'level:JSS', 'class:Primary 4A', 'level:Primary+Secondary', etc.
-    const events = [
-      {
-        id: 'EVT-001',
-        title: 'Second Term Resumption',
-        category: 'Academic',
-        date: '2026-12-07',
-        startTime: '8:00 AM',
-        endTime: '2:00 PM',
-        venue: 'School Campus',
-        audience: 'all',
-        audienceLabel: 'All students',
-        description: 'All students resume for the second term of the 2026/2027 academic session. Parents are reminded to ensure that all fees are paid and required materials are provided.\n\nGates open from 7:00 AM. Students arriving after 8:00 AM will be marked late.',
-        mandatory: true,
-        dressCode: 'Full school uniform',
-        contact: 'School Office — +234 800 000 0000',
-        attachments: [
-          { name: 'Second_Term_Resumption_Circular.pdf', size: '210 KB' }
-        ]
-      },
-      {
-        id: 'EVT-002',
-        title: 'Parents and Teachers Meeting',
-        category: 'Meeting',
-        date: '2026-12-12',
-        startTime: '10:00 AM',
-        endTime: '12:00 PM',
-        venue: 'School Assembly Hall',
-        audience: 'all',
-        audienceLabel: 'All parents',
-        description: 'Parents are invited to meet with teachers to discuss students\' academic progress, conduct and general welfare.\n\nAgenda:\n• Review of first-term results\n• Individual student progress discussions\n• Second-term preparation\n• Open question-and-answer session',
-        mandatory: true,
-        dressCode: 'Smart casual',
-        contact: "Principal's Office — principal@schoolname.edu.ng",
-        attachments: [
-          { name: 'Meeting_Circular.pdf', size: '165 KB' }
-        ]
-      },
-      {
-        id: 'EVT-003',
-        title: 'Inter-House Sports',
-        category: 'Sports',
-        date: '2026-12-18',
-        startTime: '9:00 AM',
-        endTime: '3:00 PM',
-        venue: 'School Sports Field',
-        audience: 'level:Primary+Secondary',
-        audienceLabel: 'Primary and Secondary students',
-        description: 'Annual inter-house sports competition. Students should come in their house sports colours and bring water bottles and sun protection.\n\nParents are warmly invited to attend and support their children. Refreshments will be available on-site.',
-        mandatory: false,
-        dressCode: 'House sports colours',
-        contact: 'Sports Department — sports@schoolname.edu.ng',
-        attachments: [
-          { name: 'Inter_House_Sports_Schedule.pdf', size: '185 KB' }
-        ]
-      },
-      {
-        id: 'EVT-004',
-        title: 'Christmas Holiday',
-        category: 'Holiday',
-        date: '2026-12-24',
-        startTime: 'All day',
-        endTime: 'All day',
-        venue: 'School closed',
-        audience: 'all',
-        audienceLabel: 'All students and staff',
-        description: 'The school will be closed for the Christmas holiday. All students and staff are to remain at home.\n\nSchool resumes on 12 January 2027 for the second term.',
-        mandatory: false,
-        dressCode: '',
-        contact: 'School Office',
-        attachments: []
-      },
-      {
-        id: 'EVT-005',
-        title: 'Second-Term Examination Begins',
-        category: 'Academic',
-        date: '2027-03-01',
-        startTime: '8:00 AM',
-        endTime: '2:00 PM',
-        venue: 'Examination Halls',
-        audience: 'all',
-        audienceLabel: 'All students',
-        description: 'The second-term examinations begin for all classes. Students should consult the examination timetable for their specific subject dates and times.\n\nAll students must bring their examination number and writing materials.',
-        mandatory: true,
-        dressCode: 'Full school uniform',
-        contact: 'Academic Office — academics@schoolname.edu.ng',
-        attachments: [
-          { name: 'Second_Term_Exam_Timetable.pdf', size: '320 KB' }
-        ]
-      },
-      {
-        id: 'EVT-006',
-        title: 'Cultural Day Celebration',
-        category: 'Cultural',
-        date: '2027-03-14',
-        startTime: '10:00 AM',
-        endTime: '3:00 PM',
-        venue: 'School Auditorium',
-        audience: 'all',
-        audienceLabel: 'All students',
-        description: 'A celebration of Nigeria\'s rich cultural heritage. Students are encouraged to wear traditional attire representing any Nigerian ethnic group.\n\nActivities include traditional dances, drama performances, cultural displays, and a food exhibition.',
-        mandatory: false,
-        dressCode: 'Traditional attire',
-        contact: 'Cultural Committee — culture@schoolname.edu.ng',
-        attachments: [
-          { name: 'Cultural_Day_Programme.pdf', size: '240 KB' }
-        ]
-      },
-      {
-        id: 'EVT-007',
-        title: 'Primary 4A Museum Excursion',
-        category: 'School activities',
-        date: '2027-01-22',
-        startTime: '8:30 AM',
-        endTime: '2:30 PM',
-        venue: 'National Museum, Lagos',
-        audience: 'class:Primary 4A',
-        audienceLabel: 'Primary 4A students',
-        description: 'Primary 4A students will visit the National Museum in Lagos as part of their Social Studies curriculum. The excursion covers Nigerian history, artefacts, and cultural heritage.\n\nA signed permission slip is required for participation.',
-        mandatory: false,
-        dressCode: 'School sports wear',
-        contact: 'Mrs. C. Nwosu — c.nwosu@schoolname.edu.ng',
-        attachments: [
-          { name: 'Excursion_Permission_Slip.pdf', size: '95 KB' }
-        ]
-      },
-      {
-        id: 'EVT-008',
-        title: 'JSS 2B Science Fair',
-        category: 'Academic',
-        date: '2027-02-10',
-        startTime: '9:00 AM',
-        endTime: '1:00 PM',
-        venue: 'Science Laboratory',
-        audience: 'class:JSS 2B',
-        audienceLabel: 'JSS 2B students',
-        description: 'JSS 2B students will present their science fair projects. Projects should demonstrate scientific principles and include a written report.\n\nParents are welcome to attend the viewing session from 11:00 AM.',
-        mandatory: true,
-        dressCode: 'Full school uniform',
-        contact: 'Mr. K. Adeyemi — k.adeyemi@schoolname.edu.ng',
-        attachments: [
-          { name: 'Science_Fair_Guidelines.pdf', size: '280 KB' }
-        ]
-      }
-    ];
-
-    // ==================================================================
-    // AUDIENCE VISIBILITY
-    // ==================================================================
-    function isVisibleToParent(evt) {
-      if (evt.audience === 'all') return true;
-      const parts = evt.audience.split(':');
-      const type = parts[0];
-      const value = parts[1];
-      if (type === 'level') {
-        if (value.includes('+')) {
-          const levels = value.split('+');
-          return linkedStudents.some(s => levels.includes(s.level));
-        }
-        return linkedStudents.some(s => s.level === value);
-      }
-      if (type === 'class') {
-        return linkedStudents.some(s => s.class === value);
-      }
-      return false;
+    const ACCESS_TOKEN = sessionStorage.getItem('saintAcademy_access_token');
+    if (!ACCESS_TOKEN) {
+      window.location.replace('/parent/login');
     }
 
-    const visibleEvents = events.filter(isVisibleToParent);
-
-    // ==================================================================
+    // ============================================================
     // HELPERS
-    // ==================================================================
+    // ============================================================
+    const $ = (id) => document.getElementById(id);
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
     function formatDate(iso) {
-      const d = new Date(iso + 'T00:00:00');
+      if (!iso) return '—';
+      const d = new Date(iso + (iso.length === 10 ? 'T00:00:00' : ''));
+      if (isNaN(d)) return iso;
       return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
     }
 
     function formatMonthYear(year, month) {
       const d = new Date(year, month, 1);
       return d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    }
+
+    function formatDayLong(iso) {
+      if (!iso) return '';
+      const d = new Date(iso + 'T00:00:00');
+      return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
     }
 
     function getCategoryClass(cat) {
@@ -1217,78 +1651,239 @@
       return map[cat] || 'dot-academic';
     }
 
-    // ==================================================================
-    // STATE
-    // ==================================================================
-    const state = {
-      category: 'all',
-      viewYear: 2026,
-      viewMonth: 11, // 0-indexed: 11 = December
-      selectedDate: null
-    };
+    // ============================================================
+    // SIDEBAR TOGGLE
+    // ============================================================
+    const sidebar = $('sidebar');
+    const overlay = $('sidebarOverlay');
+    const hamburgerBtn = $('hamburgerBtn');
+    const sidebarClose = $('sidebarClose');
 
-    // ==================================================================
-    // STATS
-    // ==================================================================
-    function renderStats() {
-      document.getElementById('statTotal').textContent = String(visibleEvents.length).padStart(2, '0');
+    function openSidebar() {
+      sidebar.classList.add('open');
+      overlay.classList.add('active');
+      hamburgerBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('active');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    hamburgerBtn.addEventListener('click', () => {
+      if (sidebar.classList.contains('open')) closeSidebar();
+      else openSidebar();
+    });
+    sidebarClose.addEventListener('click', closeSidebar);
+    overlay.addEventListener('click', closeSidebar);
+    sidebar.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        if (window.matchMedia('(max-width: 820px)').matches) closeSidebar();
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sidebar.classList.contains('open')) closeSidebar();
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 820) closeSidebar();
+    });
 
-      // upcoming this month = events in the current view month with date >= today
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const upcomingThisMonth = visibleEvents.filter(e => {
-        const d = new Date(e.date + 'T00:00:00');
-        return d.getFullYear() === state.viewYear &&
-               d.getMonth() === state.viewMonth &&
-               d >= today;
-      }).length;
-      document.getElementById('statUpcoming').textContent = String(upcomingThisMonth).padStart(2, '0');
+    // ============================================================
+    // AUTHENTICATED FETCH
+    // ============================================================
+    async function api(path, options = {}) {
+      if (!API_BASE_URL) throw new Error('API base URL not configured');
+      const res = await fetch(`${API_BASE_URL}${path}`, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${ACCESS_TOKEN}`,
+          ...(options.headers || {}),
+        },
+      });
+      if (res.status === 401) {
+        sessionStorage.removeItem('saintAcademy_access_token');
+        sessionStorage.removeItem('saintAcademy_refresh_token');
+        window.location.replace('/parent/login');
+        throw new Error('Session expired');
+      }
+      if (!res.ok) {
+        let msg = `Request failed (${res.status})`;
+        try { const j = await res.json(); if (j?.error) msg = j.error; } catch (_) {}
+        throw new Error(msg);
+      }
+      return res.json();
     }
 
-    // ==================================================================
-    // CALENDAR RENDERING
-    // ==================================================================
-    const calDays = document.getElementById('calDays');
-    const calMonthTitle = document.getElementById('calMonthTitle');
+    function showSkeleton() {
+      $('pageSkeleton').classList.remove('hidden');
+      $('pageContent').classList.remove('loaded');
+    }
+    function showContent() {
+      $('pageSkeleton').classList.add('hidden');
+      $('pageContent').classList.add('loaded');
+    }
 
+    // ============================================================
+    // STATE
+    // ============================================================
+    let children = [];
+    let events = [];
+    let schoolSession = '';
+
+    const state = {
+      student: 'all',
+      session: '',
+      term: 'First Term',
+      viewYear: new Date().getFullYear(),
+      viewMonth: new Date().getMonth(),
+      selectedDate: null,
+      category: 'all'
+    };
+
+    // ============================================================
+    // LOAD
+    // ============================================================
+    async function loadAll() {
+      showSkeleton();
+
+      try {
+        const [summary, list, school] = await Promise.all([
+          api('/api/summary').catch(() => null),
+          api('/api/children'),
+          fetch(`${API_BASE_URL}/api/school`).then(r => r.json()).catch(() => null),
+        ]);
+
+        if (summary?.parent) {
+          const t = summary.parent.title || '';
+          $('topbarParentName').textContent = `${t ? t + ' ' : ''}${summary.parent.full_name || 'Parent'}`.trim();
+        }
+
+        schoolSession = school?.session || '';
+        if (schoolSession) {
+          $('sessionBadge').textContent = `Session · ${schoolSession}`;
+          $('statSession').textContent = schoolSession;
+        }
+
+        children = Array.isArray(list) ? list : [];
+        $('statChildren').textContent = String(children.length).padStart(2, '0');
+
+        // Fetch events
+        try {
+          events = await api('/api/events');
+        } catch (_) {
+          events = [];
+        }
+
+        // Populate filters
+        populateStudentFilter();
+        populateSessionFilter();
+
+        // Default view month to first upcoming event or now
+        const today = new Date();
+        const firstEvent = (events || []).find(e => new Date(e.event_date + 'T00:00:00') >= today);
+        if (firstEvent) {
+          const d = new Date(firstEvent.event_date + 'T00:00:00');
+          state.viewYear = d.getFullYear();
+          state.viewMonth = d.getMonth();
+          state.selectedDate = firstEvent.event_date;
+        }
+
+        renderAll();
+        showContent();
+      } catch (err) {
+        console.error('Calendar load failed:', err);
+        showContent();
+      }
+    }
+
+    function populateStudentFilter() {
+      $('filterStudent').innerHTML = '<option value="all">All Children</option>';
+      children.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = `${c.full_name} — ${c.class || ''}`;
+        $('filterStudent').appendChild(opt);
+      });
+    }
+
+    function populateSessionFilter() {
+      const sessions = new Set();
+      if (schoolSession) sessions.add(schoolSession);
+      // Derive from events too
+      events.forEach(e => {
+        const d = new Date(e.event_date + 'T00:00:00');
+        const y = d.getFullYear();
+        const mo = d.getMonth();
+        const s = mo >= 8 ? `${y}/${y + 1}` : `${y - 1}/${y}`;
+        sessions.add(s);
+      });
+      if (sessions.size === 0) {
+        const y = new Date().getFullYear();
+        sessions.add(`${y}/${y + 1}`);
+      }
+      const sorted = [...sessions].sort((a, b) => b.localeCompare(a));
+      $('filterSession').innerHTML = '';
+      sorted.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = s;
+        $('filterSession').appendChild(opt);
+      });
+      if (!state.session || !sorted.includes(state.session)) {
+        state.session = sorted[0];
+      }
+      $('filterSession').value = state.session;
+    }
+
+    // ============================================================
+    // STATS
+    // ============================================================
+    function renderStats() {
+      $('statChildren').textContent = String(children.length).padStart(2, '0');
+
+      const upcoming = events.filter(e => new Date(e.event_date + 'T00:00:00') >= new Date());
+      $('statEvents').textContent = String(upcoming.length).padStart(2, '0');
+
+      // Exam schedules: count of event rows whose category is Academic AND audience contains "exam" in title... simpler: count visible events categorized "Academic" with "Exam" in title
+      const exams = events.filter(e =>
+        (e.category || '').toLowerCase() === 'academic' &&
+        (e.title || '').toLowerCase().includes('exam')
+      );
+      $('statExams').textContent = String(exams.length).padStart(2, '0');
+    }
+
+    // ============================================================
+    // CALENDAR
+    // ============================================================
     function renderCalendar() {
       const year = state.viewYear;
       const month = state.viewMonth;
-      calMonthTitle.textContent = formatMonthYear(year, month);
+      $('calMonthTitle').textContent = formatMonthYear(year, month);
 
-      // Build a map of date (yyyy-mm-dd) -> array of events (visible only)
       const eventsByDate = {};
-      visibleEvents.forEach(e => {
-        if (!eventsByDate[e.date]) eventsByDate[e.date] = [];
-        eventsByDate[e.date].push(e);
+      events.forEach(e => {
+        if (!eventsByDate[e.event_date]) eventsByDate[e.event_date] = [];
+        eventsByDate[e.event_date].push(e);
       });
 
-      // First day of month, converted to Monday-first index
       const firstDay = new Date(year, month, 1);
-      let firstDow = firstDay.getDay(); // 0=Sun, 1=Mon ... 6=Sat
-      // Convert to Monday-first: Monday=0, Tuesday=1, ... Sunday=6
-      let startOffset = (firstDow + 6) % 7;
-
-      // Days in month
+      const firstDow = firstDay.getDay();
+      const startOffset = (firstDow + 6) % 7;
       const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-      // Days in previous month (for padding)
       const prevMonthDays = new Date(year, month, 0).getDate();
 
-      // Today's ISO
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const todayISO = today.toISOString().slice(0, 10);
 
       let html = '';
 
-      // Previous month padding
       for (let i = startOffset - 1; i >= 0; i--) {
-        const dayNum = prevMonthDays - i;
-        html += `<div class="cal-day outside">${dayNum}</div>`;
+        html += `<div class="cal-day outside">${prevMonthDays - i}</div>`;
       }
 
-      // Current month days
       for (let d = 1; d <= daysInMonth; d++) {
         const dateISO = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const dayEvents = eventsByDate[dateISO] || [];
@@ -1296,29 +1891,20 @@
         const isToday = dateISO === todayISO;
         const isSelected = dateISO === state.selectedDate;
 
-        // category filter
-        const filteredEvents = dayEvents.filter(e => {
-          return state.category === 'all' || e.category === state.category;
-        });
-
-        const showEventDot = filteredEvents.length > 0;
-
         let classes = 'cal-day';
         if (hasEvent) classes += ' has-event';
         if (isToday) classes += ' today';
         if (isSelected) classes += ' selected';
 
         let dotHtml = '';
-        if (showEventDot) {
-          // Use the highest-priority event's category for the dot colour
-          const cat = filteredEvents[0].category;
-          dotHtml = `<span class="event-dot ${getDotClass(cat)}"></span>`;
+        if (hasEvent) {
+          const firstCat = dayEvents[0].category;
+          dotHtml = `<span class="event-dot ${getDotClass(firstCat)}"></span>`;
         }
 
-        html += `<div class="${classes}" data-date="${dateISO}" title="${filteredEvents.map(e => e.title).join(', ')}">${d}${dotHtml}</div>`;
+        html += `<div class="${classes}" data-date="${dateISO}" title="${dayEvents.map(e => e.title).join(', ')}">${d}${dotHtml}</div>`;
       }
 
-      // Next month padding (fill to complete week)
       const totalCells = startOffset + daysInMonth;
       const remainder = totalCells % 7;
       if (remainder > 0) {
@@ -1327,186 +1913,310 @@
         }
       }
 
-      calDays.innerHTML = html;
+      $('calDays').innerHTML = html;
 
-      // Attach click listeners to day cells with events
-      calDays.querySelectorAll('.cal-day.has-event').forEach(cell => {
+      $('calDays').querySelectorAll('.cal-day.has-event, .cal-day').forEach(cell => {
         cell.addEventListener('click', () => {
-          const dateISO = cell.dataset.date;
-          state.selectedDate = dateISO;
+          if (!cell.dataset.date) return;
+          state.selectedDate = cell.dataset.date;
           renderCalendar();
-          // Open the first visible event on that day
-          const evts = visibleEvents.filter(e => e.date === dateISO && (state.category === 'all' || e.category === state.category));
-          if (evts.length > 0) {
-            openEvent(evts[0].id);
-          }
+          renderSelectedDay();
         });
       });
     }
 
-    // Month navigation
-    document.getElementById('calPrev').addEventListener('click', () => {
+    $('calPrev').addEventListener('click', () => {
       state.viewMonth--;
       if (state.viewMonth < 0) { state.viewMonth = 11; state.viewYear--; }
-      state.selectedDate = null;
       renderCalendar();
-      renderStats();
-      renderUpcoming();
     });
-
-    document.getElementById('calNext').addEventListener('click', () => {
+    $('calNext').addEventListener('click', () => {
       state.viewMonth++;
       if (state.viewMonth > 11) { state.viewMonth = 0; state.viewYear++; }
-      state.selectedDate = null;
       renderCalendar();
-      renderStats();
-      renderUpcoming();
     });
 
-    // ==================================================================
-    // UPCOMING EVENTS LIST
-    // ==================================================================
-    const upcomingList = document.getElementById('upcomingList');
-    const upcomingMeta = document.getElementById('upcomingMeta');
+    // ============================================================
+    // SELECTED DAY
+    // ============================================================
+    function renderSelectedDay() {
+      const date = state.selectedDate;
+      if (!date) {
+        $('selectedTitle').textContent = 'Select a date';
+        $('selectedMeta').textContent = 'Pick a day from the calendar to see what\'s happening.';
+        $('selectedBody').innerHTML = `<div class="empty-state">No date selected. Click a highlighted day on the calendar.</div>`;
+        $('todayChip').style.display = 'none';
+        return;
+      }
 
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const todayISO = today.toISOString().slice(0, 10);
+
+      $('selectedTitle').textContent = formatDayLong(date);
+      $('selectedMeta').textContent = 'Selected date · Schedule overview';
+      $('todayChip').style.display = date === todayISO ? '' : 'none';
+
+      const filteredChildren = state.student === 'all'
+        ? children
+        : children.filter(c => c.id === state.student);
+
+      const dayEvents = events.filter(e => e.event_date === date);
+
+      // Show school events for this date
+      const eventsHtml = dayEvents.length
+        ? dayEvents.map(e => `
+            <div class="day-card">
+              <div class="day-card-head">
+                <div>
+                  <div class="day-student">${esc(e.title)}</div>
+                  <div class="day-class">${esc(e.venue || '')} · ${esc(e.audience_label || '')}</div>
+                </div>
+                <span class="day-type-chip ${e.category === 'Academic' ? '' : ''}">${esc(e.category || 'Event')}</span>
+              </div>
+              <div class="day-row-list">
+                <div class="day-row">
+                  <span class="day-row-time">${esc(e.start_time || '—')} – ${esc(e.end_time || '—')}</span>
+                  <span class="day-row-subject">${esc(e.title)}</span>
+                  <span class="day-row-room">${esc(e.mandatory ? 'Mandatory' : 'Optional')}</span>
+                </div>
+              </div>
+            </div>
+          `).join('')
+        : '';
+
+      // Show per-child timetable entries for this date (we only have current term timetable — approximate by showing schedule when the day matches a school event or leave blank)
+      const childrenHtml = filteredChildren.map(c => {
+        // Real timetable entries would come from a timetable API; here we present the child panel only if there are events that day.
+        if (dayEvents.length === 0) return '';
+        return `
+          <div class="day-card">
+            <div class="day-card-head">
+              <div>
+                <div class="day-student">${esc(c.full_name)}</div>
+                <div class="day-class">${esc(c.class || '—')} · ${state.term} · ${state.session}</div>
+              </div>
+              <span class="day-type-chip">Timetable</span>
+            </div>
+            <div class="day-row-list">
+              <div class="day-row">
+                <span class="day-row-time">See class timetable</span>
+                <span class="day-row-subject">Weekly class schedule</span>
+                <span class="day-row-room">—</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (!eventsHtml && !childrenHtml) {
+        $('selectedBody').innerHTML = `<div class="empty-state">No published events or schedule entries for this date.</div>`;
+        return;
+      }
+
+      $('selectedBody').innerHTML = eventsHtml + childrenHtml;
+    }
+
+    // ============================================================
+    // TIMETABLES
+    // ============================================================
+    function renderTimetables() {
+      const filteredChildren = state.student === 'all'
+        ? children
+        : children.filter(c => c.id === state.student);
+
+      $('classTtMeta').textContent = `${filteredChildren.length} Student${filteredChildren.length === 1 ? '' : 's'}`;
+
+      $('classTtList').innerHTML = filteredChildren.length
+        ? filteredChildren.map(c => `
+            <div class="tt-row">
+              <div class="tt-student-info">
+                <span class="tt-student-name">${esc(c.full_name)}</span>
+                <span class="tt-student-class">${esc(c.class || '—')}</span>
+              </div>
+              <button class="tt-link" onclick="alert('Opening weekly timetable for ${esc(c.full_name)}.')">
+                View weekly <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          `).join('')
+        : `<div class="empty-state">No students match the current filter.</div>`;
+
+      // Exam timetables — show children who have any exam event for this term
+      const examChildren = filteredChildren.filter(c => {
+        return events.some(e =>
+          (e.category || '').toLowerCase() === 'academic' &&
+          (e.title || '').toLowerCase().includes('exam')
+        );
+      });
+
+      $('examTtMeta').textContent = examChildren.length
+        ? `${examChildren.length} Published`
+        : 'None published';
+
+      $('examTtList').innerHTML = examChildren.length
+        ? examChildren.map(c => `
+            <div class="tt-row">
+              <div class="tt-student-info">
+                <span class="tt-student-name">${esc(c.full_name)}</span>
+                <span class="tt-student-class">${esc(c.class || '—')}</span>
+              </div>
+              <button class="tt-link" onclick="alert('Opening exam timetable for ${esc(c.full_name)}.')">
+                View exams <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          `).join('')
+        : `<div class="empty-state">No published exam timetables for the selected children.</div>`;
+    }
+
+    // ============================================================
+    // UPCOMING EVENTS
+    // ============================================================
     function renderUpcoming() {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
 
-      const filtered = visibleEvents.filter(e => {
-        if (state.category !== 'all' && e.category !== state.category) return false;
-        const d = new Date(e.date + 'T00:00:00');
-        return d >= today;
-      }).sort((a, b) => new Date(a.date) - new Date(b.date));
+      const upcoming = events
+        .filter(e => new Date(e.event_date + 'T00:00:00') >= today)
+        .sort((a, b) => new Date(a.event_date) - new Date(b.event_date))
+        .slice(0, 6);
 
-      // Show next 6
-      const upcoming = filtered.slice(0, 6);
-      upcomingMeta.textContent = upcoming.length + ' Event' + (upcoming.length !== 1 ? 's' : '');
+      $('upcomingMeta').textContent = `${upcoming.length} Event${upcoming.length === 1 ? '' : 's'}`;
 
       if (upcoming.length === 0) {
-        upcomingList.innerHTML = `<div class="empty-state">No upcoming events for the selected filter.</div>`;
+        $('upcomingList').innerHTML = `<div class="empty-state">No upcoming events for the current filter.</div>`;
         return;
       }
 
-      upcomingList.innerHTML = upcoming.map(e => {
-        const d = new Date(e.date + 'T00:00:00');
+      $('upcomingList').innerHTML = upcoming.map(e => {
+        const d = new Date(e.event_date + 'T00:00:00');
         const dayNum = String(d.getDate()).padStart(2, '0');
         const monthShort = d.toLocaleDateString('en-GB', { month: 'short' }).toUpperCase();
-        const catClass = getCategoryClass(e.category);
+        const catCls = getCategoryClass(e.category);
 
         return `
-          <div class="event-item" onclick="openEvent('${e.id}')">
+          <div class="event-item" onclick='openEvent("${esc(e.id)}")'>
             <div class="event-date-badge">
               <div class="event-date-month">${monthShort}</div>
               <div class="event-date-day">${dayNum}</div>
             </div>
             <div class="event-body">
-              <div class="event-title">${e.title}</div>
+              <div class="event-title">${esc(e.title)}</div>
               <div class="event-meta">
-                <span>${e.audienceLabel}</span>
+                <span>${esc(e.start_time || '')}</span>
                 <span>·</span>
-                <span>${e.startTime}</span>
+                <span>${esc(e.venue || '')}</span>
               </div>
-              <span class="event-cat-chip ${catClass}">${e.category}</span>
+              <span class="event-cat-chip ${catCls}">${esc(e.category || 'Event')}</span>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    // ==================================================================
-    // FILTER PILLS
-    // ==================================================================
-    document.getElementById('filterPills').addEventListener('click', (e) => {
-      const btn = e.target.closest('.filter-pill');
-      if (!btn) return;
-      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      state.category = btn.dataset.cat;
-      renderCalendar();
-      renderStats();
-      renderUpcoming();
+    // ============================================================
+    // FILTERS
+    // ============================================================
+    $('filterStudent').addEventListener('change', (e) => {
+      state.student = e.target.value;
+      renderTimetables();
+      renderSelectedDay();
+    });
+    $('filterSession').addEventListener('change', (e) => {
+      state.session = e.target.value;
+      renderTimetables();
+      renderSelectedDay();
+    });
+    $('filterTerm').addEventListener('change', (e) => {
+      state.term = e.target.value;
+      renderTimetables();
+      renderSelectedDay();
     });
 
-    // ==================================================================
-    // MODAL — EVENT DETAILS
-    // ==================================================================
-    const modalOverlay = document.getElementById('modalOverlay');
-    const modalBody = document.getElementById('modalBody');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalSubtitle = document.getElementById('modalSubtitle');
-    const modalClose = document.getElementById('modalClose');
+    // ============================================================
+    // EVENT MODAL
+    // ============================================================
+    const modalOverlay = $('modalOverlay');
+    const modalBody = $('modalBody');
+    const modalTitle = $('modalTitle');
+    const modalSubtitle = $('modalSubtitle');
+    const modalClose = $('modalClose');
 
     function openEvent(eventId) {
       const e = events.find(x => x.id === eventId);
       if (!e) return;
-      if (!isVisibleToParent(e)) return;
 
-      modalTitle.textContent = e.title;
-      modalSubtitle.textContent = `${e.category} · ${formatDate(e.date)}`;
+      modalTitle.textContent = e.title || 'Event';
+      modalSubtitle.textContent = `${e.category || 'Event'} · ${formatDate(e.event_date)}`;
 
-      const catClass = getCategoryClass(e.category);
+      const catCls = getCategoryClass(e.category);
       const mandatoryLabel = e.mandatory ? 'Mandatory' : 'Optional';
       const mandatoryStyle = e.mandatory
-        ? 'background:#FDF2F2; color:#B33A3A; border:1px solid #F0D0D0;'
-        : 'background:#F3F5F8; color:#5A6C84; border:1px solid #DCE2E9;';
+        ? 'background:var(--danger-bg); color:var(--danger); border:1px solid var(--danger-border);'
+        : 'background:#F3F5F8; color:#5A6C84; border:1px solid var(--border);';
 
-      const attachmentsHtml = e.attachments.length
-        ? e.attachments.map(att => `
-            <div class="attachment-item" onclick="alert('Downloading ${att.name}...')">
-              <span class="attachment-icon">📎</span>
-              <span class="attachment-name">${att.name}</span>
-              <span class="attachment-size">${att.size}</span>
-            </div>
-          `).join('')
-        : `<div style="font-size:0.82rem; color:#728095; font-style:italic;">No attachments provided.</div>`;
+      const attachments = Array.isArray(e.attachments) ? e.attachments : [];
+      const attachmentsHtml = attachments.length
+        ? attachments.map(att => {
+            const name = typeof att === 'string' ? att : att.name;
+            const size = typeof att === 'object' ? att.size : '';
+            return `
+              <div class="attachment-item" onclick="alert('Downloading ${esc(name)}...')">
+                <span class="attachment-icon"><i class="fa-solid fa-paperclip"></i></span>
+                <span class="attachment-name">${esc(name)}</span>
+                <span class="attachment-size">${esc(size || '')}</span>
+              </div>
+            `;
+          }).join('')
+        : `<div style="font-size:0.82rem; color:var(--muted); font-style:italic;">No attachments provided.</div>`;
 
       modalBody.innerHTML = `
         <div class="event-detail-grid">
           <div class="detail-item">
             <span class="detail-label">Date</span>
-            <span class="detail-value">${formatDate(e.date)}</span>
+            <span class="detail-value">${formatDate(e.event_date)}</span>
           </div>
           <div class="detail-item">
             <span class="detail-label">Time</span>
-            <span class="detail-value">${e.startTime} – ${e.endTime}</span>
+            <span class="detail-value">${esc(e.start_time || '—')} – ${esc(e.end_time || '—')}</span>
           </div>
           <div class="detail-item">
             <span class="detail-label">Venue</span>
-            <span class="detail-value">${e.venue}</span>
+            <span class="detail-value">${esc(e.venue || '—')}</span>
           </div>
           <div class="detail-item">
             <span class="detail-label">Audience</span>
-            <span class="detail-value">${e.audienceLabel}</span>
+            <span class="detail-value">${esc(e.audience_label || 'All parents')}</span>
           </div>
           <div class="detail-item">
             <span class="detail-label">Attendance</span>
-            <span class="detail-value"><span style="font-size:0.68rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:3px; letter-spacing:0.4px; text-transform:uppercase; ${mandatoryStyle}">${mandatoryLabel}</span></span>
+            <span class="detail-value"><span style="font-size:0.65rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:4px; letter-spacing:0.05em; text-transform:uppercase; ${mandatoryStyle}">${mandatoryLabel}</span></span>
           </div>
           <div class="detail-item">
             <span class="detail-label">Category</span>
-            <span class="detail-value"><span class="event-cat-chip ${catClass}" style="font-size:0.6rem;">${e.category}</span></span>
+            <span class="detail-value"><span class="event-cat-chip ${catCls}">${esc(e.category || 'Event')}</span></span>
           </div>
-          ${e.dressCode ? `
+          ${e.dress_code ? `
           <div class="detail-item">
             <span class="detail-label">Dress Code / Items</span>
-            <span class="detail-value">${e.dressCode}</span>
+            <span class="detail-value">${esc(e.dress_code)}</span>
           </div>
           ` : ''}
+          ${e.contact ? `
           <div class="detail-item">
             <span class="detail-label">Contact</span>
-            <span class="detail-value">${e.contact}</span>
+            <span class="detail-value">${esc(e.contact)}</span>
           </div>
+          ` : ''}
         </div>
 
-        <div class="detail-section-title">Event Description</div>
-        <div class="event-description">${e.description}</div>
+        <div class="detail-section-title">Description</div>
+        <div class="event-description">${esc(e.description || 'No description provided.')}</div>
 
         <div class="detail-section-title">Attachments</div>
         <div class="attachments-list">${attachmentsHtml}</div>
 
         <div class="modal-actions">
-          <button class="btn btn-secondary" onclick="alert('Event added to personal calendar...')">Add to Calendar</button>
+          <button class="btn btn-secondary" onclick="alert('Event added to personal calendar.')">Add to Calendar</button>
           <button class="btn btn-secondary" onclick="closeModal()">Close</button>
         </div>
       `;
@@ -1517,7 +2227,6 @@
     function closeModal() {
       modalOverlay.classList.remove('open');
     }
-
     modalClose.addEventListener('click', closeModal);
     modalOverlay.addEventListener('click', (e) => {
       if (e.target === modalOverlay) closeModal();
@@ -1525,21 +2234,64 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal();
     });
+    window.openEvent = openEvent;
 
-    // ==================================================================
-    // INIT
-    // ==================================================================
+    // ============================================================
+    // SIGN-OUT
+    // ============================================================
+    const signOutModal = $('signOutModal');
+    const modalCancel = $('modalCancel');
+    const modalConfirm = $('modalConfirm');
+
+    function openSignOutModal() {
+      signOutModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSignOutModal() {
+      signOutModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    $('topbarSignOut').addEventListener('click', openSignOutModal);
+    modalCancel.addEventListener('click', closeSignOutModal);
+    signOutModal.addEventListener('click', (e) => {
+      if (e.target === signOutModal) closeSignOutModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && signOutModal.classList.contains('open')) closeSignOutModal();
+    });
+    modalConfirm.addEventListener('click', async () => {
+      modalConfirm.disabled = true;
+      modalConfirm.textContent = 'Signing out…';
+      try {
+        if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+          const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+          const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          await supabase.auth.signOut();
+        }
+      } catch (_) {}
+      sessionStorage.removeItem('saintAcademy_access_token');
+      sessionStorage.removeItem('saintAcademy_refresh_token');
+      window.location.replace('/parent/login');
+    });
+
+    // ============================================================
+    // MASTER RENDER
+    // ============================================================
     function renderAll() {
       renderStats();
       renderCalendar();
+      renderSelectedDay();
+      renderTimetables();
       renderUpcoming();
     }
 
-    renderAll();
-
-    // expose globally
-    window.openEvent = openEvent;
-    window.closeModal = closeModal;
+    // ============================================================
+    // INIT
+    // ============================================================
+    loadAll();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) loadAll();
+    });
   </script>
 </body>
 </html>

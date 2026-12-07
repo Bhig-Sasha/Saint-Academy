@@ -1,205 +1,454 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>School Name · Assignments</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saint Academy · Assignments</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+    :root {
+      --navy: #14243B;
+      --navy-deep: #0F1C2E;
+      --bg: #F3F5F8;
+      --card: #FFFFFF;
+      --text: #18283D;
+      --muted: #718096;
+      --green: #16845A;
+      --blue: #356BB5;
+      --gold: #B77932;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E0;
+      --danger: #B33A3A;
+      --danger-bg: #FDF2F2;
+      --danger-border: #F0D0D0;
+      --success-bg: #E6F3EF;
+      --success-border: #B8DFD3;
+      --success-text: #1C6B58;
+      --warning-bg: #FBF4E6;
+      --warning-text: #8A6A1F;
+      --warning-border: #EADCB8;
+      --info-bg: #EEF4FA;
+      --info-text: #2B5C8A;
+      --info-border: #C3D6E8;
+      --sidebar-w: 270px;
+      --sidebar-w-mobile: 260px;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
     }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
 
     body {
-      background-color: #F3F5F8;
-      color: #25364B;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
       display: flex;
       min-height: 100vh;
-      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    /* ---------- SIDEBAR ---------- */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 28, 46, 0.55);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
+      z-index: 998;
+    }
+
+    .sidebar-overlay.active { opacity: 1; visibility: visible; }
+
     .sidebar {
-      width: 280px;
-      background-color: #172B45;
+      width: var(--sidebar-w);
+      background: linear-gradient(180deg, #14243B 0%, #0F1C2E 100%);
       color: #FFFFFF;
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
       padding: 1.75rem 0 1.5rem 0;
-      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.03);
+      box-shadow: 2px 0 8px rgba(15, 28, 46, 0.06);
+      transition: transform 0.35s var(--ease), width 0.35s var(--ease);
+      z-index: 999;
     }
 
     .sidebar-header {
       padding: 0 1.5rem 1.5rem 1.5rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
     }
 
+    .sidebar-header-text { min-width: 0; }
+
     .school-name {
-      font-size: 1.25rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: #FFFFFF;
+      line-height: 1.25;
     }
 
     .portal-label {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 1.2px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #A0B8D4;
-      margin-top: 0.25rem;
+      color: #94A9C7;
+      margin-top: 0.3rem;
     }
 
-    .nav-section {
-      margin-top: 1.75rem;
+    .sidebar-close {
+      display: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #C9D6E6;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease);
     }
+
+    .sidebar-close:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+
+    .nav-section { margin-top: 1.5rem; }
 
     .nav-section-title {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 1.2px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #728095;
-      padding: 0 1.5rem 0.6rem 1.5rem;
+      color: #7A8CA6;
+      padding: 0 1.5rem 0.55rem 1.5rem;
     }
 
-    .nav-list {
-      list-style: none;
-    }
+    .nav-list { list-style: none; }
 
     .nav-item {
       display: flex;
       align-items: center;
-      padding: 0.6rem 1.5rem;
-      font-size: 0.9rem;
+      padding: 0.62rem 1.5rem;
+      font-size: 0.87rem;
       font-weight: 450;
       color: #C9D6E6;
       cursor: pointer;
-      transition: background 0.1s;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease);
       border-left: 3px solid transparent;
+      text-decoration: none;
+      position: relative;
     }
+
+    .nav-item:hover { background-color: rgba(255, 255, 255, 0.05); color: #FFFFFF; }
 
     .nav-item.active {
       background-color: rgba(255, 255, 255, 0.08);
-      border-left-color: #267C67;
+      border-left-color: var(--green);
       color: #FFFFFF;
       font-weight: 500;
     }
 
-    .nav-item:hover {
-      background-color: rgba(255, 255, 255, 0.04);
-    }
-
-    .nav-icon {
+    .nav-item .nav-icon {
       width: 20px;
-      margin-right: 0.75rem;
+      margin-right: 0.8rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      opacity: 0.8;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
+      opacity: 0.85;
+      transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
     }
+
+    .nav-item:hover .nav-icon { transform: scale(1.08); opacity: 1; }
+    .nav-item.active .nav-icon { opacity: 1; color: #4FD1A5; }
 
     .account-section {
       margin-top: auto;
-      padding-top: 1.5rem;
+      padding-top: 1.25rem;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* ---------- MAIN ---------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 2rem;
+      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.04);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      transition: padding 0.3s var(--ease);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .hamburger {
+      display: none;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .hamburger:hover { background: #F3F5F8; border-color: var(--border-strong); }
+
+    .topbar-titles { display: flex; flex-direction: column; min-width: 0; }
+
+    .topbar-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-subtitle {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .topbar-session {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: #F3F5F8;
+      border: 1px solid var(--border-strong);
+      border-radius: 60px;
+      padding: 0.3rem 0.75rem;
+      white-space: nowrap;
+    }
+
+    .topbar-signout {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+      flex-shrink: 0;
+    }
+
+    .topbar-signout:hover {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .topbar-signout i { font-size: 0.9rem; }
+
     .main {
       flex: 1;
       padding: 2rem 2.5rem 2rem 2.5rem;
       overflow-y: auto;
+      min-width: 0;
+      transition: padding 0.3s var(--ease);
+      animation: fadeInUp 0.5s var(--ease) both;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .breadcrumb {
       font-size: 0.72rem;
       font-weight: 500;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #728095;
+      color: var(--muted);
       margin-bottom: 0.5rem;
     }
 
-    .breadcrumb span {
-      color: #A0B8D4;
-      margin: 0 0.3rem;
-    }
+    .breadcrumb span { color: #A0B8D4; margin: 0 0.3rem; }
 
     .page-title {
-      font-size: 1.75rem;
-      font-weight: 600;
-      color: #172B45;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
       letter-spacing: -0.01em;
       margin-bottom: 0.25rem;
     }
 
     .page-subhead {
-      font-size: 0.9rem;
-      color: #728095;
+      font-size: 0.88rem;
+      color: var(--muted);
       margin-bottom: 1.75rem;
       font-weight: 400;
       max-width: 680px;
     }
 
-    /* stats */
+    .sk {
+      background: linear-gradient(90deg, #E8ECF2 0%, #F4F6FA 50%, #E8ECF2 100%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite ease-in-out;
+      border-radius: 6px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .sk-line { height: 0.8rem; }
+    .sk-w-20 { width: 20%; }
+    .sk-w-30 { width: 30%; }
+    .sk-w-40 { width: 40%; }
+    .sk-w-50 { width: 50%; }
+    .sk-w-60 { width: 60%; }
+    .sk-w-70 { width: 70%; }
+    .sk-w-80 { width: 80%; }
+    .sk-mb-8 { margin-bottom: 0.5rem; }
+    .sk-mb-12 { margin-bottom: 0.75rem; }
+
+    .sk-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.65rem 0;
+    }
+
+    .sk-row + .sk-row { border-top: 1px solid #F0F3F7; }
+
+    .sk-row-text { flex: 1; display: flex; flex-direction: column; gap: 0.35rem; }
+
+    .sk-row-pill { width: 62px; height: 1.4rem; border-radius: 20px; }
+
+    .page-content { display: none; }
+    .page-content.loaded { display: block; }
+    .page-skeleton.hidden { display: none; }
+
     .stats-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
+      gap: 1.15rem;
       margin-bottom: 2rem;
     }
 
     .stat-card {
-      background: #FFFFFF;
-      border: 1px solid #DCE2E9;
-      border-radius: 6px;
-      padding: 1.15rem 1.5rem;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.03);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+      animation: cardRise 0.45s var(--ease) both;
+    }
+
+    .stat-card:nth-child(1) { animation-delay: 0.05s; }
+    .stat-card:nth-child(2) { animation-delay: 0.1s; }
+    .stat-card:nth-child(3) { animation-delay: 0.15s; }
+    .stat-card:nth-child(4) { animation-delay: 0.2s; }
+
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(20, 36, 59, 0.06);
+      border-color: var(--border-strong);
     }
 
     .stat-label {
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.68rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #728095;
+      letter-spacing: 0.06em;
+      color: var(--muted);
       margin-bottom: 0.3rem;
     }
 
     .stat-value {
       font-size: 2rem;
-      font-weight: 650;
-      color: #172B45;
+      font-weight: 700;
+      color: var(--navy);
       line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
     }
 
-    .stat-value.pending-val { color: #8A6A1F; }
-    .stat-value.overdue-val { color: #B33A3A; }
+    .stat-value.pending-val { color: var(--warning-text); }
+    .stat-value.overdue-val { color: var(--danger); }
 
     .stat-sub {
       font-size: 0.75rem;
-      color: #728095;
+      color: var(--muted);
       margin-top: 0.2rem;
     }
 
-    /* filter bar */
     .filter-bar {
-      background: #FFFFFF;
-      border: 1px solid #DCE2E9;
-      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       padding: 1.15rem 1.5rem;
       display: flex;
       flex-wrap: wrap;
       gap: 1.5rem;
       align-items: flex-end;
       margin-bottom: 1.5rem;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.03);
+      animation: cardRise 0.5s var(--ease) both;
+      animation-delay: 0.1s;
     }
 
     .filter-group {
@@ -210,20 +459,20 @@
     }
 
     .filter-label {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #728095;
+      letter-spacing: 0.06em;
+      color: var(--muted);
     }
 
     .filter-select {
       font-family: inherit;
       font-size: 0.85rem;
-      color: #25364B;
+      color: var(--text);
       background: #FFFFFF;
-      border: 1px solid #DCE2E9;
-      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
       padding: 0.5rem 2rem 0.5rem 0.75rem;
       cursor: pointer;
       appearance: none;
@@ -232,22 +481,24 @@
       background-position: right 0.65rem center;
       background-size: 9px;
       min-width: 140px;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
     }
 
     .filter-select:focus {
-      outline: 2px solid #267C67;
-      outline-offset: 1px;
-      border-color: #267C67;
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(22, 132, 90, 0.12);
     }
 
-    /* panel */
     .panel {
-      background: #FFFFFF;
-      border: 1px solid #DCE2E9;
-      border-radius: 6px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.03);
       margin-bottom: 1.5rem;
       overflow: hidden;
+      animation: cardRise 0.5s var(--ease) both;
+      animation-delay: 0.15s;
     }
 
     .panel-header {
@@ -262,34 +513,30 @@
 
     .panel-title {
       font-size: 1rem;
-      font-weight: 600;
-      color: #172B45;
+      font-weight: 700;
+      color: var(--navy);
       letter-spacing: -0.01em;
     }
 
     .panel-meta {
       font-size: 0.75rem;
-      color: #728095;
+      color: var(--muted);
       font-weight: 500;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.02em;
     }
 
     .subhead-strip {
-      padding: 0.75rem 1.5rem 0.25rem 1.5rem;
-      font-size: 0.68rem;
+      padding: 0.7rem 1.5rem 0.6rem 1.5rem;
+      font-size: 0.65rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: #728095;
+      letter-spacing: 0.06em;
+      color: var(--muted);
       background: #F9FAFC;
-      border-bottom: 1px solid #DCE2E9;
+      border-bottom: 1px solid var(--border);
     }
 
-    /* assignment table */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
+    .table-wrap { width: 100%; overflow-x: auto; }
 
     table.assign-table {
       width: 100%;
@@ -301,13 +548,13 @@
     table.assign-table thead th {
       text-align: left;
       padding: 0.8rem 1.5rem;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: #728095;
+      letter-spacing: 0.06em;
+      color: var(--muted);
       background: #F9FAFC;
-      border-bottom: 1px solid #DCE2E9;
+      border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
 
@@ -315,51 +562,38 @@
       padding: 1rem 1.5rem;
       border-bottom: 1px solid #EDF0F4;
       vertical-align: middle;
-      color: #25364B;
+      color: var(--text);
     }
 
-    table.assign-table tbody tr:last-child td {
-      border-bottom: none;
-    }
+    table.assign-table tbody tr:last-child td { border-bottom: none; }
+    table.assign-table tbody tr:hover { background-color: #FAFBFC; }
 
-    table.assign-table tbody tr:hover {
-      background-color: #FAFBFC;
-    }
-
-    .assign-title-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-    }
+    .assign-title-cell { display: flex; flex-direction: column; gap: 0.15rem; }
 
     .assign-title {
       font-weight: 600;
       font-size: 0.9rem;
-      color: #172B45;
+      color: var(--navy);
       letter-spacing: -0.01em;
     }
 
     .assign-subject {
       font-size: 0.72rem;
-      color: #728095;
+      color: var(--muted);
       font-weight: 450;
     }
 
-    .student-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 0.1rem;
-    }
+    .student-cell { display: flex; flex-direction: column; gap: 0.1rem; }
 
     .student-name {
       font-weight: 600;
       font-size: 0.85rem;
-      color: #172B45;
+      color: var(--navy);
     }
 
     .student-class {
       font-size: 0.7rem;
-      color: #728095;
+      color: var(--muted);
       font-weight: 450;
     }
 
@@ -370,66 +604,56 @@
       white-space: nowrap;
     }
 
-    .due-date.overdue-text {
-      color: #B33A3A;
-      font-weight: 550;
-    }
+    .due-date.overdue-text { color: var(--danger); font-weight: 600; }
 
     .status-badge {
       display: inline-block;
-      font-size: 0.63rem;
-      font-weight: 600;
-      padding: 0.18rem 0.6rem;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
       border-radius: 20px;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       white-space: nowrap;
+      border: 1px solid transparent;
     }
 
-    .badge-pending { background: #FBF4E6; color: #8A6A1F; }
-    .badge-submitted { background: #EEF4FA; color: #2B5C8A; }
-    .badge-overdue { background: #FDF2F2; color: #B33A3A; }
-    .badge-reviewed { background: #E6F3EF; color: #1C6B58; }
+    .badge-pending { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
+    .badge-submitted { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+    .badge-overdue { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .badge-reviewed { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
 
     .view-link {
       font-size: 0.78rem;
-      font-weight: 550;
-      color: #267C67;
+      font-weight: 600;
+      color: var(--green);
       text-decoration: none;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.02em;
       white-space: nowrap;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
-      transition: opacity 0.1s;
+      transition: color 0.2s var(--ease);
       background: none;
       border: none;
       font-family: inherit;
       padding: 0;
     }
 
-    .view-link:hover {
-      opacity: 0.75;
-      text-decoration: underline;
-    }
+    .view-link:hover { color: var(--navy); text-decoration: underline; }
 
     .view-link .arrow { font-size: 0.9rem; font-weight: 400; }
 
     .empty-state {
-      padding: 2.5rem 1.5rem;
+      padding: 2rem 1.5rem;
       text-align: center;
-      color: #728095;
+      color: var(--muted);
       font-size: 0.9rem;
       font-weight: 450;
     }
 
-    /* upcoming deadlines */
-    .deadline-list {
-      display: flex;
-      flex-direction: column;
-      padding: 0.25rem 0;
-    }
+    .deadline-list { display: flex; flex-direction: column; padding: 0.25rem 0; }
 
     .deadline-item {
       display: flex;
@@ -443,89 +667,77 @@
 
     .deadline-item:last-child { border-bottom: none; }
 
-    .deadline-left {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
+    .deadline-left { display: flex; flex-direction: column; gap: 0.2rem; }
 
     .deadline-title {
       font-weight: 600;
       font-size: 0.88rem;
-      color: #172B45;
+      color: var(--navy);
     }
 
     .deadline-meta {
       font-size: 0.75rem;
-      color: #728095;
+      color: var(--muted);
       font-weight: 450;
     }
 
     .deadline-countdown {
       font-size: 0.72rem;
-      font-weight: 650;
+      font-weight: 700;
       padding: 0.25rem 0.7rem;
       border-radius: 20px;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.03em;
       white-space: nowrap;
     }
 
-    .countdown-urgent { background: #FDF2F2; color: #B33A3A; }
-    .countdown-soon { background: #FBF4E6; color: #8A6A1F; }
-    .countdown-normal { background: #EEF4FA; color: #2B5C8A; }
+    .countdown-urgent { background: var(--danger-bg); color: var(--danger); }
+    .countdown-soon { background: var(--warning-bg); color: var(--warning-text); }
+    .countdown-normal { background: var(--info-bg); color: var(--info-text); }
 
-    /* footer */
     .footer {
-      border-top: 1px solid #DCE2E9;
-      padding-top: 1.5rem;
-      margin-top: 1rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.35rem;
+      margin-top: 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.75rem;
-      color: #728095;
+      font-size: 0.72rem;
+      color: var(--muted);
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
-    .footer-copy {
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
+    .footer-copy { text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
 
-    .footer-note {
-      font-style: italic;
-      color: #9AA8BA;
-    }
-
-    /* ---------- MODAL ---------- */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(23, 43, 69, 0.55);
+      background: rgba(15, 28, 46, 0.55);
       z-index: 1000;
       align-items: flex-start;
       justify-content: center;
       padding: 2.5rem 1.5rem;
       overflow-y: auto;
-      backdrop-filter: blur(1px);
+      backdrop-filter: blur(2px);
     }
 
     .modal-overlay.open { display: flex; }
 
     .modal {
       background: #FFFFFF;
-      border-radius: 8px;
+      border-radius: 12px;
       max-width: 780px;
       width: 100%;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
-      border: 1px solid #DCE2E9;
-      animation: modalIn 0.15s ease-out;
+      box-shadow: 0 20px 50px rgba(15, 28, 46, 0.25);
+      border: 1px solid var(--border);
+      animation: modalIn 0.2s var(--ease);
       margin: auto;
     }
 
     @keyframes modalIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .modal-header {
@@ -538,48 +750,42 @@
       position: sticky;
       top: 0;
       background: #FFFFFF;
-      border-radius: 8px 8px 0 0;
+      border-radius: 12px 12px 0 0;
       z-index: 2;
     }
 
-    .modal-title-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
+    .modal-title-group { display: flex; flex-direction: column; gap: 0.25rem; }
 
     .modal-title {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: #172B45;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
       letter-spacing: -0.01em;
     }
 
     .modal-subtitle {
       font-size: 0.78rem;
-      color: #728095;
+      color: var(--muted);
       font-weight: 450;
-      letter-spacing: 0.2px;
     }
 
     .modal-close {
       background: none;
-      border: 1px solid #DCE2E9;
-      border-radius: 4px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       width: 32px;
       height: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      color: #728095;
-      font-size: 1.1rem;
-      line-height: 1;
+      color: var(--muted);
+      font-size: 0.95rem;
       flex-shrink: 0;
-      transition: background 0.1s;
+      transition: background 0.2s var(--ease);
     }
 
-    .modal-close:hover { background: #F3F5F8; color: #172B45; }
+    .modal-close:hover { background: #F3F5F8; color: var(--navy); }
 
     .modal-body {
       padding: 1.5rem 1.75rem 1.75rem 1.75rem;
@@ -597,34 +803,26 @@
       border-bottom: 1px solid #EDF0F4;
     }
 
-    .detail-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.1rem;
-    }
+    .detail-item { display: flex; flex-direction: column; gap: 0.1rem; }
 
     .detail-label {
-      font-size: 0.63rem;
+      font-size: 0.62rem;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #728095;
-      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
     }
 
-    .detail-value {
-      font-weight: 550;
-      color: #25364B;
-      font-size: 0.85rem;
-    }
+    .detail-value { font-weight: 550; color: var(--text); font-size: 0.85rem; }
 
     .detail-section-title {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: #172B45;
+      letter-spacing: 0.08em;
+      color: var(--navy);
       padding-bottom: 0.5rem;
-      border-bottom: 1px solid #DCE2E9;
+      border-bottom: 1px solid var(--border);
       margin-bottom: 0.75rem;
       margin-top: 1.5rem;
     }
@@ -633,62 +831,42 @@
 
     .instructions-text {
       font-size: 0.85rem;
-      color: #25364B;
+      color: var(--text);
       line-height: 1.6;
       white-space: pre-line;
     }
 
-    .attachments-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
+    .attachments-list { display: flex; flex-direction: column; gap: 0.5rem; }
 
     .attachment-item {
       display: flex;
       align-items: center;
       gap: 0.65rem;
       padding: 0.6rem 0.9rem;
-      border: 1px solid #DCE2E9;
-      border-radius: 4px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
       background: #FAFBFC;
       font-size: 0.82rem;
       cursor: pointer;
-      transition: background 0.1s, border-color 0.1s;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
     }
 
-    .attachment-item:hover {
-      background: #FFFFFF;
-      border-color: #B8C5D4;
-    }
+    .attachment-item:hover { background: #FFFFFF; border-color: var(--border-strong); }
 
-    .attachment-icon {
-      font-size: 0.9rem;
-      color: #267C67;
-      font-weight: 600;
-      flex-shrink: 0;
-    }
+    .attachment-icon { font-size: 0.9rem; color: var(--green); flex-shrink: 0; }
 
-    .attachment-name {
-      font-weight: 550;
-      color: #25364B;
-      flex: 1;
-    }
+    .attachment-name { font-weight: 550; color: var(--text); flex: 1; }
 
-    .attachment-size {
-      font-size: 0.7rem;
-      color: #728095;
-      font-weight: 450;
-    }
+    .attachment-size { font-size: 0.7rem; color: var(--muted); font-weight: 450; }
 
     .feedback-box {
       background: #F9FAFC;
-      border: 1px solid #DCE2E9;
-      border-left: 3px solid #267C67;
-      border-radius: 4px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      border-radius: 6px;
       padding: 1rem 1.25rem;
       font-size: 0.85rem;
-      color: #25364B;
+      color: var(--text);
       line-height: 1.55;
     }
 
@@ -709,20 +887,20 @@
     }
 
     .feedback-score-label { color: #5A6C84; font-weight: 450; }
-    .feedback-score-value { font-weight: 650; color: #172B45; font-size: 1rem; }
+    .feedback-score-value { font-weight: 700; color: var(--navy); font-size: 1rem; }
 
     .no-feedback {
       font-size: 0.82rem;
-      color: #728095;
+      color: var(--muted);
       font-style: italic;
       padding: 0.75rem 0;
     }
 
     .info-callout {
       background: #F9FAFC;
-      border: 1px solid #DCE2E9;
-      border-left: 3px solid #267C67;
-      border-radius: 4px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      border-radius: 6px;
       padding: 0.85rem 1rem;
       font-size: 0.78rem;
       color: #5A6C84;
@@ -730,12 +908,12 @@
       margin-top: 1.25rem;
     }
 
-    .info-callout strong { color: #172B45; }
+    .info-callout strong { color: var(--navy); }
 
     .modal-actions {
       display: flex;
       justify-content: flex-end;
-      gap: 0.75rem;
+      gap: 0.65rem;
       margin-top: 1.5rem;
       padding-top: 1.25rem;
       border-top: 1px solid #EDF0F4;
@@ -745,97 +923,219 @@
     .btn {
       font-family: inherit;
       font-size: 0.82rem;
-      font-weight: 550;
-      padding: 0.55rem 1.2rem;
-      border-radius: 4px;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
       cursor: pointer;
-      letter-spacing: 0.2px;
-      transition: background 0.1s, opacity 0.1s;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
       border: 1px solid transparent;
+      white-space: nowrap;
     }
 
-    .btn-primary { background: #172B45; color: #FFFFFF; border-color: #172B45; }
-    .btn-primary:hover { background: #0F1F33; }
+    .btn-primary { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+    .btn-primary:hover { background: var(--navy-deep); }
 
-    .btn-secondary { background: #FFFFFF; color: #25364B; border-color: #DCE2E9; }
+    .btn-secondary { background: #FFFFFF; color: var(--navy); border-color: var(--border-strong); }
     .btn-secondary:hover { background: #F3F5F8; }
 
-    /* responsive */
-    @media (max-width: 1024px) {
-      .sidebar { width: 240px; }
+    .btn-danger { background: var(--danger); color: #FFFFFF; border-color: var(--danger); }
+    .btn-danger:hover { background: #9A2F2F; border-color: #9A2F2F; }
+
+    .signout-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 28, 46, 0.55);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s var(--ease), visibility 0.25s var(--ease);
+      z-index: 2000;
+    }
+
+    .signout-overlay.open { opacity: 1; visibility: visible; }
+
+    .signout-modal {
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(15, 28, 46, 0.25);
+      max-width: 400px;
+      width: 100%;
+      padding: 1.5rem 1.5rem 1.35rem 1.5rem;
+      transform: translateY(8px) scale(0.98);
+      transition: transform 0.25s var(--ease);
+    }
+
+    .signout-overlay.open .signout-modal { transform: translateY(0) scale(1); }
+
+    .signout-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      margin-bottom: 0.9rem;
+      border: 1px solid var(--danger-border);
+    }
+
+    .signout-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.35rem;
+    }
+
+    .signout-text {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 1.35rem;
+    }
+
+    .signout-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1100px) {
+      :root { --sidebar-w: 230px; }
       .main { padding: 1.5rem; }
+      .topbar { padding: 0.85rem 1.5rem; }
       .stats-row { grid-template-columns: 1fr 1fr; }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 820px) {
       body { flex-direction: column; }
+
+      .topbar { padding: 0.75rem 1rem; }
+      .hamburger { display: inline-flex; }
+
       .sidebar {
-        width: 100%;
-        padding: 1rem 0;
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: var(--sidebar-w-mobile);
+        max-width: 85vw;
+        transform: translateX(-100%);
+        box-shadow: 6px 0 24px rgba(15, 28, 46, 0.25);
+        padding: 1.25rem 0 1.25rem 0;
+        overflow-y: auto;
       }
-      .sidebar-header { border-bottom: none; padding: 0 1rem; }
-      .nav-section { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; }
-      .nav-section-title { display: none; }
-      .nav-list { display: flex; flex-wrap: wrap; }
-      .nav-item { padding: 0.5rem 0.9rem; font-size: 0.8rem; border-left: none; }
-      .account-section { margin-top: 0; border-top: none; padding-top: 0; }
-      .stats-row { grid-template-columns: 1fr 1fr; }
+
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-close { display: inline-flex; }
+
+      .sidebar-header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0 1.25rem 1.25rem 1.25rem;
+      }
+
+      .nav-section { margin-top: 1.25rem; }
+      .nav-section-title { padding: 0 1.25rem 0.55rem 1.25rem; }
+      .nav-item { padding: 0.7rem 1.25rem; font-size: 0.88rem; }
+
+      .account-section {
+        margin-top: 1.25rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 1rem;
+      }
+
+      .main {
+        padding: 1.25rem 1rem 1.5rem 1rem;
+        width: 100%;
+      }
+
+      .topbar-session { display: none; }
+
+      .stats-row { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
       .detail-grid { grid-template-columns: 1fr; }
-      .footer { flex-direction: column; gap: 0.5rem; align-items: flex-start; }
       .filter-bar { gap: 1rem; }
       .filter-group { min-width: 130px; flex: 1; }
+      .footer { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
       .modal-overlay { padding: 1rem 0.75rem; }
       .modal-body { max-height: calc(100vh - 140px); }
     }
 
     @media (max-width: 480px) {
-      .main { padding: 1rem; }
       .stats-row { grid-template-columns: 1fr; }
       .panel-header { flex-direction: column; align-items: flex-start; }
       .modal-actions { flex-direction: column; }
       .modal-actions .btn { width: 100%; }
       .deadline-item { flex-direction: column; align-items: flex-start; }
+      .page-title { font-size: 1.3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
     }
   </style>
 </head>
+
 <body>
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
   <!-- SIDEBAR -->
-  <aside class="sidebar">
+  <aside class="sidebar" id="sidebar" aria-label="Parent portal navigation">
     <div class="sidebar-header">
-      <div class="school-name">School Name</div>
-      <div class="portal-label">Parent Portal</div>
+      <div class="sidebar-header-text">
+        <div class="school-name">Saint Academy</div>
+        <div class="portal-label">Parent Portal</div>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
     </div>
 
     <div class="nav-section">
       <div class="nav-section-title">Main Menu</div>
       <ul class="nav-list">
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Dashboard
+        <li class="nav-item" onclick="location.href='/parent/home'">
+          <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
+          Dashboard
         </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> My Children
+        <li class="nav-item" onclick="location.href='/parent/student'">
+          <span class="nav-icon"><i class="fa-solid fa-children"></i></span>
+          My Children
         </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Academic Records
+        <li class="nav-item" onclick="location.href='/parent/records'">
+          <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+          Academic Records
         </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Attendance
+        <li class="nav-item" onclick="location.href='/parent/attendance'">
+          <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
+          Attendance
         </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Fees &amp; Payments
+        <li class="nav-item" onclick="location.href='/parent/fees'">
+          <span class="nav-icon"><i class="fa-solid fa-naira-sign"></i></span>
+          Fees &amp; Payments
         </li>
         <li class="nav-item active">
-          <span class="nav-icon">◈</span> Assignments
+          <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
+          Assignments
         </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Timetable
+        <li class="nav-item" onclick="location.href='/parent/calendar'">
+          <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
+          Timetable &amp; Calendar
         </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Announcements
+        <li class="nav-item" onclick="location.href='/parent/inform'">
+          <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
+          Announcements
         </li>
       </ul>
     </div>
@@ -843,117 +1143,178 @@
     <div class="nav-section account-section">
       <div class="nav-section-title">Account</div>
       <ul class="nav-list">
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> My Account
-        </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Sign Out
+        <li class="nav-item" onclick="location.href='/parent/profile'">
+          <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span>
+          My Account
         </li>
       </ul>
     </div>
   </aside>
 
-  <!-- MAIN -->
-  <main class="main">
-    <div class="breadcrumb">Parent Portal <span>/</span> Academics</div>
-    <h1 class="page-title">Assignments</h1>
-    <p class="page-subhead">Monitor assignments, submission deadlines and teacher feedback for all your children.</p>
+  <!-- PAGE COLUMN -->
+  <div style="flex:1; display:flex; flex-direction:column; min-width:0;">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="topbar-titles">
+          <span class="topbar-title" id="topbarParentName">Parent</span>
+          <span class="topbar-subtitle">Saint Academy · Parent Portal</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-session" id="sessionBadge">Session · —</span>
+        <button class="topbar-signout" id="topbarSignOut" aria-label="Sign out" title="Sign out">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </header>
 
-    <!-- Stats -->
-    <div class="stats-row">
-      <div class="stat-card">
-        <div class="stat-label">Total Assignments</div>
-        <div class="stat-value" id="statTotal">18</div>
-        <div class="stat-sub">Across all children</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Pending</div>
-        <div class="stat-value pending-val" id="statPending">05</div>
-        <div class="stat-sub">Awaiting submission</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Submitted</div>
-        <div class="stat-value" id="statSubmitted">11</div>
-        <div class="stat-sub">Recorded by school</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Overdue</div>
-        <div class="stat-value overdue-val" id="statOverdue">02</div>
-        <div class="stat-sub">Past due date</div>
-      </div>
-    </div>
+    <main class="main">
+      <div class="breadcrumb">Parent Portal <span>/</span> Academics</div>
+      <h1 class="page-title">Assignments</h1>
+      <p class="page-subhead">Monitor assignments, submission deadlines and teacher feedback for all your children.</p>
 
-    <!-- Filter bar -->
-    <div class="filter-bar">
-      <div class="filter-group">
-        <label class="filter-label" for="filterStudent">Student</label>
-        <select class="filter-select" id="filterStudent">
-          <option value="all">All Children</option>
-        </select>
+      <!-- SKELETON -->
+      <div class="page-skeleton" id="pageSkeleton">
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="sk sk-line sk-w-60 sk-mb-8"></div>
+            <div class="sk" style="height:1.8rem; width:40%; margin-bottom:0.35rem;"></div>
+            <div class="sk sk-line sk-w-40"></div>
+          </div>
+          <div class="stat-card">
+            <div class="sk sk-line sk-w-60 sk-mb-8"></div>
+            <div class="sk" style="height:1.8rem; width:40%; margin-bottom:0.35rem;"></div>
+            <div class="sk sk-line sk-w-40"></div>
+          </div>
+          <div class="stat-card">
+            <div class="sk sk-line sk-w-60 sk-mb-8"></div>
+            <div class="sk" style="height:1.8rem; width:40%; margin-bottom:0.35rem;"></div>
+            <div class="sk sk-line sk-w-40"></div>
+          </div>
+          <div class="stat-card">
+            <div class="sk sk-line sk-w-60 sk-mb-8"></div>
+            <div class="sk" style="height:1.8rem; width:40%; margin-bottom:0.35rem;"></div>
+            <div class="sk sk-line sk-w-40"></div>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <div class="sk sk-line sk-w-20" style="height:2rem;"></div>
+          <div class="sk sk-line sk-w-20" style="height:2rem;"></div>
+          <div class="sk sk-line sk-w-20" style="height:2rem;"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <div class="sk sk-line sk-w-30"></div>
+            <div class="sk sk-line sk-w-20"></div>
+          </div>
+          <div style="padding: 0.5rem 1.5rem 1.5rem;">
+            <div class="sk-row">
+              <div class="sk-row-text"><div class="sk sk-line sk-w-50"></div><div class="sk sk-line sk-w-30"></div></div>
+              <div class="sk sk-row-pill"></div>
+            </div>
+            <div class="sk-row">
+              <div class="sk-row-text"><div class="sk sk-line sk-w-40"></div><div class="sk sk-line sk-w-30"></div></div>
+              <div class="sk sk-row-pill"></div>
+            </div>
+            <div class="sk-row">
+              <div class="sk-row-text"><div class="sk sk-line sk-w-50"></div><div class="sk sk-line sk-w-30"></div></div>
+              <div class="sk sk-row-pill"></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="filter-group">
-        <label class="filter-label" for="filterStatus">Status</label>
-        <select class="filter-select" id="filterStatus">
-          <option value="all">All Statuses</option>
-          <option value="Pending">Pending</option>
-          <option value="Submitted">Submitted</option>
-          <option value="Overdue">Overdue</option>
-          <option value="Reviewed">Reviewed</option>
-        </select>
-      </div>
-      <div class="filter-group">
-        <label class="filter-label" for="filterSubject">Subject</label>
-        <select class="filter-select" id="filterSubject">
-          <option value="all">All Subjects</option>
-          <!-- populated by JS -->
-        </select>
-      </div>
-    </div>
 
-    <!-- Assignment directory -->
-    <div class="panel">
-      <div class="panel-header">
-        <span class="panel-title">Assignment Directory</span>
-        <span class="panel-meta" id="assignMeta">4 Records</span>
-      </div>
-      <div class="subhead-strip">Assignment Records</div>
-      <div class="table-wrap">
-        <table class="assign-table">
-          <thead>
-            <tr>
-              <th>Assignment</th>
-              <th>Student</th>
-              <th>Due Date</th>
-              <th>Status</th>
-              <th style="text-align:right;">Action</th>
-            </tr>
-          </thead>
-          <tbody id="assignTableBody">
-            <!-- rows injected by JS -->
-          </tbody>
-        </table>
-      </div>
-    </div>
+      <!-- CONTENT -->
+      <div class="page-content" id="pageContent">
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-label">Total Assignments</div>
+            <div class="stat-value" id="statTotal">—</div>
+            <div class="stat-sub">Across all children</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Pending</div>
+            <div class="stat-value pending-val" id="statPending">—</div>
+            <div class="stat-sub">Awaiting submission</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Submitted</div>
+            <div class="stat-value" id="statSubmitted">—</div>
+            <div class="stat-sub">Recorded by school</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Overdue</div>
+            <div class="stat-value overdue-val" id="statOverdue">—</div>
+            <div class="stat-sub">Past due date</div>
+          </div>
+        </div>
 
-    <!-- Upcoming deadlines -->
-    <div class="panel">
-      <div class="panel-header">
-        <span class="panel-title">Upcoming Deadlines</span>
-        <span class="panel-meta" id="deadlineMeta">2 Assignments</span>
-      </div>
-      <div class="deadline-list" id="deadlineList">
-        <!-- injected by JS -->
-      </div>
-    </div>
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label class="filter-label" for="filterStudent">Student</label>
+            <select class="filter-select" id="filterStudent">
+              <option value="all">All Children</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="filterStatus">Status</label>
+            <select class="filter-select" id="filterStatus">
+              <option value="all">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Overdue">Overdue</option>
+              <option value="Reviewed">Reviewed</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="filterSubject">Subject</label>
+            <select class="filter-select" id="filterSubject">
+              <option value="all">All Subjects</option>
+            </select>
+          </div>
+        </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="footer-copy">© 2026 SCHOOL NAME · Parent Portal</div>
-      <div class="footer-note">Illustrative page preview using sample assignments and student information.</div>
-    </footer>
-  </main>
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Assignment Directory</span>
+            <span class="panel-meta" id="assignMeta">— Records</span>
+          </div>
+          <div class="subhead-strip">Assignment Records</div>
+          <div class="table-wrap">
+            <table class="assign-table">
+              <thead>
+                <tr>
+                  <th>Assignment</th>
+                  <th>Student</th>
+                  <th>Due Date</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="assignTableBody"></tbody>
+            </table>
+          </div>
+        </div>
 
-  <!-- MODAL: Assignment Details -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Upcoming Deadlines</span>
+            <span class="panel-meta" id="deadlineMeta">— Assignments</span>
+          </div>
+          <div class="deadline-list" id="deadlineList"></div>
+        </div>
+
+        <footer class="footer">
+          <div class="footer-copy">© 2026 Saint Academy</div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- ASSIGNMENT MODAL -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
@@ -961,453 +1322,316 @@
           <div class="modal-title" id="modalTitle">Assignment Details</div>
           <div class="modal-subtitle" id="modalSubtitle">Full assignment information</div>
         </div>
-        <button class="modal-close" id="modalClose" aria-label="Close assignment details">✕</button>
+        <button class="modal-close" id="modalClose" aria-label="Close assignment details">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
-      <div class="modal-body" id="modalBody">
-        <!-- injected by JS -->
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- SIGN-OUT MODAL -->
+  <div class="signout-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
+    <div class="signout-modal">
+      <div class="signout-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+      <div class="signout-title" id="signOutTitle">Sign out of Parent Portal?</div>
+      <div class="signout-text">
+        You will be returned to the login page and will need to sign in again to access your account.
+      </div>
+      <div class="signout-actions">
+        <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+        <button class="btn btn-danger" id="modalConfirm">Sign Out</button>
       </div>
     </div>
   </div>
 
-  <script>
-    // ==================================================================
+  <script type="module">
+    // ============================================================
+    // CONFIG
+    // ============================================================
+    const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+    const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
+    const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+
+    const ACCESS_TOKEN = sessionStorage.getItem('saintAcademy_access_token');
+    if (!ACCESS_TOKEN) {
+      window.location.replace('/parent/login');
+    }
+
+    // ============================================================
     // HELPERS
-    // ==================================================================
+    // ============================================================
+    const $ = (id) => document.getElementById(id);
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
     function formatDate(iso) {
+      if (!iso) return '—';
       const d = new Date(iso);
+      if (isNaN(d)) return iso;
       return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
     }
 
     function daysUntil(iso) {
+      if (!iso) return 0;
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const target = new Date(iso);
       target.setHours(0, 0, 0, 0);
-      const diff = Math.round((target - today) / (1000 * 60 * 60 * 24));
-      return diff;
+      return Math.round((target - today) / (1000 * 60 * 60 * 24));
     }
 
     function countdownLabel(iso) {
       const diff = daysUntil(iso);
-      if (diff < 0) return { text: Math.abs(diff) + ' day' + (Math.abs(diff) !== 1 ? 's' : '') + ' overdue', cls: 'countdown-urgent' };
+      if (diff < 0) return { text: `${Math.abs(diff)} day${Math.abs(diff) !== 1 ? 's' : ''} overdue`, cls: 'countdown-urgent' };
       if (diff === 0) return { text: 'Due today', cls: 'countdown-urgent' };
       if (diff === 1) return { text: '1 day left', cls: 'countdown-urgent' };
-      if (diff <= 3) return { text: diff + ' days left', cls: 'countdown-soon' };
-      return { text: diff + ' days left', cls: 'countdown-normal' };
+      if (diff <= 3) return { text: `${diff} days left`, cls: 'countdown-soon' };
+      return { text: `${diff} days left`, cls: 'countdown-normal' };
     }
 
-    // ==================================================================
-    // DATA — students + assignments (each has unique studentId)
-    // ==================================================================
-    const students = [
-      { id: 'STU-2023-001', fullName: 'John A. Smith', class: 'Primary 4A', admissionNo: 'SCH/2023/001' },
-      { id: 'STU-2024-018', fullName: 'Mary A. Smith', class: 'JSS 2B', admissionNo: 'SCH/2024/018' },
-      { id: 'STU-2025-032', fullName: 'David A. Smith', class: 'Primary 1A', admissionNo: 'SCH/2025/032' }
-    ];
+    // ============================================================
+    // SIDEBAR TOGGLE
+    // ============================================================
+    const sidebar = $('sidebar');
+    const overlay = $('sidebarOverlay');
+    const hamburgerBtn = $('hamburgerBtn');
+    const sidebarClose = $('sidebarClose');
 
-    // Assignments are keyed with a unique id; each carries its student's id
-    const assignments = [
-      {
-        id: 'ASG-001',
-        studentId: 'STU-2023-001',
-        title: 'Fractions and Decimals',
-        subject: 'Mathematics',
-        teacher: 'Mrs. A. Okafor',
-        assigned: '2026-12-01',
-        due: '2026-12-08',
-        status: 'Pending',
-        instructions: 'Complete exercises 4.1 to 4.5 on pages 78–80 of the Mathematics Workbook. Show all working clearly.\n\nFocus areas:\n• Converting fractions to decimals\n• Adding and subtracting decimals\n• Word problems involving decimals',
-        attachments: [
-          { name: 'Fractions_Decimals_Worksheet.pdf', size: '245 KB' },
-          { name: 'Worked_Examples.pdf', size: '180 KB' }
-        ],
-        feedback: null
-      },
-      {
-        id: 'ASG-002',
-        studentId: 'STU-2024-018',
-        title: 'Human Respiratory System',
-        subject: 'Basic Science',
-        teacher: 'Mr. K. Adeyemi',
-        assigned: '2026-12-02',
-        due: '2026-12-09',
-        status: 'Submitted',
-        instructions: 'Write a 300-word essay on the human respiratory system. Include a labelled diagram of the lungs and explain the process of gaseous exchange.\n\nSubmission: Upload your essay as a PDF through the school portal.',
-        attachments: [
-          { name: 'Respiratory_System_Guidelines.pdf', size: '312 KB' }
-        ],
-        feedback: null
-      },
-      {
-        id: 'ASG-003',
-        studentId: 'STU-2025-032',
-        title: 'Reading and Comprehension',
-        subject: 'English Language',
-        teacher: 'Miss B. Eze',
-        assigned: '2026-11-28',
-        due: '2026-12-04',
-        status: 'Overdue',
-        instructions: 'Read the passage "The Little Red Hen" on page 12 of your English Reader. Answer the comprehension questions on page 13 in full sentences.\n\nRemember to write neatly and check your spelling.',
-        attachments: [
-          { name: 'Little_Red_Hen_Passage.pdf', size: '156 KB' }
-        ],
-        feedback: null
-      },
-      {
-        id: 'ASG-004',
-        studentId: 'STU-2023-001',
-        title: 'Simple Machines',
-        subject: 'Basic Technology',
-        teacher: 'Mr. T. Balogun',
-        assigned: '2026-11-24',
-        due: '2026-12-02',
-        status: 'Reviewed',
-        instructions: 'Identify five simple machines used in the home. For each machine, describe its function and draw a simple sketch.\n\nSubmit your work in your Basic Technology notebook.',
-        attachments: [
-          { name: 'Simple_Machines_Reference.pdf', size: '420 KB' }
-        ],
-        feedback: {
-          remark: 'Excellent work, John! Your sketches are clear and your descriptions are accurate. Keep it up.',
-          score: '18 / 20',
-          reviewedBy: 'Mr. T. Balogun',
-          reviewedDate: '2026-12-03'
-        }
-      },
-      {
-        id: 'ASG-005',
-        studentId: 'STU-2024-018',
-        title: 'Algebraic Expressions',
-        subject: 'Mathematics',
-        teacher: 'Mrs. A. Okafor',
-        assigned: '2026-12-03',
-        due: '2026-12-10',
-        status: 'Pending',
-        instructions: 'Simplify the algebraic expressions on the worksheet provided. Show all steps for full marks.',
-        attachments: [
-          { name: 'Algebra_Worksheet.pdf', size: '198 KB' }
-        ],
-        feedback: null
-      },
-      {
-        id: 'ASG-006',
-        studentId: 'STU-2025-032',
-        title: 'My Family Tree',
-        subject: 'Social Studies',
-        teacher: 'Mrs. C. Nwosu',
-        assigned: '2026-12-01',
-        due: '2026-12-07',
-        status: 'Submitted',
-        instructions: 'Draw a simple family tree showing your parents, grandparents, and siblings. Label each person clearly and write one sentence about each family member.',
-        attachments: [],
-        feedback: null
-      },
-      {
-        id: 'ASG-007',
-        studentId: 'STU-2023-001',
-        title: 'Poetry Recitation',
-        subject: 'English Language',
-        teacher: 'Miss B. Eze',
-        assigned: '2026-11-30',
-        due: '2026-12-06',
-        status: 'Submitted',
-        instructions: 'Memorise the poem "The Road Not Taken" by Robert Frost. You will recite it in class on the due date. Practice your pacing and expression.',
-        attachments: [
-          { name: 'The_Road_Not_Taken.pdf', size: '120 KB' }
-        ],
-        feedback: null
-      },
-      {
-        id: 'ASG-008',
-        studentId: 'STU-2024-018',
-        title: 'Chemical Elements Quiz',
-        subject: 'Integrated Science',
-        teacher: 'Mr. K. Adeyemi',
-        assigned: '2026-11-26',
-        due: '2026-12-01',
-        status: 'Reviewed',
-        instructions: 'Study the first 20 chemical elements and their symbols. A short quiz will be administered in class.',
-        attachments: [
-          { name: 'Periodic_Table_Reference.pdf', size: '350 KB' }
-        ],
-        feedback: {
-          remark: 'Very good performance, Mary. You clearly studied the material well. 9 out of 10 correct.',
-          score: '9 / 10',
-          reviewedBy: 'Mr. K. Adeyemi',
-          reviewedDate: '2026-12-02'
-        }
-      },
-      {
-        id: 'ASG-009',
-        studentId: 'STU-2025-032',
-        title: 'Number Recognition Worksheet',
-        subject: 'Numeracy',
-        teacher: 'Mrs. F. Adeleke',
-        assigned: '2026-12-02',
-        due: '2026-12-09',
-        status: 'Pending',
-        instructions: 'Complete the number recognition worksheet. Trace and write numbers 1 to 20 neatly. Colour the correct number of objects for each number.',
-        attachments: [
-          { name: 'Number_Recognition_1-20.pdf', size: '210 KB' }
-        ],
-        feedback: null
-      },
-      {
-        id: 'ASG-010',
-        studentId: 'STU-2023-001',
-        title: 'States of Matter',
-        subject: 'Basic Science',
-        teacher: 'Mr. K. Adeyemi',
-        assigned: '2026-12-04',
-        due: '2026-12-11',
-        status: 'Pending',
-        instructions: 'List the three states of matter and give two examples of each. Describe how matter changes from one state to another.',
-        attachments: [],
-        feedback: null
-      },
-      {
-        id: 'ASG-011',
-        studentId: 'STU-2024-018',
-        title: 'Essay: My Role Model',
-        subject: 'English Language',
-        teacher: 'Miss B. Eze',
-        assigned: '2026-12-04',
-        due: '2026-12-12',
-        status: 'Pending',
-        instructions: 'Write a 400-word essay about someone you consider a role model. Explain why you admire this person and how they have influenced you.\n\nStructure: Introduction, Body (2–3 paragraphs), Conclusion.',
-        attachments: [
-          { name: 'Essay_Writing_Guidelines.pdf', size: '165 KB' }
-        ],
-        feedback: null
-      },
-      {
-        id: 'ASG-012',
-        studentId: 'STU-2025-032',
-        title: 'Colour Mixing Activity',
-        subject: 'Creative Arts',
-        teacher: 'Mrs. C. Nwosu',
-        assigned: '2026-11-25',
-        due: '2026-12-01',
-        status: 'Overdue',
-        instructions: 'Using red, blue, and yellow paint, mix secondary colours and paint the provided colour wheel. Bring your completed colour wheel to class.',
-        attachments: [
-          { name: 'Colour_Wheel_Template.pdf', size: '140 KB' }
-        ],
-        feedback: null
-      },
-      {
-        id: 'ASG-013',
-        studentId: 'STU-2023-001',
-        title: 'Multiplication Tables',
-        subject: 'Mathematics',
-        teacher: 'Mrs. A. Okafor',
-        assigned: '2026-11-20',
-        due: '2026-11-28',
-        status: 'Reviewed',
-        instructions: 'Master multiplication tables from 2 to 12. Practice daily and prepare for an oral test.',
-        attachments: [],
-        feedback: {
-          remark: 'John has mastered his tables up to 12 excellently. Well done!',
-          score: '20 / 20',
-          reviewedBy: 'Mrs. A. Okafor',
-          reviewedDate: '2026-11-29'
-        }
-      },
-      {
-        id: 'ASG-014',
-        studentId: 'STU-2024-018',
-        title: 'Map Reading Exercise',
-        subject: 'Social Studies',
-        teacher: 'Mrs. C. Nwosu',
-        assigned: '2026-11-22',
-        due: '2026-11-30',
-        status: 'Reviewed',
-        instructions: 'Use the provided map of Nigeria to identify all 36 states and their capitals. Complete the worksheet.',
-        attachments: [
-          { name: 'Nigeria_Map_Worksheet.pdf', size: '280 KB' }
-        ],
-        feedback: {
-          remark: 'Good effort, Mary. You identified most states correctly. Review the north-eastern states.',
-          score: '16 / 20',
-          reviewedBy: 'Mrs. C. Nwosu',
-          reviewedDate: '2026-12-01'
-        }
-      },
-      {
-        id: 'ASG-015',
-        studentId: 'STU-2025-032',
-        title: 'Story Sequencing',
-        subject: 'Literacy',
-        teacher: 'Mrs. F. Adeleke',
-        assigned: '2026-11-27',
-        due: '2026-12-04',
-        status: 'Submitted',
-        instructions: 'Listen to the story "The Tortoise and the Hare" read in class. Draw four pictures showing the beginning, middle, and end of the story in the correct order.',
-        attachments: [],
-        feedback: null
-      },
-      {
-        id: 'ASG-016',
-        studentId: 'STU-2023-001',
-        title: 'Water Cycle Diagram',
-        subject: 'Basic Science',
-        teacher: 'Mr. K. Adeyemi',
-        assigned: '2026-11-18',
-        due: '2026-11-26',
-        status: 'Reviewed',
-        instructions: 'Draw and label the water cycle. Explain each stage: evaporation, condensation, precipitation, and collection.',
-        attachments: [
-          { name: 'Water_Cycle_Reference.pdf', size: '190 KB' }
-        ],
-        feedback: {
-          remark: 'A very detailed and accurate diagram. Your explanations are clear.',
-          score: '19 / 20',
-          reviewedBy: 'Mr. K. Adeyemi',
-          reviewedDate: '2026-11-27'
-        }
-      },
-      {
-        id: 'ASG-017',
-        studentId: 'STU-2024-018',
-        title: 'Basic Programming Concepts',
-        subject: 'Computer Studies',
-        teacher: 'Mr. D. Okoro',
-        assigned: '2026-11-20',
-        due: '2026-11-29',
-        status: 'Reviewed',
-        instructions: 'Define the following terms: algorithm, flowchart, variable, and loop. Give one example of each.',
-        attachments: [
-          { name: 'Programming_Concepts_Notes.pdf', size: '230 KB' }
-        ],
-        feedback: {
-          remark: 'Well done, Mary. Your definitions are accurate and your examples are appropriate.',
-          score: '17 / 20',
-          reviewedBy: 'Mr. D. Okoro',
-          reviewedDate: '2026-11-30'
-        }
-      },
-      {
-        id: 'ASG-018',
-        studentId: 'STU-2025-032',
-        title: 'My Favourite Animal',
-        subject: 'Literacy',
-        teacher: 'Mrs. F. Adeleke',
-        assigned: '2026-11-15',
-        due: '2026-11-22',
-        status: 'Reviewed',
-        instructions: 'Draw a picture of your favourite animal and write two sentences about it.',
-        attachments: [],
-        feedback: {
-          remark: 'David drew a wonderful picture and wrote two lovely sentences. Excellent effort!',
-          score: '10 / 10',
-          reviewedBy: 'Mrs. F. Adeleke',
-          reviewedDate: '2026-11-23'
-        }
+    function openSidebar() {
+      sidebar.classList.add('open');
+      overlay.classList.add('active');
+      hamburgerBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('active');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    hamburgerBtn.addEventListener('click', () => {
+      if (sidebar.classList.contains('open')) closeSidebar();
+      else openSidebar();
+    });
+
+    sidebarClose.addEventListener('click', closeSidebar);
+    overlay.addEventListener('click', closeSidebar);
+
+    sidebar.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        if (window.matchMedia('(max-width: 820px)').matches) closeSidebar();
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sidebar.classList.contains('open')) closeSidebar();
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 820) closeSidebar();
+    });
+
+    // ============================================================
+    // AUTHENTICATED FETCH
+    // ============================================================
+    async function api(path, options = {}) {
+      if (!API_BASE_URL) throw new Error('API base URL not configured');
+      const res = await fetch(`${API_BASE_URL}${path}`, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${ACCESS_TOKEN}`,
+          ...(options.headers || {}),
+        },
+      });
+
+      if (res.status === 401) {
+        sessionStorage.removeItem('saintAcademy_access_token');
+        sessionStorage.removeItem('saintAcademy_refresh_token');
+        window.location.replace('/parent/login');
+        throw new Error('Session expired');
       }
-    ];
 
-    // ==================================================================
+      if (!res.ok) {
+        let msg = `Request failed (${res.status})`;
+        try {
+          const j = await res.json();
+          if (j && j.error) msg = j.error;
+        } catch (_) {}
+        throw new Error(msg);
+      }
+
+      return res.json();
+    }
+
+    function showSkeleton() {
+      $('pageSkeleton').classList.remove('hidden');
+      $('pageContent').classList.remove('loaded');
+    }
+
+    function showContent() {
+      $('pageSkeleton').classList.add('hidden');
+      $('pageContent').classList.add('loaded');
+    }
+
+    // ============================================================
     // STATE
-    // ==================================================================
+    // ============================================================
+    let children = [];
+    let allAssignments = [];
+
     const state = {
       student: 'all',
       status: 'all',
       subject: 'all'
     };
 
-    // ==================================================================
-    // POPULATE FILTERS
-    // ==================================================================
-    const filterStudent = document.getElementById('filterStudent');
-    const filterStatus = document.getElementById('filterStatus');
-    const filterSubject = document.getElementById('filterSubject');
+    const filterStudent = $('filterStudent');
+    const filterStatus = $('filterStatus');
+    const filterSubject = $('filterSubject');
 
-    students.forEach(s => {
-      const opt = document.createElement('option');
-      opt.value = s.id;
-      opt.textContent = s.fullName + ' — ' + s.class;
-      filterStudent.appendChild(opt);
-    });
+    // ============================================================
+    // LOAD
+    // ============================================================
+    async function loadAssignments() {
+      showSkeleton();
 
-    // unique subjects from assignments
-    const subjects = [...new Set(assignments.map(a => a.subject))].sort();
-    subjects.forEach(sub => {
-      const opt = document.createElement('option');
-      opt.value = sub;
-      opt.textContent = sub;
-      filterSubject.appendChild(opt);
-    });
+      try {
+        const [summary, list] = await Promise.all([
+          api('/api/summary').catch(() => null),
+          api('/api/children'),
+        ]);
 
-    // ==================================================================
-    // STATS (global, not filtered)
-    // ==================================================================
+        if (summary?.parent) {
+          const t = summary.parent.title || '';
+          $('topbarParentName').textContent = `${t ? t + ' ' : ''}${summary.parent.full_name || 'Parent'}`.trim();
+        }
+
+        try {
+          const school = await fetch(`${API_BASE_URL}/api/school`).then(r => r.json()).catch(() => null);
+          if (school?.session) $('sessionBadge').textContent = `Session · ${school.session}`;
+        } catch (_) {}
+
+        children = Array.isArray(list) ? list : [];
+
+        // Fetch assignments per child
+        const perChild = await Promise.all(
+          children.map(c =>
+            api(`/api/children/${c.id}/assignments`)
+              .then(rows => ({ student: c, rows: rows || [] }))
+              .catch(() => ({ student: c, rows: [] }))
+          )
+        );
+
+        // Flatten with student context
+        allAssignments = [];
+        perChild.forEach(({ student, rows }) => {
+          rows.forEach(a => {
+            allAssignments.push({
+              ...a,
+              student
+            });
+          });
+        });
+
+        // Populate filters
+        populateStudentFilter();
+        populateSubjectFilter();
+
+        renderAll();
+        showContent();
+      } catch (err) {
+        console.error('Assignments load failed:', err);
+        showContent();
+        $('assignTableBody').innerHTML = `<tr><td colspan="5" class="empty-state">Unable to load assignments right now.</td></tr>`;
+        $('deadlineList').innerHTML = `<div class="empty-state">Unable to load deadlines.</div>`;
+      }
+    }
+
+    function populateStudentFilter() {
+      filterStudent.innerHTML = '<option value="all">All Children</option>';
+      children.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = `${c.full_name} — ${c.class || ''}`;
+        filterStudent.appendChild(opt);
+      });
+    }
+
+    function populateSubjectFilter() {
+      const subjects = [...new Set(allAssignments.map(a => a.subject).filter(Boolean))].sort();
+      filterSubject.innerHTML = '<option value="all">All Subjects</option>';
+      subjects.forEach(sub => {
+        const opt = document.createElement('option');
+        opt.value = sub;
+        opt.textContent = sub;
+        filterSubject.appendChild(opt);
+      });
+    }
+
+    // ============================================================
+    // STATS
+    // ============================================================
     function renderStats() {
-      const total = assignments.length;
-      const pending = assignments.filter(a => a.status === 'Pending').length;
-      const submitted = assignments.filter(a => a.status === 'Submitted' || a.status === 'Reviewed').length;
-      const overdue = assignments.filter(a => a.status === 'Overdue').length;
+      const total = allAssignments.length;
+      const pending = allAssignments.filter(a => a.status === 'Pending').length;
+      const submitted = allAssignments.filter(a => a.status === 'Submitted' || a.status === 'Reviewed').length;
+      const overdue = allAssignments.filter(a => a.status === 'Overdue').length;
 
-      document.getElementById('statTotal').textContent = String(total).padStart(2, '0');
-      document.getElementById('statPending').textContent = String(pending).padStart(2, '0');
-      document.getElementById('statSubmitted').textContent = String(submitted).padStart(2, '0');
-      document.getElementById('statOverdue').textContent = String(overdue).padStart(2, '0');
+      $('statTotal').textContent = String(total).padStart(2, '0');
+      $('statPending').textContent = String(pending).padStart(2, '0');
+      $('statSubmitted').textContent = String(submitted).padStart(2, '0');
+      $('statOverdue').textContent = String(overdue).padStart(2, '0');
     }
 
-    // ==================================================================
-    // ASSIGNMENT TABLE
-    // ==================================================================
-    const assignTableBody = document.getElementById('assignTableBody');
-    const assignMeta = document.getElementById('assignMeta');
-
-    function getStudent(id) {
-      return students.find(s => s.id === id);
-    }
-
+    // ============================================================
+    // TABLE
+    // ============================================================
     function renderAssignments() {
-      const filtered = assignments.filter(a => {
-        if (state.student !== 'all' && a.studentId !== state.student) return false;
+      const filtered = allAssignments.filter(a => {
+        if (state.student !== 'all' && a.student.id !== state.student) return false;
         if (state.status !== 'all' && a.status !== state.status) return false;
         if (state.subject !== 'all' && a.subject !== state.subject) return false;
         return true;
       });
 
-      // sort by due date ascending
-      filtered.sort((a, b) => new Date(a.due) - new Date(b.due));
+      filtered.sort((a, b) => new Date(a.due_date) - new Date(b.due_date));
 
-      assignMeta.textContent = filtered.length + ' Record' + (filtered.length !== 1 ? 's' : '');
+      $('assignMeta').textContent = `${filtered.length} Record${filtered.length === 1 ? '' : 's'}`;
 
+      const tbody = $('assignTableBody');
       if (filtered.length === 0) {
-        assignTableBody.innerHTML = `
-          <tr><td colspan="5" class="empty-state">No assignments match the selected filters.</td></tr>
-        `;
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">No assignments match the selected filters.</td></tr>`;
         return;
       }
 
-      assignTableBody.innerHTML = filtered.map(a => {
-        const student = getStudent(a.studentId);
-        if (!student) return '';
-
-        const badgeClass = 'badge-' + a.status.toLowerCase();
-        const dueDateStr = formatDate(a.due);
-        const overdue = a.status === 'Overdue' || (a.status === 'Pending' && daysUntil(a.due) < 0);
+      tbody.innerHTML = filtered.map(a => {
+        const badgeClass = 'badge-' + String(a.status || 'Pending').toLowerCase();
+        const overdue = a.status === 'Overdue' || (a.status === 'Pending' && daysUntil(a.due_date) < 0);
 
         return `
           <tr>
             <td>
               <div class="assign-title-cell">
-                <span class="assign-title">${a.title}</span>
-                <span class="assign-subject">${a.subject}</span>
+                <span class="assign-title">${esc(a.title)}</span>
+                <span class="assign-subject">${esc(a.subject || '—')}</span>
               </div>
             </td>
             <td>
               <div class="student-cell">
-                <span class="student-name">${student.fullName}</span>
-                <span class="student-class">${student.class}</span>
+                <span class="student-name">${esc(a.student.full_name)}</span>
+                <span class="student-class">${esc(a.student.class || '—')}</span>
               </div>
             </td>
-            <td><span class="due-date ${overdue ? 'overdue-text' : ''}">${dueDateStr}</span></td>
-            <td><span class="status-badge ${badgeClass}">${a.status}</span></td>
+            <td><span class="due-date ${overdue ? 'overdue-text' : ''}">${esc(formatDate(a.due_date))}</span></td>
+            <td><span class="status-badge ${badgeClass}">${esc(a.status || 'Pending')}</span></td>
             <td style="text-align:right;">
-              <button class="view-link" onclick="openAssignment('${a.id}')">
+              <button class="view-link" onclick='openAssignment("${esc(a.id)}")'>
                 View details <span class="arrow">→</span>
               </button>
             </td>
@@ -1416,34 +1640,31 @@
       }).join('');
     }
 
-    // ==================================================================
+    // ============================================================
     // UPCOMING DEADLINES
-    // ==================================================================
-    const deadlineList = document.getElementById('deadlineList');
-    const deadlineMeta = document.getElementById('deadlineMeta');
-
+    // ============================================================
     function renderDeadlines() {
-      // Include pending and overdue assignments with a due date in the future OR overdue
-      const upcoming = assignments
+      const upcoming = allAssignments
         .filter(a => a.status === 'Pending' || a.status === 'Overdue')
-        .sort((a, b) => new Date(a.due) - new Date(b.due))
+        .sort((a, b) => new Date(a.due_date) - new Date(b.due_date))
         .slice(0, 4);
 
-      deadlineMeta.textContent = upcoming.length + ' Assignment' + (upcoming.length !== 1 ? 's' : '');
+      $('deadlineMeta').textContent = `${upcoming.length} Assignment${upcoming.length === 1 ? '' : 's'}`;
 
+      const list = $('deadlineList');
       if (upcoming.length === 0) {
-        deadlineList.innerHTML = `<div class="empty-state">No upcoming deadlines.</div>`;
+        list.innerHTML = `<div class="empty-state">No upcoming deadlines.</div>`;
         return;
       }
 
-      deadlineList.innerHTML = upcoming.map(a => {
-        const student = getStudent(a.studentId);
-        const cd = countdownLabel(a.due);
+      list.innerHTML = upcoming.map(a => {
+        const cd = countdownLabel(a.due_date);
+        const firstName = (a.student.full_name || '').split(' ')[0];
         return `
           <div class="deadline-item">
             <div class="deadline-left">
-              <span class="deadline-title">${student.fullName.split(' ')[0]} — ${a.subject}: ${a.title}</span>
-              <span class="deadline-meta">Due ${formatDate(a.due)} · ${student.class}</span>
+              <span class="deadline-title">${esc(firstName)} — ${esc(a.subject || '—')}: ${esc(a.title)}</span>
+              <span class="deadline-meta">Due ${esc(formatDate(a.due_date))} · ${esc(a.student.class || '—')}</span>
             </div>
             <span class="deadline-countdown ${cd.cls}">${cd.text}</span>
           </div>
@@ -1451,103 +1672,98 @@
       }).join('');
     }
 
-    // ==================================================================
-    // MODAL — ASSIGNMENT DETAILS
-    // ==================================================================
-    const modalOverlay = document.getElementById('modalOverlay');
-    const modalBody = document.getElementById('modalBody');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalSubtitle = document.getElementById('modalSubtitle');
-    const modalClose = document.getElementById('modalClose');
+    // ============================================================
+    // MODAL
+    // ============================================================
+    const modalOverlay = $('modalOverlay');
+    const modalBody = $('modalBody');
+    const modalTitle = $('modalTitle');
+    const modalSubtitle = $('modalSubtitle');
+    const modalClose = $('modalClose');
 
     function openAssignment(assignmentId) {
-      const a = assignments.find(x => x.id === assignmentId);
+      const a = allAssignments.find(x => x.id === assignmentId);
       if (!a) return;
-      const student = getStudent(a.studentId);
-      if (!student) return;
+      const student = a.student;
 
       modalTitle.textContent = a.title;
-      modalSubtitle.textContent = `${student.fullName} · ${a.subject} · ${student.class}`;
+      modalSubtitle.textContent = `${student.full_name} · ${a.subject || '—'} · ${student.class || '—'}`;
 
-      // attachments
-      const attachmentsHtml = a.attachments.length
-        ? a.attachments.map(att => `
-            <div class="attachment-item" onclick="alert('Downloading ${att.name}...')">
-              <span class="attachment-icon">📎</span>
-              <span class="attachment-name">${att.name}</span>
-              <span class="attachment-size">${att.size}</span>
-            </div>
-          `).join('')
+      const attachments = Array.isArray(a.attachments) ? a.attachments : [];
+      const attachmentsHtml = attachments.length
+        ? attachments.map(att => {
+            const name = typeof att === 'string' ? att : att.name;
+            const size = typeof att === 'object' ? att.size : '';
+            return `
+              <div class="attachment-item" onclick="alert('Downloading ${esc(name)}...')">
+                <span class="attachment-icon"><i class="fa-solid fa-paperclip"></i></span>
+                <span class="attachment-name">${esc(name)}</span>
+                <span class="attachment-size">${esc(size || '')}</span>
+              </div>
+            `;
+          }).join('')
         : `<div class="no-feedback">No attachments provided for this assignment.</div>`;
 
-      // feedback
-      let feedbackHtml;
-      if (a.feedback) {
-        feedbackHtml = `
+      const hasFeedback = a.feedback || a.score;
+      const feedbackHtml = hasFeedback
+        ? `
           <div class="feedback-box">
-            <div class="remark">"${a.feedback.remark}"</div>
-            <div class="feedback-score">
-              <span class="feedback-score-label">Score</span>
-              <span class="feedback-score-value">${a.feedback.score}</span>
-            </div>
-            <div style="font-size:0.72rem; color:#728095; margin-top:0.35rem;">
-              Reviewed by ${a.feedback.reviewedBy} on ${formatDate(a.feedback.reviewedDate)}
-            </div>
+            <div class="remark">"${esc(a.feedback || '—')}"</div>
+            ${a.score ? `
+              <div class="feedback-score">
+                <span class="feedback-score-label">Score</span>
+                <span class="feedback-score-value">${esc(a.score)}</span>
+              </div>
+            ` : ''}
           </div>
-        `;
-      } else {
-        feedbackHtml = `<div class="no-feedback">Teacher feedback has not been recorded yet.</div>`;
-      }
+        `
+        : `<div class="no-feedback">Teacher feedback has not been recorded yet.</div>`;
 
-      const badgeClass = 'badge-' + a.status.toLowerCase();
-      const overdue = a.status === 'Overdue' || (a.status === 'Pending' && daysUntil(a.due) < 0);
+      const badgeClass = 'badge-' + String(a.status || 'Pending').toLowerCase();
+      const overdue = a.status === 'Overdue' || (a.status === 'Pending' && daysUntil(a.due_date) < 0);
 
       modalBody.innerHTML = `
-        <!-- Detail grid -->
         <div class="detail-grid">
           <div class="detail-item">
             <span class="detail-label">Student</span>
-            <span class="detail-value">${student.fullName} (${student.admissionNo})</span>
+            <span class="detail-value">${esc(student.full_name)} (${esc(student.admission_no || '—')})</span>
           </div>
           <div class="detail-item">
             <span class="detail-label">Class</span>
-            <span class="detail-value">${student.class}</span>
+            <span class="detail-value">${esc(student.class || '—')}</span>
           </div>
           <div class="detail-item">
             <span class="detail-label">Subject</span>
-            <span class="detail-value">${a.subject}</span>
+            <span class="detail-value">${esc(a.subject || '—')}</span>
           </div>
           <div class="detail-item">
             <span class="detail-label">Teacher</span>
-            <span class="detail-value">${a.teacher}</span>
+            <span class="detail-value">${esc(a.teacher || '—')}</span>
           </div>
           <div class="detail-item">
             <span class="detail-label">Date Assigned</span>
-            <span class="detail-value">${formatDate(a.assigned)}</span>
+            <span class="detail-value">${esc(formatDate(a.assigned_date))}</span>
           </div>
           <div class="detail-item">
             <span class="detail-label">Due Date</span>
-            <span class="detail-value ${overdue ? 'overdue-text' : ''}">${formatDate(a.due)}</span>
+            <span class="detail-value" style="${overdue ? 'color:var(--danger); font-weight:600;' : ''}">${esc(formatDate(a.due_date))}</span>
           </div>
           <div class="detail-item">
             <span class="detail-label">Status</span>
-            <span class="detail-value"><span class="status-badge ${badgeClass}">${a.status}</span></span>
+            <span class="detail-value"><span class="status-badge ${badgeClass}">${esc(a.status || 'Pending')}</span></span>
           </div>
           <div class="detail-item">
             <span class="detail-label">Countdown</span>
-            <span class="detail-value" style="color:${overdue ? '#B33A3A' : '#25364B'};">${countdownLabel(a.due).text}</span>
+            <span class="detail-value" style="color:${overdue ? 'var(--danger)' : 'var(--text)'};">${countdownLabel(a.due_date).text}</span>
           </div>
         </div>
 
-        <!-- Instructions -->
         <div class="detail-section-title">Instructions</div>
-        <div class="instructions-text">${a.instructions}</div>
+        <div class="instructions-text">${esc(a.instructions || 'No instructions provided.')}</div>
 
-        <!-- Attachments -->
         <div class="detail-section-title">Attachments</div>
         <div class="attachments-list">${attachmentsHtml}</div>
 
-        <!-- Feedback -->
         <div class="detail-section-title">Teacher Feedback</div>
         ${feedbackHtml}
 
@@ -1575,9 +1791,9 @@
       if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal();
     });
 
-    // ==================================================================
-    // FILTER LISTENERS
-    // ==================================================================
+    // ============================================================
+    // FILTERS
+    // ============================================================
     filterStudent.addEventListener('change', (e) => {
       state.student = e.target.value;
       renderAssignments();
@@ -1594,18 +1810,69 @@
       renderAssignments();
     });
 
-    // ==================================================================
-    // INIT
-    // ==================================================================
+    // ============================================================
+    // SIGN-OUT
+    // ============================================================
+    const signOutModal = $('signOutModal');
+    const modalCancel = $('modalCancel');
+    const modalConfirm = $('modalConfirm');
+
+    function openSignOutModal() {
+      signOutModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSignOutModal() {
+      signOutModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    $('topbarSignOut').addEventListener('click', openSignOutModal);
+    modalCancel.addEventListener('click', closeSignOutModal);
+
+    signOutModal.addEventListener('click', (e) => {
+      if (e.target === signOutModal) closeSignOutModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && signOutModal.classList.contains('open')) closeSignOutModal();
+    });
+
+    modalConfirm.addEventListener('click', async () => {
+      modalConfirm.disabled = true;
+      modalConfirm.textContent = 'Signing out…';
+
+      try {
+        if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+          const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+          const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          await supabase.auth.signOut();
+        }
+      } catch (_) {}
+
+      sessionStorage.removeItem('saintAcademy_access_token');
+      sessionStorage.removeItem('saintAcademy_refresh_token');
+      window.location.replace('/parent/login');
+    });
+
+    // ============================================================
+    // MASTER RENDER
+    // ============================================================
     function renderAll() {
       renderStats();
       renderAssignments();
       renderDeadlines();
     }
 
-    renderAll();
+    // ============================================================
+    // INIT
+    // ============================================================
+    loadAssignments();
 
-    // expose globally
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) loadAssignments();
+    });
+
     window.openAssignment = openAssignment;
     window.closeModal = closeModal;
   </script>
