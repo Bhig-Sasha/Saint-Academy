@@ -4,50 +4,57 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saint Academy · My Children</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
-    rel="stylesheet"
-  />
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-  />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
+    /* ============================================================
+       MIDNIGHT BLUE & SKY — Design System
+       ========================================================= */
+
     :root {
-      --navy: #14243B;
-      --navy-deep: #0F1C2E;
-      --bg: #F3F5F8;
-      --card: #FFFFFF;
+      --navy: #142B4A;
+      --navy-deep: #0B1B31;
+      --blue: #3478C8;
+      --blue-hover: #2B66AE;
+      --cyan: #35B9C5;
+      --cyan-bg: #E6F7F9;
+      --cyan-border: #B8E5EA;
+      --bg: #F2F6FB;
+      --card: #fff;
       --text: #18283D;
-      --muted: #718096;
-      --green: #16845A;
-      --blue: #356BB5;
-      --gold: #B77932;
+      --muted: #6B7C93;
       --border: #E2E8F0;
       --border-strong: #CBD5E0;
       --danger: #B33A3A;
       --danger-bg: #FDF2F2;
       --danger-border: #F0D0D0;
-      --success-bg: #E6F3EF;
-      --success-border: #B8DFD3;
-      --success-text: #1C6B58;
-      --sidebar-w: 270px;
-      --sidebar-w-mobile: 260px;
-      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --warn: #8A6A1F;
+      --warn-bg: #FBF4E6;
+      --warn-border: #EADCB8;
+      --info: #2B5C8A;
+      --info-bg: #E8F0FB;
+      --info-border: #C3D6E8;
+      --ok: #1E7A83;
+      --sidebar: 260px;
+      --ease: cubic-bezier(.22,1,.36,1);
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-    html, body { height: 100%; }
+    html, body {
+      height: 100%;
+    }
 
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       line-height: 1.5;
       display: flex;
       min-height: 100vh;
@@ -55,198 +62,251 @@
       overflow-x: hidden;
     }
 
-    /* ============================================================
-       MOBILE OVERLAY
-    ============================================================ */
-    .sidebar-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 28, 46, 0.55);
-      backdrop-filter: blur(2px);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
-      z-index: 998;
+    button {
+      font-family: inherit;
     }
 
-    .sidebar-overlay.active {
-      opacity: 1;
-      visibility: visible;
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: #B7C6DA var(--bg);
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #B7C6DA;
+      border-radius: 99px;
+      border: 2px solid var(--bg);
     }
 
     /* ============================================================
        SIDEBAR
-    ============================================================ */
+       ========================================================= */
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11,27,49,.55);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+      z-index: 998;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
     .sidebar {
-      width: var(--sidebar-w);
-      background: linear-gradient(180deg, #14243B 0%, #0F1C2E 100%);
-      color: #FFFFFF;
+      width: var(--sidebar);
+      background: linear-gradient(180deg,var(--navy),var(--navy-deep));
+      color: #fff;
       display: flex;
       flex-direction: column;
-      flex-shrink: 0;
-      padding: 1.75rem 0 1.5rem 0;
-      box-shadow: 2px 0 8px rgba(15, 28, 46, 0.06);
-      transition: transform 0.35s var(--ease), width 0.35s var(--ease);
+      padding: 1.5rem .85rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
       z-index: 999;
+      transition: transform .4s var(--ease);
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
     }
 
-    .sidebar-header {
-      padding: 0 1.5rem 1.5rem 1.5rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    .sidebar:hover {
+      scrollbar-color: rgba(255,255,255,.18) transparent;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: transparent;
+      border: 0;
+      border-radius: 99px;
+      transition: background .3s;
+    }
+
+    .sidebar:hover::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,.18);
+    }
+
+    .brand {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.75rem;
+      align-items: center;
+      gap: .75rem;
+      padding: .25rem .65rem 1.4rem;
+      margin-bottom: .5rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
     }
 
-    .sidebar-header-text { min-width: 0; }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg,var(--blue),var(--cyan));
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      box-shadow: 0 6px 16px rgba(53,185,197,.35);
+    }
+
+    .brand-text {
+      flex: 1;
+      min-width: 0;
+    }
 
     .school-name {
-      font-size: 1.15rem;
       font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #FFFFFF;
-      line-height: 1.25;
+      font-size: 1.02rem;
     }
 
     .portal-label {
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #94A9C7;
-      margin-top: 0.3rem;
+      font-size: .72rem;
+      color: #7EB8E8;
+      font-weight: 500;
     }
 
     .sidebar-close {
       display: none;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255,255,255,.07);
+      border: 0;
       color: #C9D6E6;
       width: 32px;
       height: 32px;
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-      flex-shrink: 0;
-      transition: background 0.2s var(--ease), color 0.2s var(--ease);
     }
 
-    .sidebar-close:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-    }
-
-    .nav-section { margin-top: 1.5rem; }
-
-    .nav-section-title {
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+    .nav-title {
+      font-size: .72rem;
+      font-weight: 600;
       color: #7A8CA6;
-      padding: 0 1.5rem 0.55rem 1.5rem;
+      padding: 1rem .75rem .45rem;
     }
 
-    .nav-list { list-style: none; }
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
 
     .nav-item {
       display: flex;
       align-items: center;
-      padding: 0.62rem 1.5rem;
-      font-size: 0.87rem;
-      font-weight: 450;
-      color: #C9D6E6;
+      gap: .8rem;
+      padding: .65rem .75rem;
+      border-radius: 10px;
+      font-size: .88rem;
+      font-weight: 500;
+      color: #B9C8DC;
       cursor: pointer;
-      transition: background 0.2s var(--ease), color 0.2s var(--ease);
-      border-left: 3px solid transparent;
-      text-decoration: none;
       position: relative;
+      transition: background .25s, color .25s, transform .25s var(--ease);
     }
 
     .nav-item:hover {
-      background-color: rgba(255, 255, 255, 0.05);
-      color: #FFFFFF;
+      background: rgba(255,255,255,.06);
+      color: #fff;
+      transform: translateX(3px);
     }
 
     .nav-item.active {
-      background-color: rgba(255, 255, 255, 0.08);
-      border-left-color: var(--green);
-      color: #FFFFFF;
-      font-weight: 500;
+      background: linear-gradient(90deg,rgba(53,185,197,.22),rgba(53,185,197,.04));
+      color: #fff;
     }
 
-    .nav-item .nav-icon {
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      left: -.85rem;
+      top: 20%;
+      bottom: 20%;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--cyan);
+    }
+
+    .nav-icon {
       width: 20px;
-      margin-right: 0.8rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      opacity: 0.85;
-      transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
+      text-align: center;
+      font-size: .9rem;
     }
 
-    .nav-item:hover .nav-icon {
-      transform: scale(1.08);
-      opacity: 1;
+    .nav-item.active .nav-icon {
+      color: var(--cyan);
     }
 
-    .nav-item.active .nav-icon { opacity: 1; color: #4FD1A5; }
-
-    .account-section {
+    .account {
       margin-top: auto;
-      padding-top: 1.25rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     /* ============================================================
        HEADER BAR
-    ============================================================ */
-    .topbar {
+       ========================================================= */
+
+    .page {
+      flex: 1;
       display: flex;
-      align-items: center;
-      gap: 1rem;
-      background: #FFFFFF;
-      border-bottom: 1px solid var(--border);
-      padding: 0.85rem 2rem;
-      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.04);
+      flex-direction: column;
+      min-width: 0;
+      margin-left: var(--sidebar);
+    }
+
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 900;
-      transition: padding 0.3s var(--ease);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: .8rem 2.25rem;
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(14px) saturate(1.4);
+      border-bottom: 1px solid var(--border);
     }
 
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
-      min-width: 0;
+      gap: .85rem;
       flex: 1;
+      min-width: 0;
     }
 
     .hamburger {
       display: none;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 8px;
       width: 38px;
       height: 38px;
-      align-items: center;
-      justify-content: center;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
       color: var(--navy);
-      font-size: 1rem;
       cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
-    }
-
-    .hamburger:hover {
-      background: #F3F5F8;
-      border-color: var(--border-strong);
     }
 
     .topbar-titles {
@@ -256,890 +316,1344 @@
     }
 
     .topbar-title {
-      font-size: 1rem;
       font-weight: 700;
       color: var(--navy);
-      letter-spacing: -0.01em;
+      font-size: .98rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .topbar-subtitle {
-      font-size: 0.72rem;
+      font-size: .75rem;
       color: var(--muted);
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      flex-shrink: 0;
+      gap: .7rem;
     }
 
-    .topbar-session {
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--navy);
-      background: #F3F5F8;
-      border: 1px solid var(--border-strong);
-      border-radius: 60px;
-      padding: 0.3rem 0.75rem;
-      white-space: nowrap;
-    }
-
-    .topbar-signout {
+    .session {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
+      gap: .45rem;
+      font-size: .78rem;
+      font-weight: 600;
       color: var(--navy);
+      background: var(--cyan-bg);
+      border: 1px solid var(--cyan-border);
+      border-radius: 99px;
+      padding: .32rem .8rem;
+    }
+
+    .session::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(53,185,197,.6);
+      }
+      70% {
+        box-shadow: 0 0 0 7px rgba(53,185,197,0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(53,185,197,0);
+      }
+    }
+
+    .signout {
       width: 38px;
       height: 38px;
-      border-radius: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
       cursor: pointer;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
-      flex-shrink: 0;
+      transition: .25s;
     }
 
-    .topbar-signout:hover {
-      background: #FDF2F2;
+    .signout:hover {
+      background: var(--danger-bg);
       border-color: var(--danger-border);
       color: var(--danger);
+      transform: rotate(-8deg);
     }
 
-    .topbar-signout i { font-size: 0.9rem; }
-
     /* ============================================================
-       MAIN
-    ============================================================ */
+       MAIN & PAGE HEADER
+       ========================================================= */
+
     .main {
-      flex: 1;
-      padding: 2rem 2.5rem 2rem 2.5rem;
-      overflow-y: auto;
-      min-width: 0;
-      transition: padding 0.3s var(--ease);
-      animation: fadeInUp 0.5s var(--ease) both;
+      padding: 1.75rem 2.25rem 2rem;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
     }
 
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ============================================================
-       BREADCRUMB + PAGE TITLE
-    ============================================================ */
-    .breadcrumb {
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+    .crumbs {
+      font-size: .8rem;
       color: var(--muted);
-      margin-bottom: 0.5rem;
+      margin-bottom: .4rem;
+      animation: slideIn .6s var(--ease) both;
     }
 
-    .breadcrumb span { color: #A0B8D4; margin: 0 0.3rem; }
+    .crumbs i {
+      font-size: .6rem;
+      margin: 0 .45rem;
+      color: #A0B8D4;
+    }
 
     .page-title {
-      font-size: 1.5rem;
-      font-weight: 700;
+      font-size: 1.65rem;
+      font-weight: 800;
       color: var(--navy);
-      letter-spacing: -0.01em;
-      margin-bottom: 0.25rem;
+      letter-spacing: -.02em;
+      animation: slideIn .6s var(--ease) .05s both;
     }
 
     .page-subhead {
-      font-size: 0.88rem;
+      font-size: .92rem;
       color: var(--muted);
-      margin-bottom: 1.75rem;
-      font-weight: 400;
       max-width: 640px;
+      margin: .2rem 0 1.5rem;
+      animation: slideIn .6s var(--ease) .1s both;
     }
 
-    /* ============================================================
-       SKELETON
-    ============================================================ */
-    .sk {
-      background: linear-gradient(90deg, #E8ECF2 0%, #F4F6FA 50%, #E8ECF2 100%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite ease-in-out;
-      border-radius: 6px;
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-14px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
 
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(.98);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
 
-    .sk-line { height: 0.8rem; }
-    .sk-w-20 { width: 20%; }
-    .sk-w-30 { width: 30%; }
-    .sk-w-40 { width: 40%; }
-    .sk-w-50 { width: 50%; }
-    .sk-w-60 { width: 60%; }
-    .sk-w-70 { width: 70%; }
-    .sk-w-80 { width: 80%; }
-    .sk-w-90 { width: 90%; }
-    .sk-mb-8 { margin-bottom: 0.5rem; }
-    .sk-mb-12 { margin-bottom: 0.75rem; }
-
-    .sk-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.65rem 0;
+    .reveal {
+      opacity: 0;
     }
 
-    .sk-row + .sk-row { border-top: 1px solid #F0F3F7; }
-
-    .sk-row-text { flex: 1; display: flex; flex-direction: column; gap: 0.35rem; }
-
-    .sk-row-pill { width: 62px; height: 1.4rem; border-radius: 20px; }
-
-    .page-content { display: none; }
-    .page-content.loaded { display: block; }
-    .page-skeleton.hidden { display: none; }
+    .loaded .reveal {
+      animation: rise .7s var(--ease) both;
+      animation-delay: calc(var(--i,0)*90ms);
+    }
 
     /* ============================================================
        STATS
-    ============================================================ */
-    .stats-row {
+       ========================================================= */
+
+    .stats {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.15rem;
-      max-width: 520px;
-      margin-bottom: 2rem;
+      max-width: 900px;
+      grid-template-columns: repeat(3,1fr);
+      gap: 1.1rem;
+      margin-bottom: 1.25rem;
     }
 
-    .stat-card {
+    .stat {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.15rem 1.35rem;
-      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.03);
-      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
-      animation: cardRise 0.45s var(--ease) both;
+      border-radius: 16px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
     }
 
-    .stat-card:nth-child(1) { animation-delay: 0.05s; }
-    .stat-card:nth-child(2) { animation-delay: 0.1s; }
-
-    @keyframes cardRise {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .stat:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px -16px rgba(20,43,74,.3);
     }
 
-    .stat-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(20, 36, 59, 0.06);
-      border-color: var(--border-strong);
+    .stat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      transition: transform .4s var(--ease);
+    }
+
+    .stat:hover .stat-icon {
+      transform: rotate(-8deg) scale(1.1);
+    }
+
+    .stat-body {
+      flex: 1;
+      min-width: 0;
     }
 
     .stat-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-size: .82rem;
       color: var(--muted);
-      margin-bottom: 0.3rem;
+      font-weight: 500;
     }
 
     .stat-value {
-      font-size: 2rem;
+      font-size: 1.8rem;
       font-weight: 700;
       color: var(--navy);
       line-height: 1.2;
-      letter-spacing: -0.02em;
+      letter-spacing: -.02em;
       font-variant-numeric: tabular-nums;
     }
 
     .stat-sub {
-      font-size: 0.75rem;
+      font-size: .76rem;
       color: var(--muted);
-      margin-top: 0.2rem;
+    }
+
+    .meter {
+      height: 5px;
+      background: #EAF0F7;
+      border-radius: 9px;
+      margin-top: .4rem;
+      overflow: hidden;
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 9px;
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
+      transition: width 1.4s var(--ease) .5s;
+    }
+
+    .t-pending {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: var(--warn-border);
+    }
+
+    .t-submitted {
+      background: var(--info-bg);
+      color: var(--info);
+      border-color: var(--info-border);
+    }
+
+    .t-overdue {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .t-reviewed {
+      background: var(--cyan-bg);
+      color: var(--ok);
+      border-color: var(--cyan-border);
+    }
+
+    .t-total {
+      background: #E8EEF7;
+      color: var(--navy);
     }
 
     /* ============================================================
-       PANEL / TABLE
-    ============================================================ */
+       FILTERS
+       ========================================================= */
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: .9rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .9rem 1.25rem;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: .25rem;
+      background: var(--bg);
+      padding: .25rem;
+      border-radius: 12px;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+
+    .tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 600;
+      padding: .5rem .9rem;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      transition: background .3s var(--ease), color .3s, box-shadow .3s, transform .2s;
+    }
+
+    .tab:hover {
+      color: var(--navy);
+    }
+
+    .tab:active {
+      transform: scale(.96);
+    }
+
+    .tab.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(20,43,74,.12);
+    }
+
+    .tab .n {
+      font-size: .72rem;
+      background: #E3EAF4;
+      color: var(--muted);
+      border-radius: 99px;
+      padding: 0 .45rem;
+      min-width: 20px;
+      text-align: center;
+      transition: .3s;
+    }
+
+    .tab.active .n {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .selects {
+      display: flex;
+      gap: .7rem;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    .select {
+      font-family: inherit;
+      font-size: .85rem;
+      color: var(--text);
+      background: #fff url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%3E%3Cpath%20fill%3D%22%23718096%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E") no-repeat right .7rem center;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: .55rem 2rem .55rem .8rem;
+      appearance: none;
+      cursor: pointer;
+      min-width: 150px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .select:hover {
+      border-color: var(--blue);
+    }
+
+    .select:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(52,120,200,.15);
+    }
+
+    /* ============================================================
+       STUDENT DIRECTORY & CARDS
+       ========================================================= */
+
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.03);
-      margin-bottom: 1.75rem;
+      border-radius: 16px;
       overflow: hidden;
-      animation: cardRise 0.5s var(--ease) both;
-      animation-delay: 0.15s;
     }
 
     .panel-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.25rem 1.5rem 1rem 1.5rem;
+      gap: .75rem;
+      padding: 1.1rem 1.35rem;
       border-bottom: 1px solid #EDF0F4;
-      flex-wrap: wrap;
-      gap: 0.75rem;
     }
 
     .panel-title {
-      font-size: 1rem;
       font-weight: 700;
       color: var(--navy);
-      letter-spacing: -0.01em;
+      font-size: 1rem;
     }
 
     .panel-meta {
-      font-size: 0.75rem;
+      font-size: .8rem;
       color: var(--muted);
       font-weight: 500;
-      letter-spacing: 0.02em;
     }
 
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.9rem 1.5rem;
-      background: #FAFBFC;
+    .sbar {
+      padding: .9rem 1.35rem;
+      background: var(--bg);
       border-bottom: 1px solid #EDF0F4;
-      flex-wrap: wrap;
-      gap: 0.75rem;
     }
 
-    .search-wrap {
-      display: flex;
-      align-items: center;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.4rem 0.9rem;
-      width: 320px;
-      max-width: 100%;
-      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    .search {
+      position: relative;
+      max-width: 360px;
+      transition: max-width .45s var(--ease);
     }
 
-    .search-wrap:focus-within {
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(22, 132, 90, 0.12);
+    .search:focus-within {
+      max-width: 440px;
     }
 
-    .search-wrap input {
-      border: none;
-      outline: none;
-      font-size: 0.82rem;
+    .search i {
+      position: absolute;
+      left: .85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .search input {
       width: 100%;
-      color: var(--text);
-      background: transparent;
       font-family: inherit;
+      font-size: .88rem;
+      color: var(--text);
+      padding: .6rem .8rem .6rem 2.3rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: #fff;
+      transition: border-color .2s, box-shadow .2s;
     }
 
-    .search-wrap input::placeholder {
-      color: #A0B8D4;
-      font-weight: 400;
+    .search input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(52,120,200,.15);
     }
 
-    .search-icon {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-right: 0.5rem;
+    mark {
+      background: #FFF1B8;
+      color: inherit;
+      border-radius: 3px;
+      padding: 0 2px;
     }
 
-    .record-count {
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .table-wrap { width: 100%; overflow-x: auto; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-      min-width: 720px;
-    }
-
-    thead th {
-      text-align: left;
-      padding: 0.8rem 1.5rem;
-      font-size: 0.65rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      background: #F9FAFC;
-      border-bottom: 1px solid var(--border);
+    .badge {
+      font-size: .72rem;
+      font-weight: 600;
+      padding: .18rem .65rem;
+      border-radius: 99px;
+      border: 1px solid transparent;
       white-space: nowrap;
     }
 
-    tbody td {
-      padding: 1rem 1.5rem;
-      border-bottom: 1px solid #EDF0F4;
-      vertical-align: middle;
-      color: var(--text);
-    }
-
-    tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background-color: #FAFBFC; }
-
-    .student-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-    }
-
-    .student-name {
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--navy);
-      letter-spacing: -0.01em;
-    }
-
-    .student-id {
-      font-size: 0.72rem;
+    .t-none {
+      background: var(--bg);
       color: var(--muted);
-      font-weight: 450;
+      border-color: var(--border);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(300px,1fr));
+      gap: 1.1rem;
+      padding: 1.25rem;
+    }
+
+    .kid {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.3rem 1.2rem 1.1rem;
+      background: #fff;
+      cursor: pointer;
+      transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .3s;
+      animation: rise .65s var(--ease) both;
+      animation-delay: calc(var(--i,0)*100ms);
+    }
+
+    .kid::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .5s var(--ease);
+    }
+
+    .kid:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 36px -20px rgba(20,43,74,.4);
+      border-color: var(--cyan-border);
+    }
+
+    .kid:hover::before {
+      transform: scaleX(1);
+    }
+
+    .kid-top {
+      display: flex;
+      gap: .9rem;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #fff;
+      flex-shrink: 0;
+      background: linear-gradient(135deg,var(--blue),var(--cyan));
+      transition: transform .45s var(--ease), border-radius .45s var(--ease);
+    }
+
+    .av1 {
+      background: linear-gradient(135deg,#142B4A,#3478C8);
+    }
+
+    .av2 {
+      background: linear-gradient(135deg,#1E7A83,#35B9C5);
+    }
+
+    .av3 {
+      background: linear-gradient(135deg,#5B3F8A,#3478C8);
+    }
+
+    .kid:hover .avatar {
+      transform: scale(1.08) rotate(-4deg);
+      border-radius: 50%;
+    }
+
+    .kid-name {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .kid-sub {
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    .kid-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .6rem 1rem;
+      margin: 1.05rem 0;
+    }
+
+    .kid-meta div {
+      font-size: .74rem;
+      color: var(--muted);
+    }
+
+    .kid-meta b {
+      display: block;
+      font-size: .88rem;
+      color: var(--text);
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
-    .status-badge {
-      display: inline-block;
-      font-size: 0.65rem;
-      font-weight: 700;
-      padding: 0.2rem 0.65rem;
-      border-radius: 20px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      white-space: nowrap;
+    .kid-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: .9rem;
+      border-top: 1px solid #EDF0F4;
     }
 
-    .status-enrolled {
-      background: var(--success-bg);
-      color: var(--success-text);
-      border: 1px solid var(--success-border);
+    .qlinks {
+      display: flex;
+      gap: .4rem;
     }
 
-    .view-link {
-      font-size: 0.78rem;
+    .qi {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #5A6C84;
+      cursor: pointer;
+      font-size: .82rem;
+      transition: transform .3s var(--ease), background .2s, color .2s, border-color .2s;
+    }
+
+    .qi:hover {
+      transform: translateY(-3px);
+      background: #fff;
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .link {
+      background: none;
+      border: 0;
+      color: var(--blue);
+      font-family: inherit;
       font-weight: 600;
-      color: var(--green);
-      text-decoration: none;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
+      font-size: .84rem;
       cursor: pointer;
       display: inline-flex;
+      gap: .4rem;
       align-items: center;
-      gap: 0.3rem;
-      transition: color 0.2s var(--ease);
+      padding: 0;
     }
 
-    .view-link:hover {
+    .link i {
+      font-size: .72rem;
+      transition: transform .3s var(--ease);
+    }
+
+    .kid:hover .link i {
+      transform: translateX(5px);
+    }
+
+    .info {
+      display: flex;
+      gap: .9rem;
+      align-items: flex-start;
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--cyan);
+      border-radius: 14px;
+      font-size: .86rem;
+      color: #5A6C84;
+      line-height: 1.6;
+    }
+
+    .info i {
+      color: var(--cyan);
+      margin-top: .2rem;
+    }
+
+    .info b {
       color: var(--navy);
-      text-decoration: underline;
     }
 
-    .view-link .arrow { font-size: 0.9rem; font-weight: 400; }
-
-    .empty-row td {
-      padding: 2.5rem 1.5rem;
+    .empty {
+      padding: 2.4rem 1.5rem;
       text-align: center;
       color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 450;
+      font-size: .9rem;
+      grid-column: 1/-1;
+    }
+
+    .empty i {
+      display: block;
+      font-size: 1.8rem;
+      color: #B7C6DA;
+      margin-bottom: .6rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .drawer.wide {
+      width: min(660px,100%);
+    }
+
+    .phead {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .phead .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+    }
+
+    .phead b {
+      display: block;
+      font-size: 1.1rem;
+      color: var(--navy);
+    }
+
+    .phead span {
+      font-size: .84rem;
+      color: var(--muted);
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(92px,1fr));
+      gap: .6rem;
+    }
+
+    .tile {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: .7rem .8rem;
+    }
+
+    .tile small {
+      display: block;
+      font-size: .74rem;
+      color: var(--muted);
+    }
+
+    .tile b {
+      font-size: 1.1rem;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tile b.owed {
+      color: var(--danger);
+    }
+
+    .tile b.clear {
+      color: var(--ok);
+    }
+
+    .prog {
+      height: 8px;
+      background: #EAF0F7;
+      border-radius: 9px;
+      overflow: hidden;
+      margin-top: .7rem;
+    }
+
+    .prog span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 9px;
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
+      transition: width 1.2s var(--ease) .5s;
+    }
+
+    .rlinks {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: .6rem;
+    }
+
+    .rl {
+      display: flex;
+      flex-direction: column;
+      gap: .15rem;
+      padding: .75rem .85rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: transform .3s var(--ease), border-color .2s, background .2s;
+    }
+
+    .rl:hover {
+      transform: translateY(-3px);
+      background: #fff;
+      border-color: var(--blue);
+    }
+
+    .rl i {
+      color: var(--cyan);
+      font-size: .95rem;
+      margin-bottom: .2rem;
+    }
+
+    .rl b {
+      font-size: .84rem;
+      color: var(--navy);
+    }
+
+    .rl small {
+      font-size: .74rem;
+      color: var(--muted);
+    }
+
+    .srow {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) 44px 44px 50px 44px;
+      gap: .5rem;
+      align-items: center;
+      padding: .55rem 0;
+      border-bottom: 1px solid #EDF0F4;
+      font-size: .85rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .srow:last-child {
+      border-bottom: 0;
+    }
+
+    .srow.h {
+      font-size: .74rem;
+      color: var(--muted);
+      font-weight: 600;
+      padding-top: 0;
+    }
+
+    .srow b {
+      color: var(--navy);
+    }
+
+    .hrow {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto auto;
+      gap: .8rem;
+      align-items: center;
+      padding: .6rem 0;
+      border-bottom: 1px solid #EDF0F4;
+      font-size: .85rem;
+    }
+
+    .hrow:last-child {
+      border-bottom: 0;
+    }
+
+    .hrow small {
+      display: block;
+      color: var(--muted);
+      font-size: .76rem;
     }
 
     /* ============================================================
-       INFO CALLOUT
-    ============================================================ */
-    .info-callout {
-      background: #F9FAFC;
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--green);
-      border-radius: 6px;
-      padding: 1rem 1.5rem;
-      font-size: 0.82rem;
-      color: #5A6C84;
-      line-height: 1.55;
-      margin-top: 0.5rem;
+       SKELETON
+       ========================================================= */
+
+    .sk {
+      background: linear-gradient(90deg,#E5ECF5,#F6F9FD,#E5ECF5);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite;
+      border-radius: 14px;
     }
 
-    .info-callout strong { color: var(--navy); font-weight: 700; }
+    @keyframes shimmer {
+      to {
+        background-position: -200% 0;
+      }
+    }
+
+    .sk-stats {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .sk-stats .sk {
+      height: 88px;
+    }
+
+    .sk-bar {
+      height: 60px;
+      margin-bottom: 1.25rem;
+    }
+
+    .sk-list {
+      height: 380px;
+    }
+
+    .page-content {
+      display: none;
+    }
+
+    .loaded .page-content {
+      display: block;
+    }
+
+    .loaded .page-skeleton {
+      display: none;
+    }
 
     /* ============================================================
        FOOTER
-    ============================================================ */
-    .footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.35rem;
-      margin-top: 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.72rem;
-      color: var(--muted);
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
+       ========================================================= */
 
-    .footer-copy { text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    .footer {
+      margin-top: 1.75rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+      font-size: .78rem;
+      color: var(--muted);
+    }
 
     /* ============================================================
-       STUDENT PROFILE MODAL
-    ============================================================ */
-    .modal-overlay {
-      display: none;
+       STUDENT PROFILE DRAWER
+       ========================================================= */
+
+    .drawer-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 28, 46, 0.55);
-      z-index: 1000;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 2.5rem 1.5rem;
-      overflow-y: auto;
-      backdrop-filter: blur(2px);
+      background: rgba(11,27,49,.5);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .35s, visibility .35s;
+      z-index: 1500;
     }
 
-    .modal-overlay.open { display: flex; }
-
-    .modal {
-      background: #FFFFFF;
-      border-radius: 12px;
-      max-width: 820px;
-      width: 100%;
-      box-shadow: 0 20px 50px rgba(15, 28, 46, 0.25);
-      border: 1px solid var(--border);
-      animation: modalIn 0.2s var(--ease);
-      margin: auto;
+    .drawer-overlay.open {
+      opacity: 1;
+      visibility: visible;
     }
 
-    @keyframes modalIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(540px,100%);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .5s var(--ease);
+      box-shadow: -20px 0 60px rgba(11,27,49,.3);
     }
 
-    .modal-header {
+    .drawer-overlay.open .drawer {
+      transform: none;
+    }
+
+    .drawer-head {
+      position: relative;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      padding: 1.5rem 1.75rem 1rem 1.75rem;
-      border-bottom: 1px solid #EDF0F4;
       gap: 1rem;
-      position: sticky;
-      top: 0;
-      background: #FFFFFF;
-      border-radius: 12px 12px 0 0;
-      z-index: 2;
+      padding: 1.5rem 1.5rem 1.1rem;
+      border-bottom: 1px solid #EDF0F4;
     }
 
-    .modal-title-group { display: flex; flex-direction: column; gap: 0.25rem; }
+    .drawer-head::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
+    }
 
-    .modal-title {
-      font-size: 1.25rem;
+    .drawer-title {
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--navy);
-      letter-spacing: -0.01em;
+      line-height: 1.3;
     }
 
-    .modal-subtitle {
-      font-size: 0.78rem;
+    .drawer-sub {
+      font-size: .8rem;
       color: var(--muted);
-      font-weight: 450;
+      margin-top: .2rem;
     }
 
-    .modal-close {
-      background: none;
+    .drawer-close {
+      width: 34px;
+      height: 34px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: #fff;
+      border-radius: 10px;
       cursor: pointer;
       color: var(--muted);
-      font-size: 0.95rem;
       flex-shrink: 0;
-      transition: background 0.2s var(--ease);
+      transition: transform .35s var(--ease), background .2s;
     }
 
-    .modal-close:hover { background: #F3F5F8; color: var(--navy); }
+    .drawer-close:hover {
+      background: var(--bg);
+      color: var(--navy);
+      transform: rotate(90deg);
+    }
 
-    .modal-body {
-      padding: 1.5rem 1.75rem 1.75rem 1.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.75rem;
-      max-height: calc(100vh - 220px);
+    .drawer-body {
+      padding: 1.25rem 1.5rem 1.75rem;
       overflow-y: auto;
+      flex: 1;
     }
 
-    .profile-section { display: flex; flex-direction: column; gap: 0.9rem; }
+    .d-sec {
+      margin-bottom: 1.4rem;
+      opacity: 0;
+    }
 
-    .profile-section-title {
-      font-size: 0.7rem;
+    .drawer-overlay.open .d-sec {
+      animation: rise .6s var(--ease) both;
+      animation-delay: calc(.15s + var(--i,0)*70ms);
+    }
+
+    .d-sec h4 {
+      font-size: .82rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      border-bottom: 1px solid #EDF0F4;
-      padding-bottom: 0.5rem;
-    }
-
-    .personal-grid {
-      display: grid;
-      grid-template-columns: 88px 1fr;
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    .photo-placeholder {
-      width: 88px;
-      height: 88px;
-      background: #F3F5F8;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #A0B8D4;
-      letter-spacing: 0.5px;
-      user-select: none;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem 1.5rem;
-      font-size: 0.84rem;
-    }
-
-    .info-item { display: flex; flex-direction: column; gap: 0.1rem; }
-
-    .info-label {
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .info-value { font-weight: 550; color: var(--text); font-size: 0.85rem; }
-
-    .record-links-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
-    }
-
-    .record-link {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-      padding: 0.75rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #FAFBFC;
-      cursor: pointer;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
-      text-align: left;
-    }
-
-    .record-link:hover { background: #FFFFFF; border-color: var(--border-strong); }
-
-    .record-link-title {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-
-    .record-link-desc { font-size: 0.68rem; color: var(--muted); font-weight: 450; }
-
-    .profile-split-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
-
-    .mini-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-
-    .mini-table th {
-      text-align: left;
-      font-size: 0.62rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      font-weight: 700;
-      padding: 0.4rem 0.5rem;
+      color: var(--navy);
+      margin-bottom: .6rem;
+      padding-bottom: .4rem;
       border-bottom: 1px solid var(--border);
     }
 
-    .mini-table td {
-      padding: 0.5rem 0.5rem;
-      border-bottom: 1px solid #EDF0F4;
-      color: var(--text);
-      font-weight: 450;
-    }
-
-    .mini-table tr:last-child td { border-bottom: none; }
-
-    .mini-table .grade { font-weight: 700; color: var(--navy); }
-
-    .tag {
-      font-size: 0.62rem;
-      font-weight: 700;
-      padding: 0.15rem 0.5rem;
+    .banner {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      padding: .9rem 1rem;
       border-radius: 12px;
-      background: #F3F5F8;
-      color: #5A6C84;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
+      border: 1px solid transparent;
+      font-size: .88rem;
+      font-weight: 600;
     }
 
-    .tag-done { background: var(--success-bg); color: var(--success-text); }
-    .tag-pending { background: var(--danger-bg); color: var(--danger); }
+    .banner i {
+      font-size: 1.1rem;
+    }
+
+    .banner small {
+      display: block;
+      font-weight: 500;
+      opacity: .85;
+    }
+
+    .dgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .85rem 1.25rem;
+    }
+
+    .dl {
+      font-size: .74rem;
+      color: var(--muted);
+    }
+
+    .dv {
+      font-size: .88rem;
+      font-weight: 550;
+    }
+
+    .text {
+      font-size: .88rem;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .muted-i {
+      font-size: .84rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .note {
+      font-size: .78rem;
+      color: #5A6C84;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: .8rem 1rem;
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       TOAST
+       ========================================================= */
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translate(-50%,30px);
+      background: var(--navy);
+      color: #fff;
+      font-size: .86rem;
+      font-weight: 500;
+      padding: .7rem 1.2rem;
+      border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(11,27,49,.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: .4s var(--ease);
+      z-index: 3000;
+      display: flex;
+      gap: .6rem;
+      align-items: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%,0);
+    }
 
     /* ============================================================
        SIGN-OUT MODAL
-    ============================================================ */
-    .signout-overlay {
+       ========================================================= */
+
+    .so-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 28, 46, 0.55);
-      backdrop-filter: blur(2px);
+      background: rgba(11,27,49,.55);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 1.25rem;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.25s var(--ease), visibility 0.25s var(--ease);
+      transition: .25s;
       z-index: 2000;
     }
 
-    .signout-overlay.open { opacity: 1; visibility: visible; }
-
-    .signout-modal {
-      background: #FFFFFF;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 20px 50px rgba(15, 28, 46, 0.25);
-      max-width: 400px;
-      width: 100%;
-      padding: 1.5rem 1.5rem 1.35rem 1.5rem;
-      transform: translateY(8px) scale(0.98);
-      transition: transform 0.25s var(--ease);
+    .so-overlay.open {
+      opacity: 1;
+      visibility: visible;
     }
 
-    .signout-overlay.open .signout-modal { transform: translateY(0) scale(1); }
+    .so-modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 410px;
+      width: 100%;
+      padding: 1.6rem;
+      transform: translateY(14px) scale(.96);
+      transition: transform .4s var(--ease);
+      box-shadow: 0 30px 60px rgba(11,27,49,.35);
+    }
 
-    .signout-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
+    .so-overlay.open .so-modal {
+      transform: none;
+    }
+
+    .so-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
       background: var(--danger-bg);
       color: var(--danger);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      margin-bottom: 0.9rem;
-      border: 1px solid var(--danger-border);
+      display: grid;
+      place-items: center;
+      margin-bottom: .9rem;
     }
 
-    .signout-title {
-      font-size: 1.05rem;
+    .so-title {
       font-weight: 700;
+      font-size: 1.1rem;
       color: var(--navy);
-      letter-spacing: -0.01em;
-      margin-bottom: 0.35rem;
     }
 
-    .signout-text {
-      font-size: 0.86rem;
+    .so-text {
+      font-size: .88rem;
       color: var(--muted);
-      line-height: 1.55;
-      margin-bottom: 1.35rem;
+      margin: .35rem 0 1.4rem;
     }
 
-    .signout-actions {
+    .so-actions {
       display: flex;
       justify-content: flex-end;
-      gap: 0.6rem;
-      flex-wrap: wrap;
+      gap: .6rem;
     }
 
     .btn {
-      font-family: inherit;
-      font-size: 0.84rem;
+      font-size: .86rem;
       font-weight: 600;
-      padding: 0.6rem 1.1rem;
-      border-radius: 8px;
+      padding: .62rem 1.15rem;
+      border-radius: 10px;
       cursor: pointer;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
       border: 1px solid transparent;
-      white-space: nowrap;
+      transition: .2s;
     }
 
-    .btn-secondary { background: #FFFFFF; color: var(--navy); border-color: var(--border-strong); }
-    .btn-secondary:hover { background: #F3F5F8; }
+    .btn-secondary {
+      background: #fff;
+      color: var(--navy);
+      border-color: var(--border);
+    }
 
-    .btn-danger { background: var(--danger); color: #FFFFFF; border-color: var(--danger); }
-    .btn-danger:hover { background: #9A2F2F; border-color: #9A2F2F; }
+    .btn-secondary:hover {
+      background: var(--bg);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: #9A2F2F;
+    }
 
     /* ============================================================
        RESPONSIVE
-    ============================================================ */
+       ========================================================= */
+
     @media (max-width: 1100px) {
-      :root { --sidebar-w: 230px; }
-      .main { padding: 1.5rem; }
-      .topbar { padding: 0.85rem 1.5rem; }
-      .record-links-grid { grid-template-columns: repeat(2, 1fr); }
+      .topbar {
+        padding: .8rem 1.5rem;
+      }
+      .main {
+        padding: 1.5rem;
+      }
     }
 
     @media (max-width: 820px) {
-      body { flex-direction: column; }
-
-      .topbar { padding: 0.75rem 1rem; }
-      .hamburger { display: inline-flex; }
-
+      body {
+        flex-direction: column;
+      }
+      .page {
+        margin-left: 0;
+      }
+      .hamburger {
+        display: inline-grid;
+        place-items: center;
+      }
       .sidebar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        width: var(--sidebar-w-mobile);
-        max-width: 85vw;
         transform: translateX(-100%);
-        box-shadow: 6px 0 24px rgba(15, 28, 46, 0.25);
-        padding: 1.25rem 0 1.25rem 0;
-        overflow-y: auto;
+        max-width: 85vw;
+        box-shadow: 8px 0 30px rgba(11,27,49,.3);
       }
-
-      .sidebar.open { transform: translateX(0); }
-      .sidebar-close { display: inline-flex; }
-
-      .sidebar-header {
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 0 1.25rem 1.25rem 1.25rem;
+      .sidebar.open {
+        transform: none;
       }
-
-      .nav-section { margin-top: 1.25rem; }
-      .nav-section-title { padding: 0 1.25rem 0.55rem 1.25rem; }
-      .nav-item { padding: 0.7rem 1.25rem; font-size: 0.88rem; }
-
-      .account-section {
-        margin-top: 1.25rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-        padding-top: 1rem;
+      .sidebar-close {
+        display: grid;
+        place-items: center;
       }
-
+      .topbar {
+        padding: .7rem 1rem;
+      }
+      .session {
+        display: none;
+      }
       .main {
-        padding: 1.25rem 1rem 1.5rem 1rem;
+        padding: 1.1rem 1rem 1.5rem;
+      }
+      .selects {
+        margin-left: 0;
         width: 100%;
       }
-
-      .topbar-session { display: none; }
-
-      .stats-row { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-      .search-wrap { width: 100%; }
-
-      .personal-grid { grid-template-columns: 1fr; }
-      .info-grid { grid-template-columns: 1fr; }
-      .record-links-grid { grid-template-columns: 1fr; }
-      .profile-split-grid { grid-template-columns: 1fr; }
-
-      .modal-overlay { padding: 1rem 0.75rem; }
-      .modal-body { max-height: calc(100vh - 140px); }
-
-      .footer { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+      .select {
+        flex: 1;
+        min-width: 0;
+      }
     }
 
-    @media (max-width: 480px) {
-      .stats-row { grid-template-columns: 1fr; }
-      .panel-header { flex-direction: column; align-items: flex-start; }
-      .topbar-title { font-size: 0.9rem; }
-      .page-title { font-size: 1.3rem; }
+    @media (max-width: 640px) {
+      .stats, .sk-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: .75rem;
+      }
+      .stat {
+        padding: .9rem;
+      }
+      .stat-icon {
+        display: none;
+      }
+      .cards {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+      }
+      .rlinks {
+        grid-template-columns: 1fr 1fr;
+      }
+      .dgrid {
+        grid-template-columns: 1fr;
+      }
+      .search, .search:focus-within {
+        max-width: 100%;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
+        animation: none !important;
+        transition-duration: .001ms !important;
+        transition-delay: 0s !important;
+      }
+      .reveal, .d-sec {
+        opacity: 1;
       }
     }
   </style>
 </head>
-
 <body>
-  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+  <div class="overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
-  <!-- ========== SIDEBAR ========== -->
+  <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar" aria-label="Parent portal navigation">
-    <div class="sidebar-header">
-      <div class="sidebar-header-text">
+    <div class="brand">
+      <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="brand-text">
         <div class="school-name">Saint Academy</div>
         <div class="portal-label">Parent Portal</div>
       </div>
-      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
     </div>
-
-    <div class="nav-section">
-      <div class="nav-section-title">Main Menu</div>
-      <ul class="nav-list">
-        <li class="nav-item" onclick="location.href='/parent/home'">
-          <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
-          Dashboard
-        </li>
-        <li class="nav-item active">
-          <span class="nav-icon"><i class="fa-solid fa-children"></i></span>
-          My Children
-        </li>
-        <li class="nav-item" onclick="location.href='/parent/records'">
-          <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
-          Academic Records
-        </li>
-        <li class="nav-item" onclick="location.href='/parent/attendance'">
-          <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
-          Attendance
-        </li>
-        <li class="nav-item" onclick="location.href='/parent/fees'">
-          <span class="nav-icon"><i class="fa-solid fa-naira-sign"></i></span>
-          Fees &amp; Payments
-        </li>
-        <li class="nav-item" onclick="location.href='/parent/assignment'">
-          <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
-          Assignments
-        </li>
-        <li class="nav-item" onclick="location.href='/parent/calendar'">
-          <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
-          Timetable &amp; Calendar
-        </li>
-        <li class="nav-item" onclick="location.href='/parent/inform'">
-          <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
-          Announcements
-        </li>
-      </ul>
-    </div>
-
-    <div class="nav-section account-section">
-      <div class="nav-section-title">Account</div>
+    <div class="nav-title">Menu</div>
+    <ul class="nav-list">
+      <li class="nav-item" onclick="location.href='/parent/home'">
+        <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
+        Dashboard
+      </li>
+      <li class="nav-item active">
+        <span class="nav-icon"><i class="fa-solid fa-children"></i></span>
+        My Children
+      </li>
+      <li class="nav-item" onclick="location.href='/parent/records'">
+        <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+        Academic Records
+      </li>
+      <li class="nav-item" onclick="location.href='/parent/attendance'">
+        <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
+        Attendance
+      </li>
+      <li class="nav-item" onclick="location.href='/parent/fees'">
+        <span class="nav-icon"><i class="fa-solid fa-naira-sign"></i></span>
+        Fees &amp; Payments
+      </li>
+      <li class="nav-item" onclick="location.href='/parent/assignment'">
+        <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
+        Assignments
+      </li>
+      <li class="nav-item" onclick="location.href='/parent/calendar'">
+        <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
+        Timetable &amp; Calendar
+      </li>
+      <li class="nav-item" onclick="location.href='/parent/inform'">
+        <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
+        Announcements
+      </li>
+    </ul>
+    <div class="account">
+      <div class="nav-title">Account</div>
       <ul class="nav-list">
         <li class="nav-item" onclick="location.href='/parent/profile'">
           <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span>
@@ -1149,178 +1663,94 @@
     </div>
   </aside>
 
-  <!-- ========== PAGE COLUMN ========== -->
-  <div style="flex:1; display:flex; flex-direction:column; min-width:0;">
-    <!-- HEADER -->
+  <!-- PAGE COLUMN -->
+  <div class="page">
     <header class="topbar">
       <div class="topbar-left">
-        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
-          <i class="fa-solid fa-bars"></i>
-        </button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
         <div class="topbar-titles">
           <span class="topbar-title" id="topbarParentName">Parent</span>
-          <span class="topbar-subtitle">Saint Academy · Parent Portal</span>
+          <span class="topbar-subtitle">Saint Academy Parent Portal</span>
         </div>
       </div>
       <div class="topbar-right">
-        <span class="topbar-session" id="sessionBadge">Session · —</span>
-        <button class="topbar-signout" id="topbarSignOut" aria-label="Sign out" title="Sign out">
-          <i class="fa-solid fa-right-from-bracket"></i>
-        </button>
+        <span class="session" id="sessionBadge">Session —</span>
+        <button class="signout" id="topbarSignOut" aria-label="Sign out" title="Sign out"><i class="fa-solid fa-right-from-bracket"></i></button>
       </div>
     </header>
 
-    <!-- MAIN -->
-    <main class="main">
-      <div class="breadcrumb">Parent Portal <span>/</span> Students</div>
-      <h1 class="page-title">My Children</h1>
-      <p class="page-subhead">View and manage the student records linked to your parent account.</p>
+    <main class="main" id="main">
+      <div class="crumbs">Parent portal <i class="fa-solid fa-chevron-right"></i> Students</div>
+      <h1 class="page-title">My children</h1>
+      <p class="page-subhead">Open a child's profile to see their results, attendance, fees and assignments in one place.</p>
 
       <!-- SKELETON -->
-      <div class="page-skeleton" id="pageSkeleton">
-        <div class="stats-row">
-          <div class="stat-card">
-            <div class="sk sk-line sk-w-60 sk-mb-8"></div>
-            <div class="sk" style="height:1.8rem; width:50%; margin-bottom:0.35rem;"></div>
-            <div class="sk sk-line sk-w-40"></div>
-          </div>
-          <div class="stat-card">
-            <div class="sk sk-line sk-w-60 sk-mb-8"></div>
-            <div class="sk" style="height:1.8rem; width:50%; margin-bottom:0.35rem;"></div>
-            <div class="sk sk-line sk-w-40"></div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-header">
-            <div class="sk sk-line sk-w-30"></div>
-            <div class="sk sk-line sk-w-20"></div>
-          </div>
-          <div class="toolbar">
-            <div class="sk" style="height:2rem; width:100%; max-width:320px;"></div>
-            <div class="sk sk-line sk-w-20"></div>
-          </div>
-          <div style="padding: 0.5rem 1.5rem 1.5rem;">
-            <div class="sk-row">
-              <div class="sk-row-text">
-                <div class="sk sk-line sk-w-40"></div>
-                <div class="sk sk-line sk-w-30"></div>
-              </div>
-              <div class="sk sk-row-pill"></div>
-            </div>
-            <div class="sk-row">
-              <div class="sk-row-text">
-                <div class="sk sk-line sk-w-50"></div>
-                <div class="sk sk-line sk-w-30"></div>
-              </div>
-              <div class="sk sk-row-pill"></div>
-            </div>
-            <div class="sk-row">
-              <div class="sk-row-text">
-                <div class="sk sk-line sk-w-40"></div>
-                <div class="sk sk-line sk-w-30"></div>
-              </div>
-              <div class="sk sk-row-pill"></div>
-            </div>
-          </div>
-        </div>
+      <div class="page-skeleton">
+        <div class="sk-stats"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+        <div class="sk sk-list"></div>
       </div>
 
       <!-- CONTENT -->
-      <div class="page-content" id="pageContent">
-        <!-- Stats -->
-        <div class="stats-row">
-          <div class="stat-card">
-            <div class="stat-label">Registered Children</div>
-            <div class="stat-value" id="statRegistered">—</div>
-            <div class="stat-sub">Linked to your account</div>
+      <div class="page-content">
+        <section class="stats">
+          <div class="stat reveal" style="--i:0">
+            <div class="stat-icon t-submitted"><i class="fa-solid fa-children"></i></div>
+            <div class="stat-body"><div class="stat-label">Registered children</div><div class="stat-value" id="statRegistered">00</div><div class="stat-sub">Linked to your account</div></div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Currently Enrolled</div>
-            <div class="stat-value" id="statEnrolled">—</div>
-            <div class="stat-sub">Active enrolments</div>
+          <div class="stat reveal" style="--i:1">
+            <div class="stat-icon t-reviewed"><i class="fa-solid fa-user-check"></i></div>
+            <div class="stat-body"><div class="stat-label">Currently enrolled</div><div class="stat-value" id="statEnrolled">00</div><div class="stat-sub">Active enrolments</div></div>
           </div>
-        </div>
-
-        <!-- Directory -->
-        <div class="panel">
-          <div class="panel-header">
-            <span class="panel-title">Student Directory</span>
-            <span class="panel-meta" id="recordCount">— Records</span>
+          <div class="stat reveal" style="--i:2">
+            <div class="stat-icon t-pending"><i class="fa-solid fa-school"></i></div>
+            <div class="stat-body"><div class="stat-label">Classes</div><div class="stat-value" id="statClasses">00</div><div class="stat-sub">Across your children</div></div>
           </div>
+        </section>
 
-          <div class="toolbar">
-            <div class="search-wrap">
-              <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
-              <input type="text" id="searchInput" placeholder="Search by name or admission number" autocomplete="off">
-            </div>
-            <span class="record-count" id="filterCount">Showing — of —</span>
-          </div>
+        <section class="panel reveal" style="--i:3">
+          <div class="panel-header"><span class="panel-title">Student directory</span><span class="panel-meta" id="filterCount">Showing 0 of 0</span></div>
+          <div class="sbar"><div class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="searchInput" placeholder="Search by name or admission number" autocomplete="off" aria-label="Search students"></div></div>
+          <div class="cards" id="studentCards"></div>
+        </section>
 
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Student Information</th>
-                  <th>Admission No.</th>
-                  <th>Status</th>
-                  <th>Current Class</th>
-                  <th style="text-align:right;">Action</th>
-                </tr>
-              </thead>
-              <tbody id="studentTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Callout -->
-        <div class="info-callout">
-          <strong>Account Information</strong><br>
-          Only students officially linked to your verified parent account will appear here. For corrections or additional child registration, contact the school administration.
-        </div>
-
-        <footer class="footer">
-          <div class="footer-copy">© 2026 Saint Academy</div>
-        </footer>
+        <div class="info reveal" style="--i:4"><i class="fa-solid fa-circle-info"></i><div><b>Account information.</b> Only students linked to your verified parent account appear here. To correct a record or register another child, contact the school administration.</div></div>
       </div>
+
+      <footer class="footer">© 2026 Saint Academy</footer>
     </main>
   </div>
 
-  <!-- ========== STUDENT PROFILE MODAL ========== -->
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-header">
-        <div class="modal-title-group">
-          <div class="modal-title" id="modalTitle">Student Profile</div>
-          <div class="modal-subtitle" id="modalSubtitle">Student details</div>
+  <!-- ASSIGNMENT DRAWER -->
+  <div class="drawer-overlay" id="drawerOverlay">
+    <aside class="drawer wide" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <div>
+          <div class="drawer-title" id="drawerTitle">Student profile</div>
+          <div class="drawer-sub" id="drawerSub"></div>
         </div>
-        <button class="modal-close" id="modalClose" aria-label="Close profile">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <button class="drawer-close" id="drawerClose" aria-label="Close assignment details"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
   </div>
 
-  <!-- ========== SIGN-OUT MODAL ========== -->
-  <div class="signout-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
-    <div class="signout-modal">
-      <div class="signout-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
-      <div class="signout-title" id="signOutTitle">Sign out of Parent Portal?</div>
-      <div class="signout-text">
-        You will be returned to the login page and will need to sign in again to access your account.
-      </div>
-      <div class="signout-actions">
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- SIGN-OUT MODAL -->
+  <div class="so-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
+    <div class="so-modal">
+      <div class="so-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+      <div class="so-title" id="signOutTitle">Sign out of Parent Portal?</div>
+      <div class="so-text">You will return to the login page and need to sign in again to access your account.</div>
+      <div class="so-actions">
         <button class="btn btn-secondary" id="modalCancel">Cancel</button>
-        <button class="btn btn-danger" id="modalConfirm">Sign Out</button>
+        <button class="btn btn-danger" id="modalConfirm">Sign out</button>
       </div>
     </div>
   </div>
 
   <script type="module">
-    // ============================================================
     // CONFIG
-    // ============================================================
     const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
     const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
@@ -1330,30 +1760,44 @@
       window.location.replace('/parent/login');
     }
 
-    // ============================================================
     // HELPERS
-    // ============================================================
     const $ = (id) => document.getElementById(id);
-
-    const formatNaira = (n) => '₦' + Number(n || 0).toLocaleString('en-NG');
-
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pad = (v) => String(v).padStart(2, '0');
 
-    const escAttr = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/"/g, '&quot;');
-
-    function initials(name) {
-      return (name || '').split(' ').filter(Boolean).map(n => n[0]).slice(0, 2).join('').toUpperCase();
+    // Animated counter (counts from the previous value)
+    function countUp(el, to, dur = 1000) {
+      const from = Number(el.dataset.v || 0);
+      el.dataset.v = to;
+      if (reduced || from === to) {
+        el.textContent = pad(to);
+        return;
+      }
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - t0) / dur, 1);
+        el.textContent = pad(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 4))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
     }
 
-    // ============================================================
+    let toastTimer;
+    function toast(msg) {
+      const t = $('toast');
+      t.innerHTML = `<i class="fa-solid fa-circle-check" style="color:#35B9C5"></i>${esc(msg)}`;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
     // SIDEBAR TOGGLE
-    // ============================================================
     const sidebar = $('sidebar');
     const overlay = $('sidebarOverlay');
     const hamburgerBtn = $('hamburgerBtn');
-    const sidebarClose = $('sidebarClose');
 
     function openSidebar() {
       sidebar.classList.add('open');
@@ -1373,27 +1817,18 @@
       if (sidebar.classList.contains('open')) closeSidebar();
       else openSidebar();
     });
-
-    sidebarClose.addEventListener('click', closeSidebar);
+    $('sidebarClose').addEventListener('click', closeSidebar);
     overlay.addEventListener('click', closeSidebar);
-
     sidebar.querySelectorAll('.nav-item').forEach(item => {
       item.addEventListener('click', () => {
-        if (window.matchMedia('(max-width: 820px)').matches) closeSidebar();
+        if (matchMedia('(max-width: 820px)').matches) closeSidebar();
       });
     });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && sidebar.classList.contains('open')) closeSidebar();
-    });
-
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 820) closeSidebar();
+      if (innerWidth > 820) closeSidebar();
     });
 
-    // ============================================================
     // AUTHENTICATED FETCH
-    // ============================================================
     async function api(path, options = {}) {
       if (!API_BASE_URL) throw new Error('API base URL not configured');
       const res = await fetch(`${API_BASE_URL}${path}`, {
@@ -1424,26 +1859,36 @@
       return res.json();
     }
 
-    // ============================================================
-    // SKELETON ↔ CONTENT
-    // ============================================================
-    function showSkeleton() {
-      $('pageSkeleton').classList.remove('hidden');
-      $('pageContent').classList.remove('loaded');
-    }
-
-    function showContent() {
-      $('pageSkeleton').classList.add('hidden');
-      $('pageContent').classList.add('loaded');
-    }
-
-    // ============================================================
-    // LOAD PARENT + CHILDREN
-    // ============================================================
+    // STATE
     let children = [];
+    let firstLoad = true;
+    let profileReq = 0;
+    const state = { search: '' };
 
+    const formatNaira = (n) => '₦' + Number(n || 0).toLocaleString('en-NG');
+    const initials = (n) => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    const sameId = (a, b) => String(a) === String(b);
+    const isEnrolled = (c) => String(c.status || 'Enrolled').toLowerCase() === 'enrolled';
+
+    function formatDate(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d)) return iso;
+      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    // Escape text and wrap search matches in <mark>
+    function hl(text) {
+      const t = state.search.trim();
+      if (!t) return esc(text);
+      const re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      return String(text ?? '').split(re).map((p, i) => i % 2 ? `<mark>${esc(p)}</mark>` : esc(p)).join('');
+    }
+
+    // LOAD
     async function loadChildren() {
-      showSkeleton();
+      const main = $('main');
+      if (firstLoad) main.classList.remove('loaded');
 
       try {
         const [summary, list] = await Promise.all([
@@ -1451,249 +1896,214 @@
           api('/api/children'),
         ]);
 
-        // Topbar parent name
         if (summary?.parent) {
           const t = summary.parent.title || '';
           $('topbarParentName').textContent = `${t ? t + ' ' : ''}${summary.parent.full_name || 'Parent'}`.trim();
         }
 
-        // Session badge
-        try {
-          const school = await fetch(`${API_BASE_URL}/api/school`).then(r => r.json()).catch(() => null);
-          if (school?.session) $('sessionBadge').textContent = `Session · ${school.session}`;
-        } catch (_) {}
+        fetch(`${API_BASE_URL}/api/school`)
+          .then(r => r.json())
+          .then(sc => { if (sc?.session) $('sessionBadge').textContent = `Session ${sc.session}`; })
+          .catch(() => {});
 
         children = Array.isArray(list) ? list : [];
 
-        // Stats
-        const enrolled = children.filter(c => (c.status || '').toLowerCase() === 'enrolled').length;
-        $('statRegistered').textContent = String(children.length).padStart(2, '0');
-        $('statEnrolled').textContent = String(enrolled).padStart(2, '0');
-        $('recordCount').textContent = `${children.length} Record${children.length === 1 ? '' : 's'}`;
+        countUp($('statRegistered'), children.length);
+        countUp($('statEnrolled'), children.filter(isEnrolled).length);
+        countUp($('statClasses'), new Set(children.map(c => c.class).filter(Boolean)).size);
 
-        renderTable();
-        showContent();
+        renderCards();
+        main.classList.add('loaded');
+        firstLoad = false;
       } catch (err) {
         console.error('Children load failed:', err);
-        showContent();
-        $('studentTableBody').innerHTML = `
-          <tr class="empty-row"><td colspan="5">Unable to load student records right now.</td></tr>
-        `;
+        $('studentCards').innerHTML = `<div class="empty"><i class="fa-regular fa-face-frown"></i>We couldn't load your children's records. Refresh the page to try again.</div>`;
         $('filterCount').textContent = 'Showing 0 of 0';
+        main.classList.add('loaded');
       }
     }
 
-    // ============================================================
-    // TABLE RENDER
-    // ============================================================
-    const tableBody = $('studentTableBody');
-    const searchInput = $('searchInput');
-    const filterCount = $('filterCount');
+    // CARDS
+    const QUICK = [
+      ['fa-graduation-cap', 'Academic records', '/parent/records'],
+      ['fa-calendar-check', 'Attendance', '/parent/attendance'],
+      ['fa-naira-sign', 'Fees and payments', '/parent/fees'],
+      ['fa-book-open', 'Assignments', '/parent/assignment'],
+    ];
 
-    function renderTable(filter = '') {
-      const term = filter.trim().toLowerCase();
-      const filtered = children.filter(s => {
-        const name = (s.full_name || '').toLowerCase();
-        const adm = (s.admission_no || '').toLowerCase();
-        return name.includes(term) || adm.includes(term);
-      });
+    function renderCards() {
+      const term = state.search.trim().toLowerCase();
+      const rows = children.filter(c =>
+        (c.full_name || '').toLowerCase().includes(term) || (c.admission_no || '').toLowerCase().includes(term)
+      );
+      $('filterCount').textContent = `Showing ${rows.length} of ${children.length}`;
 
-      filterCount.textContent = `Showing ${filtered.length} of ${children.length}`;
-
-      if (filtered.length === 0) {
-        tableBody.innerHTML = `
-          <tr class="empty-row"><td colspan="5">No student records match your search.</td></tr>
-        `;
+      if (rows.length === 0) {
+        $('studentCards').innerHTML = `<div class="empty"><i class="fa-regular fa-folder-open"></i>${children.length ? 'No students match your search.' : 'No children are linked to your account yet. Contact the school office.'}</div>`;
         return;
       }
 
-      tableBody.innerHTML = filtered.map(s => {
-        const status = (s.status || 'Enrolled');
-        const statusClass = 'status-enrolled';
-        return `
-          <tr>
-            <td>
-              <div class="student-cell">
-                <span class="student-name">${esc(s.full_name)}</span>
-                <span class="student-id">ID: ${esc(s.admission_no)}</span>
-              </div>
-            </td>
-            <td>${esc(s.admission_no)}</td>
-            <td><span class="status-badge ${statusClass}">${esc(status)}</span></td>
-            <td>${esc(s.class || '—')}</td>
-            <td style="text-align:right;">
-              <a class="view-link" onclick="openProfile(&quot;${escAttr(s.id)}&quot;)">
-                View Profile <span class="arrow">→</span>
-              </a>
-            </td>
-          </tr>
-        `;
-      }).join('');
+      $('studentCards').innerHTML = rows.map((c, i) => `
+        <article class="kid" role="button" tabindex="0" data-id="${esc(c.id)}" style="--i:${Math.min(i, 8)}">
+          <div class="kid-top">
+            <div class="avatar av${i % 4}">${esc(initials(c.full_name))}</div>
+            <div>
+              <div class="kid-name">${hl(c.full_name)}</div>
+              <span class="badge ${isEnrolled(c) ? 't-reviewed' : 't-none'}">${esc(c.status || 'Enrolled')}</span>
+            </div>
+          </div>
+          <div class="kid-meta">
+            <div>Class<b>${esc(c.class || '—')}</b></div>
+            <div>Admission no.<b>${hl(c.admission_no || '—')}</b></div>
+          </div>
+          <div class="kid-foot">
+            <div class="qlinks">${QUICK.map(q => `<button class="qi" data-href="${q[2]}" title="${q[1]}" aria-label="${q[1]}"><i class="fa-solid ${q[0]}"></i></button>`).join('')}</div>
+            <span class="link">View profile <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </article>`).join('');
     }
 
-    searchInput.addEventListener('input', (e) => renderTable(e.target.value));
+    let searchTimer;
+    $('searchInput').addEventListener('input', (e) => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.search = e.target.value;
+        renderCards();
+      }, 150);
+    });
 
-    // ============================================================
-    // PROFILE MODAL
-    // ============================================================
-    const modalOverlay = $('modalOverlay');
-    const modalBody = $('modalBody');
-    const modalTitle = $('modalTitle');
-    const modalSubtitle = $('modalSubtitle');
-    const modalClose = $('modalClose');
+    const openCard = (e) => {
+      const q = e.target.closest('.qi');
+      if (q) return void (location.href = q.dataset.href);
+      const card = e.target.closest('.kid');
+      if (card) openProfile(card.dataset.id);
+    };
+    $('studentCards').addEventListener('click', openCard);
+    $('studentCards').addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('kid')) {
+        e.preventDefault();
+        openCard(e);
+      }
+    });
 
-    async function openProfile(studentId) {
-      const s = children.find(c => c.id === studentId);
+    // PROFILE DRAWER
+    const drawerOverlay = $('drawerOverlay');
+    const drawerBody = $('drawerBody');
+
+    async function openProfile(id) {
+      const s = children.find(c => sameId(c.id, id));
       if (!s) return;
+      const req = ++profileReq;
 
-      modalTitle.textContent = s.full_name;
-      modalSubtitle.textContent = `Admission: ${s.admission_no} · ${s.class || ''}`;
-      modalBody.innerHTML = `<div class="sk sk-line sk-w-60 sk-mb-12"></div><div class="sk sk-line sk-w-80 sk-mb-12"></div><div class="sk sk-line sk-w-40"></div>`;
-      modalOverlay.classList.add('open');
+      $('drawerTitle').textContent = s.full_name;
+      $('drawerSub').textContent = `Admission ${s.admission_no || '—'}${s.class ? ' — ' + s.class : ''}`;
+      drawerBody.innerHTML = [90, 120, 160, 120].map(h => `<div class="sk" style="height:${h}px;margin-bottom:1rem"></div>`).join('');
+      drawerBody.scrollTop = 0;
+      drawerOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
 
-      // Fetch each section in parallel — tolerate failures individually
       const [academics, attendance, fees, assignments] = await Promise.all([
-        api(`/api/children/${studentId}/academics`).catch(() => null),
-        api(`/api/children/${studentId}/attendance`).catch(() => null),
-        api(`/api/children/${studentId}/fees`).catch(() => null),
-        api(`/api/children/${studentId}/assignments`).catch(() => null),
+        api(`/api/children/${s.id}/academics`).catch(() => null),
+        api(`/api/children/${s.id}/attendance`).catch(() => null),
+        api(`/api/children/${s.id}/fees`).catch(() => null),
+        api(`/api/children/${s.id}/assignments`).catch(() => null),
       ]);
+      if (req !== profileReq || !drawerOverlay.classList.contains('open')) return;
 
-      // Academics
-      const grouped = academics?.grouped || [];
-      const latest = grouped[0];
-      const academicRows = (latest?.subjects || []).map(a => `
-        <tr>
-          <td>${esc(a.subjectName)}</td>
-          <td>${a.ca ?? '—'}</td>
-          <td>${a.exam ?? '—'}</td>
-          <td>${a.total ?? '—'}</td>
-          <td class="grade">${esc(a.grade || '—')}</td>
-        </tr>
-      `).join('') || `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:0.75rem;">No published results yet.</td></tr>`;
+      const latest = (academics?.grouped || [])[0];
+      const subjects = latest?.subjects || [];
+      const subjectRows = subjects.length
+        ? `<div class="srow h"><span>Subject</span><span>CA</span><span>Exam</span><span>Total</span><span>Grade</span></div>` +
+          subjects.map(a => `<div class="srow"><span>${esc(a.subjectName)}</span><span>${a.ca ?? '—'}</span><span>${a.exam ?? '—'}</span><span>${a.total ?? '—'}</span><b>${esc(a.grade || '—')}</b></div>`).join('')
+        : `<div class="muted-i">No published results yet.</div>`;
 
-      // Attendance
-      const att = attendance?.summary || { present: 0, absent: 0, late: 0, excused: 0, rate: 0 };
+      const att = { present: 0, absent: 0, late: 0, excused: 0, rate: 0, ...(attendance?.summary || {}) };
+      const acc = (Array.isArray(fees) && fees[0]) || null;
+      const assessed = acc?.total_fee ?? 0;
+      const paid = acc?.amount_paid ?? 0;
+      const owed = acc?.outstanding ?? Math.max(0, assessed - paid);
+      const paidPct = assessed ? Math.min(100, Math.round(paid / assessed * 100)) : 0;
 
-      // Fees
-      const feeAccount = (Array.isArray(fees) && fees[0]) || null;
-      const assessed = feeAccount?.total_fee ?? 0;
-      const paid = feeAccount?.amount_paid ?? 0;
-      const outstanding = feeAccount?.outstanding ?? Math.max(0, assessed - paid);
+      const asg = (assignments || []).slice(0, 5);
+      const asgRows = asg.length
+        ? asg.map(a => {
+            const done = a.status === 'Submitted' || a.status === 'Reviewed';
+            return `<div class="hrow"><div>${esc(a.title)}<small>Due ${esc(formatDate(a.due_date))}</small></div><span></span><span class="badge ${done ? 't-reviewed' : 't-pending'}">${esc(a.status || 'Pending')}</span></div>`;
+          }).join('')
+        : `<div class="muted-i">No assignments on file.</div>`;
 
-      // Assignments
-      const asgRows = (assignments || []).slice(0, 5).map(a => `
-        <tr>
-          <td>${esc(a.title)}</td>
-          <td>${esc(a.due_date || '—')}</td>
-          <td><span class="tag ${a.status === 'Submitted' || a.status === 'Reviewed' ? 'tag-done' : 'tag-pending'}">${esc(a.status || 'Pending')}</span></td>
-        </tr>
-      `).join('') || `<tr><td colspan="3" style="text-align:center; color:var(--muted); padding:0.75rem;">No assignments on file.</td></tr>`;
+      const item = (l, v) => `<div><div class="dl">${l}</div><div class="dv">${v}</div></div>`;
+      const links = [
+        ['fa-graduation-cap', 'Academic records', 'Results and report cards', '/parent/records'],
+        ['fa-calendar-check', 'Attendance', 'Daily and term summaries', '/parent/attendance'],
+        ['fa-naira-sign', 'Fees and payments', 'Invoices and receipts', '/parent/fees'],
+        ['fa-book-open', 'Assignments', 'Submissions and status', '/parent/assignment'],
+        ['fa-calendar-days', 'Timetable', 'Class and exam schedule', '/parent/calendar'],
+        ['fa-scale-balanced', 'Disciplinary records', 'Available on request', ''],
+      ].map(l => `<button class="rl" data-href="${l[3]}"><i class="fa-solid ${l[0]}"></i><b>${l[1]}</b><small>${l[2]}</small></button>`).join('');
 
-      const feeHtml = `
-        <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:0.75rem; font-size:0.85rem; margin-top:0.25rem;">
-          <div><span style="display:block; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); font-weight:700;">Assessed</span><strong>${formatNaira(assessed)}</strong></div>
-          <div><span style="display:block; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); font-weight:700;">Paid</span><strong>${formatNaira(paid)}</strong></div>
-          <div><span style="display:block; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); font-weight:700;">Outstanding</span><strong style="color:${outstanding > 0 ? 'var(--danger)' : 'var(--success-text)'};">${formatNaira(outstanding)}</strong></div>
-        </div>
-      `;
-
-      modalBody.innerHTML = `
-        <div class="profile-section">
-          <div class="profile-section-title">Personal Information</div>
-          <div class="personal-grid">
-            <div class="photo-placeholder">${initials(s.full_name)}</div>
-            <div class="info-grid">
-              <div class="info-item"><span class="info-label">Full Name</span><span class="info-value">${esc(s.full_name)}</span></div>
-              <div class="info-item"><span class="info-label">Admission Number</span><span class="info-value">${esc(s.admission_no)}</span></div>
-              <div class="info-item"><span class="info-label">Class</span><span class="info-value">${esc(s.class || '—')}</span></div>
-              <div class="info-item"><span class="info-label">Level</span><span class="info-value">${esc(s.level || '—')}</span></div>
-              <div class="info-item"><span class="info-label">Status</span><span class="info-value"><span class="status-badge status-enrolled">${esc(s.status || 'Enrolled')}</span></span></div>
-            </div>
+      drawerBody.innerHTML = `
+        <section class="d-sec" style="--i:0">
+          <div class="phead">
+            <div class="avatar av${Math.max(0, children.indexOf(s)) % 4}">${esc(initials(s.full_name))}</div>
+            <div><b>${esc(s.full_name)}</b><span>${esc(s.class || '—')}${s.level ? ', ' + esc(s.level) : ''}</span></div>
           </div>
-        </div>
-
-        <div class="profile-section">
-          <div class="profile-section-title">Student Records</div>
-          <div class="record-links-grid">
-            <div class="record-link" onclick="location.href='/parent/records'">
-              <span class="record-link-title">Academic Records</span>
-              <span class="record-link-desc">Results, report cards &amp; remarks</span>
-            </div>
-            <div class="record-link" onclick="location.href='/parent/attendance'">
-              <span class="record-link-title">Attendance</span>
-              <span class="record-link-desc">Daily &amp; term summaries</span>
-            </div>
-            <div class="record-link" onclick="location.href='/parent/fees'">
-              <span class="record-link-title">Fees &amp; Payments</span>
-              <span class="record-link-desc">Invoices, receipts &amp; balances</span>
-            </div>
-            <div class="record-link" onclick="location.href='/parent/assignment'">
-              <span class="record-link-title">Assignments</span>
-              <span class="record-link-desc">Submissions &amp; status</span>
-            </div>
-            <div class="record-link" onclick="location.href='/parent/calendar'">
-              <span class="record-link-title">Timetable</span>
-              <span class="record-link-desc">Class &amp; examination schedule</span>
-            </div>
-            <div class="record-link" onclick="alert('Disciplinary records are accessible upon request to the school administration.')">
-              <span class="record-link-title">Disciplinary Records</span>
-              <span class="record-link-desc">Accessible school records</span>
-            </div>
+        </section>
+        <section class="d-sec" style="--i:1">
+          <div class="dgrid">
+            ${item('Admission number', esc(s.admission_no || '—'))}
+            ${item('Class', esc(s.class || '—'))}
+            ${item('Level', esc(s.level || '—'))}
+            ${item('Status', `<span class="badge ${isEnrolled(s) ? 't-reviewed' : 't-none'}">${esc(s.status || 'Enrolled')}</span>`)}
           </div>
-        </div>
-
-        <div class="profile-section">
-          <div class="profile-section-title">Academic Summary${latest ? ` · ${esc(latest.session)} · ${esc(latest.term)}` : ''}</div>
-          <table class="mini-table">
-            <thead><tr><th>Subject</th><th>CA</th><th>Exam</th><th>Total</th><th>Grade</th></tr></thead>
-            <tbody>${academicRows}</tbody>
-          </table>
-        </div>
-
-        <div class="profile-split-grid">
-          <div>
-            <div class="profile-section-title" style="margin-bottom:0.75rem;">Attendance</div>
-            <table class="mini-table">
-              <thead><tr><th>Present</th><th>Absent</th><th>Late</th><th>Rate</th></tr></thead>
-              <tbody><tr><td>${att.present}</td><td>${att.absent}</td><td>${att.late}</td><td><strong>${att.rate}%</strong></td></tr></tbody>
-            </table>
+        </section>
+        <section class="d-sec" style="--i:2"><h4>Student records</h4><div class="rlinks">${links}</div></section>
+        <section class="d-sec" style="--i:3"><h4>Academic summary${latest ? ` — ${esc(latest.session)}, ${esc(latest.term)}` : ''}</h4>${subjectRows}</section>
+        <section class="d-sec" style="--i:4">
+          <h4>Attendance</h4>
+          <div class="tiles">
+            <div class="tile"><small>Present</small><b>${att.present}</b></div>
+            <div class="tile"><small>Absent</small><b>${att.absent}</b></div>
+            <div class="tile"><small>Late</small><b>${att.late}</b></div>
+            <div class="tile"><small>Rate</small><b>${att.rate}%</b></div>
           </div>
-          <div>
-            <div class="profile-section-title" style="margin-bottom:0.75rem;">Fee Summary</div>
-            ${feeHtml}
+          <div class="prog"><span data-w="${Math.min(100, Number(att.rate) || 0)}"></span></div>
+        </section>
+        <section class="d-sec" style="--i:5">
+          <h4>Fee summary</h4>
+          <div class="tiles">
+            <div class="tile"><small>Assessed</small><b>${formatNaira(assessed)}</b></div>
+            <div class="tile"><small>Paid</small><b>${formatNaira(paid)}</b></div>
+            <div class="tile"><small>Outstanding</small><b class="${owed > 0 ? 'owed' : 'clear'}">${formatNaira(owed)}</b></div>
           </div>
-        </div>
+          <div class="prog"><span data-w="${paidPct}"></span></div>
+        </section>
+        <section class="d-sec" style="--i:6"><h4>Recent assignments</h4>${asgRows}</section>`;
 
-        <div class="profile-section">
-          <div class="profile-section-title">Recent Assignments</div>
-          <table class="mini-table">
-            <thead><tr><th>Title</th><th>Due Date</th><th>Status</th></tr></thead>
-            <tbody>${asgRows}</tbody>
-          </table>
-        </div>
-      `;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        drawerBody.querySelectorAll('.prog span').forEach(el => { el.style.width = el.dataset.w + '%'; });
+      }));
     }
 
-    function closeProfile() {
-      modalOverlay.classList.remove('open');
+    function closeDrawer() {
+      profileReq++;
+      drawerOverlay.classList.remove('open');
+      document.body.style.overflow = '';
     }
 
-    modalClose.addEventListener('click', closeProfile);
-    modalOverlay.addEventListener('click', (e) => {
-      if (e.target === modalOverlay) closeProfile();
+    $('drawerClose').addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', (e) => {
+      if (e.target === drawerOverlay) closeDrawer();
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeProfile();
+    drawerBody.addEventListener('click', (e) => {
+      const rl = e.target.closest('.rl');
+      if (!rl) return;
+      if (rl.dataset.href) location.href = rl.dataset.href;
+      else toast('Disciplinary records are available on request from the school administration.');
     });
 
-    window.openProfile = openProfile;
-
-    // ============================================================
-    // SIGN-OUT MODAL
-    // ============================================================
+    // SIGN-OUT
     const signOutModal = $('signOutModal');
-    const modalCancel = $('modalCancel');
     const modalConfirm = $('modalConfirm');
 
     function openSignOutModal() {
@@ -1707,14 +2117,9 @@
     }
 
     $('topbarSignOut').addEventListener('click', openSignOutModal);
-    modalCancel.addEventListener('click', closeSignOutModal);
-
+    $('modalCancel').addEventListener('click', closeSignOutModal);
     signOutModal.addEventListener('click', (e) => {
       if (e.target === signOutModal) closeSignOutModal();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && signOutModal.classList.contains('open')) closeSignOutModal();
     });
 
     modalConfirm.addEventListener('click', async () => {
@@ -1734,9 +2139,15 @@
       window.location.replace('/parent/login');
     });
 
-    // ============================================================
+    // ESCAPE closes the top-most layer first
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (signOutModal.classList.contains('open')) closeSignOutModal();
+      else if (drawerOverlay.classList.contains('open')) closeDrawer();
+      else if (sidebar.classList.contains('open')) closeSidebar();
+    });
+
     // INIT
-    // ============================================================
     loadChildren();
 
     document.addEventListener('visibilitychange', () => {
