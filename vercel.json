@@ -17,13 +17,10 @@
     { "source": "/parent/assignment",   "destination": "/parent/assignment.html" },
     { "source": "/parent/inform",       "destination": "/parent/inform.html" },
     { "source": "/parent/fees",         "destination": "/parent/fees.html" },
-    { "source": "/parent/profile",      "destination": "/parent/profile.html" }
+    { "source": "/parent/profile",      "destination": "/parent/profile.html" },
+    { "source": "/parent/timetable",    "destination": "/parent/timetable.html" }
   ],
-  "redirects": [
-    { "source": "/",        "destination": "/index.html",     "permanent": false },
-    { "source": "/parent",  "destination": "/parent/login",   "permanent": false },
-    { "source": "/parent/", "destination": "/parent/login",   "permanent": false }
-  ],
+  "redirects": [],
   "headers": [
     {
       "source": "/(.*)",
