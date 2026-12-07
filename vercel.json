@@ -20,7 +20,7 @@
     { "source": "/parent/profile",       "destination": "/parent/profile.html" }
   ],
   "redirects": [
-    { "source": "/",        "destination": "/index.html",   "permanent": false },
+    { "source": "/",        "destination": "/Index.html",   "permanent": false },
     { "source": "/parent",  "destination": "/parent/login", "permanent": false },
     { "source": "/parent/", "destination": "/parent/login", "permanent": false }
   ],

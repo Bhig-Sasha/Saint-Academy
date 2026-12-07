@@ -8,7 +8,7 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       input: {
-        index:               resolve(__dirname, 'index.html'),
+        index:               resolve(__dirname, 'Index.html'),
         parentLogin:         resolve(__dirname, 'parent/login.html'),
         parentDashboard:     resolve(__dirname, 'parent/dashboard.html'),
         parentChildren:      resolve(__dirname, 'parent/children.html'),
