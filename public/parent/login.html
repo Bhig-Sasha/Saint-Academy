@@ -953,7 +953,7 @@
           sessionStorage.setItem('saintAcademy_access_token', data.session.access_token);
           sessionStorage.setItem('saintAcademy_refresh_token', data.session.refresh_token);
 
-          window.location.href = '/parent/dashboard';
+          window.location.href = '/parent/home';
           return;
         } catch (err) {
           console.error('Sign-in error:', err);
