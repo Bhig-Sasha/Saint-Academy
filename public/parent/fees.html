@@ -1,212 +1,474 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>School Name · Fees &amp; Payments</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saint Academy · Fees &amp; Payments</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+    :root {
+      --navy: #14243B;
+      --navy-deep: #0F1C2E;
+      --bg: #F3F5F8;
+      --card: #FFFFFF;
+      --text: #18283D;
+      --muted: #718096;
+      --green: #16845A;
+      --blue: #356BB5;
+      --gold: #B77932;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E0;
+      --danger: #B33A3A;
+      --danger-bg: #FDF2F2;
+      --danger-border: #F0D0D0;
+      --success-bg: #E6F3EF;
+      --success-border: #B8DFD3;
+      --success-text: #1C6B58;
+      --warning-bg: #FBF4E6;
+      --warning-text: #8A6A1F;
+      --warning-border: #EADCB8;
+      --sidebar-w: 270px;
+      --sidebar-w-mobile: 260px;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
     }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
 
     body {
-      background-color: #F3F5F8;
-      color: #25364B;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
       display: flex;
       min-height: 100vh;
-      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    /* ---------- SIDEBAR ---------- */
+    /* ============================================================
+       MOBILE OVERLAY
+    ============================================================ */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 28, 46, 0.55);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
+      z-index: 998;
+    }
+
+    .sidebar-overlay.active { opacity: 1; visibility: visible; }
+
+    /* ============================================================
+       SIDEBAR
+    ============================================================ */
     .sidebar {
-      width: 280px;
-      background-color: #172B45;
+      width: var(--sidebar-w);
+      background: linear-gradient(180deg, #14243B 0%, #0F1C2E 100%);
       color: #FFFFFF;
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
       padding: 1.75rem 0 1.5rem 0;
-      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.03);
+      box-shadow: 2px 0 8px rgba(15, 28, 46, 0.06);
+      transition: transform 0.35s var(--ease), width 0.35s var(--ease);
+      z-index: 999;
     }
 
     .sidebar-header {
       padding: 0 1.5rem 1.5rem 1.5rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
     }
 
+    .sidebar-header-text { min-width: 0; }
+
     .school-name {
-      font-size: 1.25rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: #FFFFFF;
+      line-height: 1.25;
     }
 
     .portal-label {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 1.2px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #A0B8D4;
-      margin-top: 0.25rem;
+      color: #94A9C7;
+      margin-top: 0.3rem;
     }
 
-    .nav-section {
-      margin-top: 1.75rem;
+    .sidebar-close {
+      display: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #C9D6E6;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease);
     }
+
+    .sidebar-close:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+
+    .nav-section { margin-top: 1.5rem; }
 
     .nav-section-title {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 1.2px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #728095;
-      padding: 0 1.5rem 0.6rem 1.5rem;
+      color: #7A8CA6;
+      padding: 0 1.5rem 0.55rem 1.5rem;
     }
 
-    .nav-list {
-      list-style: none;
-    }
+    .nav-list { list-style: none; }
 
     .nav-item {
       display: flex;
       align-items: center;
-      padding: 0.6rem 1.5rem;
-      font-size: 0.9rem;
+      padding: 0.62rem 1.5rem;
+      font-size: 0.87rem;
       font-weight: 450;
       color: #C9D6E6;
       cursor: pointer;
-      transition: background 0.1s;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease);
       border-left: 3px solid transparent;
+      text-decoration: none;
+      position: relative;
     }
+
+    .nav-item:hover { background-color: rgba(255, 255, 255, 0.05); color: #FFFFFF; }
 
     .nav-item.active {
       background-color: rgba(255, 255, 255, 0.08);
-      border-left-color: #267C67;
+      border-left-color: var(--green);
       color: #FFFFFF;
       font-weight: 500;
     }
 
-    .nav-item:hover {
-      background-color: rgba(255, 255, 255, 0.04);
-    }
-
-    .nav-icon {
+    .nav-item .nav-icon {
       width: 20px;
-      margin-right: 0.75rem;
+      margin-right: 0.8rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      opacity: 0.8;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
+      opacity: 0.85;
+      transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
     }
+
+    .nav-item:hover .nav-icon { transform: scale(1.08); opacity: 1; }
+    .nav-item.active .nav-icon { opacity: 1; color: #4FD1A5; }
 
     .account-section {
       margin-top: auto;
-      padding-top: 1.5rem;
+      padding-top: 1.25rem;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* ---------- MAIN ---------- */
+    /* ============================================================
+       HEADER BAR
+    ============================================================ */
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 2rem;
+      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.04);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      transition: padding 0.3s var(--ease);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .hamburger {
+      display: none;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .hamburger:hover { background: #F3F5F8; border-color: var(--border-strong); }
+
+    .topbar-titles { display: flex; flex-direction: column; min-width: 0; }
+
+    .topbar-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-subtitle {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .topbar-session {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: #F3F5F8;
+      border: 1px solid var(--border-strong);
+      border-radius: 60px;
+      padding: 0.3rem 0.75rem;
+      white-space: nowrap;
+    }
+
+    .topbar-signout {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+      flex-shrink: 0;
+    }
+
+    .topbar-signout:hover {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .topbar-signout i { font-size: 0.9rem; }
+
+    /* ============================================================
+       MAIN
+    ============================================================ */
     .main {
       flex: 1;
       padding: 2rem 2.5rem 2rem 2.5rem;
       overflow-y: auto;
+      min-width: 0;
+      transition: padding 0.3s var(--ease);
+      animation: fadeInUp 0.5s var(--ease) both;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .breadcrumb {
       font-size: 0.72rem;
       font-weight: 500;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #728095;
+      color: var(--muted);
       margin-bottom: 0.5rem;
     }
 
-    .breadcrumb span {
-      color: #A0B8D4;
-      margin: 0 0.3rem;
-    }
+    .breadcrumb span { color: #A0B8D4; margin: 0 0.3rem; }
 
     .page-title {
-      font-size: 1.75rem;
-      font-weight: 600;
-      color: #172B45;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
       letter-spacing: -0.01em;
       margin-bottom: 0.25rem;
     }
 
     .page-subhead {
-      font-size: 0.9rem;
-      color: #728095;
+      font-size: 0.88rem;
+      color: var(--muted);
       margin-bottom: 1.75rem;
       font-weight: 400;
       max-width: 680px;
     }
 
-    /* stats */
+    /* ============================================================
+       SKELETON
+    ============================================================ */
+    .sk {
+      background: linear-gradient(90deg, #E8ECF2 0%, #F4F6FA 50%, #E8ECF2 100%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite ease-in-out;
+      border-radius: 6px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .sk-line { height: 0.8rem; }
+    .sk-w-20 { width: 20%; }
+    .sk-w-30 { width: 30%; }
+    .sk-w-40 { width: 40%; }
+    .sk-w-50 { width: 50%; }
+    .sk-w-60 { width: 60%; }
+    .sk-w-70 { width: 70%; }
+    .sk-w-80 { width: 80%; }
+    .sk-w-90 { width: 90%; }
+    .sk-mb-8 { margin-bottom: 0.5rem; }
+    .sk-mb-12 { margin-bottom: 0.75rem; }
+
+    .sk-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.65rem 0;
+    }
+
+    .sk-row + .sk-row { border-top: 1px solid #F0F3F7; }
+
+    .sk-row-text { flex: 1; display: flex; flex-direction: column; gap: 0.35rem; }
+
+    .sk-row-pill { width: 62px; height: 1.4rem; border-radius: 20px; }
+
+    .page-content { display: none; }
+    .page-content.loaded { display: block; }
+    .page-skeleton.hidden { display: none; }
+
+    /* ============================================================
+       STATS
+    ============================================================ */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
+      gap: 1.15rem;
       margin-bottom: 2rem;
     }
 
     .stat-card {
-      background: #FFFFFF;
-      border: 1px solid #DCE2E9;
-      border-radius: 6px;
-      padding: 1.15rem 1.5rem;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.03);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+      animation: cardRise 0.45s var(--ease) both;
+    }
+
+    .stat-card:nth-child(1) { animation-delay: 0.05s; }
+    .stat-card:nth-child(2) { animation-delay: 0.1s; }
+    .stat-card:nth-child(3) { animation-delay: 0.15s; }
+    .stat-card:nth-child(4) { animation-delay: 0.2s; }
+
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(20, 36, 59, 0.06);
+      border-color: var(--border-strong);
     }
 
     .stat-label {
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.68rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #728095;
+      letter-spacing: 0.06em;
+      color: var(--muted);
       margin-bottom: 0.3rem;
     }
 
     .stat-value {
       font-size: 1.6rem;
-      font-weight: 650;
-      color: #172B45;
+      font-weight: 700;
+      color: var(--navy);
       line-height: 1.2;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
     }
 
-    .stat-value.outstanding-value {
-      color: #B33A3A;
-    }
-
-    .stat-value.status-partial {
-      color: #8A6A1F;
-      font-size: 1.35rem;
-    }
+    .stat-value.outstanding-value { color: var(--danger); }
+    .stat-value.status-partial { color: var(--warning-text); font-size: 1.35rem; }
+    .stat-value.status-paid { color: var(--success-text); font-size: 1.35rem; }
 
     .stat-sub {
       font-size: 0.75rem;
-      color: #728095;
+      color: var(--muted);
       margin-top: 0.2rem;
     }
 
-    /* filter bar */
+    /* ============================================================
+       FILTER BAR
+    ============================================================ */
     .filter-bar {
-      background: #FFFFFF;
-      border: 1px solid #DCE2E9;
-      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       padding: 1.15rem 1.5rem;
       display: flex;
       flex-wrap: wrap;
       gap: 1.5rem;
       align-items: flex-end;
       margin-bottom: 1.5rem;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.03);
+      animation: cardRise 0.5s var(--ease) both;
+      animation-delay: 0.1s;
     }
 
     .filter-group {
@@ -217,20 +479,20 @@
     }
 
     .filter-label {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #728095;
+      letter-spacing: 0.06em;
+      color: var(--muted);
     }
 
     .filter-select {
       font-family: inherit;
       font-size: 0.85rem;
-      color: #25364B;
+      color: var(--text);
       background: #FFFFFF;
-      border: 1px solid #DCE2E9;
-      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
       padding: 0.5rem 2rem 0.5rem 0.75rem;
       cursor: pointer;
       appearance: none;
@@ -239,22 +501,27 @@
       background-position: right 0.65rem center;
       background-size: 9px;
       min-width: 150px;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
     }
 
     .filter-select:focus {
-      outline: 2px solid #267C67;
-      outline-offset: 1px;
-      border-color: #267C67;
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(22, 132, 90, 0.12);
     }
 
-    /* panel */
+    /* ============================================================
+       PANEL
+    ============================================================ */
     .panel {
-      background: #FFFFFF;
-      border: 1px solid #DCE2E9;
-      border-radius: 6px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.03);
       margin-bottom: 1.5rem;
       overflow: hidden;
+      animation: cardRise 0.5s var(--ease) both;
+      animation-delay: 0.15s;
     }
 
     .panel-header {
@@ -269,30 +536,32 @@
 
     .panel-title {
       font-size: 1rem;
-      font-weight: 600;
-      color: #172B45;
+      font-weight: 700;
+      color: var(--navy);
       letter-spacing: -0.01em;
     }
 
     .panel-meta {
       font-size: 0.75rem;
-      color: #728095;
+      color: var(--muted);
       font-weight: 500;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.02em;
     }
 
     .subhead-strip {
-      padding: 0.75rem 1.5rem 0.25rem 1.5rem;
-      font-size: 0.68rem;
+      padding: 0.7rem 1.5rem 0.6rem 1.5rem;
+      font-size: 0.65rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: #728095;
+      letter-spacing: 0.06em;
+      color: var(--muted);
       background: #F9FAFC;
-      border-bottom: 1px solid #DCE2E9;
+      border-bottom: 1px solid var(--border);
     }
 
-    /* fee cards grid */
+    /* ============================================================
+       FEE CARDS
+    ============================================================ */
     .fee-cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -301,10 +570,17 @@
     }
 
     .fee-card {
-      border: 1px solid #DCE2E9;
-      border-radius: 6px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       padding: 1.25rem;
       background: #FFFFFF;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+
+    .fee-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(20, 36, 59, 0.05);
+      border-color: var(--border-strong);
     }
 
     .fee-card-head {
@@ -319,31 +595,32 @@
     .fee-student-name {
       font-weight: 600;
       font-size: 0.95rem;
-      color: #172B45;
+      color: var(--navy);
       letter-spacing: -0.01em;
     }
 
     .fee-student-class {
       font-size: 0.72rem;
-      color: #728095;
+      color: var(--muted);
       font-weight: 450;
       margin-top: 0.1rem;
     }
 
     .fee-status-pill {
       display: inline-block;
-      font-size: 0.63rem;
-      font-weight: 600;
-      padding: 0.15rem 0.55rem;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
       border-radius: 20px;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       white-space: nowrap;
+      border: 1px solid transparent;
     }
 
-    .pill-paid { background: #E6F3EF; color: #1C6B58; }
-    .pill-partial { background: #FBF4E6; color: #8A6A1F; }
-    .pill-unpaid { background: #FDF2F2; color: #B33A3A; }
+    .pill-paid { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+    .pill-partial { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
+    .pill-unpaid { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
 
     .fee-rows {
       display: flex;
@@ -359,58 +636,38 @@
       align-items: baseline;
     }
 
-    .fee-line-label {
-      color: #5A6C84;
-      font-weight: 400;
-    }
+    .fee-line-label { color: #5A6C84; font-weight: 400; }
+    .fee-line-value { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+    .fee-line-value.outstanding-amount { color: var(--danger); font-weight: 700; }
+    .fee-line-value.zero-amount { color: var(--success-text); font-weight: 700; }
 
-    .fee-line-value {
-      font-weight: 550;
-      color: #25364B;
-    }
-
-    .fee-line-value.outstanding-amount {
-      color: #B33A3A;
-      font-weight: 650;
-    }
-
-    .fee-line-value.zero-amount {
-      color: #1C6B58;
-      font-weight: 650;
-    }
-
-    .fee-divider {
-      height: 1px;
-      background: #EDF0F4;
-      margin: 0.25rem 0;
-    }
+    .fee-divider { height: 1px; background: #EDF0F4; margin: 0.25rem 0; }
 
     .view-link {
       font-size: 0.78rem;
-      font-weight: 550;
-      color: #267C67;
+      font-weight: 600;
+      color: var(--green);
       text-decoration: none;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.02em;
       white-space: nowrap;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
-      transition: opacity 0.1s;
+      transition: color 0.2s var(--ease);
       background: none;
       border: none;
       font-family: inherit;
       padding: 0;
     }
 
-    .view-link:hover {
-      opacity: 0.75;
-      text-decoration: underline;
-    }
+    .view-link:hover { color: var(--navy); text-decoration: underline; }
 
     .view-link .arrow { font-size: 0.9rem; font-weight: 400; }
 
-    /* payment form panel */
+    /* ============================================================
+       PAYMENT PANEL
+    ============================================================ */
     .payment-panel {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
@@ -438,22 +695,23 @@
     }
 
     .form-label {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #728095;
+      letter-spacing: 0.06em;
+      color: var(--muted);
     }
 
     .form-select, .form-input {
       font-family: inherit;
       font-size: 0.88rem;
-      color: #25364B;
+      color: var(--text);
       background: #FFFFFF;
-      border: 1px solid #DCE2E9;
-      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
       padding: 0.55rem 0.75rem;
       width: 100%;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
     }
 
     .form-select {
@@ -467,103 +725,87 @@
     }
 
     .form-select:focus, .form-input:focus {
-      outline: 2px solid #267C67;
-      outline-offset: 1px;
-      border-color: #267C67;
-    }
-
-    .amount-display {
-      font-size: 1.85rem;
-      font-weight: 650;
-      color: #172B45;
-      letter-spacing: -0.01em;
-      line-height: 1.2;
-      margin-bottom: 0.25rem;
-    }
-
-    .amount-currency {
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: #25364B;
-      margin-right: 2px;
-    }
-
-    .amount-hint {
-      font-size: 0.75rem;
-      color: #728095;
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(22, 132, 90, 0.12);
     }
 
     .btn {
       font-family: inherit;
       font-size: 0.85rem;
-      font-weight: 550;
+      font-weight: 600;
       padding: 0.65rem 1.4rem;
-      border-radius: 4px;
+      border-radius: 8px;
       cursor: pointer;
-      letter-spacing: 0.2px;
-      transition: background 0.1s, opacity 0.1s;
+      letter-spacing: 0.02em;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
       border: 1px solid transparent;
       width: 100%;
     }
 
     .btn-primary {
-      background: #172B45;
+      background: var(--navy);
       color: #FFFFFF;
-      border-color: #172B45;
+      border-color: var(--navy);
     }
 
-    .btn-primary:hover { background: #0F1F33; }
+    .btn-primary:hover { background: var(--navy-deep); }
+
     .btn-primary:disabled {
       background: #A0B8D4;
       border-color: #A0B8D4;
       cursor: not-allowed;
     }
 
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover { background: #F3F5F8; }
+
     .secure-note {
       margin-top: 0.9rem;
       font-size: 0.72rem;
-      color: #728095;
+      color: var(--muted);
       line-height: 1.5;
       display: flex;
       align-items: flex-start;
       gap: 0.4rem;
     }
 
-    .secure-note .lock {
-      font-size: 0.85rem;
-      color: #267C67;
-    }
+    .secure-note .lock { font-size: 0.85rem; color: var(--green); }
 
     .checkout-total {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       padding: 0.7rem 0;
-      border-bottom: 1px solid #DCE2E9;
+      border-bottom: 1px solid var(--border);
       font-size: 0.9rem;
     }
 
     .checkout-total:last-of-type { border-bottom: none; }
 
     .checkout-total-label { color: #5A6C84; font-weight: 450; }
-    .checkout-total-value { font-weight: 600; color: #25364B; }
+    .checkout-total-value { font-weight: 600; color: var(--text); }
 
     .checkout-total.grand {
       margin-top: 0.5rem;
       padding-top: 0.9rem;
-      border-top: 2px solid #172B45;
+      border-top: 2px solid var(--navy);
       border-bottom: none;
       font-size: 1rem;
     }
 
-    .checkout-total.grand .checkout-total-label { font-weight: 650; color: #172B45; }
-    .checkout-total.grand .checkout-total-value { font-size: 1.25rem; color: #172B45; }
+    .checkout-total.grand .checkout-total-label { font-weight: 700; color: var(--navy); }
+    .checkout-total.grand .checkout-total-value { font-size: 1.25rem; color: var(--navy); font-variant-numeric: tabular-nums; }
 
-    /* transaction table */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
+    /* ============================================================
+       TRANSACTIONS TABLE
+    ============================================================ */
+    .table-wrap { width: 100%; overflow-x: auto; }
 
     table.txn-table {
       width: 100%;
@@ -575,13 +817,13 @@
     table.txn-table thead th {
       text-align: left;
       padding: 0.8rem 1.5rem;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: #728095;
+      letter-spacing: 0.06em;
+      color: var(--muted);
       background: #F9FAFC;
-      border-bottom: 1px solid #DCE2E9;
+      border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
 
@@ -589,46 +831,37 @@
       padding: 0.9rem 1.5rem;
       border-bottom: 1px solid #EDF0F4;
       vertical-align: middle;
-      color: #25364B;
+      color: var(--text);
     }
 
-    table.txn-table tbody tr:last-child td {
-      border-bottom: none;
-    }
+    table.txn-table tbody tr:last-child td { border-bottom: none; }
+    table.txn-table tbody tr:hover { background-color: #FAFBFC; }
 
-    table.txn-table tbody tr:hover {
-      background-color: #FAFBFC;
-    }
-
-    .txn-student-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 0.1rem;
-    }
+    .txn-student-cell { display: flex; flex-direction: column; gap: 0.1rem; }
 
     .txn-student-name {
       font-weight: 600;
       font-size: 0.85rem;
-      color: #172B45;
+      color: var(--navy);
     }
 
     .txn-student-class {
       font-size: 0.7rem;
-      color: #728095;
+      color: var(--muted);
       font-weight: 450;
     }
 
     .txn-amount {
-      font-weight: 650;
-      color: #172B45;
+      font-weight: 700;
+      color: var(--navy);
       font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
     }
 
     .txn-ref {
       font-size: 0.72rem;
-      color: #728095;
+      color: var(--muted);
       font-weight: 450;
-      letter-spacing: 0.2px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -641,34 +874,36 @@
 
     .badge-verified {
       display: inline-block;
-      font-size: 0.63rem;
-      font-weight: 600;
+      font-size: 0.62rem;
+      font-weight: 700;
       padding: 0.15rem 0.55rem;
       border-radius: 20px;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      background: #E6F3EF;
-      color: #1C6B58;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
       white-space: nowrap;
     }
 
     .badge-pending {
       display: inline-block;
-      font-size: 0.63rem;
-      font-weight: 600;
+      font-size: 0.62rem;
+      font-weight: 700;
       padding: 0.15rem 0.55rem;
       border-radius: 20px;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      background: #FBF4E6;
-      color: #8A6A1F;
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      border: 1px solid var(--warning-border);
       white-space: nowrap;
     }
 
     .receipt-link {
       font-size: 0.75rem;
-      font-weight: 550;
-      color: #267C67;
+      font-weight: 600;
+      color: var(--green);
       cursor: pointer;
       text-decoration: none;
       white-space: nowrap;
@@ -681,19 +916,21 @@
     .receipt-link:hover { text-decoration: underline; }
 
     .empty-state {
-      padding: 2.5rem 1.5rem;
+      padding: 2rem 1.5rem;
       text-align: center;
-      color: #728095;
+      color: var(--muted);
       font-size: 0.9rem;
       font-weight: 450;
     }
 
-    /* support strip */
+    /* ============================================================
+       SUPPORT STRIP
+    ============================================================ */
     .support-strip {
       background: #F9FAFC;
-      border: 1px solid #DCE2E9;
-      border-left: 3px solid #267C67;
-      border-radius: 4px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      border-radius: 6px;
       padding: 1rem 1.5rem;
       font-size: 0.82rem;
       color: #5A6C84;
@@ -701,69 +938,67 @@
       margin-bottom: 2rem;
     }
 
-    .support-strip strong { color: #172B45; }
+    .support-strip strong { color: var(--navy); }
 
     .support-strip a {
-      color: #267C67;
-      font-weight: 550;
+      color: var(--green);
+      font-weight: 600;
       cursor: pointer;
       text-decoration: none;
     }
 
     .support-strip a:hover { text-decoration: underline; }
 
-    /* footer */
+    /* ============================================================
+       FOOTER
+    ============================================================ */
     .footer {
-      border-top: 1px solid #DCE2E9;
-      padding-top: 1.5rem;
-      margin-top: 1rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.35rem;
+      margin-top: 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.75rem;
-      color: #728095;
+      font-size: 0.72rem;
+      color: var(--muted);
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
-    .footer-copy {
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
+    .footer-copy { text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
 
-    .footer-note {
-      font-style: italic;
-      color: #9AA8BA;
-    }
-
-    /* ---------- MODAL ---------- */
+    /* ============================================================
+       MODALS
+    ============================================================ */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(23, 43, 69, 0.55);
+      background: rgba(15, 28, 46, 0.55);
       z-index: 1000;
       align-items: flex-start;
       justify-content: center;
       padding: 2.5rem 1.5rem;
       overflow-y: auto;
-      backdrop-filter: blur(1px);
+      backdrop-filter: blur(2px);
     }
 
     .modal-overlay.open { display: flex; }
 
     .modal {
       background: #FFFFFF;
-      border-radius: 8px;
-      max-width: 760px;
+      border-radius: 12px;
+      max-width: 780px;
       width: 100%;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
-      border: 1px solid #DCE2E9;
-      animation: modalIn 0.15s ease-out;
+      box-shadow: 0 20px 50px rgba(15, 28, 46, 0.25);
+      border: 1px solid var(--border);
+      animation: modalIn 0.2s var(--ease);
       margin: auto;
     }
 
     @keyframes modalIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .modal-header {
@@ -776,48 +1011,42 @@
       position: sticky;
       top: 0;
       background: #FFFFFF;
-      border-radius: 8px 8px 0 0;
+      border-radius: 12px 12px 0 0;
       z-index: 2;
     }
 
-    .modal-title-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
+    .modal-title-group { display: flex; flex-direction: column; gap: 0.25rem; }
 
     .modal-title {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: #172B45;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
       letter-spacing: -0.01em;
     }
 
     .modal-subtitle {
       font-size: 0.78rem;
-      color: #728095;
+      color: var(--muted);
       font-weight: 450;
-      letter-spacing: 0.2px;
     }
 
     .modal-close {
       background: none;
-      border: 1px solid #DCE2E9;
-      border-radius: 4px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       width: 32px;
       height: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      color: #728095;
-      font-size: 1.1rem;
-      line-height: 1;
+      color: var(--muted);
+      font-size: 0.95rem;
       flex-shrink: 0;
-      transition: background 0.1s;
+      transition: background 0.2s var(--ease);
     }
 
-    .modal-close:hover { background: #F3F5F8; color: #172B45; }
+    .modal-close:hover { background: #F3F5F8; color: var(--navy); }
 
     .modal-body {
       padding: 1.5rem 1.75rem 1.75rem 1.75rem;
@@ -825,7 +1054,6 @@
       overflow-y: auto;
     }
 
-    /* fee breakdown table */
     table.breakdown-table {
       width: 100%;
       border-collapse: collapse;
@@ -835,31 +1063,31 @@
 
     table.breakdown-table th {
       text-align: left;
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #728095;
+      letter-spacing: 0.06em;
+      color: var(--muted);
       font-weight: 700;
       padding: 0.5rem 0.6rem;
-      border-bottom: 1px solid #DCE2E9;
+      border-bottom: 1px solid var(--border);
       background: #F9FAFC;
     }
 
     table.breakdown-table td {
       padding: 0.6rem 0.6rem;
       border-bottom: 1px solid #EDF0F4;
-      color: #25364B;
+      color: var(--text);
       font-weight: 450;
     }
 
     table.breakdown-table tr:last-child td { border-bottom: none; }
 
     table.breakdown-table tfoot td {
-      border-top: 2px solid #172B45;
+      border-top: 2px solid var(--navy);
       border-bottom: none;
       padding-top: 0.7rem;
-      font-weight: 650;
-      color: #172B45;
+      font-weight: 700;
+      color: var(--navy);
     }
 
     .amount-right { text-align: right; font-variant-numeric: tabular-nums; }
@@ -868,14 +1096,13 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 0.75rem;
-      margin-top: 1.25rem;
       margin-bottom: 0.5rem;
     }
 
     .modal-summary-item {
       background: #F9FAFC;
-      border: 1px solid #DCE2E9;
-      border-radius: 4px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
       padding: 0.7rem 0.85rem;
       display: flex;
       flex-direction: column;
@@ -883,22 +1110,23 @@
     }
 
     .modal-summary-label {
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #728095;
-      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
     }
 
     .modal-summary-value {
       font-size: 1.1rem;
-      font-weight: 650;
-      color: #172B45;
+      font-weight: 700;
+      color: var(--navy);
       line-height: 1.2;
+      font-variant-numeric: tabular-nums;
     }
 
-    .modal-summary-value.owed { color: #B33A3A; }
-    .modal-summary-value.settled { color: #1C6B58; }
+    .modal-summary-value.owed { color: var(--danger); }
+    .modal-summary-value.settled { color: var(--success-text); }
 
     .txn-mini-table {
       width: 100%;
@@ -909,33 +1137,33 @@
 
     .txn-mini-table th {
       text-align: left;
-      font-size: 0.63rem;
+      font-size: 0.62rem;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #728095;
+      letter-spacing: 0.06em;
+      color: var(--muted);
       font-weight: 700;
       padding: 0.45rem 0.5rem;
-      border-bottom: 1px solid #DCE2E9;
+      border-bottom: 1px solid var(--border);
       background: #F9FAFC;
     }
 
     .txn-mini-table td {
       padding: 0.5rem 0.5rem;
       border-bottom: 1px solid #EDF0F4;
-      color: #25364B;
+      color: var(--text);
       font-weight: 450;
     }
 
     .txn-mini-table tr:last-child td { border-bottom: none; }
 
     .detail-section-title {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: #172B45;
+      letter-spacing: 0.08em;
+      color: var(--navy);
       padding-bottom: 0.5rem;
-      border-bottom: 1px solid #DCE2E9;
+      border-bottom: 1px solid var(--border);
       margin-bottom: 0.75rem;
       margin-top: 1.5rem;
     }
@@ -944,9 +1172,9 @@
 
     .info-callout {
       background: #F9FAFC;
-      border: 1px solid #DCE2E9;
-      border-left: 3px solid #267C67;
-      border-radius: 4px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      border-radius: 6px;
       padding: 0.85rem 1rem;
       font-size: 0.78rem;
       color: #5A6C84;
@@ -954,12 +1182,12 @@
       margin-top: 1.25rem;
     }
 
-    .info-callout strong { color: #172B45; }
+    .info-callout strong { color: var(--navy); }
 
     .modal-actions {
       display: flex;
       justify-content: flex-end;
-      gap: 0.75rem;
+      gap: 0.65rem;
       margin-top: 1.5rem;
       padding-top: 1.25rem;
       border-top: 1px solid #EDF0F4;
@@ -968,97 +1196,212 @@
 
     .modal-actions .btn { width: auto; }
 
-    .btn-secondary {
-      background: #FFFFFF;
-      color: #25364B;
-      border-color: #DCE2E9;
+    /* Sign-out modal */
+    .signout-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 28, 46, 0.55);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s var(--ease), visibility 0.25s var(--ease);
+      z-index: 2000;
     }
 
-    .btn-secondary:hover { background: #F3F5F8; }
+    .signout-overlay.open { opacity: 1; visibility: visible; }
 
-    /* responsive */
+    .signout-modal {
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(15, 28, 46, 0.25);
+      max-width: 400px;
+      width: 100%;
+      padding: 1.5rem 1.5rem 1.35rem 1.5rem;
+      transform: translateY(8px) scale(0.98);
+      transition: transform 0.25s var(--ease);
+    }
+
+    .signout-overlay.open .signout-modal { transform: translateY(0) scale(1); }
+
+    .signout-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      margin-bottom: 0.9rem;
+      border: 1px solid var(--danger-border);
+    }
+
+    .signout-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.35rem;
+    }
+
+    .signout-text {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 1.35rem;
+    }
+
+    .signout-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-danger { background: var(--danger); color: #FFFFFF; border-color: var(--danger); }
+    .btn-danger:hover { background: #9A2F2F; border-color: #9A2F2F; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
     @media (max-width: 1100px) {
+      :root { --sidebar-w: 230px; }
+      .main { padding: 1.5rem; }
+      .topbar { padding: 0.85rem 1.5rem; }
       .fee-cards { grid-template-columns: 1fr 1fr; }
       .payment-panel { grid-template-columns: 1fr; }
       .payment-form-side { border-right: none; border-bottom: 1px solid #EDF0F4; }
     }
 
-    @media (max-width: 1024px) {
-      .sidebar { width: 240px; }
-      .main { padding: 1.5rem; }
-      .stats-row { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 768px) {
+    @media (max-width: 820px) {
       body { flex-direction: column; }
+
+      .topbar { padding: 0.75rem 1rem; }
+      .hamburger { display: inline-flex; }
+
       .sidebar {
-        width: 100%;
-        padding: 1rem 0;
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: var(--sidebar-w-mobile);
+        max-width: 85vw;
+        transform: translateX(-100%);
+        box-shadow: 6px 0 24px rgba(15, 28, 46, 0.25);
+        padding: 1.25rem 0 1.25rem 0;
+        overflow-y: auto;
       }
-      .sidebar-header { border-bottom: none; padding: 0 1rem; }
-      .nav-section { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; }
-      .nav-section-title { display: none; }
-      .nav-list { display: flex; flex-wrap: wrap; }
-      .nav-item { padding: 0.5rem 0.9rem; font-size: 0.8rem; border-left: none; }
-      .account-section { margin-top: 0; border-top: none; padding-top: 0; }
+
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-close { display: inline-flex; }
+
+      .sidebar-header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0 1.25rem 1.25rem 1.25rem;
+      }
+
+      .nav-section { margin-top: 1.25rem; }
+      .nav-section-title { padding: 0 1.25rem 0.55rem 1.25rem; }
+      .nav-item { padding: 0.7rem 1.25rem; font-size: 0.88rem; }
+
+      .account-section {
+        margin-top: 1.25rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 1rem;
+      }
+
+      .main {
+        padding: 1.25rem 1rem 1.5rem 1rem;
+        width: 100%;
+      }
+
+      .topbar-session { display: none; }
+
+      .stats-row { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
       .fee-cards { grid-template-columns: 1fr; }
-      .stats-row { grid-template-columns: 1fr 1fr; }
       .modal-summary-strip { grid-template-columns: 1fr 1fr; }
-      .footer { flex-direction: column; gap: 0.5rem; align-items: flex-start; }
       .filter-bar { gap: 1rem; }
       .filter-group { min-width: 130px; flex: 1; }
+      .footer { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+
       .modal-overlay { padding: 1rem 0.75rem; }
       .modal-body { max-height: calc(100vh - 140px); }
     }
 
     @media (max-width: 480px) {
-      .main { padding: 1rem; }
       .stats-row { grid-template-columns: 1fr; }
       .panel-header { flex-direction: column; align-items: flex-start; }
       .modal-summary-strip { grid-template-columns: 1fr; }
       .modal-actions { flex-direction: column; }
       .modal-actions .btn { width: 100%; }
+      .page-title { font-size: 1.3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
     }
   </style>
 </head>
-<body>
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+  <!-- ========== SIDEBAR ========== -->
+  <aside class="sidebar" id="sidebar" aria-label="Parent portal navigation">
     <div class="sidebar-header">
-      <div class="school-name">School Name</div>
-      <div class="portal-label">Parent Portal</div>
+      <div class="sidebar-header-text">
+        <div class="school-name">Saint Academy</div>
+        <div class="portal-label">Parent Portal</div>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
     </div>
 
     <div class="nav-section">
       <div class="nav-section-title">Main Menu</div>
       <ul class="nav-list">
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Dashboard
+        <li class="nav-item" onclick="location.href='/parent/home'">
+          <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
+          Dashboard
         </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> My Children
+        <li class="nav-item" onclick="location.href='/parent/student'">
+          <span class="nav-icon"><i class="fa-solid fa-children"></i></span>
+          My Children
         </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Academic Records
+        <li class="nav-item" onclick="location.href='/parent/records'">
+          <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+          Academic Records
         </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Attendance
+        <li class="nav-item" onclick="location.href='/parent/attendance'">
+          <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
+          Attendance
         </li>
         <li class="nav-item active">
-          <span class="nav-icon">◈</span> Fees &amp; Payments
+          <span class="nav-icon"><i class="fa-solid fa-naira-sign"></i></span>
+          Fees &amp; Payments
         </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Assignments
+        <li class="nav-item" onclick="location.href='/parent/assignment'">
+          <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
+          Assignments
         </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Timetable
+        <li class="nav-item" onclick="location.href='/parent/calendar'">
+          <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
+          Timetable &amp; Calendar
         </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Announcements
+        <li class="nav-item" onclick="location.href='/parent/inform'">
+          <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
+          Announcements
         </li>
       </ul>
     </div>
@@ -1066,179 +1409,233 @@
     <div class="nav-section account-section">
       <div class="nav-section-title">Account</div>
       <ul class="nav-list">
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> My Account
-        </li>
-        <li class="nav-item">
-          <span class="nav-icon">◈</span> Sign Out
+        <li class="nav-item" onclick="location.href='/parent/profile'">
+          <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span>
+          My Account
         </li>
       </ul>
     </div>
   </aside>
 
-  <!-- MAIN -->
-  <main class="main">
-    <div class="breadcrumb">Parent Portal <span>/</span> Finance</div>
-    <h1 class="page-title">Fees &amp; Payments</h1>
-    <p class="page-subhead">View school fees, payment history, outstanding balances and receipts for all your children.</p>
+  <!-- ========== PAGE COLUMN ========== -->
+  <div style="flex:1; display:flex; flex-direction:column; min-width:0;">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="topbar-titles">
+          <span class="topbar-title" id="topbarParentName">Parent</span>
+          <span class="topbar-subtitle">Saint Academy · Parent Portal</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-session" id="sessionBadge">Session · —</span>
+        <button class="topbar-signout" id="topbarSignOut" aria-label="Sign out" title="Sign out">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </header>
 
-    <!-- Stats -->
-    <div class="stats-row">
-      <div class="stat-card">
-        <div class="stat-label">Total Fees</div>
-        <div class="stat-value" id="statTotal">₦270,000</div>
-        <div class="stat-sub">Family aggregate</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Total Paid</div>
-        <div class="stat-value" id="statPaid">₦235,000</div>
-        <div class="stat-sub">Verified payments</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Outstanding</div>
-        <div class="stat-value outstanding-value" id="statOutstanding">₦35,000</div>
-        <div class="stat-sub">Balance due</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Payment Status</div>
-        <div class="stat-value status-partial" id="statStatus">Partial</div>
-        <div class="stat-sub">Across all children</div>
-      </div>
-    </div>
+    <main class="main">
+      <div class="breadcrumb">Parent Portal <span>/</span> Finance</div>
+      <h1 class="page-title">Fees &amp; Payments</h1>
+      <p class="page-subhead">View school fees, payment history, outstanding balances and receipts for all your children.</p>
 
-    <!-- Filter bar -->
-    <div class="filter-bar">
-      <div class="filter-group">
-        <label class="filter-label" for="filterStudent">Student</label>
-        <select class="filter-select" id="filterStudent">
-          <option value="all">All Children</option>
-        </select>
-      </div>
-      <div class="filter-group">
-        <label class="filter-label" for="filterSession">Academic Session</label>
-        <select class="filter-select" id="filterSession">
-          <option value="2026/2027">2026/2027</option>
-          <option value="2025/2026">2025/2026</option>
-        </select>
-      </div>
-      <div class="filter-group">
-        <label class="filter-label" for="filterTerm">Term</label>
-        <select class="filter-select" id="filterTerm">
-          <option value="First Term">First Term</option>
-          <option value="Second Term">Second Term</option>
-          <option value="Third Term">Third Term</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Fees by student -->
-    <div class="panel">
-      <div class="panel-header">
-        <span class="panel-title">Fees by Student</span>
-        <span class="panel-meta" id="feeSummaryMeta">3 Students</span>
-      </div>
-      <div class="subhead-strip" id="feeSubhead">Student Fee Summary · First Term</div>
-      <div class="fee-cards" id="feeCards">
-        <!-- cards injected by JS -->
-      </div>
-    </div>
-
-    <!-- Make a payment -->
-    <div class="panel">
-      <div class="panel-header">
-        <span class="panel-title">Make a Payment</span>
-        <span class="panel-meta">Secure Checkout</span>
-      </div>
-      <div class="payment-panel">
-        <div class="payment-form-side">
-          <div class="form-group">
-            <label class="form-label" for="payStudent">Select Student</label>
-            <select class="form-select" id="payStudent">
-              <!-- options injected by JS -->
-            </select>
+      <!-- SKELETON -->
+      <div class="page-skeleton" id="pageSkeleton">
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="sk sk-line sk-w-60 sk-mb-8"></div>
+            <div class="sk" style="height:1.4rem; width:60%; margin-bottom:0.35rem;"></div>
+            <div class="sk sk-line sk-w-40"></div>
           </div>
-          <div class="form-group">
-            <label class="form-label" for="payCategory">Payment Category</label>
-            <select class="form-select" id="payCategory">
-              <option value="School Fees — First Term">School Fees — First Term</option>
-              <option value="School Fees — Second Term">School Fees — Second Term</option>
-              <option value="School Fees — Third Term">School Fees — Third Term</option>
-              <option value="Development Levy">Development Levy</option>
-              <option value="Books &amp; Materials">Books &amp; Materials</option>
-              <option value="Transport">Transport</option>
-            </select>
+          <div class="stat-card">
+            <div class="sk sk-line sk-w-60 sk-mb-8"></div>
+            <div class="sk" style="height:1.4rem; width:60%; margin-bottom:0.35rem;"></div>
+            <div class="sk sk-line sk-w-40"></div>
           </div>
-          <div class="form-group">
-            <label class="form-label" for="payAmount">Amount to Pay (₦)</label>
-            <input class="form-input" type="number" id="payAmount" min="0" step="500" placeholder="Enter amount" value="25000">
+          <div class="stat-card">
+            <div class="sk sk-line sk-w-60 sk-mb-8"></div>
+            <div class="sk" style="height:1.4rem; width:60%; margin-bottom:0.35rem;"></div>
+            <div class="sk sk-line sk-w-40"></div>
           </div>
-          <button class="btn btn-primary" id="proceedBtn">Proceed to Payment</button>
-          <div class="secure-note">
-            <span class="lock">🔒</span>
-            <span>Secure online payment. A receipt will be issued after successful server verification.</span>
+          <div class="stat-card">
+            <div class="sk sk-line sk-w-60 sk-mb-8"></div>
+            <div class="sk" style="height:1.4rem; width:60%; margin-bottom:0.35rem;"></div>
+            <div class="sk sk-line sk-w-40"></div>
           </div>
         </div>
-        <div class="payment-summary-side">
-          <div style="font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.7px; color:#728095; margin-bottom:0.9rem;">Payment Summary</div>
-          <div class="checkout-total">
-            <span class="checkout-total-label">Student</span>
-            <span class="checkout-total-value" id="summaryStudent">John A. Smith</span>
+
+        <div class="filter-bar">
+          <div class="sk sk-line sk-w-20" style="height:2rem;"></div>
+          <div class="sk sk-line sk-w-20" style="height:2rem;"></div>
+          <div class="sk sk-line sk-w-20" style="height:2rem;"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="sk sk-line sk-w-30"></div>
+            <div class="sk sk-line sk-w-20"></div>
           </div>
-          <div class="checkout-total">
-            <span class="checkout-total-label">Category</span>
-            <span class="checkout-total-value" id="summaryCategory">School Fees — First Term</span>
-          </div>
-          <div class="checkout-total">
-            <span class="checkout-total-label">Current Balance</span>
-            <span class="checkout-total-value" id="summaryBalance">₦25,000</span>
-          </div>
-          <div class="checkout-total grand">
-            <span class="checkout-total-label">Amount to Pay</span>
-            <span class="checkout-total-value" id="summaryAmount">₦25,000</span>
+          <div style="padding: 1.5rem;">
+            <div class="fee-cards" style="padding:0;">
+              <div class="sk" style="height:200px; border-radius:8px;"></div>
+              <div class="sk" style="height:200px; border-radius:8px;"></div>
+              <div class="sk" style="height:200px; border-radius:8px;"></div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Recent transactions -->
-    <div class="panel">
-      <div class="panel-header">
-        <span class="panel-title">Recent Transactions</span>
-        <span class="panel-meta" id="txnMeta">Payment History</span>
+      <!-- CONTENT -->
+      <div class="page-content" id="pageContent">
+        <!-- Stats -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-label">Total Fees</div>
+            <div class="stat-value" id="statTotal">₦—</div>
+            <div class="stat-sub">Family aggregate</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Paid</div>
+            <div class="stat-value" id="statPaid">₦—</div>
+            <div class="stat-sub">Verified payments</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Outstanding</div>
+            <div class="stat-value outstanding-value" id="statOutstanding">₦—</div>
+            <div class="stat-sub">Balance due</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Payment Status</div>
+            <div class="stat-value status-partial" id="statStatus">—</div>
+            <div class="stat-sub">Across all children</div>
+          </div>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label class="filter-label" for="filterStudent">Student</label>
+            <select class="filter-select" id="filterStudent">
+              <option value="all">All Children</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="filterSession">Academic Session</label>
+            <select class="filter-select" id="filterSession"></select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="filterTerm">Term</label>
+            <select class="filter-select" id="filterTerm">
+              <option value="First Term">First Term</option>
+              <option value="Second Term">Second Term</option>
+              <option value="Third Term">Third Term</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Fees by student -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Fees by Student</span>
+            <span class="panel-meta" id="feeSummaryMeta">— Students</span>
+          </div>
+          <div class="subhead-strip" id="feeSubhead">Student Fee Summary</div>
+          <div class="fee-cards" id="feeCards"></div>
+        </div>
+
+        <!-- Make a payment -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Make a Payment</span>
+            <span class="panel-meta">Secure Checkout</span>
+          </div>
+          <div class="payment-panel">
+            <div class="payment-form-side">
+              <div class="form-group">
+                <label class="form-label" for="payStudent">Select Student</label>
+                <select class="form-select" id="payStudent"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="payCategory">Payment Category</label>
+                <select class="form-select" id="payCategory">
+                  <option value="School Fees">School Fees</option>
+                  <option value="Development Levy">Development Levy</option>
+                  <option value="Books &amp; Materials">Books &amp; Materials</option>
+                  <option value="Transport">Transport</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="payAmount">Amount to Pay (₦)</label>
+                <input class="form-input" type="number" id="payAmount" min="0" step="500" placeholder="Enter amount" value="0">
+              </div>
+              <button class="btn btn-primary" id="proceedBtn">Proceed to Payment</button>
+              <div class="secure-note">
+                <span class="lock"><i class="fa-solid fa-lock"></i></span>
+                <span>Secure online payment. A receipt will be issued after successful server verification.</span>
+              </div>
+            </div>
+            <div class="payment-summary-side">
+              <div style="font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:0.9rem;">Payment Summary</div>
+              <div class="checkout-total">
+                <span class="checkout-total-label">Student</span>
+                <span class="checkout-total-value" id="summaryStudent">—</span>
+              </div>
+              <div class="checkout-total">
+                <span class="checkout-total-label">Category</span>
+                <span class="checkout-total-value" id="summaryCategory">School Fees</span>
+              </div>
+              <div class="checkout-total">
+                <span class="checkout-total-label">Current Balance</span>
+                <span class="checkout-total-value" id="summaryBalance">₦—</span>
+              </div>
+              <div class="checkout-total grand">
+                <span class="checkout-total-label">Amount to Pay</span>
+                <span class="checkout-total-value" id="summaryAmount">₦0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent transactions -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Recent Transactions</span>
+            <span class="panel-meta" id="txnMeta">Payment History</span>
+          </div>
+          <div class="table-wrap">
+            <table class="txn-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Amount</th>
+                  <th>Reference</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Receipt</th>
+                </tr>
+              </thead>
+              <tbody id="txnTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Support strip -->
+        <div class="support-strip">
+          <strong>Payment Support:</strong> If a payment is missing or you notice a discrepancy, please
+          <a onclick="alert('Please contact the school bursary to report a payment discrepancy.')">report the issue</a> or contact the school bursary. Parents may pay for one or several children in a single checkout — each child's payment is recorded against their individual fee account.
+        </div>
+
+        <footer class="footer">
+          <div class="footer-copy">© 2026 Saint Academy</div>
+        </footer>
       </div>
-      <div class="table-wrap">
-        <table class="txn-table">
-          <thead>
-            <tr>
-              <th>Student</th>
-              <th>Amount</th>
-              <th>Reference</th>
-              <th>Date</th>
-              <th>Status</th>
-              <th style="text-align:right;">Receipt</th>
-            </tr>
-          </thead>
-          <tbody id="txnTableBody">
-            <!-- rows injected by JS -->
-          </tbody>
-        </table>
-      </div>
-    </div>
+    </main>
+  </div>
 
-    <!-- Support strip -->
-    <div class="support-strip">
-      <strong>Payment Support:</strong> If a payment is missing or you notice a discrepancy, please
-      <a onclick="alert('Payment discrepancy form opened...')">report the issue</a> or contact the school bursary. Parents may pay for one or several children in a single checkout — each child's payment is recorded against their individual fee account.
-    </div>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="footer-copy">© 2026 SCHOOL NAME · Parent Portal</div>
-      <div class="footer-note">Concept preview with illustrative student and payment data.</div>
-    </footer>
-  </main>
-
-  <!-- MODAL: Fee Breakdown / Receipt -->
+  <!-- ========== FEE STATEMENT MODAL ========== -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
@@ -1246,188 +1643,358 @@
           <div class="modal-title" id="modalTitle">Fee Statement</div>
           <div class="modal-subtitle" id="modalSubtitle">Detailed breakdown</div>
         </div>
-        <button class="modal-close" id="modalClose" aria-label="Close fee statement">✕</button>
+        <button class="modal-close" id="modalClose" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
-      <div class="modal-body" id="modalBody">
-        <!-- injected by JS -->
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========== SIGN-OUT MODAL ========== -->
+  <div class="signout-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
+    <div class="signout-modal">
+      <div class="signout-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+      <div class="signout-title" id="signOutTitle">Sign out of Parent Portal?</div>
+      <div class="signout-text">
+        You will be returned to the login page and will need to sign in again to access your account.
+      </div>
+      <div class="signout-actions">
+        <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+        <button class="btn btn-danger" id="modalConfirm">Sign Out</button>
       </div>
     </div>
   </div>
 
-  <script>
-    // ==================================================================
+  <script type="module">
+    // ============================================================
+    // CONFIG
+    // ============================================================
+    const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+    const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
+    const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+
+    const ACCESS_TOKEN = sessionStorage.getItem('saintAcademy_access_token');
+    if (!ACCESS_TOKEN) {
+      window.location.replace('/parent/login');
+    }
+
+    // ============================================================
     // HELPERS
-    // ==================================================================
-    const formatNaira = (amount) => '₦' + Number(amount).toLocaleString('en-NG');
+    // ============================================================
+    const $ = (id) => document.getElementById(id);
 
-    const formatDate = (iso) => {
+    const formatNaira = (n) => '₦' + Number(n || 0).toLocaleString('en-NG');
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    function formatDate(iso) {
+      if (!iso) return '—';
       const d = new Date(iso);
+      if (isNaN(d)) return iso;
       return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-    };
+    }
 
-    // ==================================================================
-    // DATA — students, fees, transactions
-    // ==================================================================
-    const students = [
-      {
-        id: 'STU-2023-001',
-        fullName: 'John A. Smith',
-        admissionNo: 'SCH/2023/001',
-        class: 'Primary 4A',
-        feeAccounts: {
-          '2026/2027-First Term': {
-            breakdown: [
-              { description: 'Tuition', amount: 55000 },
-              { description: 'Development levy', amount: 15000 },
-              { description: 'Books and materials', amount: 10000 },
-              { description: 'Uniform', amount: 10000 },
-              { description: 'Transport', amount: 10000 }
-            ],
-            paid: 75000,
-            transactions: [
-              { ref: 'PAY/2026/0008', amount: 25000, date: '2026-10-15', status: 'Verified', method: 'Bank Transfer' },
-              { ref: 'PAY/2026/0012', amount: 50000, date: '2026-12-02', status: 'Verified', method: 'Online Payment' }
-            ]
-          }
-        }
-      },
-      {
-        id: 'STU-2024-018',
-        fullName: 'Mary A. Smith',
-        admissionNo: 'SCH/2024/018',
-        class: 'JSS 2B',
-        feeAccounts: {
-          '2026/2027-First Term': {
-            breakdown: [
-              { description: 'Tuition', amount: 55000 },
-              { description: 'Development levy', amount: 15000 },
-              { description: 'Books and materials', amount: 10000 },
-              { description: 'Uniform', amount: 10000 },
-              { description: 'Transport', amount: 0 }
-            ],
-            paid: 80000,
-            transactions: [
-              { ref: 'PAY/2026/0013', amount: 80000, date: '2026-12-01', status: 'Verified', method: 'Online Payment' }
-            ]
-          }
-        }
-      },
-      {
-        id: 'STU-2025-032',
-        fullName: 'David A. Smith',
-        admissionNo: 'SCH/2025/032',
-        class: 'Primary 1A',
-        feeAccounts: {
-          '2026/2027-First Term': {
-            breakdown: [
-              { description: 'Tuition', amount: 45000 },
-              { description: 'Development levy', amount: 15000 },
-              { description: 'Books and materials', amount: 10000 },
-              { description: 'Uniform', amount: 10000 },
-              { description: 'Transport', amount: 0 }
-            ],
-            paid: 80000,
-            transactions: [
-              { ref: 'PAY/2026/0014', amount: 80000, date: '2026-11-30', status: 'Verified', method: 'Bank Transfer' }
-            ]
-          }
-        }
+    // ============================================================
+    // SIDEBAR TOGGLE
+    // ============================================================
+    const sidebar = $('sidebar');
+    const overlay = $('sidebarOverlay');
+    const hamburgerBtn = $('hamburgerBtn');
+    const sidebarClose = $('sidebarClose');
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      overlay.classList.add('active');
+      hamburgerBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('active');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    hamburgerBtn.addEventListener('click', () => {
+      if (sidebar.classList.contains('open')) closeSidebar();
+      else openSidebar();
+    });
+
+    sidebarClose.addEventListener('click', closeSidebar);
+    overlay.addEventListener('click', closeSidebar);
+
+    sidebar.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        if (window.matchMedia('(max-width: 820px)').matches) closeSidebar();
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sidebar.classList.contains('open')) closeSidebar();
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 820) closeSidebar();
+    });
+
+    // ============================================================
+    // AUTHENTICATED FETCH
+    // ============================================================
+    async function api(path, options = {}) {
+      if (!API_BASE_URL) throw new Error('API base URL not configured');
+      const res = await fetch(`${API_BASE_URL}${path}`, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${ACCESS_TOKEN}`,
+          ...(options.headers || {}),
+        },
+      });
+
+      if (res.status === 401) {
+        sessionStorage.removeItem('saintAcademy_access_token');
+        sessionStorage.removeItem('saintAcademy_refresh_token');
+        window.location.replace('/parent/login');
+        throw new Error('Session expired');
       }
-    ];
 
-    // ==================================================================
-    // DERIVED HELPERS
-    // ==================================================================
-    function getFeeTotal(account) {
-      return account.breakdown.reduce((sum, item) => sum + item.amount, 0);
+      if (!res.ok) {
+        let msg = `Request failed (${res.status})`;
+        try {
+          const j = await res.json();
+          if (j && j.error) msg = j.error;
+        } catch (_) {}
+        throw new Error(msg);
+      }
+
+      return res.json();
     }
 
-    function getOutstanding(account) {
-      return getFeeTotal(account) - account.paid;
+    // ============================================================
+    // SKELETON ↔ CONTENT
+    // ============================================================
+    function showSkeleton() {
+      $('pageSkeleton').classList.remove('hidden');
+      $('pageContent').classList.remove('loaded');
     }
 
-    function getStatusLabel(outstanding, total) {
-      if (outstanding <= 0) return 'Paid';
-      if (outstanding < total) return 'Part payment';
-      return 'Unpaid';
+    function showContent() {
+      $('pageSkeleton').classList.add('hidden');
+      $('pageContent').classList.add('loaded');
     }
 
-    function getStatusPillClass(outstanding, total) {
-      if (outstanding <= 0) return 'pill-paid';
-      if (outstanding < total) return 'pill-partial';
-      return 'pill-unpaid';
-    }
+    // ============================================================
+    // STATE
+    // ============================================================
+    let children = [];
+    // studentId -> { accounts: [fee_account rows with fee_transactions], byKey: {"2026/2027-First Term": {..}} }
+    const feeData = {};
 
-    // ==================================================================
-    // STATE (current filter selection)
-    // ==================================================================
     const state = {
       student: 'all',
-      session: '2026/2027',
+      session: '',
       term: 'First Term'
     };
 
+    const filterStudent = $('filterStudent');
+    const filterSession = $('filterSession');
+    const filterTerm = $('filterTerm');
+
     function getActiveKey() {
-      return state.session + '-' + state.term;
+      return `${state.session}-${state.term}`;
     }
 
-    // ==================================================================
-    // TOP-LEVEL AGGREGATE STATS
-    // ==================================================================
-    function renderStats() {
-      let totalFees = 0;
-      let totalPaid = 0;
-      let totalOutstanding = 0;
+    // ============================================================
+    // LOAD DATA
+    // ============================================================
+    async function loadFees() {
+      showSkeleton();
 
-      students.forEach(s => {
-        const account = s.feeAccounts[getActiveKey()];
-        if (!account) return;
-        const feeTotal = getFeeTotal(account);
-        totalFees += feeTotal;
-        totalPaid += account.paid;
-        totalOutstanding += Math.max(0, feeTotal - account.paid);
+      try {
+        const [summary, list] = await Promise.all([
+          api('/api/summary').catch(() => null),
+          api('/api/children'),
+        ]);
+
+        if (summary?.parent) {
+          const t = summary.parent.title || '';
+          $('topbarParentName').textContent = `${t ? t + ' ' : ''}${summary.parent.full_name || 'Parent'}`.trim();
+        }
+
+        try {
+          const school = await fetch(`${API_BASE_URL}/api/school`).then(r => r.json()).catch(() => null);
+          if (school?.session) $('sessionBadge').textContent = `Session · ${school.session}`;
+        } catch (_) {}
+
+        children = Array.isArray(list) ? list : [];
+
+        // Fetch fee data per child
+        await Promise.all(
+          children.map(async c => {
+            try {
+              const accounts = await api(`/api/children/${c.id}/fees`);
+              const byKey = {};
+              (accounts || []).forEach(acc => {
+                const key = `${acc.session}-${acc.term}`;
+                byKey[key] = acc;
+              });
+              feeData[c.id] = { accounts: accounts || [], byKey };
+            } catch (_) {
+              feeData[c.id] = { accounts: [], byKey: {} };
+            }
+          })
+        );
+
+        // Populate filters
+        populateStudentFilter();
+        populateSessionFilter();
+        populatePayStudentSelect();
+
+        renderAll();
+        showContent();
+      } catch (err) {
+        console.error('Fees load failed:', err);
+        showContent();
+        $('feeCards').innerHTML = `<div class="empty-state">Unable to load fee records right now.</div>`;
+        $('txnTableBody').innerHTML = `<tr><td colspan="6" class="empty-state">Unable to load transactions.</td></tr>`;
+      }
+    }
+
+    function populateStudentFilter() {
+      filterStudent.innerHTML = '<option value="all">All Children</option>';
+      children.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = `${c.full_name} — ${c.class || ''}`;
+        filterStudent.appendChild(opt);
+      });
+    }
+
+    function populateSessionFilter() {
+      // Derive sessions from all fee accounts
+      const sessions = new Set();
+      Object.values(feeData).forEach(d => {
+        d.accounts.forEach(a => {
+          if (a.session) sessions.add(a.session);
+        });
+      });
+      // Fallback: current + previous session
+      if (sessions.size === 0) {
+        const y = new Date().getFullYear();
+        sessions.add(`${y}/${y + 1}`);
+        sessions.add(`${y - 1}/${y}`);
+      }
+
+      const sorted = [...sessions].sort((a, b) => b.localeCompare(a));
+      filterSession.innerHTML = '';
+      sorted.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = s;
+        filterSession.appendChild(opt);
       });
 
-      const statusLabel = totalOutstanding <= 0 ? 'Paid' : (totalPaid > 0 ? 'Partial' : 'Unpaid');
-
-      document.getElementById('statTotal').textContent = formatNaira(totalFees);
-      document.getElementById('statPaid').textContent = formatNaira(totalPaid);
-      document.getElementById('statOutstanding').textContent = formatNaira(totalOutstanding);
-      const statusEl = document.getElementById('statStatus');
-      statusEl.textContent = statusLabel;
-      statusEl.className = 'stat-value ' + (statusLabel === 'Paid' ? '' : statusLabel === 'Partial' ? 'status-partial' : 'outstanding-value');
+      if (!state.session || !sorted.includes(state.session)) {
+        state.session = sorted[0] || '';
+      }
+      filterSession.value = state.session;
     }
 
-    // ==================================================================
-    // FEE CARDS
-    // ==================================================================
-    const feeCards = document.getElementById('feeCards');
-    const feeSubhead = document.getElementById('feeSubhead');
-    const feeSummaryMeta = document.getElementById('feeSummaryMeta');
+    function populatePayStudentSelect() {
+      const payStudent = $('payStudent');
+      payStudent.innerHTML = '';
+      children.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = `${c.full_name} — ${c.class || ''}`;
+        payStudent.appendChild(opt);
+      });
+    }
 
+    // ============================================================
+    // DERIVED HELPERS
+    // ============================================================
+    function accountTotal(acc) {
+      return Number(acc.total_fee || 0);
+    }
+
+    function accountPaid(acc) {
+      // amount_paid is authoritative if set; else sum verified transactions
+      if (acc.amount_paid != null) return Number(acc.amount_paid);
+      const verified = (acc.fee_transactions || []).filter(t => t.status === 'Verified');
+      return verified.reduce((sum, t) => sum + Number(t.amount || 0), 0);
+    }
+
+    function accountOutstanding(acc) {
+      return Math.max(0, accountTotal(acc) - accountPaid(acc));
+    }
+
+    function statusFor(outstanding, total) {
+      if (outstanding <= 0) return { label: 'Paid', cls: 'pill-paid' };
+      if (outstanding < total) return { label: 'Part payment', cls: 'pill-partial' };
+      return { label: 'Unpaid', cls: 'pill-unpaid' };
+    }
+
+    // ============================================================
+    // STATS
+    // ============================================================
+    function renderStats() {
+      const key = getActiveKey();
+      let total = 0, paid = 0, outstanding = 0;
+
+      children.forEach(c => {
+        const acc = feeData[c.id]?.byKey?.[key];
+        if (!acc) return;
+        total += accountTotal(acc);
+        paid += accountPaid(acc);
+        outstanding += accountOutstanding(acc);
+      });
+
+      const statusLabel = outstanding <= 0 ? 'Paid' : (paid > 0 ? 'Partial' : 'Unpaid');
+
+      $('statTotal').textContent = formatNaira(total);
+      $('statPaid').textContent = formatNaira(paid);
+      $('statOutstanding').textContent = formatNaira(outstanding);
+
+      const statusEl = $('statStatus');
+      statusEl.textContent = statusLabel;
+      statusEl.className = 'stat-value ' + (
+        statusLabel === 'Paid' ? 'status-paid' :
+        statusLabel === 'Partial' ? 'status-partial' : 'outstanding-value'
+      );
+    }
+
+    // ============================================================
+    // FEE CARDS
+    // ============================================================
     function renderFeeCards() {
       const key = getActiveKey();
       const filtered = state.student === 'all'
-        ? students
-        : students.filter(s => s.id === state.student);
+        ? children
+        : children.filter(c => c.id === state.student);
 
-      feeSummaryMeta.textContent = filtered.length + ' Student' + (filtered.length !== 1 ? 's' : '');
-      feeSubhead.textContent = `Student Fee Summary · ${state.term} · ${state.session}`;
+      $('feeSummaryMeta').textContent = `${filtered.length} Student${filtered.length === 1 ? '' : 's'}`;
+      $('feeSubhead').textContent = `Student Fee Summary · ${state.term} · ${state.session}`;
 
+      const cardsEl = $('feeCards');
       if (filtered.length === 0) {
-        feeCards.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No students match the current filter.</div>`;
+        cardsEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No students match the current filter.</div>`;
         return;
       }
 
-      feeCards.innerHTML = filtered.map(s => {
-        const account = s.feeAccounts[key];
-        if (!account) {
+      cardsEl.innerHTML = filtered.map(c => {
+        const acc = feeData[c.id]?.byKey?.[key];
+        if (!acc) {
           return `
             <div class="fee-card">
               <div class="fee-card-head">
                 <div>
-                  <div class="fee-student-name">${s.fullName}</div>
-                  <div class="fee-student-class">${s.class}</div>
+                  <div class="fee-student-name">${esc(c.full_name)}</div>
+                  <div class="fee-student-class">${esc(c.class || '—')}</div>
                 </div>
                 <span class="fee-status-pill pill-unpaid">No Record</span>
               </div>
@@ -1436,19 +2003,19 @@
           `;
         }
 
-        const total = getFeeTotal(account);
-        const outstanding = Math.max(0, total - account.paid);
-        const statusLabel = getStatusLabel(outstanding, total);
-        const pillClass = getStatusPillClass(outstanding, total);
+        const total = accountTotal(acc);
+        const paid = accountPaid(acc);
+        const outstanding = accountOutstanding(acc);
+        const status = statusFor(outstanding, total);
 
         return `
           <div class="fee-card">
             <div class="fee-card-head">
               <div>
-                <div class="fee-student-name">${s.fullName}</div>
-                <div class="fee-student-class">${s.class}</div>
+                <div class="fee-student-name">${esc(c.full_name)}</div>
+                <div class="fee-student-class">${esc(c.class || '—')}</div>
               </div>
-              <span class="fee-status-pill ${pillClass}">${statusLabel}</span>
+              <span class="fee-status-pill ${status.cls}">${status.label}</span>
             </div>
             <div class="fee-rows">
               <div class="fee-line">
@@ -1457,7 +2024,7 @@
               </div>
               <div class="fee-line">
                 <span class="fee-line-label">Amount paid</span>
-                <span class="fee-line-value">${formatNaira(account.paid)}</span>
+                <span class="fee-line-value">${formatNaira(paid)}</span>
               </div>
               <div class="fee-divider"></div>
               <div class="fee-line">
@@ -1465,7 +2032,7 @@
                 <span class="fee-line-value ${outstanding > 0 ? 'outstanding-amount' : 'zero-amount'}">${formatNaira(outstanding)}</span>
               </div>
             </div>
-            <button class="view-link" onclick="openFeeStatement('${s.id}')">
+            <button class="view-link" onclick='openFeeStatement("${c.id}")'>
               View fee breakdown <span class="arrow">→</span>
             </button>
           </div>
@@ -1473,50 +2040,46 @@
       }).join('');
     }
 
-    // ==================================================================
+    // ============================================================
     // PAYMENT FORM
-    // ==================================================================
-    const payStudent = document.getElementById('payStudent');
-    const payCategory = document.getElementById('payCategory');
-    const payAmount = document.getElementById('payAmount');
-    const proceedBtn = document.getElementById('proceedBtn');
-    const summaryStudent = document.getElementById('summaryStudent');
-    const summaryCategory = document.getElementById('summaryCategory');
-    const summaryBalance = document.getElementById('summaryBalance');
-    const summaryAmount = document.getElementById('summaryAmount');
-
-    // Populate student dropdown
-    students.forEach(s => {
-      const opt = document.createElement('option');
-      opt.value = s.id;
-      opt.textContent = s.fullName + ' — ' + s.class;
-      payStudent.appendChild(opt);
-    });
+    // ============================================================
+    const payStudent = $('payStudent');
+    const payCategory = $('payCategory');
+    const payAmount = $('payAmount');
+    const proceedBtn = $('proceedBtn');
+    const summaryStudent = $('summaryStudent');
+    const summaryCategory = $('summaryCategory');
+    const summaryBalance = $('summaryBalance');
+    const summaryAmount = $('summaryAmount');
 
     function updatePaymentSummary() {
       const studentId = payStudent.value;
-      const student = students.find(s => s.id === studentId);
-      if (!student) return;
+      const student = children.find(c => c.id === studentId);
+      if (!student) {
+        summaryStudent.textContent = '—';
+        summaryBalance.textContent = '₦—';
+        summaryAmount.textContent = '₦0';
+        proceedBtn.disabled = true;
+        return;
+      }
 
-      const account = student.feeAccounts[getActiveKey()];
-      const balance = account ? Math.max(0, getFeeTotal(account) - account.paid) : 0;
+      const acc = feeData[studentId]?.byKey?.[getActiveKey()];
+      const balance = acc ? accountOutstanding(acc) : 0;
 
-      summaryStudent.textContent = student.fullName;
+      summaryStudent.textContent = student.full_name;
       summaryCategory.textContent = payCategory.value;
       summaryBalance.textContent = formatNaira(balance);
 
-      const enteredAmount = Number(payAmount.value) || 0;
-      summaryAmount.textContent = formatNaira(enteredAmount);
+      const entered = Number(payAmount.value) || 0;
+      summaryAmount.textContent = formatNaira(entered);
 
-      // Disable proceed if no valid amount
-      proceedBtn.disabled = enteredAmount <= 0 || enteredAmount > balance + 1000000; // allow overpayment? No — cap at balance but allow any positive for flexibility. We'll allow any positive.
-
-      // Simple guard: if amount > balance, warn inline (but still allow proceeding? Requirement says can pay instalments, not overpay. We'll cap display hint.)
-      if (enteredAmount > balance && balance > 0) {
-        summaryAmount.style.color = '#B33A3A';
+      if (entered > balance && balance > 0) {
+        summaryAmount.style.color = 'var(--danger)';
       } else {
         summaryAmount.style.color = '';
       }
+
+      proceedBtn.disabled = entered <= 0 || !acc || balance <= 0;
     }
 
     payStudent.addEventListener('change', updatePaymentSummary);
@@ -1525,160 +2088,140 @@
 
     proceedBtn.addEventListener('click', () => {
       const studentId = payStudent.value;
-      const student = students.find(s => s.id === studentId);
+      const student = children.find(c => c.id === studentId);
+      const acc = feeData[studentId]?.byKey?.[getActiveKey()];
       const amount = Number(payAmount.value) || 0;
-      if (!student || amount <= 0) {
-        alert('Please enter a valid payment amount.');
-        return;
-      }
-      const account = student.feeAccounts[getActiveKey()];
-      if (!account) {
+
+      if (!student || !acc) {
         alert('No fee record exists for this student in the selected term.');
         return;
       }
-      const balance = Math.max(0, getFeeTotal(account) - account.paid);
+      const balance = accountOutstanding(acc);
       if (balance <= 0) {
         alert('This student\'s fees for the selected term are fully settled.');
         return;
       }
+      if (amount <= 0) {
+        alert('Please enter a valid payment amount.');
+        return;
+      }
       if (amount > balance) {
-        alert('The amount entered exceeds the outstanding balance of ' + formatNaira(balance) + '. Please adjust the amount.');
+        alert(`The amount entered exceeds the outstanding balance of ${formatNaira(balance)}. Please adjust the amount.`);
         return;
       }
 
-      // Simulate payment processing (server verification step)
-      const ref = 'PAY/2026/' + String(Math.floor(Math.random() * 9000) + 1000);
-      const today = new Date().toISOString().slice(0, 10);
-
-      // Record against this student's individual fee account
-      account.paid += amount;
-      account.transactions.push({
-        ref: ref,
-        amount: amount,
-        date: today,
-        status: 'Pending',
-        method: 'Online Payment'
-      });
-
-      // Simulate server verification after a short delay
-      setTimeout(() => {
-        const txn = account.transactions.find(t => t.ref === ref);
-        if (txn) txn.status = 'Verified';
-        renderAll();
-        alert('Payment of ' + formatNaira(amount) + ' for ' + student.fullName + ' has been verified.\nReference: ' + ref + '\nA receipt has been issued.');
-      }, 800);
-
-      renderAll();
-      updatePaymentSummary();
+      // In production, this would call a payment provider and post to the server.
+      // The server records the transaction against this student's individual fee account,
+      // verifies it, and only then updates balances. For this demo, we simulate that.
+      alert(
+        `A payment of ${formatNaira(amount)} for ${student.full_name} would now be sent to the secure payment provider.\n\n` +
+        `In production the server verifies the payment, records the transaction against this student's fee account, updates the balance, and issues a receipt.`
+      );
     });
 
-    // ==================================================================
-    // TRANSACTIONS TABLE
-    // ==================================================================
-    const txnTableBody = document.getElementById('txnTableBody');
-    const txnMeta = document.getElementById('txnMeta');
-
+    // ============================================================
+    // TRANSACTIONS
+    // ============================================================
     function renderTransactions() {
       const key = getActiveKey();
       const filtered = state.student === 'all'
-        ? students
-        : students.filter(s => s.id === state.student);
+        ? children
+        : children.filter(c => c.id === state.student);
 
-      // Build flat list
-      let allTxns = [];
-      filtered.forEach(s => {
-        const account = s.feeAccounts[key];
-        if (!account) return;
-        account.transactions.forEach(t => {
-          allTxns.push({ student: s, txn: t });
+      const allTxns = [];
+      filtered.forEach(c => {
+        const acc = feeData[c.id]?.byKey?.[key];
+        if (!acc) return;
+        (acc.fee_transactions || []).forEach(t => {
+          allTxns.push({ student: c, txn: t });
         });
       });
 
-      // Sort by date descending
-      allTxns.sort((a, b) => new Date(b.txn.date) - new Date(a.txn.date));
+      allTxns.sort((a, b) => new Date(b.txn.paid_at || 0) - new Date(a.txn.paid_at || 0));
 
-      txnMeta.textContent = allTxns.length + ' Transaction' + (allTxns.length !== 1 ? 's' : '');
+      $('txnMeta').textContent = `${allTxns.length} Transaction${allTxns.length === 1 ? '' : 's'}`;
 
+      const tbody = $('txnTableBody');
       if (allTxns.length === 0) {
-        txnTableBody.innerHTML = `
-          <tr><td colspan="6" class="empty-state">No transactions for the selected filters.</td></tr>
-        `;
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">No transactions for the selected filters.</td></tr>`;
         return;
       }
 
-      txnTableBody.innerHTML = allTxns.map(({ student, txn }) => {
-        const badgeClass = txn.status === 'Verified' ? 'badge-verified' : 'badge-pending';
+      tbody.innerHTML = allTxns.map(({ student, txn }) => {
+        const badgeCls = txn.status === 'Verified' ? 'badge-verified' : 'badge-pending';
         return `
           <tr>
             <td>
               <div class="txn-student-cell">
-                <span class="txn-student-name">${student.fullName}</span>
-                <span class="txn-student-class">${student.class}</span>
+                <span class="txn-student-name">${esc(student.full_name)}</span>
+                <span class="txn-student-class">${esc(student.class || '—')}</span>
               </div>
             </td>
             <td><span class="txn-amount">${formatNaira(txn.amount)}</span></td>
-            <td><span class="txn-ref">${txn.ref}</span></td>
-            <td><span class="txn-date">${formatDate(txn.date)}</span></td>
-            <td><span class="${badgeClass}">${txn.status}</span></td>
+            <td><span class="txn-ref">${esc(txn.reference)}</span></td>
+            <td><span class="txn-date">${esc(formatDate(txn.paid_at))}</span></td>
+            <td><span class="${badgeCls}">${esc(txn.status || 'Pending')}</span></td>
             <td style="text-align:right;">
-              <button class="receipt-link" onclick="openReceipt('${student.id}','${txn.ref}')">Receipt</button>
+              <button class="receipt-link" onclick='openReceipt("${student.id}","${esc(txn.reference)}")'>Receipt</button>
             </td>
           </tr>
         `;
       }).join('');
     }
 
-    // ==================================================================
-    // MODAL — FEE STATEMENT (individual breakdown + receipts)
-    // ==================================================================
-    const modalOverlay = document.getElementById('modalOverlay');
-    const modalBody = document.getElementById('modalBody');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalSubtitle = document.getElementById('modalSubtitle');
-    const modalClose = document.getElementById('modalClose');
+    // ============================================================
+    // FEE STATEMENT MODAL
+    // ============================================================
+    const modalOverlay = $('modalOverlay');
+    const modalBody = $('modalBody');
+    const modalTitle = $('modalTitle');
+    const modalSubtitle = $('modalSubtitle');
+    const modalClose = $('modalClose');
 
     function openFeeStatement(studentId) {
-      const student = students.find(s => s.id === studentId);
+      const student = children.find(c => c.id === studentId);
       if (!student) return;
-      const key = getActiveKey();
-      const account = student.feeAccounts[key];
+      const acc = feeData[studentId]?.byKey?.[getActiveKey()];
 
       modalTitle.textContent = 'Fee Statement';
-      modalSubtitle.textContent = `${student.fullName} · ${state.session} · ${state.term}`;
+      modalSubtitle.textContent = `${student.full_name} · ${state.session} · ${state.term}`;
 
-      if (!account) {
+      if (!acc) {
         modalBody.innerHTML = `<div class="empty-state">No fee record for this student in the selected term.</div>`;
         modalOverlay.classList.add('open');
         return;
       }
 
-      const total = getFeeTotal(account);
-      const outstanding = Math.max(0, total - account.paid);
-      const statusLabel = getStatusLabel(outstanding, total);
+      const total = accountTotal(acc);
+      const paid = accountPaid(acc);
+      const outstanding = accountOutstanding(acc);
 
       // Breakdown rows
-      const breakdownRows = account.breakdown.map(b => `
-        <tr>
-          <td>${b.description}</td>
-          <td class="amount-right">${formatNaira(b.amount)}</td>
-        </tr>
-      `).join('');
-
-      // Transaction rows for this account
-      const txnRows = account.transactions.length
-        ? account.transactions.map(t => `
+      const breakdown = Array.isArray(acc.breakdown) ? acc.breakdown : [];
+      const breakdownRows = breakdown.length
+        ? breakdown.map(b => `
             <tr>
-              <td><span class="txn-ref">${t.ref}</span></td>
-              <td>${formatDate(t.date)}</td>
-              <td>${t.method || '—'}</td>
-              <td class="amount-right">${formatNaira(t.amount)}</td>
-              <td><span class="${t.status === 'Verified' ? 'badge-verified' : 'badge-pending'}">${t.status}</span></td>
+              <td>${esc(b.item || b.description || '—')}</td>
+              <td class="amount-right">${formatNaira(b.amount)}</td>
             </tr>
           `).join('')
-        : `<tr><td colspan="5" style="text-align:center; color:#728095; padding:0.75rem;">No transactions recorded.</td></tr>`;
+        : `<tr><td colspan="2" style="text-align:center; color:var(--muted); padding:0.75rem;">No breakdown items on file.</td></tr>`;
+
+      // Transactions
+      const txns = acc.fee_transactions || [];
+      const txnRows = txns.length
+        ? txns.map(t => `
+            <tr>
+              <td><span class="txn-ref">${esc(t.reference)}</span></td>
+              <td>${esc(formatDate(t.paid_at))}</td>
+              <td>${esc(t.method || '—')}</td>
+              <td class="amount-right">${formatNaira(t.amount)}</td>
+              <td><span class="${t.status === 'Verified' ? 'badge-verified' : 'badge-pending'}">${esc(t.status || 'Pending')}</span></td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:0.75rem;">No transactions recorded.</td></tr>`;
 
       modalBody.innerHTML = `
-        <!-- Summary strip -->
         <div class="modal-summary-strip">
           <div class="modal-summary-item">
             <span class="modal-summary-label">Total Fee</span>
@@ -1686,7 +2229,7 @@
           </div>
           <div class="modal-summary-item">
             <span class="modal-summary-label">Amount Paid</span>
-            <span class="modal-summary-value">${formatNaira(account.paid)}</span>
+            <span class="modal-summary-value">${formatNaira(paid)}</span>
           </div>
           <div class="modal-summary-item">
             <span class="modal-summary-label">Outstanding</span>
@@ -1694,7 +2237,6 @@
           </div>
         </div>
 
-        <!-- Breakdown -->
         <div class="detail-section-title">Fee Breakdown</div>
         <table class="breakdown-table">
           <thead><tr><th>Fee Description</th><th class="amount-right">Amount</th></tr></thead>
@@ -1706,101 +2248,97 @@
             </tr>
             <tr>
               <td>Amount Paid</td>
-              <td class="amount-right">${formatNaira(account.paid)}</td>
+              <td class="amount-right">${formatNaira(paid)}</td>
             </tr>
             <tr>
               <td>Balance</td>
-              <td class="amount-right ${outstanding > 0 ? 'owed' : 'settled'}" style="${outstanding > 0 ? 'color:#B33A3A;' : 'color:#1C6B58;'}">${formatNaira(outstanding)}</td>
+              <td class="amount-right" style="${outstanding > 0 ? 'color:var(--danger);' : 'color:var(--success-text);'}">${formatNaira(outstanding)}</td>
             </tr>
           </tfoot>
         </table>
 
-        <!-- Payment history for this account -->
         <div class="detail-section-title">Payment History</div>
         <table class="txn-mini-table">
-          <thead>
-            <tr><th>Reference</th><th>Date</th><th>Method</th><th class="amount-right">Amount</th><th>Status</th></tr>
-          </thead>
+          <thead><tr><th>Reference</th><th>Date</th><th>Method</th><th class="amount-right">Amount</th><th>Status</th></tr></thead>
           <tbody>${txnRows}</tbody>
         </table>
 
         <div class="info-callout">
-          <strong>Note:</strong> Each child's payment is recorded against their individual fee account. A unique receipt is issued for every verified payment. If a payment is missing, please report the discrepancy to the school bursary.
+          <strong>Note:</strong> Each child's payment is recorded against their individual fee account. A unique receipt is issued for every verified payment.
         </div>
 
         <div class="modal-actions">
-          <button class="btn btn-secondary" onclick="alert('Downloading fee statement PDF...')">Download Statement</button>
-          <button class="btn btn-secondary" onclick="alert('Sending to printer...')">Print Statement</button>
-          <button class="btn btn-primary" onclick="closeModal()">Close</button>
+          <button class="btn btn-secondary" onclick="window.print()">Print Statement</button>
+          <button class="btn btn-primary" onclick="window.print()">Download Statement</button>
+          <button class="btn btn-secondary" onclick="closeModal()">Close</button>
         </div>
       `;
 
       modalOverlay.classList.add('open');
     }
 
-    // ==================================================================
-    // MODAL — RECEIPT
-    // ==================================================================
-    function openReceipt(studentId, ref) {
-      const student = students.find(s => s.id === studentId);
+    // ============================================================
+    // RECEIPT MODAL
+    // ============================================================
+    function openReceipt(studentId, reference) {
+      const student = children.find(c => c.id === studentId);
       if (!student) return;
-      const key = getActiveKey();
-      const account = student.feeAccounts[key];
-      if (!account) return;
-      const txn = account.transactions.find(t => t.ref === ref);
+      const acc = feeData[studentId]?.byKey?.[getActiveKey()];
+      if (!acc) return;
+      const txn = (acc.fee_transactions || []).find(t => t.reference === reference);
       if (!txn) return;
 
       modalTitle.textContent = 'Payment Receipt';
-      modalSubtitle.textContent = `${student.fullName} · ${ref}`;
+      modalSubtitle.textContent = `${student.full_name} · ${reference}`;
 
       modalBody.innerHTML = `
-        <div style="border:1px solid #DCE2E9; border-radius:4px; padding:1.5rem;">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:1rem; border-bottom:2px solid #172B45; margin-bottom:1rem; flex-wrap:wrap; gap:0.75rem;">
+        <div style="border:1px solid var(--border); border-radius:8px; padding:1.5rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:1rem; border-bottom:2px solid var(--navy); margin-bottom:1rem; flex-wrap:wrap; gap:0.75rem;">
             <div>
-              <div style="font-size:1.1rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:#172B45;">School Name</div>
-              <div style="font-size:0.72rem; color:#728095;">123 Education Avenue, Lagos, Nigeria</div>
-              <div style="font-size:0.72rem; color:#728095;">Tel: +234 800 000 0000</div>
+              <div style="font-size:1.1rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--navy);">Saint Academy</div>
+              <div style="font-size:0.72rem; color:var(--muted);">123 Education Avenue, Lagos, Nigeria</div>
+              <div style="font-size:0.72rem; color:var(--muted);">Tel: +234 800 000 0000</div>
             </div>
-            <div style="font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#267C67; border:1px solid #B8DFD3; background:#E6F3EF; border-radius:4px; padding:0.3rem 0.7rem; white-space:nowrap;">Official Receipt</div>
+            <div style="font-size:0.62rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--success-text); border:1px solid var(--success-border); background:var(--success-bg); border-radius:6px; padding:0.3rem 0.7rem; white-space:nowrap;">Official Receipt</div>
           </div>
 
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem 1.5rem; font-size:0.82rem; margin-bottom:1.25rem;">
-            <div><span style="display:block; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.5px; color:#728095; font-weight:600;">Student</span><strong>${student.fullName}</strong></div>
-            <div><span style="display:block; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.5px; color:#728095; font-weight:600;">Admission No.</span><strong>${student.admissionNo}</strong></div>
-            <div><span style="display:block; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.5px; color:#728095; font-weight:600;">Class</span><strong>${student.class}</strong></div>
-            <div><span style="display:block; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.5px; color:#728095; font-weight:600;">Term</span><strong>${state.session} · ${state.term}</strong></div>
-            <div><span style="display:block; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.5px; color:#728095; font-weight:600;">Reference</span><strong style="font-family:monospace;">${txn.ref}</strong></div>
-            <div><span style="display:block; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.5px; color:#728095; font-weight:600;">Date</span><strong>${formatDate(txn.date)}</strong></div>
+            <div><span style="display:block; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); font-weight:700;">Student</span><strong>${esc(student.full_name)}</strong></div>
+            <div><span style="display:block; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); font-weight:700;">Admission No.</span><strong>${esc(student.admission_no || '—')}</strong></div>
+            <div><span style="display:block; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); font-weight:700;">Class</span><strong>${esc(student.class || '—')}</strong></div>
+            <div><span style="display:block; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); font-weight:700;">Term</span><strong>${esc(acc.session)} · ${esc(acc.term)}</strong></div>
+            <div><span style="display:block; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); font-weight:700;">Reference</span><strong style="font-family:monospace;">${esc(txn.reference)}</strong></div>
+            <div><span style="display:block; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); font-weight:700;">Date</span><strong>${esc(formatDate(txn.paid_at))}</strong></div>
           </div>
 
           <table class="txn-mini-table" style="margin-top:0;">
             <thead><tr><th>Description</th><th class="amount-right">Amount</th></tr></thead>
             <tbody>
-              <tr><td>School Fees — ${state.term} (${state.session})</td><td class="amount-right">${formatNaira(txn.amount)}</td></tr>
+              <tr><td>${esc(acc.term)} Fees (${esc(acc.session)})</td><td class="amount-right">${formatNaira(txn.amount)}</td></tr>
             </tbody>
             <tfoot>
               <tr>
-                <td style="border-top:2px solid #172B45; font-weight:650; color:#172B45;">Total Paid</td>
-                <td class="amount-right" style="border-top:2px solid #172B45; font-weight:650; color:#172B45;">${formatNaira(txn.amount)}</td>
+                <td style="border-top:2px solid var(--navy); font-weight:700; color:var(--navy);">Total Paid</td>
+                <td class="amount-right" style="border-top:2px solid var(--navy); font-weight:700; color:var(--navy);">${formatNaira(txn.amount)}</td>
               </tr>
             </tfoot>
           </table>
 
-          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:2rem; padding-top:1rem; border-top:1px solid #DCE2E9; flex-wrap:wrap; gap:1rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:2rem; padding-top:1rem; border-top:1px solid var(--border); flex-wrap:wrap; gap:1rem;">
             <div>
-              <div style="border-bottom:1px solid #25364B; height:1.5rem; width:160px;"></div>
-              <div style="font-size:0.62rem; text-transform:uppercase; letter-spacing:0.5px; color:#728095; font-weight:600; margin-top:0.25rem;">Bursar's Signature</div>
+              <div style="border-bottom:1px solid var(--text); height:1.5rem; width:160px;"></div>
+              <div style="font-size:0.6rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); font-weight:700; margin-top:0.25rem;">Bursar's Signature</div>
             </div>
             <div style="text-align:right;">
-              <span class="${txn.status === 'Verified' ? 'badge-verified' : 'badge-pending'}">${txn.status}</span>
+              <span class="${txn.status === 'Verified' ? 'badge-verified' : 'badge-pending'}">${esc(txn.status || 'Pending')}</span>
             </div>
           </div>
         </div>
 
         <div class="modal-actions">
-          <button class="btn btn-secondary" onclick="alert('Downloading receipt PDF...')">Download Receipt</button>
-          <button class="btn btn-secondary" onclick="alert('Sending to printer...')">Print Receipt</button>
-          <button class="btn btn-primary" onclick="closeModal()">Close</button>
+          <button class="btn btn-secondary" onclick="window.print()">Print Receipt</button>
+          <button class="btn btn-primary" onclick="window.print()">Download Receipt</button>
+          <button class="btn btn-secondary" onclick="closeModal()">Close</button>
         </div>
       `;
 
@@ -1819,38 +2357,25 @@
       if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal();
     });
 
-    // ==================================================================
-    // FILTER HANDLING
-    // ==================================================================
-    const filterStudent = document.getElementById('filterStudent');
-    const filterSession = document.getElementById('filterSession');
-    const filterTerm = document.getElementById('filterTerm');
-
-    students.forEach(s => {
-      const opt = document.createElement('option');
-      opt.value = s.id;
-      opt.textContent = s.fullName + ' — ' + s.class;
-      filterStudent.appendChild(opt);
-    });
-
+    // ============================================================
+    // FILTERS
+    // ============================================================
     filterStudent.addEventListener('change', (e) => {
       state.student = e.target.value;
       renderAll();
     });
-
     filterSession.addEventListener('change', (e) => {
       state.session = e.target.value;
       renderAll();
     });
-
     filterTerm.addEventListener('change', (e) => {
       state.term = e.target.value;
       renderAll();
     });
 
-    // ==================================================================
+    // ============================================================
     // MASTER RENDER
-    // ==================================================================
+    // ============================================================
     function renderAll() {
       renderStats();
       renderFeeCards();
@@ -1858,10 +2383,61 @@
       updatePaymentSummary();
     }
 
-    // initial render
-    renderAll();
+    // ============================================================
+    // SIGN-OUT MODAL
+    // ============================================================
+    const signOutModal = $('signOutModal');
+    const modalCancel = $('modalCancel');
+    const modalConfirm = $('modalConfirm');
 
-    // expose globally for inline handlers
+    function openSignOutModal() {
+      signOutModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSignOutModal() {
+      signOutModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    $('topbarSignOut').addEventListener('click', openSignOutModal);
+    modalCancel.addEventListener('click', closeSignOutModal);
+
+    signOutModal.addEventListener('click', (e) => {
+      if (e.target === signOutModal) closeSignOutModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && signOutModal.classList.contains('open')) closeSignOutModal();
+    });
+
+    modalConfirm.addEventListener('click', async () => {
+      modalConfirm.disabled = true;
+      modalConfirm.textContent = 'Signing out…';
+
+      try {
+        if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+          const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+          const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          await supabase.auth.signOut();
+        }
+      } catch (_) {}
+
+      sessionStorage.removeItem('saintAcademy_access_token');
+      sessionStorage.removeItem('saintAcademy_refresh_token');
+      window.location.replace('/parent/login');
+    });
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    loadFees();
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) loadFees();
+    });
+
+    // expose globally
     window.openFeeStatement = openFeeStatement;
     window.openReceipt = openReceipt;
     window.closeModal = closeModal;
