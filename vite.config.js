@@ -2,23 +2,25 @@ import { defineConfig } from 'vite';
 import { resolve } from 'path';
 
 export default defineConfig({
-  root: '.',
+  root: 'public',
+  publicDir: false,
+  base: '/',
   build: {
-    outDir: 'dist',
+    outDir: '../dist',
     emptyOutDir: true,
     rollupOptions: {
       input: {
-        index:               resolve(__dirname, 'Index.html'),
-        parentLogin:         resolve(__dirname, 'parent/login.html'),
-        parentDashboard:     resolve(__dirname, 'parent/dashboard.html'),
-        parentChildren:      resolve(__dirname, 'parent/children.html'),
-        parentAcademics:     resolve(__dirname, 'parent/academics.html'),
-        parentAttendance:    resolve(__dirname, 'parent/attendance.html'),
-        parentFees:          resolve(__dirname, 'parent/fees.html'),
-        parentAssignments:   resolve(__dirname, 'parent/assignments.html'),
-        parentCalendar:      resolve(__dirname, 'parent/calendar.html'),
-        parentAnnouncements: resolve(__dirname, 'parent/announcements.html'),
-        parentProfile:       resolve(__dirname, 'parent/profile.html')
+        index:               resolve(__dirname, 'public/index.html'),
+        parentLogin:         resolve(__dirname, 'public/parent/login.html'),
+        parentDashboard:     resolve(__dirname, 'public/parent/home.html'),
+        parentChildren:      resolve(__dirname, 'public/parent/student.html'),
+        parentAcademics:     resolve(__dirname, 'public/parent/records.html'),
+        parentAttendance:    resolve(__dirname, 'public/parent/attendance.html'),
+        parentFees:          resolve(__dirname, 'public/parent/fees.html'),
+        parentAssignments:   resolve(__dirname, 'public/parent/assignment.html'),
+        parentCalendar:      resolve(__dirname, 'public/parent/calendar.html'),
+        parentAnnouncements: resolve(__dirname, 'public/parent/inform.html'),
+        parentProfile:       resolve(__dirname, 'public/parent/profile.html')
       }
     }
   }
