@@ -204,7 +204,7 @@
     }
 
     /* ============================================================
-       HEADER BAR (desktop + mobile)
+       HEADER BAR
     ============================================================ */
     .topbar {
       display: flex;
@@ -294,21 +294,20 @@
       white-space: nowrap;
     }
 
+    /* Icon-only sign out button */
     .topbar-signout {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      justify-content: center;
       background: #FFFFFF;
       border: 1px solid var(--border);
       color: var(--navy);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.45rem 0.85rem;
+      width: 38px;
+      height: 38px;
       border-radius: 8px;
       cursor: pointer;
       transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
-      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .topbar-signout:hover {
@@ -317,7 +316,7 @@
       color: var(--danger);
     }
 
-    .topbar-signout i { font-size: 0.8rem; }
+    .topbar-signout i { font-size: 0.9rem; }
 
     /* ============================================================
        MAIN
@@ -336,48 +335,8 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .page-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    .page-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -0.01em;
-    }
-
-    .page-subhead {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 0.2rem;
-      font-weight: 400;
-    }
-
-    .welcome-line {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.35rem;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .welcome-line span {
-      font-weight: 400;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
     /* ============================================================
-       SKELETON (full-page loading placeholders)
+       SKELETON
     ============================================================ */
     .sk {
       background: linear-gradient(90deg, #E8ECF2 0%, #F4F6FA 50%, #E8ECF2 100%);
@@ -392,7 +351,6 @@
     }
 
     .sk-line { height: 0.8rem; }
-    .sk-title { height: 1.4rem; }
     .sk-w-20 { width: 20%; }
     .sk-w-30 { width: 30%; }
     .sk-w-40 { width: 40%; }
@@ -401,8 +359,6 @@
     .sk-w-70 { width: 70%; }
     .sk-w-80 { width: 80%; }
     .sk-w-90 { width: 90%; }
-    .sk-w-full { width: 100%; }
-    .sk-mb-8 { margin-bottom: 0.5rem; }
     .sk-mb-12 { margin-bottom: 0.75rem; }
 
     .sk-stat {
@@ -429,7 +385,6 @@
 
     .sk-row-pill { width: 62px; height: 1.4rem; border-radius: 20px; }
 
-    /* Hide real content while loading */
     .page-content { display: none; }
     .page-content.loaded { display: block; }
     .page-skeleton.hidden { display: none; }
@@ -441,7 +396,6 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 1.15rem;
-      margin-top: 1.5rem;
       margin-bottom: 1.75rem;
     }
 
@@ -771,7 +725,114 @@
     }
 
     .footer-copy { text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
-    .footer-note { font-style: italic; color: #9AA8BA; }
+
+    /* ============================================================
+       SIGN-OUT MODAL
+    ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 28, 46, 0.55);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s var(--ease), visibility 0.25s var(--ease);
+      z-index: 2000;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(15, 28, 46, 0.25);
+      max-width: 400px;
+      width: 100%;
+      padding: 1.5rem 1.5rem 1.35rem 1.5rem;
+      transform: translateY(8px) scale(0.98);
+      transition: transform 0.25s var(--ease);
+    }
+
+    .modal-overlay.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      margin-bottom: 0.9rem;
+      border: 1px solid var(--danger-border);
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.35rem;
+    }
+
+    .modal-text {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 1.35rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: #F3F5F8;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #FFFFFF;
+      border-color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: #9A2F2F;
+      border-color: #9A2F2F;
+    }
 
     /* ============================================================
        RESPONSIVE
@@ -834,8 +895,6 @@
       .stat-value { font-size: 1.5rem; }
 
       .topbar-session { display: none; }
-      .topbar-signout span { display: none; }
-      .topbar-signout { padding: 0.45rem 0.6rem; }
 
       .footer { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
     }
@@ -843,7 +902,6 @@
     @media (max-width: 480px) {
       .stats-row { grid-template-columns: 1fr; }
       .student-row { flex-wrap: wrap; }
-      .page-title { font-size: 1.3rem; }
       .topbar-title { font-size: 0.9rem; }
     }
 
@@ -917,16 +975,13 @@
           <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span>
           My Account
         </li>
-        <li class="nav-item" id="signOutBtn">
-          <span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span>
-          Sign Out
-        </li>
       </ul>
     </div>
   </aside>
 
-  <!-- ========== TOP BAR ========== -->
+  <!-- ========== PAGE COLUMN ========== -->
   <div style="flex:1; display:flex; flex-direction:column; min-width:0;">
+    <!-- HEADER -->
     <header class="topbar">
       <div class="topbar-left">
         <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
@@ -939,31 +994,16 @@
       </div>
       <div class="topbar-right">
         <span class="topbar-session" id="sessionBadge">Session · —</span>
-        <button class="topbar-signout" id="topbarSignOut" aria-label="Sign out">
+        <button class="topbar-signout" id="topbarSignOut" aria-label="Sign out" title="Sign out">
           <i class="fa-solid fa-right-from-bracket"></i>
-          <span>Sign Out</span>
         </button>
       </div>
     </header>
 
-    <!-- ========== MAIN ========== -->
+    <!-- MAIN -->
     <main class="main">
-      <div class="page-header-row">
-        <div>
-          <div class="page-title">Dashboard</div>
-          <div class="page-subhead">Parent account overview</div>
-        </div>
-      </div>
-
-      <!-- Welcome -->
-      <div class="welcome-line">
-        <span id="welcomeName">Welcome</span>
-        <span>Here is the latest information concerning your linked students.</span>
-      </div>
-
-      <!-- ========== FULL-PAGE SKELETON ========== -->
+      <!-- SKELETON -->
       <div class="page-skeleton" id="pageSkeleton">
-        <!-- Stats skeleton -->
         <div class="stats-row">
           <div class="stat-card sk-stat">
             <div class="sk sk-label"></div>
@@ -987,7 +1027,6 @@
           </div>
         </div>
 
-        <!-- Two-column skeleton -->
         <div class="two-col">
           <div class="panel">
             <div class="sk sk-line sk-w-40 sk-mb-12"></div>
@@ -1028,14 +1067,9 @@
               <div class="sk sk-line sk-w-50"></div>
               <div class="sk sk-line sk-w-30"></div>
             </div>
-            <div class="sk-row" style="border-top: 1px solid #F0F3F7; padding-top: 0.85rem;">
-              <div class="sk sk-line sk-w-60"></div>
-              <div class="sk sk-line sk-w-30"></div>
-            </div>
           </div>
         </div>
 
-        <!-- Notices skeleton -->
         <div class="notices-panel">
           <div class="sk sk-line sk-w-30 sk-mb-12"></div>
           <div class="sk-row">
@@ -1053,9 +1087,8 @@
         </div>
       </div>
 
-      <!-- ========== REAL CONTENT ========== -->
+      <!-- CONTENT -->
       <div class="page-content" id="pageContent">
-        <!-- Stats -->
         <div class="stats-row">
           <div class="stat-card">
             <div class="stat-label">Linked Students</div>
@@ -1079,7 +1112,6 @@
           </div>
         </div>
 
-        <!-- Two column -->
         <div class="two-col">
           <div class="panel">
             <div class="panel-header">
@@ -1112,7 +1144,6 @@
           </div>
         </div>
 
-        <!-- Notices -->
         <div class="notices-panel">
           <div class="panel-header" style="margin-bottom: 0.4rem;">
             <span class="panel-title">Recent School Notices</span>
@@ -1122,11 +1153,25 @@
         </div>
       </div>
 
-      <!-- ========== FOOTER ========== -->
       <footer class="footer">
         <div class="footer-copy">© 2026 Saint Academy</div>
       </footer>
     </main>
+  </div>
+
+  <!-- ========== SIGN-OUT MODAL ========== -->
+  <div class="modal-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
+    <div class="modal">
+      <div class="modal-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+      <div class="modal-title" id="signOutTitle">Sign out of Parent Portal?</div>
+      <div class="modal-text">
+        You will be returned to the login page and will need to sign in again to access your account.
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+        <button class="btn btn-danger" id="modalConfirm">Sign Out</button>
+      </div>
+    </div>
   </div>
 
   <script type="module">
@@ -1154,7 +1199,7 @@
     }[c]));
 
     // ============================================================
-    // SIDEBAR TOGGLE (mobile)
+    // SIDEBAR TOGGLE
     // ============================================================
     const sidebar = $('sidebar');
     const overlay = $('sidebarOverlay');
@@ -1255,13 +1300,10 @@
           api('/api/announcements').catch(() => []),
         ]);
 
-        // Parent name (topbar + welcome)
         const parentName = summary.parent?.full_name || 'Parent';
         const title = summary.parent?.title || '';
         const displayName = `${title ? title + ' ' : ''}${parentName}`.trim();
-
         $('topbarParentName').textContent = displayName;
-        $('welcomeName').textContent = `Welcome, ${displayName}`;
 
         // Session badge
         try {
@@ -1325,7 +1367,6 @@
         showContent();
       } catch (err) {
         console.error('Dashboard load failed:', err);
-        // Even on error, show content shell with em-dashes so the page is usable
         showContent();
         $('studentList').innerHTML = `<div class="empty-state">Unable to load student data right now.</div>`;
         $('noticeList').innerHTML = `<div class="empty-state">Unable to load notices right now.</div>`;
@@ -1333,9 +1374,37 @@
     }
 
     // ============================================================
-    // SIGN OUT (sidebar + topbar)
+    // SIGN OUT MODAL
     // ============================================================
-    async function signOut() {
+    const signOutModal = $('signOutModal');
+    const modalCancel = $('modalCancel');
+    const modalConfirm = $('modalConfirm');
+
+    function openSignOutModal() {
+      signOutModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSignOutModal() {
+      signOutModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    $('topbarSignOut').addEventListener('click', openSignOutModal);
+    modalCancel.addEventListener('click', closeSignOutModal);
+
+    signOutModal.addEventListener('click', (e) => {
+      if (e.target === signOutModal) closeSignOutModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && signOutModal.classList.contains('open')) closeSignOutModal();
+    });
+
+    modalConfirm.addEventListener('click', async () => {
+      modalConfirm.disabled = true;
+      modalConfirm.textContent = 'Signing out…';
+
       try {
         if (SUPABASE_URL && SUPABASE_ANON_KEY) {
           const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
@@ -1347,10 +1416,7 @@
       sessionStorage.removeItem('saintAcademy_access_token');
       sessionStorage.removeItem('saintAcademy_refresh_token');
       window.location.replace('/parent/login');
-    }
-
-    $('signOutBtn').addEventListener('click', signOut);
-    $('topbarSignOut').addEventListener('click', signOut);
+    });
 
     // ============================================================
     // INIT
