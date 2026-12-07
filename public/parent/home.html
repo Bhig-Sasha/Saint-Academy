@@ -60,6 +60,29 @@
       font-family: inherit;
     }
 
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: #B7C6DA var(--bg);
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #B7C6DA;
+      border-radius: 99px;
+      border: 2px solid var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8FA5C2;
+    }
+
     :focus-visible {
       outline: 2px solid var(--cyan);
       outline-offset: 2px;
@@ -93,12 +116,44 @@
       flex-direction: column;
       flex-shrink: 0;
       padding: 1.5rem .85rem;
-      position: sticky;
+      position: fixed;
       top: 0;
-      height: 100vh;
+      left: 0;
+      bottom: 0;
       overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
       z-index: 999;
       transition: transform .4s var(--ease);
+      /* Scrollbar blends into the navy sidebar: invisible until you hover it */
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+    }
+
+    .sidebar:hover {
+      scrollbar-color: rgba(255,255,255,.18) transparent;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: transparent;
+      border-radius: 99px;
+      transition: background .3s;
+    }
+
+    .sidebar:hover::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,.18);
+    }
+
+    .sidebar::-webkit-scrollbar-thumb:hover {
+      background: rgba(255,255,255,.32);
     }
 
     .brand {
@@ -222,6 +277,7 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
+      margin-left: var(--sidebar);
     }
 
     .topbar {
@@ -1029,6 +1085,9 @@
     @media (max-width: 820px) {
       body {
         flex-direction: column;
+      }
+      .page {
+        margin-left: 0;
       }
       .hamburger {
         display: inline-grid;
