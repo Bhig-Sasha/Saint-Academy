@@ -18,23 +18,36 @@
 
   <style>
     :root {
-      --navy: #14243B;
-      --navy-deep: #0F1C2E;
-      --bg: #F3F5F8;
+      /* ═══════════════════════════════════════════════════════════
+         MIDNIGHT BLUE & SKY — Official Design System
+      ═══════════════════════════════════════════════════════════ */
+      --navy: #142B4A;
+      --navy-deep: #0D1F38;
+      --blue: #3478C8;
+      --blue-hover: #2B66AE;
+      --cyan: #35B9C5;
+      --cyan-hover: #2A9CA7;
+      --cyan-bg: #E6F7F9;
+      --cyan-border: #B8E5EA;
+
+      --bg: #F2F6FB;
       --card: #FFFFFF;
       --text: #18283D;
       --muted: #718096;
-      --green: #16845A;
-      --blue: #356BB5;
-      --gold: #B77932;
+
       --border: #E2E8F0;
       --border-strong: #CBD5E0;
+
       --danger: #B33A3A;
       --danger-bg: #FDF2F2;
       --danger-border: #F0D0D0;
-      --success-bg: #E6F3EF;
-      --success-border: #B8DFD3;
-      --success-text: #1C6B58;
+      --success-bg: #E6F7F9;
+      --success-border: #B8E5EA;
+      --success-text: #1E7A83;
+      --warning-bg: #FBF4E6;
+      --warning-text: #8A6A1F;
+      --warning-border: #EADCB8;
+
       --sidebar-w: 270px;
       --sidebar-w-mobile: 260px;
       --ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -56,12 +69,12 @@
     }
 
     /* ============================================================
-       MOBILE OVERLAY
+       SIDEBAR
     ============================================================ */
     .sidebar-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 28, 46, 0.55);
+      background: rgba(20, 43, 74, 0.55);
       backdrop-filter: blur(2px);
       opacity: 0;
       visibility: hidden;
@@ -69,23 +82,17 @@
       z-index: 998;
     }
 
-    .sidebar-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
+    .sidebar-overlay.active { opacity: 1; visibility: visible; }
 
-    /* ============================================================
-       SIDEBAR
-    ============================================================ */
     .sidebar {
       width: var(--sidebar-w);
-      background: linear-gradient(180deg, #14243B 0%, #0F1C2E 100%);
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
       color: #FFFFFF;
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
       padding: 1.75rem 0 1.5rem 0;
-      box-shadow: 2px 0 8px rgba(15, 28, 46, 0.06);
+      box-shadow: 2px 0 8px rgba(20, 43, 74, 0.08);
       transition: transform 0.35s var(--ease), width 0.35s var(--ease);
       z-index: 999;
     }
@@ -115,7 +122,7 @@
       font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #94A9C7;
+      color: #7EB8E8;
       margin-top: 0.3rem;
     }
 
@@ -135,10 +142,7 @@
       transition: background 0.2s var(--ease), color 0.2s var(--ease);
     }
 
-    .sidebar-close:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-    }
+    .sidebar-close:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
 
     .nav-section { margin-top: 1.5rem; }
 
@@ -167,14 +171,11 @@
       position: relative;
     }
 
-    .nav-item:hover {
-      background-color: rgba(255, 255, 255, 0.05);
-      color: #FFFFFF;
-    }
+    .nav-item:hover { background-color: rgba(255, 255, 255, 0.05); color: #FFFFFF; }
 
     .nav-item.active {
-      background-color: rgba(255, 255, 255, 0.08);
-      border-left-color: var(--green);
+      background-color: rgba(53, 185, 197, 0.12);
+      border-left-color: var(--cyan);
       color: #FFFFFF;
       font-weight: 500;
     }
@@ -190,12 +191,8 @@
       transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
     }
 
-    .nav-item:hover .nav-icon {
-      transform: scale(1.08);
-      opacity: 1;
-    }
-
-    .nav-item.active .nav-icon { opacity: 1; color: #4FD1A5; }
+    .nav-item:hover .nav-icon { transform: scale(1.08); opacity: 1; }
+    .nav-item.active .nav-icon { opacity: 1; color: var(--cyan); }
 
     .account-section {
       margin-top: auto;
@@ -213,7 +210,7 @@
       background: #FFFFFF;
       border-bottom: 1px solid var(--border);
       padding: 0.85rem 2rem;
-      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.04);
+      box-shadow: 0 1px 3px rgba(20, 43, 74, 0.05);
       position: sticky;
       top: 0;
       z-index: 900;
@@ -244,16 +241,9 @@
       transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
     }
 
-    .hamburger:hover {
-      background: #F3F5F8;
-      border-color: var(--border-strong);
-    }
+    .hamburger:hover { background: var(--bg); border-color: var(--border-strong); }
 
-    .topbar-titles {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
+    .topbar-titles { display: flex; flex-direction: column; min-width: 0; }
 
     .topbar-title {
       font-size: 1rem;
@@ -287,14 +277,13 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--navy);
-      background: #F3F5F8;
-      border: 1px solid var(--border-strong);
+      background: var(--cyan-bg);
+      border: 1px solid var(--cyan-border);
       border-radius: 60px;
       padding: 0.3rem 0.75rem;
       white-space: nowrap;
     }
 
-    /* Icon-only sign out button */
     .topbar-signout {
       display: inline-flex;
       align-items: center;
@@ -311,7 +300,7 @@
     }
 
     .topbar-signout:hover {
-      background: #FDF2F2;
+      background: var(--danger-bg);
       border-color: var(--danger-border);
       color: var(--danger);
     }
@@ -339,7 +328,7 @@
        SKELETON
     ============================================================ */
     .sk {
-      background: linear-gradient(90deg, #E8ECF2 0%, #F4F6FA 50%, #E8ECF2 100%);
+      background: linear-gradient(90deg, #E5ECF5 0%, #F2F6FB 50%, #E5ECF5 100%);
       background-size: 200% 100%;
       animation: shimmer 1.4s infinite ease-in-out;
       border-radius: 6px;
@@ -351,7 +340,6 @@
     }
 
     .sk-line { height: 0.8rem; }
-    .sk-w-20 { width: 20%; }
     .sk-w-30 { width: 30%; }
     .sk-w-40 { width: 40%; }
     .sk-w-50 { width: 50%; }
@@ -361,12 +349,7 @@
     .sk-w-90 { width: 90%; }
     .sk-mb-12 { margin-bottom: 0.75rem; }
 
-    .sk-stat {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
+    .sk-stat { display: flex; flex-direction: column; gap: 0.5rem; }
     .sk-stat .sk-label { width: 55%; height: 0.65rem; }
     .sk-stat .sk-value { width: 70%; height: 1.8rem; margin-top: 0.2rem; }
     .sk-stat .sk-sub { width: 45%; height: 0.65rem; margin-top: 0.2rem; }
@@ -378,11 +361,8 @@
       gap: 1rem;
       padding: 0.65rem 0;
     }
-
     .sk-row + .sk-row { border-top: 1px solid #F0F3F7; }
-
     .sk-row-text { flex: 1; display: flex; flex-direction: column; gap: 0.35rem; }
-
     .sk-row-pill { width: 62px; height: 1.4rem; border-radius: 20px; }
 
     .page-content { display: none; }
@@ -404,10 +384,19 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1.15rem 1.35rem;
-      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.03);
+      box-shadow: 0 1px 2px rgba(20, 43, 74, 0.04);
       position: relative;
       transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
       animation: cardRise 0.45s var(--ease) both;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 100%);
     }
 
     .stat-card:nth-child(1) { animation-delay: 0.05s; }
@@ -422,7 +411,7 @@
 
     .stat-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(20, 36, 59, 0.06);
+      box-shadow: 0 6px 18px rgba(20, 43, 74, 0.08);
       border-color: var(--border-strong);
     }
 
@@ -475,14 +464,14 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1.4rem 1.4rem 1.2rem 1.4rem;
-      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.03);
+      box-shadow: 0 1px 3px rgba(20, 43, 74, 0.04);
       transition: box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
       animation: cardRise 0.5s var(--ease) both;
       animation-delay: 0.15s;
     }
 
     .panel:hover {
-      box-shadow: 0 6px 18px rgba(20, 36, 59, 0.05);
+      box-shadow: 0 6px 18px rgba(20, 43, 74, 0.06);
       border-color: var(--border-strong);
     }
 
@@ -505,7 +494,7 @@
     .panel-action {
       font-size: 0.72rem;
       font-weight: 600;
-      color: var(--green);
+      color: var(--cyan);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       cursor: pointer;
@@ -517,7 +506,7 @@
     }
 
     .panel-action:hover {
-      color: var(--navy);
+      color: var(--cyan-hover);
       text-decoration: underline;
     }
 
@@ -539,7 +528,7 @@
       padding: 0.4rem 0.2rem 0.85rem 0.2rem;
     }
 
-    .student-row:hover { background: #FAFBFC; }
+    .student-row:hover { background: var(--bg); }
 
     .student-row:last-child {
       border-bottom: none;
@@ -574,7 +563,7 @@
       font-weight: 600;
       color: var(--muted);
       letter-spacing: 0.02em;
-      background: #F3F5F8;
+      background: var(--bg);
       padding: 0.12rem 0.45rem;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -644,14 +633,14 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1.4rem;
-      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.03);
+      box-shadow: 0 1px 3px rgba(20, 43, 74, 0.04);
       transition: box-shadow 0.25s var(--ease);
       animation: cardRise 0.5s var(--ease) both;
       animation-delay: 0.25s;
     }
 
     .notices-panel:hover {
-      box-shadow: 0 6px 18px rgba(20, 36, 59, 0.05);
+      box-shadow: 0 6px 18px rgba(20, 43, 74, 0.06);
     }
 
     .notice-list {
@@ -695,7 +684,7 @@
     }
 
     .priority-urgent { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
-    .priority-important { background: #FBF4E6; color: #8A6A1F; border: 1px solid #EADCB8; }
+    .priority-important { background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border); }
 
     /* ============================================================
        EMPTY STATE
@@ -732,7 +721,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 28, 46, 0.55);
+      background: rgba(20, 43, 74, 0.55);
       backdrop-filter: blur(2px);
       display: flex;
       align-items: center;
@@ -744,16 +733,13 @@
       z-index: 2000;
     }
 
-    .modal-overlay.open {
-      opacity: 1;
-      visibility: visible;
-    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
 
     .modal {
       background: #FFFFFF;
       border-radius: 12px;
       border: 1px solid var(--border);
-      box-shadow: 0 20px 50px rgba(15, 28, 46, 0.25);
+      box-shadow: 0 20px 50px rgba(20, 43, 74, 0.28);
       max-width: 400px;
       width: 100%;
       padding: 1.5rem 1.5rem 1.35rem 1.5rem;
@@ -761,9 +747,7 @@
       transition: transform 0.25s var(--ease);
     }
 
-    .modal-overlay.open .modal {
-      transform: translateY(0) scale(1);
-    }
+    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
 
     .modal-icon {
       width: 44px;
@@ -820,7 +804,9 @@
     }
 
     .btn-secondary:hover {
-      background: #F3F5F8;
+      background: var(--bg);
+      border-color: var(--blue);
+      color: var(--blue);
     }
 
     .btn-danger {
@@ -862,7 +848,7 @@
         width: var(--sidebar-w-mobile);
         max-width: 85vw;
         transform: translateX(-100%);
-        box-shadow: 6px 0 24px rgba(15, 28, 46, 0.25);
+        box-shadow: 6px 0 24px rgba(20, 43, 74, 0.28);
         padding: 1.25rem 0 1.25rem 0;
         overflow-y: auto;
       }
@@ -885,10 +871,7 @@
         padding-top: 1rem;
       }
 
-      .main {
-        padding: 1.25rem 1rem 1.5rem 1rem;
-        width: 100%;
-      }
+      .main { padding: 1.25rem 1rem 1.5rem 1rem; width: 100%; }
 
       .stats-row { gap: 0.75rem; }
       .stat-card { padding: 1rem; }
@@ -918,11 +901,11 @@
 <body>
   <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
-  <!-- ========== SIDEBAR ========== -->
+  <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar" aria-label="Parent portal navigation">
     <div class="sidebar-header">
       <div class="sidebar-header-text">
-        <div class="school-name" id="sidebarSchoolName">Saint Academy</div>
+        <div class="school-name">Saint Academy</div>
         <div class="portal-label">Parent Portal</div>
       </div>
       <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
@@ -979,9 +962,8 @@
     </div>
   </aside>
 
-  <!-- ========== PAGE COLUMN ========== -->
+  <!-- PAGE COLUMN -->
   <div style="flex:1; display:flex; flex-direction:column; min-width:0;">
-    <!-- HEADER -->
     <header class="topbar">
       <div class="topbar-left">
         <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
@@ -1000,7 +982,6 @@
       </div>
     </header>
 
-    <!-- MAIN -->
     <main class="main">
       <!-- SKELETON -->
       <div class="page-skeleton" id="pageSkeleton">
@@ -1159,7 +1140,7 @@
     </main>
   </div>
 
-  <!-- ========== SIGN-OUT MODAL ========== -->
+  <!-- SIGN-OUT MODAL -->
   <div class="modal-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
     <div class="modal">
       <div class="modal-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
@@ -1175,9 +1156,7 @@
   </div>
 
   <script type="module">
-    // ============================================================
     // CONFIG
-    // ============================================================
     const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
     const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
@@ -1187,20 +1166,14 @@
       window.location.replace('/parent/login');
     }
 
-    // ============================================================
     // HELPERS
-    // ============================================================
     const $ = (id) => document.getElementById(id);
-
     const formatNaira = (n) => '₦' + Number(n || 0).toLocaleString('en-NG');
-
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
 
-    // ============================================================
     // SIDEBAR TOGGLE
-    // ============================================================
     const sidebar = $('sidebar');
     const overlay = $('sidebarOverlay');
     const hamburgerBtn = $('hamburgerBtn');
@@ -1212,39 +1185,31 @@
       hamburgerBtn.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
     }
-
     function closeSidebar() {
       sidebar.classList.remove('open');
       overlay.classList.remove('active');
       hamburgerBtn.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
     }
-
     hamburgerBtn.addEventListener('click', () => {
       if (sidebar.classList.contains('open')) closeSidebar();
       else openSidebar();
     });
-
     sidebarClose.addEventListener('click', closeSidebar);
     overlay.addEventListener('click', closeSidebar);
-
     sidebar.querySelectorAll('.nav-item').forEach(item => {
       item.addEventListener('click', () => {
         if (window.matchMedia('(max-width: 820px)').matches) closeSidebar();
       });
     });
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && sidebar.classList.contains('open')) closeSidebar();
     });
-
     window.addEventListener('resize', () => {
       if (window.innerWidth > 820) closeSidebar();
     });
 
-    // ============================================================
     // AUTHENTICATED FETCH
-    // ============================================================
     async function api(path, options = {}) {
       if (!API_BASE_URL) throw new Error('API base URL not configured');
       const res = await fetch(`${API_BASE_URL}${path}`, {
@@ -1255,45 +1220,32 @@
           ...(options.headers || {}),
         },
       });
-
       if (res.status === 401) {
         sessionStorage.removeItem('saintAcademy_access_token');
         sessionStorage.removeItem('saintAcademy_refresh_token');
         window.location.replace('/parent/login');
         throw new Error('Session expired');
       }
-
       if (!res.ok) {
         let msg = `Request failed (${res.status})`;
-        try {
-          const j = await res.json();
-          if (j && j.error) msg = j.error;
-        } catch (_) {}
+        try { const j = await res.json(); if (j?.error) msg = j.error; } catch (_) {}
         throw new Error(msg);
       }
-
       return res.json();
     }
 
-    // ============================================================
-    // SKELETON ↔ CONTENT
-    // ============================================================
     function showSkeleton() {
       $('pageSkeleton').classList.remove('hidden');
       $('pageContent').classList.remove('loaded');
     }
-
     function showContent() {
       $('pageSkeleton').classList.add('hidden');
       $('pageContent').classList.add('loaded');
     }
 
-    // ============================================================
     // LOAD DASHBOARD
-    // ============================================================
     async function loadDashboard() {
       showSkeleton();
-
       try {
         const [summary, announcements] = await Promise.all([
           api('/api/summary'),
@@ -1305,26 +1257,20 @@
         const displayName = `${title ? title + ' ' : ''}${parentName}`.trim();
         $('topbarParentName').textContent = displayName;
 
-        // Session badge
         try {
           const school = await fetch(`${API_BASE_URL}/api/school`).then(r => r.json()).catch(() => null);
-          if (school && school.session) {
-            $('sessionBadge').textContent = `Session · ${school.session}`;
-          }
+          if (school?.session) $('sessionBadge').textContent = `Session · ${school.session}`;
         } catch (_) {}
 
-        // Stats
         $('statStudents').textContent = String(summary.counts?.linked_students ?? 0).padStart(2, '0');
         $('statOutstanding').innerHTML = `<span class="currency">₦</span>${Number(summary.counts?.outstanding_fees || 0).toLocaleString('en-NG')}`;
         $('statAttendance').textContent = `${summary.counts?.attendance_rate ?? 0}%`;
         $('statAssignments').textContent = String(summary.counts?.pending_assignments ?? 0).padStart(2, '0');
 
-        // Fees
         $('feeAssessed').textContent = formatNaira(summary.fees?.total_assessed || 0);
         $('feePaid').textContent = formatNaira(summary.fees?.total_paid || 0);
         $('feeOutstanding').textContent = formatNaira(summary.fees?.outstanding || 0);
 
-        // Students
         const children = summary.children || [];
         if (children.length === 0) {
           $('studentList').innerHTML = `<div class="empty-state">No students are linked to your account yet. Please contact the school office.</div>`;
@@ -1346,7 +1292,6 @@
           }).join('');
         }
 
-        // Notices
         const notices = (announcements || []).slice(0, 2);
         if (notices.length === 0) {
           $('noticeList').innerHTML = `<div class="empty-state">No recent notices at this time.</div>`;
@@ -1373,9 +1318,7 @@
       }
     }
 
-    // ============================================================
-    // SIGN OUT MODAL
-    // ============================================================
+    // SIGN OUT
     const signOutModal = $('signOutModal');
     const modalCancel = $('modalCancel');
     const modalConfirm = $('modalConfirm');
@@ -1384,27 +1327,21 @@
       signOutModal.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
-
     function closeSignOutModal() {
       signOutModal.classList.remove('open');
       document.body.style.overflow = '';
     }
-
     $('topbarSignOut').addEventListener('click', openSignOutModal);
     modalCancel.addEventListener('click', closeSignOutModal);
-
     signOutModal.addEventListener('click', (e) => {
       if (e.target === signOutModal) closeSignOutModal();
     });
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && signOutModal.classList.contains('open')) closeSignOutModal();
     });
-
     modalConfirm.addEventListener('click', async () => {
       modalConfirm.disabled = true;
       modalConfirm.textContent = 'Signing out…';
-
       try {
         if (SUPABASE_URL && SUPABASE_ANON_KEY) {
           const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
@@ -1412,17 +1349,13 @@
           await supabase.auth.signOut();
         }
       } catch (_) {}
-
       sessionStorage.removeItem('saintAcademy_access_token');
       sessionStorage.removeItem('saintAcademy_refresh_token');
       window.location.replace('/parent/login');
     });
 
-    // ============================================================
     // INIT
-    // ============================================================
     loadDashboard();
-
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) loadDashboard();
     });
