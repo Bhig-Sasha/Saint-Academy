@@ -508,7 +508,7 @@
       padding: 0.5rem 2rem 0.5rem 0.75rem;
       cursor: pointer;
       appearance: none;
-      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%23728095%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E");
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%23728095%22%20d%3D%22M0%200l5%206%205-6z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E");
       background-repeat: no-repeat;
       background-position: right 0.65rem center;
       background-size: 9px;
@@ -1402,15 +1402,15 @@
           <div style="padding: 0.5rem 1.5rem 1.5rem;">
             <div class="sk-row">
               <div class="sk-row-text"><div class="sk sk-line sk-w-50"></div><div class="sk sk-line sk-w-30"></div></div>
-              <div class="sk sk-row-pill"></div>
+              <div class="sk-row-pill"></div>
             </div>
             <div class="sk-row">
               <div class="sk-row-text"><div class="sk sk-line sk-w-40"></div><div class="sk sk-line sk-w-30"></div></div>
-              <div class="sk sk-row-pill"></div>
+              <div class="sk-row-pill"></div>
             </div>
             <div class="sk-row">
               <div class="sk-row-text"><div class="sk sk-line sk-w-50"></div><div class="sk sk-line sk-w-30"></div></div>
-              <div class="sk sk-row-pill"></div>
+              <div class="sk-row-pill"></div>
             </div>
           </div>
         </div>
@@ -1554,6 +1554,8 @@
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
 
+    const escAttr = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/"/g, '&quot;');
+
     function initials(name) {
       return (name || '').split(' ').filter(Boolean).map(n => n[0]).slice(0, 2).join('').toUpperCase();
     }
@@ -1653,8 +1655,6 @@
     // ============================================================
     let children = [];
     let allResults = [];      // flattened published results across all children
-    let allSessions = [];     // unique sessions from results
-    let filterSessions = [];  // sessions for the current selection (based on student filter)
 
     // ============================================================
     // LOAD DATA
@@ -1707,21 +1707,13 @@
           });
         });
 
-        // Derive unique sessions
-        allSessions = [...new Set(allResults.map(r => r.session))].sort((a, b) => b.localeCompare(a));
-
         // Stats
         $('statStudents').textContent = String(children.length).padStart(2, '0');
         $('statResults').textContent = String(allResults.length).padStart(2, '0');
 
-        // Populate student filter
+        // Populate filters
         populateStudentFilter();
-
-        // Populate session filter
         populateSessionFilter();
-
-        // Set default term if sessions don't match a term
-        // (First Term is the default already in HTML)
 
         renderResults();
         showContent();
@@ -1838,7 +1830,7 @@
             <td><span class="grade-badge ${gradeClass(grade)}">${esc(grade)}</span></td>
             <td><span class="status-published">Published</span></td>
             <td style="text-align:right;">
-              <a class="view-link" onclick='openReportCard("${r.student.id}","${esc(r.session)}","${esc(r.term)}")'>
+              <a class="view-link" onclick="openReportCard(&quot;${escAttr(r.student.id)}&quot;,&quot;${escAttr(r.session)}&quot;,&quot;${escAttr(r.term)}&quot;)">
                 View result / Report card <span class="arrow">→</span>
               </a>
             </td>
@@ -1860,6 +1852,8 @@
       renderResults();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    window.switchToAllSessions = switchToAllSessions;
 
     // ============================================================
     // REPORT CARD MODAL

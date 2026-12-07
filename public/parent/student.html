@@ -868,6 +868,12 @@
 
     .record-link-desc { font-size: 0.68rem; color: var(--muted); font-weight: 450; }
 
+    .profile-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
     .mini-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
 
     .mini-table th {
@@ -1054,6 +1060,7 @@
       .personal-grid { grid-template-columns: 1fr; }
       .info-grid { grid-template-columns: 1fr; }
       .record-links-grid { grid-template-columns: 1fr; }
+      .profile-split-grid { grid-template-columns: 1fr; }
 
       .modal-overlay { padding: 1rem 0.75rem; }
       .modal-body { max-height: calc(100vh - 140px); }
@@ -1334,6 +1341,8 @@
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
 
+    const escAttr = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/"/g, '&quot;');
+
     function initials(name) {
       return (name || '').split(' ').filter(Boolean).map(n => n[0]).slice(0, 2).join('').toUpperCase();
     }
@@ -1500,7 +1509,7 @@
 
       tableBody.innerHTML = filtered.map(s => {
         const status = (s.status || 'Enrolled');
-        const statusClass = status.toLowerCase() === 'enrolled' ? 'status-enrolled' : 'status-enrolled';
+        const statusClass = 'status-enrolled';
         return `
           <tr>
             <td>
@@ -1513,7 +1522,7 @@
             <td><span class="status-badge ${statusClass}">${esc(status)}</span></td>
             <td>${esc(s.class || '—')}</td>
             <td style="text-align:right;">
-              <a class="view-link" onclick='openProfile(${JSON.stringify(s.id)})'>
+              <a class="view-link" onclick="openProfile(&quot;${escAttr(s.id)}&quot;)">
                 View Profile <span class="arrow">→</span>
               </a>
             </td>
@@ -1642,16 +1651,16 @@
           </table>
         </div>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;" class="profile-section">
+        <div class="profile-split-grid">
           <div>
-            <div class="profile-section-title">Attendance</div>
+            <div class="profile-section-title" style="margin-bottom:0.75rem;">Attendance</div>
             <table class="mini-table">
               <thead><tr><th>Present</th><th>Absent</th><th>Late</th><th>Rate</th></tr></thead>
               <tbody><tr><td>${att.present}</td><td>${att.absent}</td><td>${att.late}</td><td><strong>${att.rate}%</strong></td></tr></tbody>
             </table>
           </div>
           <div>
-            <div class="profile-section-title">Fee Summary</div>
+            <div class="profile-section-title" style="margin-bottom:0.75rem;">Fee Summary</div>
             ${feeHtml}
           </div>
         </div>
