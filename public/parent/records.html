@@ -4,50 +4,57 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saint Academy · Academic Records</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
-    rel="stylesheet"
-  />
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-  />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
+    /* ============================================================
+       MIDNIGHT BLUE & SKY — Design System
+       ========================================================= */
+
     :root {
-      --navy: #14243B;
-      --navy-deep: #0F1C2E;
-      --bg: #F3F5F8;
-      --card: #FFFFFF;
+      --navy: #142B4A;
+      --navy-deep: #0B1B31;
+      --blue: #3478C8;
+      --blue-hover: #2B66AE;
+      --cyan: #35B9C5;
+      --cyan-bg: #E6F7F9;
+      --cyan-border: #B8E5EA;
+      --bg: #F2F6FB;
+      --card: #fff;
       --text: #18283D;
-      --muted: #718096;
-      --green: #16845A;
-      --blue: #356BB5;
-      --gold: #B77932;
+      --muted: #6B7C93;
       --border: #E2E8F0;
       --border-strong: #CBD5E0;
       --danger: #B33A3A;
       --danger-bg: #FDF2F2;
       --danger-border: #F0D0D0;
-      --success-bg: #E6F3EF;
-      --success-border: #B8DFD3;
-      --success-text: #1C6B58;
-      --sidebar-w: 270px;
-      --sidebar-w-mobile: 260px;
-      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --warn: #8A6A1F;
+      --warn-bg: #FBF4E6;
+      --warn-border: #EADCB8;
+      --info: #2B5C8A;
+      --info-bg: #E8F0FB;
+      --info-border: #C3D6E8;
+      --ok: #1E7A83;
+      --sidebar: 260px;
+      --ease: cubic-bezier(.22,1,.36,1);
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-    html, body { height: 100%; }
+    html, body {
+      height: 100%;
+    }
 
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       line-height: 1.5;
       display: flex;
       min-height: 100vh;
@@ -55,198 +62,251 @@
       overflow-x: hidden;
     }
 
-    /* ============================================================
-       MOBILE OVERLAY
-    ============================================================ */
-    .sidebar-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 28, 46, 0.55);
-      backdrop-filter: blur(2px);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
-      z-index: 998;
+    button {
+      font-family: inherit;
     }
 
-    .sidebar-overlay.active {
-      opacity: 1;
-      visibility: visible;
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: #B7C6DA var(--bg);
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #B7C6DA;
+      border-radius: 99px;
+      border: 2px solid var(--bg);
     }
 
     /* ============================================================
        SIDEBAR
-    ============================================================ */
+       ========================================================= */
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11,27,49,.55);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+      z-index: 998;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
     .sidebar {
-      width: var(--sidebar-w);
-      background: linear-gradient(180deg, #14243B 0%, #0F1C2E 100%);
-      color: #FFFFFF;
+      width: var(--sidebar);
+      background: linear-gradient(180deg,var(--navy),var(--navy-deep));
+      color: #fff;
       display: flex;
       flex-direction: column;
-      flex-shrink: 0;
-      padding: 1.75rem 0 1.5rem 0;
-      box-shadow: 2px 0 8px rgba(15, 28, 46, 0.06);
-      transition: transform 0.35s var(--ease), width 0.35s var(--ease);
+      padding: 1.5rem .85rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
       z-index: 999;
+      transition: transform .4s var(--ease);
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
     }
 
-    .sidebar-header {
-      padding: 0 1.5rem 1.5rem 1.5rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    .sidebar:hover {
+      scrollbar-color: rgba(255,255,255,.18) transparent;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: transparent;
+      border: 0;
+      border-radius: 99px;
+      transition: background .3s;
+    }
+
+    .sidebar:hover::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,.18);
+    }
+
+    .brand {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.75rem;
+      align-items: center;
+      gap: .75rem;
+      padding: .25rem .65rem 1.4rem;
+      margin-bottom: .5rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
     }
 
-    .sidebar-header-text { min-width: 0; }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg,var(--blue),var(--cyan));
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      box-shadow: 0 6px 16px rgba(53,185,197,.35);
+    }
+
+    .brand-text {
+      flex: 1;
+      min-width: 0;
+    }
 
     .school-name {
-      font-size: 1.15rem;
       font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #FFFFFF;
-      line-height: 1.25;
+      font-size: 1.02rem;
     }
 
     .portal-label {
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #94A9C7;
-      margin-top: 0.3rem;
+      font-size: .72rem;
+      color: #7EB8E8;
+      font-weight: 500;
     }
 
     .sidebar-close {
       display: none;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255,255,255,.07);
+      border: 0;
       color: #C9D6E6;
       width: 32px;
       height: 32px;
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-      flex-shrink: 0;
-      transition: background 0.2s var(--ease), color 0.2s var(--ease);
     }
 
-    .sidebar-close:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-    }
-
-    .nav-section { margin-top: 1.5rem; }
-
-    .nav-section-title {
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+    .nav-title {
+      font-size: .72rem;
+      font-weight: 600;
       color: #7A8CA6;
-      padding: 0 1.5rem 0.55rem 1.5rem;
+      padding: 1rem .75rem .45rem;
     }
 
-    .nav-list { list-style: none; }
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
 
     .nav-item {
       display: flex;
       align-items: center;
-      padding: 0.62rem 1.5rem;
-      font-size: 0.87rem;
-      font-weight: 450;
-      color: #C9D6E6;
+      gap: .8rem;
+      padding: .65rem .75rem;
+      border-radius: 10px;
+      font-size: .88rem;
+      font-weight: 500;
+      color: #B9C8DC;
       cursor: pointer;
-      transition: background 0.2s var(--ease), color 0.2s var(--ease);
-      border-left: 3px solid transparent;
-      text-decoration: none;
       position: relative;
+      transition: background .25s, color .25s, transform .25s var(--ease);
     }
 
     .nav-item:hover {
-      background-color: rgba(255, 255, 255, 0.05);
-      color: #FFFFFF;
+      background: rgba(255,255,255,.06);
+      color: #fff;
+      transform: translateX(3px);
     }
 
     .nav-item.active {
-      background-color: rgba(255, 255, 255, 0.08);
-      border-left-color: var(--green);
-      color: #FFFFFF;
-      font-weight: 500;
+      background: linear-gradient(90deg,rgba(53,185,197,.22),rgba(53,185,197,.04));
+      color: #fff;
     }
 
-    .nav-item .nav-icon {
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      left: -.85rem;
+      top: 20%;
+      bottom: 20%;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--cyan);
+    }
+
+    .nav-icon {
       width: 20px;
-      margin-right: 0.8rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      opacity: 0.85;
-      transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
+      text-align: center;
+      font-size: .9rem;
     }
 
-    .nav-item:hover .nav-icon {
-      transform: scale(1.08);
-      opacity: 1;
+    .nav-item.active .nav-icon {
+      color: var(--cyan);
     }
 
-    .nav-item.active .nav-icon { opacity: 1; color: #4FD1A5; }
-
-    .account-section {
+    .account {
       margin-top: auto;
-      padding-top: 1.25rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     /* ============================================================
        HEADER BAR
-    ============================================================ */
-    .topbar {
+       ========================================================= */
+
+    .page {
+      flex: 1;
       display: flex;
-      align-items: center;
-      gap: 1rem;
-      background: #FFFFFF;
-      border-bottom: 1px solid var(--border);
-      padding: 0.85rem 2rem;
-      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.04);
+      flex-direction: column;
+      min-width: 0;
+      margin-left: var(--sidebar);
+    }
+
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 900;
-      transition: padding 0.3s var(--ease);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: .8rem 2.25rem;
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(14px) saturate(1.4);
+      border-bottom: 1px solid var(--border);
     }
 
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
-      min-width: 0;
+      gap: .85rem;
       flex: 1;
+      min-width: 0;
     }
 
     .hamburger {
       display: none;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 8px;
       width: 38px;
       height: 38px;
-      align-items: center;
-      justify-content: center;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
       color: var(--navy);
-      font-size: 1rem;
       cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
-    }
-
-    .hamburger:hover {
-      background: #F3F5F8;
-      border-color: var(--border-strong);
     }
 
     .topbar-titles {
@@ -256,337 +316,336 @@
     }
 
     .topbar-title {
-      font-size: 1rem;
       font-weight: 700;
       color: var(--navy);
-      letter-spacing: -0.01em;
+      font-size: .98rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .topbar-subtitle {
-      font-size: 0.72rem;
+      font-size: .75rem;
       color: var(--muted);
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      flex-shrink: 0;
+      gap: .7rem;
     }
 
-    .topbar-session {
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--navy);
-      background: #F3F5F8;
-      border: 1px solid var(--border-strong);
-      border-radius: 60px;
-      padding: 0.3rem 0.75rem;
-      white-space: nowrap;
-    }
-
-    .topbar-signout {
+    .session {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
+      gap: .45rem;
+      font-size: .78rem;
+      font-weight: 600;
       color: var(--navy);
+      background: var(--cyan-bg);
+      border: 1px solid var(--cyan-border);
+      border-radius: 99px;
+      padding: .32rem .8rem;
+    }
+
+    .session::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(53,185,197,.6); }
+      70% { box-shadow: 0 0 0 7px rgba(53,185,197,0); }
+      100% { box-shadow: 0 0 0 0 rgba(53,185,197,0); }
+    }
+
+    .signout {
       width: 38px;
       height: 38px;
-      border-radius: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
       cursor: pointer;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
-      flex-shrink: 0;
+      transition: .25s;
     }
 
-    .topbar-signout:hover {
-      background: #FDF2F2;
+    .signout:hover {
+      background: var(--danger-bg);
       border-color: var(--danger-border);
       color: var(--danger);
+      transform: rotate(-8deg);
     }
-
-    .topbar-signout i { font-size: 0.9rem; }
 
     /* ============================================================
-       MAIN
-    ============================================================ */
+       MAIN & PAGE HEADER
+       ========================================================= */
+
     .main {
-      flex: 1;
-      padding: 2rem 2.5rem 2rem 2.5rem;
-      overflow-y: auto;
-      min-width: 0;
-      transition: padding 0.3s var(--ease);
-      animation: fadeInUp 0.5s var(--ease) both;
+      padding: 1.75rem 2.25rem 2rem;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
     }
 
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .breadcrumb {
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+    .crumbs {
+      font-size: .8rem;
       color: var(--muted);
-      margin-bottom: 0.5rem;
+      margin-bottom: .4rem;
+      animation: slideIn .6s var(--ease) both;
     }
 
-    .breadcrumb span { color: #A0B8D4; margin: 0 0.3rem; }
+    .crumbs i {
+      font-size: .6rem;
+      margin: 0 .45rem;
+      color: #A0B8D4;
+    }
 
     .page-title {
-      font-size: 1.5rem;
-      font-weight: 700;
+      font-size: 1.65rem;
+      font-weight: 800;
       color: var(--navy);
-      letter-spacing: -0.01em;
-      margin-bottom: 0.25rem;
+      letter-spacing: -.02em;
+      animation: slideIn .6s var(--ease) .05s both;
     }
 
     .page-subhead {
-      font-size: 0.88rem;
+      font-size: .92rem;
       color: var(--muted);
-      margin-bottom: 1.75rem;
-      font-weight: 400;
       max-width: 640px;
+      margin: .2rem 0 1.5rem;
+      animation: slideIn .6s var(--ease) .1s both;
     }
 
-    /* ============================================================
-       SKELETON
-    ============================================================ */
-    .sk {
-      background: linear-gradient(90deg, #E8ECF2 0%, #F4F6FA 50%, #E8ECF2 100%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite ease-in-out;
-      border-radius: 6px;
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-14px); }
+      to { opacity: 1; transform: none; }
     }
 
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px) scale(.98); }
+      to { opacity: 1; transform: none; }
     }
 
-    .sk-line { height: 0.8rem; }
-    .sk-w-20 { width: 20%; }
-    .sk-w-30 { width: 30%; }
-    .sk-w-40 { width: 40%; }
-    .sk-w-50 { width: 50%; }
-    .sk-w-60 { width: 60%; }
-    .sk-w-70 { width: 70%; }
-    .sk-w-80 { width: 80%; }
-    .sk-w-90 { width: 90%; }
-    .sk-mb-8 { margin-bottom: 0.5rem; }
-    .sk-mb-12 { margin-bottom: 0.75rem; }
-
-    .sk-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.65rem 0;
+    .reveal {
+      opacity: 0;
     }
 
-    .sk-row + .sk-row { border-top: 1px solid #F0F3F7; }
-
-    .sk-row-text { flex: 1; display: flex; flex-direction: column; gap: 0.35rem; }
-
-    .sk-row-pill { width: 62px; height: 1.4rem; border-radius: 20px; }
-
-    .page-content { display: none; }
-    .page-content.loaded { display: block; }
-    .page-skeleton.hidden { display: none; }
+    .loaded .reveal {
+      animation: rise .7s var(--ease) both;
+      animation-delay: calc(var(--i,0)*90ms);
+    }
 
     /* ============================================================
        STATS
-    ============================================================ */
-    .stats-row {
+       ========================================================= */
+
+    .stats {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.15rem;
-      max-width: 520px;
-      margin-bottom: 2rem;
+      max-width: 640px;
+      grid-template-columns: repeat(2,1fr);
+      gap: 1.1rem;
+      margin-bottom: 1.25rem;
     }
 
-    .stat-card {
+    .stat {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.15rem 1.35rem;
-      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.03);
-      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
-      animation: cardRise 0.45s var(--ease) both;
+      border-radius: 16px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
     }
 
-    .stat-card:nth-child(1) { animation-delay: 0.05s; }
-    .stat-card:nth-child(2) { animation-delay: 0.1s; }
-
-    @keyframes cardRise {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .stat:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px -16px rgba(20,43,74,.3);
     }
 
-    .stat-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(20, 36, 59, 0.06);
-      border-color: var(--border-strong);
+    .stat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      transition: transform .4s var(--ease);
+    }
+
+    .stat:hover .stat-icon {
+      transform: rotate(-8deg) scale(1.1);
+    }
+
+    .stat-body {
+      flex: 1;
+      min-width: 0;
     }
 
     .stat-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-size: .82rem;
       color: var(--muted);
-      margin-bottom: 0.3rem;
+      font-weight: 500;
     }
 
     .stat-value {
-      font-size: 2rem;
+      font-size: 1.8rem;
       font-weight: 700;
       color: var(--navy);
       line-height: 1.2;
-      letter-spacing: -0.02em;
+      letter-spacing: -.02em;
       font-variant-numeric: tabular-nums;
     }
 
     .stat-sub {
-      font-size: 0.75rem;
+      font-size: .76rem;
       color: var(--muted);
-      margin-top: 0.2rem;
+    }
+
+    .t-pending {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: var(--warn-border);
+    }
+
+    .t-submitted {
+      background: var(--info-bg);
+      color: var(--info);
+      border-color: var(--info-border);
+    }
+
+    .t-overdue {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .t-reviewed {
+      background: var(--cyan-bg);
+      color: var(--ok);
+      border-color: var(--cyan-border);
     }
 
     /* ============================================================
-       FILTER BAR
-    ============================================================ */
-    .filter-bar {
+       FILTERS & TOOLBAR
+       ========================================================= */
+
+    .toolbar {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.15rem 1.5rem;
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 1.5rem;
+      gap: .9rem 1.25rem;
       align-items: flex-end;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.03);
-      animation: cardRise 0.5s var(--ease) both;
-      animation-delay: 0.1s;
+      margin-bottom: 1.25rem;
     }
 
     .filter-group {
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
-      min-width: 160px;
+      gap: .35rem;
+      min-width: 170px;
+      flex: 1;
     }
 
     .filter-label {
-      font-size: 0.65rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-size: .74rem;
+      font-weight: 600;
       color: var(--muted);
     }
 
-    .filter-select {
+    .select {
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: .85rem;
       color: var(--text);
-      background: #FFFFFF;
+      background: #fff url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%3E%3Cpath%20fill%3D%22%23718096%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E") no-repeat right .75rem center;
       border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 0.5rem 2rem 0.5rem 0.75rem;
-      cursor: pointer;
+      border-radius: 10px;
+      padding: .58rem 2.1rem .58rem .85rem;
       appearance: none;
-      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%23728095%22%20d%3D%22M0%200l5%206%205-6z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E");
-      background-repeat: no-repeat;
-      background-position: right 0.65rem center;
-      background-size: 9px;
-      min-width: 150px;
-      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+      cursor: pointer;
+      width: 100%;
+      transition: border-color .2s, box-shadow .2s;
     }
 
-    .filter-select:focus {
+    .select:hover {
+      border-color: var(--blue);
+    }
+
+    .select:focus {
       outline: none;
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(22, 132, 90, 0.12);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(52,120,200,.15);
     }
 
     /* ============================================================
-       PANEL / TABLE
-    ============================================================ */
+       PANEL & TABLE
+       ========================================================= */
+
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.03);
-      margin-bottom: 1.75rem;
+      border-radius: 16px;
       overflow: hidden;
-      animation: cardRise 0.5s var(--ease) both;
-      animation-delay: 0.15s;
+      margin-bottom: 1.25rem;
     }
 
     .panel-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.25rem 1.5rem 1rem 1.5rem;
+      gap: .75rem;
+      padding: 1.1rem 1.35rem;
       border-bottom: 1px solid #EDF0F4;
       flex-wrap: wrap;
-      gap: 0.75rem;
     }
 
     .panel-title {
-      font-size: 1rem;
       font-weight: 700;
       color: var(--navy);
-      letter-spacing: -0.01em;
+      font-size: 1rem;
     }
 
     .panel-meta {
-      font-size: 0.75rem;
+      font-size: .8rem;
       color: var(--muted);
       font-weight: 500;
-      letter-spacing: 0.02em;
     }
 
     .subhead-strip {
-      padding: 0.7rem 1.5rem 0.6rem 1.5rem;
-      font-size: 0.65rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      padding: .65rem 1.35rem;
+      font-size: .74rem;
+      font-weight: 600;
       color: var(--muted);
-      background: #F9FAFC;
-      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      border-bottom: 1px solid #EDF0F4;
     }
 
-    .table-wrap { width: 100%; overflow-x: auto; }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
 
     table.records-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
-      min-width: 860px;
+      font-size: .86rem;
+      min-width: 820px;
     }
 
     table.records-table thead th {
       text-align: left;
-      padding: 0.8rem 1.5rem;
-      font-size: 0.65rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      padding: .8rem 1.35rem;
+      font-size: .74rem;
+      font-weight: 600;
       color: var(--muted);
       background: #F9FAFC;
       border-bottom: 1px solid var(--border);
@@ -594,471 +653,549 @@
     }
 
     table.records-table tbody td {
-      padding: 1rem 1.5rem;
+      padding: .95rem 1.35rem;
       border-bottom: 1px solid #EDF0F4;
       vertical-align: middle;
       color: var(--text);
     }
 
-    table.records-table tbody tr:last-child td { border-bottom: none; }
-    table.records-table tbody tr:hover { background-color: #FAFBFC; }
+    table.records-table tbody tr:last-child td {
+      border-bottom: none;
+    }
 
-    .student-cell { display: flex; flex-direction: column; gap: 0.15rem; }
+    table.records-table tbody tr {
+      transition: background .2s var(--ease);
+    }
+
+    table.records-table tbody tr:hover {
+      background: #F8FAFD;
+    }
+
+    .student-cell {
+      display: flex;
+      flex-direction: column;
+      gap: .15rem;
+    }
 
     .student-name {
-      font-weight: 600;
-      font-size: 0.9rem;
+      font-weight: 700;
+      font-size: .92rem;
       color: var(--navy);
-      letter-spacing: -0.01em;
     }
 
     .student-meta {
-      font-size: 0.72rem;
+      font-size: .78rem;
       color: var(--muted);
-      font-weight: 450;
       font-variant-numeric: tabular-nums;
     }
 
     .avg-display {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--navy);
-      line-height: 1.2;
       font-variant-numeric: tabular-nums;
     }
 
-    .grade-badge {
+    .badge {
       display: inline-block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--navy);
-      background: #F3F5F8;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.2rem 0.7rem;
-      min-width: 36px;
+      font-size: .72rem;
+      font-weight: 600;
+      padding: .2rem .65rem;
+      border-radius: 99px;
+      border: 1px solid transparent;
+      white-space: nowrap;
       text-align: center;
-      letter-spacing: 0.03em;
     }
 
-    .grade-badge.grade-a { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
-    .grade-badge.grade-b { background: #EEF4FA; color: #2B5C8A; border-color: #C3D6E8; }
-    .grade-badge.grade-c { background: #FBF4E6; color: #8A6A1F; border-color: #EADCB8; }
-    .grade-badge.grade-d, .grade-badge.grade-f { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .grade-badge {
+      min-width: 34px;
+    }
 
-    .status-published {
-      font-size: 0.65rem;
-      font-weight: 700;
-      padding: 0.2rem 0.65rem;
-      border-radius: 20px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      background: var(--success-bg);
-      color: var(--success-text);
-      border: 1px solid var(--success-border);
-      white-space: nowrap;
+    .grade-a {
+      background: var(--cyan-bg);
+      color: var(--ok);
+      border-color: var(--cyan-border);
+    }
+
+    .grade-b {
+      background: var(--info-bg);
+      color: var(--info);
+      border-color: var(--info-border);
+    }
+
+    .grade-c {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: var(--warn-border);
+    }
+
+    .grade-d {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
     }
 
     .view-link {
-      font-size: 0.78rem;
+      background: none;
+      border: 0;
+      font-family: inherit;
+      font-size: .84rem;
       font-weight: 600;
-      color: var(--green);
-      text-decoration: none;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
+      color: var(--blue);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      transition: color 0.2s var(--ease);
+      gap: .4rem;
+      padding: 0;
+      white-space: nowrap;
     }
 
-    .view-link:hover { color: var(--navy); text-decoration: underline; }
+    .view-link i {
+      font-size: .72rem;
+      transition: transform .3s var(--ease);
+    }
 
-    .view-link .arrow { font-size: 0.9rem; font-weight: 400; }
+    .view-link:hover i {
+      transform: translateX(4px);
+    }
 
     .empty-row td {
-      padding: 2.5rem 1.5rem;
+      padding: 2.4rem 1.5rem;
       text-align: center;
       color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 450;
+      font-size: .9rem;
     }
 
     /* ============================================================
        DOCUMENT CARDS
-    ============================================================ */
+       ========================================================= */
+
     .documents-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.35rem;
-      margin-bottom: 1.75rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.1rem;
+      margin-bottom: 1.25rem;
     }
 
     .doc-card {
+      position: relative;
+      overflow: hidden;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.35rem 1.5rem;
-      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.03);
-      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+      border-radius: 16px;
+      padding: 1.25rem 1.35rem;
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .3s;
+    }
+
+    .doc-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .45s var(--ease);
     }
 
     .doc-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(20, 36, 59, 0.06);
-      border-color: var(--border-strong);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px -16px rgba(20,43,74,.28);
+      border-color: var(--cyan-border);
+    }
+
+    .doc-card:hover::before {
+      transform: scaleX(1);
     }
 
     .doc-card-title {
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--navy);
-      margin-bottom: 0.3rem;
-      letter-spacing: -0.01em;
+      margin-bottom: .3rem;
     }
 
     .doc-card-desc {
-      font-size: 0.82rem;
-      color: #5A6C84;
-      line-height: 1.5;
-      margin-bottom: 0.85rem;
+      font-size: .84rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: .9rem;
     }
 
-    .doc-card-meta {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--green);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      cursor: pointer;
+    .doc-card-action {
       background: none;
-      border: none;
+      border: 0;
       font-family: inherit;
+      font-size: .84rem;
+      font-weight: 600;
+      color: var(--blue);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
       padding: 0;
-      transition: color 0.2s var(--ease);
     }
 
-    .doc-card-meta:hover { color: var(--navy); text-decoration: underline; }
+    .doc-card-action i {
+      font-size: .72rem;
+      transition: transform .3s var(--ease);
+    }
+
+    .doc-card:hover .doc-card-action i {
+      transform: translateX(4px);
+    }
+
+    /* ============================================================
+       SKELETON
+       ========================================================= */
+
+    .sk {
+      background: linear-gradient(90deg,#E5ECF5,#F6F9FD,#E5ECF5);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite;
+      border-radius: 14px;
+    }
+
+    @keyframes shimmer {
+      to { background-position: -200% 0; }
+    }
+
+    .sk-stats {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 1.1rem;
+      max-width: 640px;
+      margin-bottom: 1.25rem;
+    }
+
+    .sk-stats .sk {
+      height: 88px;
+    }
+
+    .sk-bar {
+      height: 76px;
+      margin-bottom: 1.25rem;
+    }
+
+    .sk-list {
+      height: 320px;
+    }
+
+    .page-content {
+      display: none;
+    }
+
+    .loaded .page-content {
+      display: block;
+    }
+
+    .loaded .page-skeleton {
+      display: none;
+    }
 
     /* ============================================================
        FOOTER
-    ============================================================ */
-    .footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.35rem;
-      margin-top: 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.72rem;
-      color: var(--muted);
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
+       ========================================================= */
 
-    .footer-copy { text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    .footer {
+      margin-top: 1.75rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+      font-size: .78rem;
+      color: var(--muted);
+    }
 
     /* ============================================================
-       REPORT CARD MODAL
-    ============================================================ */
-    .modal-overlay {
-      display: none;
+       SLIDE-IN REPORT CARD DRAWER
+       ========================================================= */
+
+    .drawer-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 28, 46, 0.55);
-      z-index: 1000;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 2.5rem 1.5rem;
+      background: rgba(11,27,49,.5);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .35s, visibility .35s;
+      z-index: 1500;
       overflow-y: auto;
-      backdrop-filter: blur(2px);
     }
 
-    .modal-overlay.open { display: flex; }
-
-    .modal {
-      background: #FFFFFF;
-      border-radius: 12px;
-      max-width: 900px;
-      width: 100%;
-      box-shadow: 0 20px 50px rgba(15, 28, 46, 0.25);
-      border: 1px solid var(--border);
-      animation: modalIn 0.2s var(--ease);
-      margin: auto;
+    .drawer-overlay.open {
+      opacity: 1;
+      visibility: visible;
     }
 
-    @keyframes modalIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(560px,100%);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .5s var(--ease);
+      box-shadow: -20px 0 60px rgba(11,27,49,.3);
     }
 
-    .modal-header {
+    .drawer.wide {
+      width: min(740px,100%);
+    }
+
+    .drawer-overlay.open .drawer {
+      transform: none;
+    }
+
+    .drawer-head {
+      position: relative;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      padding: 1.5rem 1.75rem 1rem 1.75rem;
-      border-bottom: 1px solid #EDF0F4;
       gap: 1rem;
-      position: sticky;
-      top: 0;
-      background: #FFFFFF;
-      border-radius: 12px 12px 0 0;
-      z-index: 2;
+      padding: 1.5rem 1.5rem 1.1rem;
+      border-bottom: 1px solid #EDF0F4;
     }
 
-    .modal-title-group { display: flex; flex-direction: column; gap: 0.25rem; }
+    .drawer-head::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
+    }
 
-    .modal-title {
+    .drawer-title {
       font-size: 1.2rem;
       font-weight: 700;
       color: var(--navy);
-      letter-spacing: -0.01em;
+      line-height: 1.3;
     }
 
-    .modal-subtitle {
-      font-size: 0.78rem;
+    .drawer-sub {
+      font-size: .8rem;
       color: var(--muted);
-      font-weight: 450;
+      margin-top: .2rem;
     }
 
-    .modal-close {
-      background: none;
+    .drawer-close {
+      width: 34px;
+      height: 34px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: #fff;
+      border-radius: 10px;
       cursor: pointer;
       color: var(--muted);
-      font-size: 0.95rem;
       flex-shrink: 0;
-      transition: background 0.2s var(--ease);
+      transition: transform .35s var(--ease), background .2s;
     }
 
-    .modal-close:hover { background: #F3F5F8; color: var(--navy); }
+    .drawer-close:hover {
+      background: var(--bg);
+      color: var(--navy);
+      transform: rotate(90deg);
+    }
 
-    .modal-body {
-      padding: 1.5rem 1.75rem 1.75rem 1.75rem;
-      max-height: calc(100vh - 220px);
+    .drawer-body {
+      padding: 1.25rem 1.5rem 1.75rem;
       overflow-y: auto;
+      flex: 1;
     }
 
-    /* Report card */
+    .d-sec {
+      margin-bottom: 1.35rem;
+      opacity: 0;
+    }
+
+    .drawer-overlay.open .d-sec {
+      animation: rise .6s var(--ease) both;
+      animation-delay: calc(.15s + var(--i,0)*70ms);
+    }
+
     .report-card {
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.5rem;
-      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 1.35rem;
+      background: #fff;
     }
 
     .report-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 1.5rem;
-      padding-bottom: 1.25rem;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
       border-bottom: 2px solid var(--navy);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
       flex-wrap: wrap;
     }
 
-    .report-school { display: flex; flex-direction: column; gap: 0.15rem; }
-
     .report-school-name {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
       color: var(--navy);
     }
 
     .report-school-detail {
-      font-size: 0.72rem;
+      font-size: .76rem;
       color: var(--muted);
-      font-weight: 450;
-    }
-
-    .report-doc-type {
-      font-size: 0.65rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--green);
-      border: 1px solid var(--success-border);
-      background: var(--success-bg);
-      border-radius: 6px;
-      padding: 0.35rem 0.8rem;
-      white-space: nowrap;
     }
 
     .report-bio {
       display: flex;
-      gap: 1.5rem;
+      gap: 1.25rem;
       align-items: flex-start;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       flex-wrap: wrap;
     }
 
-    .report-photo {
-      width: 80px;
-      height: 80px;
-      background: #F3F5F8;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #A0B8D4;
-      letter-spacing: 0.5px;
-      user-select: none;
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #fff;
       flex-shrink: 0;
+      background: linear-gradient(135deg,var(--blue),var(--cyan));
     }
 
     .report-bio-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.6rem 1.5rem;
+      gap: .65rem 1.1rem;
       flex: 1;
-      min-width: 240px;
+      min-width: 220px;
     }
 
-    .bio-item { display: flex; flex-direction: column; gap: 0.1rem; }
-
-    .bio-label {
-      font-size: 0.63rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    .dl {
+      font-size: .74rem;
       color: var(--muted);
-      font-weight: 700;
     }
 
-    .bio-value { font-weight: 550; color: var(--text); font-size: 0.85rem; }
+    .dv {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
 
-    .report-section-title {
-      font-size: 0.68rem;
+    .d-sec h4 {
+      font-size: .84rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
       color: var(--navy);
-      padding-bottom: 0.5rem;
+      margin-bottom: .65rem;
+      padding-bottom: .4rem;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 0.75rem;
-      margin-top: 1.5rem;
     }
 
     .report-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.82rem;
-      margin-bottom: 0.5rem;
+      font-size: .84rem;
+      font-variant-numeric: tabular-nums;
     }
 
     .report-table th {
       text-align: left;
-      font-size: 0.62rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-size: .74rem;
       color: var(--muted);
-      font-weight: 700;
-      padding: 0.5rem 0.6rem;
+      font-weight: 600;
+      padding: .5rem .6rem;
       border-bottom: 1px solid var(--border);
-      background: #F9FAFC;
+      background: var(--bg);
     }
 
     .report-table td {
-      padding: 0.55rem 0.6rem;
+      padding: .55rem .6rem;
       border-bottom: 1px solid #EDF0F4;
       color: var(--text);
-      font-weight: 450;
     }
 
-    .report-table tr:last-child td { border-bottom: none; }
+    .report-table tr:last-child td {
+      border-bottom: none;
+    }
 
-    .report-table .grade { font-weight: 700; color: var(--navy); }
+    .report-table .grade {
+      font-weight: 700;
+      color: var(--navy);
+    }
 
     .report-table tfoot td {
       border-top: 1px solid var(--border);
       border-bottom: none;
-      padding-top: 0.7rem;
+      padding-top: .65rem;
       font-weight: 700;
       color: var(--navy);
     }
 
-    .summary-strip {
+    .tiles {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
-      margin-top: 1.25rem;
-      margin-bottom: 0.5rem;
+      grid-template-columns: repeat(4, minmax(84px, 1fr));
+      gap: .6rem;
     }
 
-    .summary-item {
-      background: #F9FAFC;
+    .tile {
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.7rem 0.85rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
+      border-radius: 12px;
+      padding: .7rem .8rem;
     }
 
-    .summary-label {
-      font-size: 0.6rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    .tile small {
+      display: block;
+      font-size: .74rem;
       color: var(--muted);
-      font-weight: 700;
     }
 
-    .summary-value {
-      font-size: 1.1rem;
-      font-weight: 700;
+    .tile b {
+      font-size: 1.05rem;
       color: var(--navy);
-      line-height: 1.2;
       font-variant-numeric: tabular-nums;
     }
 
     .remarks-block {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-top: 1.5rem;
+      gap: .85rem;
     }
 
     .remark-box {
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.85rem 1rem;
-    }
-
-    .remark-box-label {
-      font-size: 0.6rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 0.35rem;
+      border-radius: 12px;
+      padding: .8rem .95rem;
+      background: var(--bg);
     }
 
     .remark-box-text {
-      font-size: 0.82rem;
+      font-size: .84rem;
       color: var(--text);
-      line-height: 1.5;
       font-style: italic;
+      margin-top: .25rem;
+    }
+
+    .note {
+      font-size: .78rem;
+      color: #5A6C84;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: .8rem 1rem;
+      line-height: 1.55;
     }
 
     .signature-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 1.5rem;
-      margin-top: 2rem;
-      padding-top: 1rem;
+      gap: 1.25rem;
+      margin-top: 1.35rem;
+      padding-top: .9rem;
       border-top: 1px solid var(--border);
       flex-wrap: wrap;
     }
@@ -1066,279 +1203,282 @@
     .signature-item {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
-      min-width: 160px;
+      gap: .25rem;
+      min-width: 140px;
+      flex: 1;
     }
 
     .signature-line {
       border-bottom: 1px solid var(--text);
-      height: 1.5rem;
+      height: 1.4rem;
       width: 100%;
     }
 
     .signature-label {
-      font-size: 0.6rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-size: .72rem;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 500;
     }
-
-    .promotion-note {
-      margin-top: 1rem;
-      font-size: 0.82rem;
-      color: var(--text);
-      background: #F9FAFC;
-      border: 1px dashed var(--border);
-      border-radius: 6px;
-      padding: 0.7rem 1rem;
-    }
-
-    .promotion-note strong { color: var(--navy); }
 
     .modal-actions {
       display: flex;
       justify-content: flex-end;
-      gap: 0.65rem;
-      margin-top: 1.5rem;
-      padding-top: 1.25rem;
+      gap: .65rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
       border-top: 1px solid #EDF0F4;
       flex-wrap: wrap;
     }
 
-    .btn {
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.6rem 1.2rem;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
-      border: 1px solid transparent;
-      white-space: nowrap;
+    /* ============================================================
+       TOAST
+       ========================================================= */
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translate(-50%,30px);
+      background: var(--navy);
+      color: #fff;
+      font-size: .86rem;
+      font-weight: 500;
+      padding: .7rem 1.2rem;
+      border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(11,27,49,.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: .4s var(--ease);
+      z-index: 3000;
+      display: flex;
+      gap: .6rem;
+      align-items: center;
     }
 
-    .btn-primary { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
-    .btn-primary:hover { background: var(--navy-deep); }
-
-    .btn-secondary { background: #FFFFFF; color: var(--navy); border-color: var(--border-strong); }
-    .btn-secondary:hover { background: #F3F5F8; }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%,0);
+    }
 
     /* ============================================================
        SIGN-OUT MODAL
-    ============================================================ */
-    .signout-overlay {
+       ========================================================= */
+
+    .so-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 28, 46, 0.55);
-      backdrop-filter: blur(2px);
+      background: rgba(11,27,49,.55);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 1.25rem;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.25s var(--ease), visibility 0.25s var(--ease);
+      transition: .25s;
       z-index: 2000;
     }
 
-    .signout-overlay.open { opacity: 1; visibility: visible; }
-
-    .signout-modal {
-      background: #FFFFFF;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 20px 50px rgba(15, 28, 46, 0.25);
-      max-width: 400px;
-      width: 100%;
-      padding: 1.5rem 1.5rem 1.35rem 1.5rem;
-      transform: translateY(8px) scale(0.98);
-      transition: transform 0.25s var(--ease);
+    .so-overlay.open {
+      opacity: 1;
+      visibility: visible;
     }
 
-    .signout-overlay.open .signout-modal { transform: translateY(0) scale(1); }
+    .so-modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 410px;
+      width: 100%;
+      padding: 1.6rem;
+      transform: translateY(14px) scale(.96);
+      transition: transform .4s var(--ease);
+      box-shadow: 0 30px 60px rgba(11,27,49,.35);
+    }
 
-    .signout-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
+    .so-overlay.open .so-modal {
+      transform: none;
+    }
+
+    .so-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
       background: var(--danger-bg);
       color: var(--danger);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      margin-bottom: 0.9rem;
-      border: 1px solid var(--danger-border);
+      display: grid;
+      place-items: center;
+      margin-bottom: .9rem;
     }
 
-    .signout-title {
-      font-size: 1.05rem;
+    .so-title {
       font-weight: 700;
+      font-size: 1.1rem;
       color: var(--navy);
-      letter-spacing: -0.01em;
-      margin-bottom: 0.35rem;
     }
 
-    .signout-text {
-      font-size: 0.86rem;
+    .so-text {
+      font-size: .88rem;
       color: var(--muted);
-      line-height: 1.55;
-      margin-bottom: 1.35rem;
+      margin: .35rem 0 1.4rem;
     }
 
-    .signout-actions {
+    .so-actions {
       display: flex;
       justify-content: flex-end;
-      gap: 0.6rem;
-      flex-wrap: wrap;
+      gap: .6rem;
     }
 
-    .btn-danger { background: var(--danger); color: #FFFFFF; border-color: var(--danger); }
-    .btn-danger:hover { background: #9A2F2F; border-color: #9A2F2F; }
+    .btn {
+      font-size: .86rem;
+      font-weight: 600;
+      padding: .62rem 1.15rem;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-deep);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--navy);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: #9A2F2F;
+    }
 
     /* ============================================================
-       RESPONSIVE
-    ============================================================ */
+       RESPONSIVE & PRINT
+       ========================================================= */
+
     @media (max-width: 1100px) {
-      :root { --sidebar-w: 230px; }
+      .topbar { padding: .8rem 1.5rem; }
       .main { padding: 1.5rem; }
-      .topbar { padding: 0.85rem 1.5rem; }
-      .report-bio-grid { grid-template-columns: repeat(2, 1fr); }
-      .summary-strip { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 820px) {
       body { flex-direction: column; }
-
-      .topbar { padding: 0.75rem 1rem; }
-      .hamburger { display: inline-flex; }
-
+      .page { margin-left: 0; }
+      .hamburger { display: inline-grid; place-items: center; }
       .sidebar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        width: var(--sidebar-w-mobile);
-        max-width: 85vw;
         transform: translateX(-100%);
-        box-shadow: 6px 0 24px rgba(15, 28, 46, 0.25);
-        padding: 1.25rem 0 1.25rem 0;
-        overflow-y: auto;
+        max-width: 85vw;
+        box-shadow: 8px 0 30px rgba(11,27,49,.3);
       }
-
-      .sidebar.open { transform: translateX(0); }
-      .sidebar-close { display: inline-flex; }
-
-      .sidebar-header {
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 0 1.25rem 1.25rem 1.25rem;
-      }
-
-      .nav-section { margin-top: 1.25rem; }
-      .nav-section-title { padding: 0 1.25rem 0.55rem 1.25rem; }
-      .nav-item { padding: 0.7rem 1.25rem; font-size: 0.88rem; }
-
-      .account-section {
-        margin-top: 1.25rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-        padding-top: 1rem;
-      }
-
-      .main {
-        padding: 1.25rem 1rem 1.5rem 1rem;
-        width: 100%;
-      }
-
-      .topbar-session { display: none; }
-
-      .documents-grid { grid-template-columns: 1fr; }
-      .remarks-block { grid-template-columns: 1fr; }
-      .report-bio { flex-direction: column; }
-      .summary-strip { grid-template-columns: 1fr 1fr; }
-      .filter-bar { gap: 1rem; }
-      .filter-group { min-width: 130px; flex: 1; }
-      .footer { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
-      .stats-row { grid-template-columns: 1fr 1fr; }
-
-      .modal-overlay { padding: 1rem 0.75rem; }
-      .modal-body { max-height: calc(100vh - 140px); }
+      .sidebar.open { transform: none; }
+      .sidebar-close { display: grid; place-items: center; }
+      .topbar { padding: .7rem 1rem; }
+      .session { display: none; }
+      .main { padding: 1.1rem 1rem 1.5rem; }
+      .documents-grid, .remarks-block { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 480px) {
-      .stats-row { grid-template-columns: 1fr; }
-      .panel-header { flex-direction: column; align-items: flex-start; }
-      .report-bio-grid { grid-template-columns: 1fr; }
-      .summary-strip { grid-template-columns: 1fr; }
-      .signature-row { flex-direction: column; align-items: stretch; }
-      .page-title { font-size: 1.3rem; }
+    @media (max-width: 640px) {
+      .stats, .sk-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: .75rem;
+      }
+      .stat { padding: .9rem; }
+      .stat-icon { display: none; }
+      .report-bio-grid, .tiles { grid-template-columns: 1fr 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
+        animation: none !important;
+        transition-duration: .001ms !important;
+        transition-delay: 0s !important;
       }
+      .reveal, .d-sec { opacity: 1; }
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      .drawer-overlay.open, .drawer-overlay.open * { visibility: visible; }
+      .drawer-overlay.open {
+        position: static;
+        background: none;
+      }
+      .drawer {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        transform: none !important;
+      }
+      .drawer-close, .modal-actions { display: none; }
     }
   </style>
 </head>
-
 <body>
-  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+  <div class="overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
-  <!-- ========== SIDEBAR ========== -->
+  <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar" aria-label="Parent portal navigation">
-    <div class="sidebar-header">
-      <div class="sidebar-header-text">
+    <div class="brand">
+      <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="brand-text">
         <div class="school-name">Saint Academy</div>
         <div class="portal-label">Parent Portal</div>
       </div>
-      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
     </div>
-
-    <div class="nav-section">
-      <div class="nav-section-title">Main Menu</div>
-      <ul class="nav-list">
-        <li class="nav-item" onclick="location.href='/parent/home'">
-          <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
-          Dashboard
-        </li>
-        <li class="nav-item" onclick="location.href='/parent/student'">
-          <span class="nav-icon"><i class="fa-solid fa-children"></i></span>
-          My Children
-        </li>
-        <li class="nav-item active">
-          <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
-          Academic Records
-        </li>
-        <li class="nav-item" onclick="location.href='/parent/attendance'">
-          <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
-          Attendance
-        </li>
-        <li class="nav-item" onclick="location.href='/parent/fees'">
-          <span class="nav-icon"><i class="fa-solid fa-naira-sign"></i></span>
-          Fees &amp; Payments
-        </li>
-        <li class="nav-item" onclick="location.href='/parent/assignment'">
-          <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
-          Assignments
-        </li>
-        <li class="nav-item" onclick="location.href='/parent/calendar'">
-          <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
-          Timetable &amp; Calendar
-        </li>
-        <li class="nav-item" onclick="location.href='/parent/inform'">
-          <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
-          Announcements
-        </li>
-      </ul>
-    </div>
-
-    <div class="nav-section account-section">
-      <div class="nav-section-title">Account</div>
+    <div class="nav-title">Menu</div>
+    <ul class="nav-list">
+      <li class="nav-item" onclick="location.href='/parent/home'">
+        <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
+        Dashboard
+      </li>
+      <li class="nav-item" onclick="location.href='/parent/student'">
+        <span class="nav-icon"><i class="fa-solid fa-children"></i></span>
+        My Children
+      </li>
+      <li class="nav-item active">
+        <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+        Academic Records
+      </li>
+      <li class="nav-item" onclick="location.href='/parent/attendance'">
+        <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
+        Attendance
+      </li>
+      <li class="nav-item" onclick="location.href='/parent/fees'">
+        <span class="nav-icon"><i class="fa-solid fa-naira-sign"></i></span>
+        Fees &amp; Payments
+      </li>
+      <li class="nav-item" onclick="location.href='/parent/assignment'">
+        <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
+        Assignments
+      </li>
+      <li class="nav-item" onclick="location.href='/parent/calendar'">
+        <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
+        Timetable &amp; Calendar
+      </li>
+      <li class="nav-item" onclick="location.href='/parent/inform'">
+        <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
+        Announcements
+      </li>
+    </ul>
+    <div class="account">
+      <div class="nav-title">Account</div>
       <ul class="nav-list">
         <li class="nav-item" onclick="location.href='/parent/profile'">
           <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span>
@@ -1348,119 +1488,82 @@
     </div>
   </aside>
 
-  <!-- ========== PAGE COLUMN ========== -->
-  <div style="flex:1; display:flex; flex-direction:column; min-width:0;">
+  <!-- PAGE COLUMN -->
+  <div class="page">
     <header class="topbar">
       <div class="topbar-left">
-        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
-          <i class="fa-solid fa-bars"></i>
-        </button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
         <div class="topbar-titles">
           <span class="topbar-title" id="topbarParentName">Parent</span>
-          <span class="topbar-subtitle">Saint Academy · Parent Portal</span>
+          <span class="topbar-subtitle">Saint Academy Parent Portal</span>
         </div>
       </div>
       <div class="topbar-right">
-        <span class="topbar-session" id="sessionBadge">Session · —</span>
-        <button class="topbar-signout" id="topbarSignOut" aria-label="Sign out" title="Sign out">
-          <i class="fa-solid fa-right-from-bracket"></i>
-        </button>
+        <span class="session" id="sessionBadge">Session —</span>
+        <button class="signout" id="topbarSignOut" aria-label="Sign out" title="Sign out"><i class="fa-solid fa-right-from-bracket"></i></button>
       </div>
     </header>
 
-    <main class="main">
-      <div class="breadcrumb">Parent Portal <span>/</span> Academics</div>
-      <h1 class="page-title">Academic Records</h1>
+    <main class="main" id="main">
+      <div class="crumbs">Parent portal <i class="fa-solid fa-chevron-right"></i> Academics</div>
+      <h1 class="page-title">Academic records</h1>
       <p class="page-subhead">Access your children's academic history, examination results and report cards.</p>
 
       <!-- SKELETON -->
-      <div class="page-skeleton" id="pageSkeleton">
-        <div class="stats-row">
-          <div class="stat-card">
-            <div class="sk sk-line sk-w-60 sk-mb-8"></div>
-            <div class="sk" style="height:1.8rem; width:50%; margin-bottom:0.35rem;"></div>
-            <div class="sk sk-line sk-w-40"></div>
-          </div>
-          <div class="stat-card">
-            <div class="sk sk-line sk-w-60 sk-mb-8"></div>
-            <div class="sk" style="height:1.8rem; width:50%; margin-bottom:0.35rem;"></div>
-            <div class="sk sk-line sk-w-40"></div>
-          </div>
-        </div>
-
-        <div class="filter-bar">
-          <div class="sk sk-line sk-w-20" style="height:2rem;"></div>
-          <div class="sk sk-line sk-w-20" style="height:2rem;"></div>
-          <div class="sk sk-line sk-w-20" style="height:2rem;"></div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-header">
-            <div class="sk sk-line sk-w-30"></div>
-            <div class="sk sk-line sk-w-20"></div>
-          </div>
-          <div style="padding: 0.5rem 1.5rem 1.5rem;">
-            <div class="sk-row">
-              <div class="sk-row-text"><div class="sk sk-line sk-w-50"></div><div class="sk sk-line sk-w-30"></div></div>
-              <div class="sk-row-pill"></div>
-            </div>
-            <div class="sk-row">
-              <div class="sk-row-text"><div class="sk sk-line sk-w-40"></div><div class="sk sk-line sk-w-30"></div></div>
-              <div class="sk-row-pill"></div>
-            </div>
-            <div class="sk-row">
-              <div class="sk-row-text"><div class="sk sk-line sk-w-50"></div><div class="sk sk-line sk-w-30"></div></div>
-              <div class="sk-row-pill"></div>
-            </div>
-          </div>
-        </div>
+      <div class="page-skeleton">
+        <div class="sk-stats"><div class="sk"></div><div class="sk"></div></div>
+        <div class="sk sk-bar"></div>
+        <div class="sk sk-list"></div>
       </div>
 
       <!-- CONTENT -->
-      <div class="page-content" id="pageContent">
-        <!-- Stats -->
-        <div class="stats-row">
-          <div class="stat-card">
-            <div class="stat-label">Total Students</div>
-            <div class="stat-value" id="statStudents">—</div>
-            <div class="stat-sub">Linked to your account</div>
+      <div class="page-content">
+        <section class="stats">
+          <div class="stat reveal" style="--i:0">
+            <div class="stat-icon t-submitted"><i class="fa-solid fa-children"></i></div>
+            <div class="stat-body">
+              <div class="stat-label">Total students</div>
+              <div class="stat-value" id="statStudents">00</div>
+              <div class="stat-sub">Linked to your account</div>
+            </div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Published Results</div>
-            <div class="stat-value" id="statResults">—</div>
-            <div class="stat-sub">Across all sessions</div>
+          <div class="stat reveal" style="--i:1">
+            <div class="stat-icon t-reviewed"><i class="fa-solid fa-award"></i></div>
+            <div class="stat-body">
+              <div class="stat-label">Published results</div>
+              <div class="stat-value" id="statResults">00</div>
+              <div class="stat-sub">Across all sessions</div>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <!-- Filter bar -->
-        <div class="filter-bar">
+        <section class="toolbar reveal" style="--i:2" aria-label="Filter academic records">
           <div class="filter-group">
-            <label class="filter-label" for="filterStudent">Select Student</label>
-            <select class="filter-select" id="filterStudent">
-              <option value="all">All Children</option>
+            <label class="filter-label" for="filterStudent">Select student</label>
+            <select class="select" id="filterStudent">
+              <option value="all">All children</option>
             </select>
           </div>
           <div class="filter-group">
-            <label class="filter-label" for="filterSession">Academic Session</label>
-            <select class="filter-select" id="filterSession"></select>
+            <label class="filter-label" for="filterSession">Academic session</label>
+            <select class="select" id="filterSession"></select>
           </div>
           <div class="filter-group">
             <label class="filter-label" for="filterTerm">Term</label>
-            <select class="filter-select" id="filterTerm">
+            <select class="select" id="filterTerm">
               <option value="First Term">First Term</option>
               <option value="Second Term">Second Term</option>
               <option value="Third Term">Third Term</option>
             </select>
           </div>
-        </div>
+        </section>
 
-        <!-- Results panel -->
-        <div class="panel">
+        <section class="panel reveal" style="--i:3">
           <div class="panel-header">
-            <span class="panel-title">Examination Results</span>
-            <span class="panel-meta" id="resultsMeta">— Records</span>
+            <span class="panel-title">Examination results</span>
+            <span class="panel-meta" id="resultsMeta">0 records</span>
           </div>
-          <div class="subhead-strip">Published Academic Results</div>
+          <div class="subhead-strip">Published academic results</div>
           <div class="table-wrap">
             <table class="records-table">
               <thead>
@@ -1477,65 +1580,61 @@
               <tbody id="resultsTableBody"></tbody>
             </table>
           </div>
-        </div>
+        </section>
 
-        <!-- Documents -->
-        <div class="documents-grid">
+        <section class="documents-grid reveal" style="--i:4">
           <div class="doc-card">
-            <div class="doc-card-title">Official Term Report Cards</div>
+            <div class="doc-card-title">Official term report cards</div>
             <div class="doc-card-desc">Published reports for each child. Formal school report documents with subject scores, teacher and principal remarks.</div>
-            <button class="doc-card-meta" onclick="alert('Report cards can be opened individually from the table above.')">View archive →</button>
+            <button class="doc-card-action" type="button" onclick="toast('Open any result row above to view or print a report card.')">
+              View archive <i class="fa-solid fa-arrow-right"></i>
+            </button>
           </div>
           <div class="doc-card">
-            <div class="doc-card-title">Academic History</div>
+            <div class="doc-card-title">Academic history</div>
             <div class="doc-card-desc">Previous sessions and terms. Review subject performance, promotion history and historical remarks.</div>
-            <button class="doc-card-meta" onclick="switchToAllSessions()">View history →</button>
+            <button class="doc-card-action" type="button" onclick="switchToAllSessions()">
+              View history <i class="fa-solid fa-arrow-right"></i>
+            </button>
           </div>
-        </div>
+        </section>
 
-        <!-- Footer -->
-        <footer class="footer">
-          <div class="footer-copy">© 2026 Saint Academy</div>
-        </footer>
+        <footer class="footer">© 2026 Saint Academy</footer>
       </div>
     </main>
   </div>
 
-  <!-- ========== REPORT CARD MODAL ========== -->
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-header">
-        <div class="modal-title-group">
-          <div class="modal-title" id="modalTitle">Official Report Card</div>
-          <div class="modal-subtitle" id="modalSubtitle">Published academic record</div>
+  <!-- REPORT CARD DRAWER -->
+  <div class="drawer-overlay" id="drawerOverlay">
+    <aside class="drawer wide" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <div>
+          <div class="drawer-title" id="drawerTitle">Official report card</div>
+          <div class="drawer-sub" id="drawerSub">Published academic record</div>
         </div>
-        <button class="modal-close" id="modalClose" aria-label="Close report card">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <button class="drawer-close" id="drawerClose" aria-label="Close report card"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
   </div>
 
-  <!-- ========== SIGN-OUT MODAL ========== -->
-  <div class="signout-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
-    <div class="signout-modal">
-      <div class="signout-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
-      <div class="signout-title" id="signOutTitle">Sign out of Parent Portal?</div>
-      <div class="signout-text">
-        You will be returned to the login page and will need to sign in again to access your account.
-      </div>
-      <div class="signout-actions">
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- SIGN-OUT MODAL -->
+  <div class="so-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
+    <div class="so-modal">
+      <div class="so-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+      <div class="so-title" id="signOutTitle">Sign out of Parent Portal?</div>
+      <div class="so-text">You will return to the login page and need to sign in again to access your account.</div>
+      <div class="so-actions">
         <button class="btn btn-secondary" id="modalCancel">Cancel</button>
-        <button class="btn btn-danger" id="modalConfirm">Sign Out</button>
+        <button class="btn btn-danger" id="modalConfirm">Sign out</button>
       </div>
     </div>
   </div>
 
   <script type="module">
-    // ============================================================
     // CONFIG
-    // ============================================================
     const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
     const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
@@ -1545,28 +1644,46 @@
       window.location.replace('/parent/login');
     }
 
-    // ============================================================
     // HELPERS
-    // ============================================================
     const $ = (id) => document.getElementById(id);
-
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
-
     const escAttr = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/"/g, '&quot;');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pad = (v) => String(v).padStart(2, '0');
+    const initials = (name) => String(name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 
-    function initials(name) {
-      return (name || '').split(' ').filter(Boolean).map(n => n[0]).slice(0, 2).join('').toUpperCase();
+    function countUp(el, to, dur = 1000) {
+      const from = Number(el.dataset.v || 0);
+      el.dataset.v = to;
+      if (reduced || from === to) {
+        el.textContent = pad(to);
+        return;
+      }
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - t0) / dur, 1);
+        el.textContent = pad(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 4))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
     }
 
-    // ============================================================
+    let toastTimer;
+    function toast(msg) {
+      const t = $('toast');
+      t.innerHTML = `<i class="fa-solid fa-circle-info" style="color:#35B9C5"></i>${esc(msg)}`;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+    window.toast = toast;
+
     // SIDEBAR TOGGLE
-    // ============================================================
     const sidebar = $('sidebar');
     const overlay = $('sidebarOverlay');
     const hamburgerBtn = $('hamburgerBtn');
-    const sidebarClose = $('sidebarClose');
 
     function openSidebar() {
       sidebar.classList.add('open');
@@ -1586,27 +1703,18 @@
       if (sidebar.classList.contains('open')) closeSidebar();
       else openSidebar();
     });
-
-    sidebarClose.addEventListener('click', closeSidebar);
+    $('sidebarClose').addEventListener('click', closeSidebar);
     overlay.addEventListener('click', closeSidebar);
-
     sidebar.querySelectorAll('.nav-item').forEach(item => {
       item.addEventListener('click', () => {
-        if (window.matchMedia('(max-width: 820px)').matches) closeSidebar();
+        if (matchMedia('(max-width: 820px)').matches) closeSidebar();
       });
     });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && sidebar.classList.contains('open')) closeSidebar();
-    });
-
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 820) closeSidebar();
+      if (innerWidth > 820) closeSidebar();
     });
 
-    // ============================================================
     // AUTHENTICATED FETCH
-    // ============================================================
     async function api(path, options = {}) {
       if (!API_BASE_URL) throw new Error('API base URL not configured');
       const res = await fetch(`${API_BASE_URL}${path}`, {
@@ -1637,95 +1745,16 @@
       return res.json();
     }
 
-    // ============================================================
-    // SKELETON ↔ CONTENT
-    // ============================================================
-    function showSkeleton() {
-      $('pageSkeleton').classList.remove('hidden');
-      $('pageContent').classList.remove('loaded');
-    }
-
-    function showContent() {
-      $('pageSkeleton').classList.add('hidden');
-      $('pageContent').classList.add('loaded');
-    }
-
-    // ============================================================
     // STATE
-    // ============================================================
     let children = [];
-    let allResults = [];      // flattened published results across all children
+    let allResults = [];
+    let firstLoad = true;
 
-    // ============================================================
-    // LOAD DATA
-    // ============================================================
-    async function loadRecords() {
-      showSkeleton();
-
-      try {
-        const [summary, list] = await Promise.all([
-          api('/api/summary').catch(() => null),
-          api('/api/children'),
-        ]);
-
-        // Topbar parent name
-        if (summary?.parent) {
-          const t = summary.parent.title || '';
-          $('topbarParentName').textContent = `${t ? t + ' ' : ''}${summary.parent.full_name || 'Parent'}`.trim();
-        }
-
-        // Session badge
-        try {
-          const school = await fetch(`${API_BASE_URL}/api/school`).then(r => r.json()).catch(() => null);
-          if (school?.session) $('sessionBadge').textContent = `Session · ${school.session}`;
-        } catch (_) {}
-
-        children = Array.isArray(list) ? list : [];
-
-        // Fetch academics for each child in parallel
-        const perChild = await Promise.all(
-          children.map(c =>
-            api(`/api/children/${c.id}/academics`)
-              .then(r => ({ student: c, payload: r }))
-              .catch(() => ({ student: c, payload: null }))
-          )
-        );
-
-        // Flatten only published results
-        allResults = [];
-        perChild.forEach(({ student, payload }) => {
-          const grouped = payload?.grouped || [];
-          grouped.forEach(g => {
-            allResults.push({
-              student,
-              session: g.session,
-              term: g.term,
-              average: g.average ?? 0,
-              subjects: g.subjects || [],
-              grade: computeGrade(g.average ?? 0),
-            });
-          });
-        });
-
-        // Stats
-        $('statStudents').textContent = String(children.length).padStart(2, '0');
-        $('statResults').textContent = String(allResults.length).padStart(2, '0');
-
-        // Populate filters
-        populateStudentFilter();
-        populateSessionFilter();
-
-        renderResults();
-        showContent();
-      } catch (err) {
-        console.error('Records load failed:', err);
-        showContent();
-        $('resultsTableBody').innerHTML = `
-          <tr class="empty-row"><td colspan="7">Unable to load academic records right now.</td></tr>
-        `;
-        $('resultsMeta').textContent = '0 Records';
-      }
-    }
+    const filterStudent = $('filterStudent');
+    const filterSession = $('filterSession');
+    const filterTerm = $('filterTerm');
+    const resultsTableBody = $('resultsTableBody');
+    const resultsMeta = $('resultsMeta');
 
     function computeGrade(avg) {
       if (avg >= 75) return 'A';
@@ -1743,30 +1772,91 @@
       return 'grade-d';
     }
 
-    // ============================================================
-    // FILTERS
-    // ============================================================
-    const filterStudent = $('filterStudent');
-    const filterSession = $('filterSession');
-    const filterTerm = $('filterTerm');
+    // LOAD DATA
+    async function loadRecords() {
+      const main = $('main');
+      if (firstLoad) main.classList.remove('loaded');
+
+      try {
+        const [summary, list] = await Promise.all([
+          api('/api/summary').catch(() => null),
+          api('/api/children'),
+        ]);
+
+        if (summary?.parent) {
+          const t = summary.parent.title || '';
+          $('topbarParentName').textContent = `${t ? t + ' ' : ''}${summary.parent.full_name || 'Parent'}`.trim();
+        }
+
+        fetch(`${API_BASE_URL}/api/school`)
+          .then(r => r.json())
+          .then(sc => { if (sc?.session) $('sessionBadge').textContent = `Session ${sc.session}`; })
+          .catch(() => {});
+
+        children = Array.isArray(list) ? list : [];
+
+        const perChild = await Promise.all(
+          children.map(c =>
+            api(`/api/children/${c.id}/academics`)
+              .then(r => ({ student: c, payload: r }))
+              .catch(() => ({ student: c, payload: null }))
+          )
+        );
+
+        allResults = [];
+        perChild.forEach(({ student, payload }) => {
+          const grouped = payload?.grouped || [];
+          grouped.forEach(g => {
+            allResults.push({
+              student,
+              session: g.session,
+              term: g.term,
+              average: g.average ?? 0,
+              subjects: g.subjects || [],
+              grade: computeGrade(g.average ?? 0),
+            });
+          });
+        });
+
+        countUp($('statStudents'), children.length);
+        countUp($('statResults'), allResults.length);
+
+        populateStudentFilter();
+        populateSessionFilter();
+        renderResults();
+
+        main.classList.add('loaded');
+        firstLoad = false;
+      } catch (err) {
+        console.error('Records load failed:', err);
+        resultsTableBody.innerHTML = `<tr class="empty-row"><td colspan="7">Unable to load academic records right now.</td></tr>`;
+        resultsMeta.textContent = '0 records';
+        main.classList.add('loaded');
+      }
+    }
 
     function populateStudentFilter() {
-      filterStudent.innerHTML = '<option value="all">All Children</option>';
+      const prev = filterStudent.value;
+      filterStudent.innerHTML = '<option value="all">All children</option>';
       children.forEach(c => {
         const opt = document.createElement('option');
         opt.value = c.id;
-        opt.textContent = `${c.full_name} — ${c.class || ''}`;
+        opt.textContent = `${c.full_name}${c.class ? ' — ' + c.class : ''}`;
         filterStudent.appendChild(opt);
       });
+      if ([...filterStudent.options].some(o => o.value === prev)) {
+        filterStudent.value = prev;
+      }
     }
 
     function populateSessionFilter() {
+      const prev = filterSession.value;
       const studentId = filterStudent.value;
       const relevant = studentId === 'all'
         ? allResults
-        : allResults.filter(r => r.student.id === studentId);
+        : allResults.filter(r => String(r.student.id) === String(studentId));
 
-      const sessions = [...new Set(relevant.map(r => r.session))].sort((a, b) => b.localeCompare(a));
+      const sessions = [...new Set(relevant.map(r => r.session).filter(Boolean))].sort((a, b) => b.localeCompare(a));
 
       filterSession.innerHTML = '';
       if (sessions.length === 0) {
@@ -1782,13 +1872,10 @@
         opt.textContent = s;
         filterSession.appendChild(opt);
       });
+      if (sessions.includes(prev)) {
+        filterSession.value = prev;
+      }
     }
-
-    // ============================================================
-    // RENDER RESULTS
-    // ============================================================
-    const resultsTableBody = $('resultsTableBody');
-    const resultsMeta = $('resultsMeta');
 
     function renderResults() {
       const studentId = filterStudent.value;
@@ -1796,13 +1883,13 @@
       const termFilter = filterTerm.value;
 
       const filtered = allResults.filter(r => {
-        if (studentId !== 'all' && r.student.id !== studentId) return false;
+        if (studentId !== 'all' && String(r.student.id) !== String(studentId)) return false;
         if (sessionFilter && r.session !== sessionFilter) return false;
         if (termFilter && r.term !== termFilter) return false;
         return true;
       });
 
-      resultsMeta.textContent = `${filtered.length} Record${filtered.length === 1 ? '' : 's'}`;
+      resultsMeta.textContent = `${filtered.length} record${filtered.length === 1 ? '' : 's'}`;
 
       if (filtered.length === 0) {
         resultsTableBody.innerHTML = `
@@ -1821,18 +1908,18 @@
             <td>
               <div class="student-cell">
                 <span class="student-name">${esc(r.student.full_name)}</span>
-                <span class="student-meta">Adm: ${esc(r.student.admission_no)}</span>
+                <span class="student-meta">Adm: ${esc(r.student.admission_no || '—')}</span>
               </div>
             </td>
             <td>${esc(r.student.class || '—')}</td>
             <td>${esc(r.session)} · ${esc(r.term)}</td>
             <td><span class="avg-display">${avg}</span></td>
-            <td><span class="grade-badge ${gradeClass(grade)}">${esc(grade)}</span></td>
-            <td><span class="status-published">Published</span></td>
+            <td><span class="badge grade-badge ${gradeClass(grade)}">${esc(grade)}</span></td>
+            <td><span class="badge t-reviewed">Published</span></td>
             <td style="text-align:right;">
-              <a class="view-link" onclick="openReportCard(&quot;${escAttr(r.student.id)}&quot;,&quot;${escAttr(r.session)}&quot;,&quot;${escAttr(r.term)}&quot;)">
-                View result / Report card <span class="arrow">→</span>
-              </a>
+              <button class="view-link" type="button" onclick="openReportCard(&quot;${escAttr(r.student.id)}&quot;,&quot;${escAttr(r.session)}&quot;,&quot;${escAttr(r.term)}&quot;)">
+                View report card <i class="fa-solid fa-arrow-right"></i>
+              </button>
             </td>
           </tr>
         `;
@@ -1850,35 +1937,30 @@
       filterStudent.value = 'all';
       populateSessionFilter();
       renderResults();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      toast('Showing all children across available sessions.');
     }
-
     window.switchToAllSessions = switchToAllSessions;
 
-    // ============================================================
-    // REPORT CARD MODAL
-    // ============================================================
-    const modalOverlay = $('modalOverlay');
-    const modalBody = $('modalBody');
-    const modalTitle = $('modalTitle');
-    const modalSubtitle = $('modalSubtitle');
-    const modalClose = $('modalClose');
+    // REPORT CARD DRAWER
+    const drawerOverlay = $('drawerOverlay');
+    const drawerBody = $('drawerBody');
 
     function openReportCard(studentId, session, term) {
       const row = allResults.find(
-        r => r.student.id === studentId && r.session === session && r.term === term
+        r => String(r.student.id) === String(studentId) && r.session === session && r.term === term
       );
       if (!row) return;
 
       const student = row.student;
       const subjects = row.subjects || [];
-      const totalCA = subjects.reduce((sum, s) => sum + (s.ca || 0), 0);
-      const totalExam = subjects.reduce((sum, s) => sum + (s.exam || 0), 0);
-      const totalMarks = subjects.reduce((sum, s) => sum + (s.total || 0), 0);
-      const avg = row.average || 0;
+      const totalCA = subjects.reduce((sum, s) => sum + Number(s.ca || 0), 0);
+      const totalExam = subjects.reduce((sum, s) => sum + Number(s.exam || 0), 0);
+      const totalMarks = subjects.reduce((sum, s) => sum + Number(s.total || 0), 0);
+      const avg = Number(row.average || 0);
 
-      modalTitle.textContent = 'Official Report Card';
-      modalSubtitle.textContent = `${student.full_name} · ${session} · ${term}`;
+      $('drawerTitle').textContent = 'Official report card';
+      $('drawerSub').textContent = `${student.full_name} · ${session} · ${term}`;
 
       const subjectRows = subjects.length
         ? subjects.map(s => `
@@ -1890,117 +1972,111 @@
               <td class="grade">${esc(s.grade || '—')}</td>
             </tr>
           `).join('')
-        : `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:0.75rem;">No subject rows on file.</td></tr>`;
+        : `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:.85rem;">No subject rows on file.</td></tr>`;
 
-      modalBody.innerHTML = `
+      drawerBody.scrollTop = 0;
+      drawerBody.innerHTML = `
         <div class="report-card">
-          <div class="report-head">
-            <div class="report-school">
-              <div class="report-school-name">Saint Academy</div>
-              <div class="report-school-detail">123 Education Avenue, Lagos, Nigeria</div>
-              <div class="report-school-detail">Tel: +234 800 000 0000 · info@saintacademy.edu.ng</div>
+          <section class="d-sec" style="--i:0">
+            <div class="report-head">
+              <div>
+                <div class="report-school-name">Saint Academy</div>
+                <div class="report-school-detail">123 Education Avenue, Lagos, Nigeria</div>
+                <div class="report-school-detail">Tel: +234 800 000 0000 · info@saintacademy.edu.ng</div>
+              </div>
+              <span class="badge t-reviewed">Term report card</span>
             </div>
-            <div class="report-doc-type">Term Report Card</div>
-          </div>
+          </section>
 
-          <div class="report-bio">
-            <div class="report-photo">${esc(initials(student.full_name))}</div>
-            <div class="report-bio-grid">
-              <div class="bio-item"><span class="bio-label">Student Name</span><span class="bio-value">${esc(student.full_name)}</span></div>
-              <div class="bio-item"><span class="bio-label">Admission No.</span><span class="bio-value">${esc(student.admission_no)}</span></div>
-              <div class="bio-item"><span class="bio-label">Class / Arm</span><span class="bio-value">${esc(student.class || '—')}</span></div>
-              <div class="bio-item"><span class="bio-label">Session</span><span class="bio-value">${esc(session)}</span></div>
-              <div class="bio-item"><span class="bio-label">Term</span><span class="bio-value">${esc(term)}</span></div>
-              <div class="bio-item"><span class="bio-label">Level</span><span class="bio-value">${esc(student.level || '—')}</span></div>
+          <section class="d-sec" style="--i:1">
+            <div class="report-bio">
+              <div class="avatar">${esc(initials(student.full_name))}</div>
+              <div class="report-bio-grid">
+                <div><div class="dl">Student name</div><div class="dv">${esc(student.full_name)}</div></div>
+                <div><div class="dl">Admission no.</div><div class="dv">${esc(student.admission_no || '—')}</div></div>
+                <div><div class="dl">Class / Arm</div><div class="dv">${esc(student.class || '—')}</div></div>
+                <div><div class="dl">Session</div><div class="dv">${esc(session)}</div></div>
+                <div><div class="dl">Term</div><div class="dv">${esc(term)}</div></div>
+                <div><div class="dl">Level</div><div class="dv">${esc(student.level || '—')}</div></div>
+              </div>
             </div>
-          </div>
+          </section>
 
-          <div class="report-section-title">Subject Performance</div>
-          <table class="report-table">
-            <thead>
-              <tr><th>Subject</th><th>CA (30)</th><th>Exam (70)</th><th>Total (100)</th><th>Grade</th></tr>
-            </thead>
-            <tbody>${subjectRows}</tbody>
-            <tfoot>
-              <tr>
-                <td>Total</td>
-                <td>${totalCA}</td>
-                <td>${totalExam}</td>
-                <td>${totalMarks}</td>
-                <td>—</td>
-              </tr>
-            </tfoot>
-          </table>
+          <section class="d-sec" style="--i:2">
+            <h4>Subject performance</h4>
+            <table class="report-table">
+              <thead>
+                <tr><th>Subject</th><th>CA (30)</th><th>Exam (70)</th><th>Total (100)</th><th>Grade</th></tr>
+              </thead>
+              <tbody>${subjectRows}</tbody>
+              <tfoot>
+                <tr>
+                  <td>Total</td>
+                  <td>${totalCA}</td>
+                  <td>${totalExam}</td>
+                  <td>${totalMarks}</td>
+                  <td>—</td>
+                </tr>
+              </tfoot>
+            </table>
+          </section>
 
-          <div class="summary-strip">
-            <div class="summary-item">
-              <span class="summary-label">Overall Average</span>
-              <span class="summary-value">${Math.round(avg)}%</span>
+          <section class="d-sec" style="--i:3">
+            <h4>Summary</h4>
+            <div class="tiles">
+              <div class="tile"><small>Overall average</small><b>${Math.round(avg)}%</b></div>
+              <div class="tile"><small>Grade</small><b>${esc(row.grade)}</b></div>
+              <div class="tile"><small>Subjects</small><b>${subjects.length}</b></div>
+              <div class="tile"><small>Status</small><b>Published</b></div>
             </div>
-            <div class="summary-item">
-              <span class="summary-label">Grade</span>
-              <span class="summary-value">${esc(row.grade)}</span>
-            </div>
-            <div class="summary-item">
-              <span class="summary-label">Subjects</span>
-              <span class="summary-value">${subjects.length}</span>
-            </div>
-            <div class="summary-item">
-              <span class="summary-label">Status</span>
-              <span class="summary-value">Published</span>
-            </div>
-          </div>
+          </section>
 
-          <div class="remarks-block">
-            <div class="remark-box">
-              <div class="remark-box-label">Class Teacher's Remarks</div>
-              <div class="remark-box-text">"—"</div>
+          <section class="d-sec" style="--i:4">
+            <h4>Remarks &amp; notes</h4>
+            <div class="remarks-block">
+              <div class="remark-box">
+                <div class="dl">Class teacher's remarks</div>
+                <div class="remark-box-text">"—"</div>
+              </div>
+              <div class="remark-box">
+                <div class="dl">Principal's remarks</div>
+                <div class="remark-box-text">"—"</div>
+              </div>
             </div>
-            <div class="remark-box">
-              <div class="remark-box-label">Principal's Remarks</div>
-              <div class="remark-box-text">"—"</div>
+            <div class="note" style="margin-top:.85rem;">
+              <b>Note:</b> Remarks and promotion details are recorded by the school and shown here when available.
             </div>
-          </div>
-
-          <div class="promotion-note">
-            <strong>Note:</strong> Remarks and promotion details are recorded by the school and shown here when available.
-          </div>
-
-          <div class="signature-row">
-            <div class="signature-item"><div class="signature-line"></div><div class="signature-label">Class Teacher</div></div>
-            <div class="signature-item"><div class="signature-line"></div><div class="signature-label">Principal</div></div>
-            <div class="signature-item"><div class="signature-line"></div><div class="signature-label">School Stamp</div></div>
-          </div>
+            <div class="signature-row">
+              <div class="signature-item"><div class="signature-line"></div><div class="signature-label">Class teacher</div></div>
+              <div class="signature-item"><div class="signature-line"></div><div class="signature-label">Principal</div></div>
+              <div class="signature-item"><div class="signature-line"></div><div class="signature-label">School stamp</div></div>
+            </div>
+          </section>
         </div>
 
         <div class="modal-actions">
-          <button class="btn btn-secondary" onclick="window.print()">Print Report</button>
-          <button class="btn btn-primary" onclick="window.print()">Download PDF</button>
+          <button class="btn btn-secondary" type="button" onclick="window.print()">Print report</button>
+          <button class="btn btn-primary" type="button" onclick="window.print()">Download PDF</button>
         </div>
       `;
 
-      modalOverlay.classList.add('open');
+      drawerOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
-
-    function closeReportModal() {
-      modalOverlay.classList.remove('open');
-    }
-
-    modalClose.addEventListener('click', closeReportModal);
-    modalOverlay.addEventListener('click', (e) => {
-      if (e.target === modalOverlay) closeReportModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeReportModal();
-    });
-
     window.openReportCard = openReportCard;
 
-    // ============================================================
-    // SIGN-OUT MODAL
-    // ============================================================
+    function closeDrawer() {
+      drawerOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    $('drawerClose').addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', (e) => {
+      if (e.target === drawerOverlay) closeDrawer();
+    });
+
+    // SIGN-OUT
     const signOutModal = $('signOutModal');
-    const modalCancel = $('modalCancel');
     const modalConfirm = $('modalConfirm');
 
     function openSignOutModal() {
@@ -2014,14 +2090,9 @@
     }
 
     $('topbarSignOut').addEventListener('click', openSignOutModal);
-    modalCancel.addEventListener('click', closeSignOutModal);
-
+    $('modalCancel').addEventListener('click', closeSignOutModal);
     signOutModal.addEventListener('click', (e) => {
       if (e.target === signOutModal) closeSignOutModal();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && signOutModal.classList.contains('open')) closeSignOutModal();
     });
 
     modalConfirm.addEventListener('click', async () => {
@@ -2041,9 +2112,15 @@
       window.location.replace('/parent/login');
     });
 
-    // ============================================================
+    // ESCAPE closes the top-most layer first
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (signOutModal.classList.contains('open')) closeSignOutModal();
+      else if (drawerOverlay.classList.contains('open')) closeDrawer();
+      else if (sidebar.classList.contains('open')) closeSidebar();
+    });
+
     // INIT
-    // ============================================================
     loadRecords();
 
     document.addEventListener('visibilitychange', () => {
