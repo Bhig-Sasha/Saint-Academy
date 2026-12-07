@@ -18,26 +18,39 @@
 
   <style>
     :root {
-      --navy: #14243B;
-      --navy-deep: #0F1C2E;
-      --bg: #F3F5F8;
+      /* ═══════════════════════════════════════════════════════════
+         MIDNIGHT BLUE & SKY — Official Design System
+      ═══════════════════════════════════════════════════════════ */
+      --navy: #142B4A;
+      --navy-deep: #0D1F38;
+      --blue: #3478C8;
+      --blue-hover: #2B66AE;
+      --cyan: #35B9C5;
+      --cyan-hover: #2A9CA7;
+      --cyan-bg: #E6F7F9;
+      --cyan-border: #B8E5EA;
+
+      --bg: #F2F6FB;
       --card: #FFFFFF;
       --text: #18283D;
       --muted: #718096;
-      --green: #16845A;
-      --blue: #356BB5;
-      --gold: #B77932;
+
       --border: #E2E8F0;
       --border-strong: #CBD5E0;
+
       --danger: #B33A3A;
       --danger-bg: #FDF2F2;
       --danger-border: #F0D0D0;
-      --success-bg: #E6F3EF;
-      --success-border: #B8DFD3;
-      --success-text: #1C6B58;
+      --success-bg: #E6F7F9;
+      --success-border: #B8E5EA;
+      --success-text: #1E7A83;
       --warning-bg: #FBF4E6;
       --warning-text: #8A6A1F;
       --warning-border: #EADCB8;
+      --info-bg: #E8F0FB;
+      --info-text: #2B5C8A;
+      --info-border: #C3D6E8;
+
       --sidebar-w: 270px;
       --sidebar-w-mobile: 260px;
       --ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -58,13 +71,11 @@
       overflow-x: hidden;
     }
 
-    /* ============================================================
-       MOBILE OVERLAY
-    ============================================================ */
+    /* SIDEBAR & OVERLAY */
     .sidebar-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 28, 46, 0.55);
+      background: rgba(20, 43, 74, 0.55);
       backdrop-filter: blur(2px);
       opacity: 0;
       visibility: hidden;
@@ -74,18 +85,15 @@
 
     .sidebar-overlay.active { opacity: 1; visibility: visible; }
 
-    /* ============================================================
-       SIDEBAR
-    ============================================================ */
     .sidebar {
       width: var(--sidebar-w);
-      background: linear-gradient(180deg, #14243B 0%, #0F1C2E 100%);
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
       color: #FFFFFF;
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
       padding: 1.75rem 0 1.5rem 0;
-      box-shadow: 2px 0 8px rgba(15, 28, 46, 0.06);
+      box-shadow: 2px 0 8px rgba(20, 43, 74, 0.08);
       transition: transform 0.35s var(--ease), width 0.35s var(--ease);
       z-index: 999;
     }
@@ -115,7 +123,7 @@
       font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #94A9C7;
+      color: #7EB8E8;
       margin-top: 0.3rem;
     }
 
@@ -167,8 +175,8 @@
     .nav-item:hover { background-color: rgba(255, 255, 255, 0.05); color: #FFFFFF; }
 
     .nav-item.active {
-      background-color: rgba(255, 255, 255, 0.08);
-      border-left-color: var(--green);
+      background-color: rgba(53, 185, 197, 0.12);
+      border-left-color: var(--cyan);
       color: #FFFFFF;
       font-weight: 500;
     }
@@ -185,7 +193,7 @@
     }
 
     .nav-item:hover .nav-icon { transform: scale(1.08); opacity: 1; }
-    .nav-item.active .nav-icon { opacity: 1; color: #4FD1A5; }
+    .nav-item.active .nav-icon { opacity: 1; color: var(--cyan); }
 
     .account-section {
       margin-top: auto;
@@ -193,9 +201,7 @@
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* ============================================================
-       HEADER BAR
-    ============================================================ */
+    /* HEADER */
     .topbar {
       display: flex;
       align-items: center;
@@ -203,7 +209,7 @@
       background: #FFFFFF;
       border-bottom: 1px solid var(--border);
       padding: 0.85rem 2rem;
-      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.04);
+      box-shadow: 0 1px 3px rgba(20, 43, 74, 0.05);
       position: sticky;
       top: 0;
       z-index: 900;
@@ -234,7 +240,7 @@
       transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
     }
 
-    .hamburger:hover { background: #F3F5F8; border-color: var(--border-strong); }
+    .hamburger:hover { background: var(--bg); border-color: var(--border-strong); }
 
     .topbar-titles { display: flex; flex-direction: column; min-width: 0; }
 
@@ -270,8 +276,8 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--navy);
-      background: #F3F5F8;
-      border: 1px solid var(--border-strong);
+      background: var(--cyan-bg);
+      border: 1px solid var(--cyan-border);
       border-radius: 60px;
       padding: 0.3rem 0.75rem;
       white-space: nowrap;
@@ -300,9 +306,7 @@
 
     .topbar-signout i { font-size: 0.9rem; }
 
-    /* ============================================================
-       MAIN
-    ============================================================ */
+    /* MAIN */
     .main {
       flex: 1;
       padding: 2rem 2.5rem 2rem 2.5rem;
@@ -344,11 +348,9 @@
       max-width: 640px;
     }
 
-    /* ============================================================
-       SKELETON
-    ============================================================ */
+    /* SKELETON */
     .sk {
-      background: linear-gradient(90deg, #E8ECF2 0%, #F4F6FA 50%, #E8ECF2 100%);
+      background: linear-gradient(90deg, #E5ECF5 0%, #F2F6FB 50%, #E5ECF5 100%);
       background-size: 200% 100%;
       animation: shimmer 1.4s infinite ease-in-out;
       border-radius: 6px;
@@ -365,9 +367,6 @@
     .sk-w-40 { width: 40%; }
     .sk-w-50 { width: 50%; }
     .sk-w-60 { width: 60%; }
-    .sk-w-70 { width: 70%; }
-    .sk-w-80 { width: 80%; }
-    .sk-w-90 { width: 90%; }
     .sk-mb-8 { margin-bottom: 0.5rem; }
     .sk-mb-12 { margin-bottom: 0.75rem; }
 
@@ -380,18 +379,14 @@
     }
 
     .sk-row + .sk-row { border-top: 1px solid #F0F3F7; }
-
     .sk-row-text { flex: 1; display: flex; flex-direction: column; gap: 0.35rem; }
-
     .sk-row-pill { width: 62px; height: 1.4rem; border-radius: 20px; }
 
     .page-content { display: none; }
     .page-content.loaded { display: block; }
     .page-skeleton.hidden { display: none; }
 
-    /* ============================================================
-       STATS
-    ============================================================ */
+    /* STATS */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -405,9 +400,19 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1.15rem 1.35rem;
-      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.03);
+      box-shadow: 0 1px 2px rgba(20, 43, 74, 0.04);
       transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
       animation: cardRise 0.45s var(--ease) both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 100%);
     }
 
     .stat-card:nth-child(1) { animation-delay: 0.05s; }
@@ -421,7 +426,7 @@
 
     .stat-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(20, 36, 59, 0.06);
+      box-shadow: 0 6px 18px rgba(20, 43, 74, 0.08);
       border-color: var(--border-strong);
     }
 
@@ -449,9 +454,7 @@
       margin-top: 0.2rem;
     }
 
-    /* ============================================================
-       FILTER BAR
-    ============================================================ */
+    /* FILTER */
     .filter-bar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -462,7 +465,7 @@
       gap: 1.5rem;
       align-items: flex-end;
       margin-bottom: 1.5rem;
-      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.03);
+      box-shadow: 0 1px 2px rgba(20, 43, 74, 0.04);
       animation: cardRise 0.5s var(--ease) both;
       animation-delay: 0.1s;
     }
@@ -492,7 +495,7 @@
       padding: 0.5rem 2rem 0.5rem 0.75rem;
       cursor: pointer;
       appearance: none;
-      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%23728095%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E");
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%23718096%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E");
       background-repeat: no-repeat;
       background-position: right 0.65rem center;
       background-size: 9px;
@@ -502,18 +505,16 @@
 
     .filter-select:focus {
       outline: none;
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(22, 132, 90, 0.12);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(52, 120, 200, 0.14);
     }
 
-    /* ============================================================
-       PANEL
-    ============================================================ */
+    /* PANEL */
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.03);
+      box-shadow: 0 1px 3px rgba(20, 43, 74, 0.04);
       margin-bottom: 1.5rem;
       overflow: hidden;
       animation: cardRise 0.5s var(--ease) both;
@@ -551,13 +552,11 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
-      background: #F9FAFC;
+      background: var(--bg);
       border-bottom: 1px solid var(--border);
     }
 
-    /* ============================================================
-       ATTENDANCE SUMMARY CARDS
-    ============================================================ */
+    /* ATTENDANCE CARDS */
     .attendance-cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -575,7 +574,7 @@
 
     .attendance-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(20, 36, 59, 0.05);
+      box-shadow: 0 6px 18px rgba(20, 43, 74, 0.06);
       border-color: var(--border-strong);
     }
 
@@ -614,11 +613,11 @@
       border: 1px solid transparent;
     }
 
-    .pill-present { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+    .pill-present { background: var(--cyan-bg); color: var(--success-text); border-color: var(--cyan-border); }
     .pill-absent { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
     .pill-late { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
-    .pill-excused { background: #EEF4FA; color: #2B5C8A; border-color: #C3D6E8; }
-    .pill-none { background: #F3F5F8; color: var(--muted); border-color: var(--border); }
+    .pill-excused { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+    .pill-none { background: var(--bg); color: var(--muted); border-color: var(--border); }
 
     .attendance-stats-grid {
       display: grid;
@@ -662,7 +661,7 @@
 
     .rate-bar-fill {
       height: 100%;
-      background: var(--green);
+      background: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 100%);
       border-radius: 3px;
       transition: width 0.6s var(--ease);
     }
@@ -679,7 +678,7 @@
     .view-link {
       font-size: 0.78rem;
       font-weight: 600;
-      color: var(--green);
+      color: var(--cyan);
       text-decoration: none;
       letter-spacing: 0.02em;
       white-space: nowrap;
@@ -694,13 +693,11 @@
       padding: 0;
     }
 
-    .view-link:hover { color: var(--navy); text-decoration: underline; }
+    .view-link:hover { color: var(--cyan-hover); text-decoration: underline; }
 
     .view-link .arrow { font-size: 0.9rem; font-weight: 400; }
 
-    /* ============================================================
-       TABLE
-    ============================================================ */
+    /* TABLE */
     .table-wrap { width: 100%; overflow-x: auto; }
 
     table.log-table {
@@ -718,7 +715,7 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
-      background: #F9FAFC;
+      background: var(--bg);
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
@@ -731,7 +728,7 @@
     }
 
     table.log-table tbody tr:last-child td { border-bottom: none; }
-    table.log-table tbody tr:hover { background-color: #FAFBFC; }
+    table.log-table tbody tr:hover { background-color: var(--bg); }
 
     .log-student-cell { display: flex; flex-direction: column; gap: 0.1rem; }
 
@@ -747,9 +744,7 @@
       font-weight: 450;
     }
 
-    /* ============================================================
-       STATUS GUIDE
-    ============================================================ */
+    /* STATUS GUIDE */
     .guide-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -761,7 +756,7 @@
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 0.9rem 1rem;
-      background: #FAFBFC;
+      background: var(--bg);
     }
 
     .guide-item-title {
@@ -776,10 +771,10 @@
 
     .guide-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
-    .dot-present { background: var(--green); }
+    .dot-present { background: var(--cyan); }
     .dot-absent { background: var(--danger); }
     .dot-late { background: #C99A3A; }
-    .dot-excused { background: #2B5C8A; }
+    .dot-excused { background: var(--blue); }
 
     .guide-item-desc {
       font-size: 0.75rem;
@@ -787,22 +782,13 @@
       line-height: 1.45;
     }
 
-    /* ============================================================
-       EMPTY / FOOTER
-    ============================================================ */
+    /* EMPTY / FOOTER */
     .empty-state {
       padding: 2rem 1.5rem;
       text-align: center;
       color: var(--muted);
       font-size: 0.9rem;
       font-weight: 450;
-    }
-
-    .empty-card {
-      padding: 1rem 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.8rem;
     }
 
     .footer {
@@ -820,14 +806,12 @@
 
     .footer-copy { text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
 
-    /* ============================================================
-       MODALS
-    ============================================================ */
+    /* MODALS */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 28, 46, 0.55);
+      background: rgba(20, 43, 74, 0.55);
       z-index: 1000;
       align-items: flex-start;
       justify-content: center;
@@ -843,10 +827,11 @@
       border-radius: 12px;
       max-width: 900px;
       width: 100%;
-      box-shadow: 0 20px 50px rgba(15, 28, 46, 0.25);
+      box-shadow: 0 20px 50px rgba(20, 43, 74, 0.28);
       border: 1px solid var(--border);
       animation: modalIn 0.2s var(--ease);
       margin: auto;
+      overflow: hidden;
     }
 
     @keyframes modalIn {
@@ -866,6 +851,15 @@
       background: #FFFFFF;
       border-radius: 12px 12px 0 0;
       z-index: 2;
+      position: relative;
+    }
+
+    .modal-header::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 100%);
     }
 
     .modal-title-group { display: flex; flex-direction: column; gap: 0.25rem; }
@@ -899,7 +893,7 @@
       transition: background 0.2s var(--ease);
     }
 
-    .modal-close:hover { background: #F3F5F8; color: var(--navy); }
+    .modal-close:hover { background: var(--bg); color: var(--navy); }
 
     .modal-body {
       padding: 1.5rem 1.75rem 1.75rem 1.75rem;
@@ -915,7 +909,7 @@
     }
 
     .modal-summary-item {
-      background: #F9FAFC;
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 0.7rem 0.85rem;
@@ -969,7 +963,7 @@
       font-weight: 700;
       padding: 0.5rem 0.6rem;
       border-bottom: 1px solid var(--border);
-      background: #F9FAFC;
+      background: var(--bg);
     }
 
     table.detail-table td {
@@ -992,15 +986,15 @@
       border: 1px solid transparent;
     }
 
-    .badge-present { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+    .badge-present { background: var(--cyan-bg); color: var(--success-text); border-color: var(--cyan-border); }
     .badge-absent { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
     .badge-late { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
-    .badge-excused { background: #EEF4FA; color: #2B5C8A; border-color: #C3D6E8; }
+    .badge-excused { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
 
     .absence-note {
       margin-top: 1.5rem;
       padding: 0.85rem 1rem;
-      background: #F9FAFC;
+      background: var(--bg);
       border: 1px dashed var(--border);
       border-radius: 6px;
       font-size: 0.78rem;
@@ -1027,22 +1021,48 @@
       padding: 0.6rem 1.2rem;
       border-radius: 8px;
       cursor: pointer;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
       border: 1px solid transparent;
       white-space: nowrap;
     }
 
-    .btn-primary { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
-    .btn-primary:hover { background: var(--navy-deep); }
+    .btn-primary {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue);
+    }
 
-    .btn-secondary { background: #FFFFFF; color: var(--navy); border-color: var(--border-strong); }
-    .btn-secondary:hover { background: #F3F5F8; }
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      border-color: var(--blue-hover);
+      box-shadow: 0 4px 12px rgba(52, 120, 200, 0.25);
+    }
 
-    /* Sign-out modal */
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #FFFFFF;
+      border-color: var(--danger);
+    }
+
+    .btn-danger:hover { background: #9A2F2F; border-color: #9A2F2F; }
+
+    /* SIGN-OUT */
     .signout-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 28, 46, 0.55);
+      background: rgba(20, 43, 74, 0.55);
       backdrop-filter: blur(2px);
       display: flex;
       align-items: center;
@@ -1060,7 +1080,7 @@
       background: #FFFFFF;
       border-radius: 12px;
       border: 1px solid var(--border);
-      box-shadow: 0 20px 50px rgba(15, 28, 46, 0.25);
+      box-shadow: 0 20px 50px rgba(20, 43, 74, 0.28);
       max-width: 400px;
       width: 100%;
       padding: 1.5rem 1.5rem 1.35rem 1.5rem;
@@ -1106,12 +1126,7 @@
       flex-wrap: wrap;
     }
 
-    .btn-danger { background: var(--danger); color: #FFFFFF; border-color: var(--danger); }
-    .btn-danger:hover { background: #9A2F2F; border-color: #9A2F2F; }
-
-    /* ============================================================
-       RESPONSIVE
-    ============================================================ */
+    /* RESPONSIVE */
     @media (max-width: 1100px) {
       :root { --sidebar-w: 230px; }
       .main { padding: 1.5rem; }
@@ -1134,7 +1149,7 @@
         width: var(--sidebar-w-mobile);
         max-width: 85vw;
         transform: translateX(-100%);
-        box-shadow: 6px 0 24px rgba(15, 28, 46, 0.25);
+        box-shadow: 6px 0 24px rgba(20, 43, 74, 0.28);
         padding: 1.25rem 0 1.25rem 0;
         overflow-y: auto;
       }
@@ -1157,10 +1172,7 @@
         padding-top: 1rem;
       }
 
-      .main {
-        padding: 1.25rem 1rem 1.5rem 1rem;
-        width: 100%;
-      }
+      .main { padding: 1.25rem 1rem 1.5rem 1rem; width: 100%; }
 
       .topbar-session { display: none; }
 
@@ -1197,7 +1209,7 @@
 <body>
   <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
-  <!-- ========== SIDEBAR ========== -->
+  <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar" aria-label="Parent portal navigation">
     <div class="sidebar-header">
       <div class="sidebar-header-text">
@@ -1258,7 +1270,7 @@
     </div>
   </aside>
 
-  <!-- ========== PAGE COLUMN ========== -->
+  <!-- PAGE COLUMN -->
   <div style="flex:1; display:flex; flex-direction:column; min-width:0;">
     <header class="topbar">
       <div class="topbar-left">
@@ -1326,7 +1338,6 @@
 
       <!-- CONTENT -->
       <div class="page-content" id="pageContent">
-        <!-- Stats -->
         <div class="stats-row">
           <div class="stat-card">
             <div class="stat-label">Attendance Rate</div>
@@ -1345,7 +1356,6 @@
           </div>
         </div>
 
-        <!-- Filter bar -->
         <div class="filter-bar">
           <div class="filter-group">
             <label class="filter-label" for="filterStudent">Student</label>
@@ -1367,7 +1377,6 @@
           </div>
         </div>
 
-        <!-- Summary by student -->
         <div class="panel">
           <div class="panel-header">
             <span class="panel-title">Attendance Summary by Student</span>
@@ -1377,7 +1386,6 @@
           <div class="attendance-cards" id="attendanceCards"></div>
         </div>
 
-        <!-- Recent log -->
         <div class="panel">
           <div class="panel-header">
             <span class="panel-title">Recent Attendance Records</span>
@@ -1398,7 +1406,6 @@
           </div>
         </div>
 
-        <!-- Status guide -->
         <div class="panel">
           <div class="panel-header">
             <span class="panel-title">Attendance Status Guide</span>
@@ -1430,7 +1437,7 @@
     </main>
   </div>
 
-  <!-- ========== ATTENDANCE HISTORY MODAL ========== -->
+  <!-- ATTENDANCE HISTORY MODAL -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
@@ -1446,7 +1453,7 @@
     </div>
   </div>
 
-  <!-- ========== SIGN-OUT MODAL ========== -->
+  <!-- SIGN-OUT MODAL -->
   <div class="signout-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
     <div class="signout-modal">
       <div class="signout-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
@@ -1462,9 +1469,7 @@
   </div>
 
   <script type="module">
-    // ============================================================
     // CONFIG
-    // ============================================================
     const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
     const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
@@ -1474,11 +1479,8 @@
       window.location.replace('/parent/login');
     }
 
-    // ============================================================
     // HELPERS
-    // ============================================================
     const $ = (id) => document.getElementById(id);
-
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
@@ -1497,9 +1499,7 @@
       return d.toLocaleDateString('en-GB', { weekday: 'long' });
     }
 
-    // ============================================================
     // SIDEBAR TOGGLE
-    // ============================================================
     const sidebar = $('sidebar');
     const overlay = $('sidebarOverlay');
     const hamburgerBtn = $('hamburgerBtn');
@@ -1511,39 +1511,31 @@
       hamburgerBtn.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
     }
-
     function closeSidebar() {
       sidebar.classList.remove('open');
       overlay.classList.remove('active');
       hamburgerBtn.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
     }
-
     hamburgerBtn.addEventListener('click', () => {
       if (sidebar.classList.contains('open')) closeSidebar();
       else openSidebar();
     });
-
     sidebarClose.addEventListener('click', closeSidebar);
     overlay.addEventListener('click', closeSidebar);
-
     sidebar.querySelectorAll('.nav-item').forEach(item => {
       item.addEventListener('click', () => {
         if (window.matchMedia('(max-width: 820px)').matches) closeSidebar();
       });
     });
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && sidebar.classList.contains('open')) closeSidebar();
     });
-
     window.addEventListener('resize', () => {
       if (window.innerWidth > 820) closeSidebar();
     });
 
-    // ============================================================
     // AUTHENTICATED FETCH
-    // ============================================================
     async function api(path, options = {}) {
       if (!API_BASE_URL) throw new Error('API base URL not configured');
       const res = await fetch(`${API_BASE_URL}${path}`, {
@@ -1554,65 +1546,47 @@
           ...(options.headers || {}),
         },
       });
-
       if (res.status === 401) {
         sessionStorage.removeItem('saintAcademy_access_token');
         sessionStorage.removeItem('saintAcademy_refresh_token');
         window.location.replace('/parent/login');
         throw new Error('Session expired');
       }
-
       if (!res.ok) {
         let msg = `Request failed (${res.status})`;
-        try {
-          const j = await res.json();
-          if (j && j.error) msg = j.error;
-        } catch (_) {}
+        try { const j = await res.json(); if (j?.error) msg = j.error; } catch (_) {}
         throw new Error(msg);
       }
-
       return res.json();
     }
 
-    // ============================================================
-    // SKELETON ↔ CONTENT
-    // ============================================================
     function showSkeleton() {
       $('pageSkeleton').classList.remove('hidden');
       $('pageContent').classList.remove('loaded');
     }
-
     function showContent() {
       $('pageSkeleton').classList.add('hidden');
       $('pageContent').classList.add('loaded');
     }
 
-    // ============================================================
     // STATE
-    // ============================================================
     let children = [];
-    // Map: studentId -> { records: [...], summary: {...} }
     const attendanceByStudent = {};
 
-    // ============================================================
-    // LOAD ATTENDANCE
-    // ============================================================
+    // LOAD
     async function loadAttendance() {
       showSkeleton();
-
       try {
         const [summary, list] = await Promise.all([
           api('/api/summary').catch(() => null),
           api('/api/children'),
         ]);
 
-        // Topbar name
         if (summary?.parent) {
           const t = summary.parent.title || '';
           $('topbarParentName').textContent = `${t ? t + ' ' : ''}${summary.parent.full_name || 'Parent'}`.trim();
         }
 
-        // Session badge
         try {
           const school = await fetch(`${API_BASE_URL}/api/school`).then(r => r.json()).catch(() => null);
           if (school?.session) $('sessionBadge').textContent = `Session · ${school.session}`;
@@ -1620,7 +1594,6 @@
 
         children = Array.isArray(list) ? list : [];
 
-        // Fetch attendance per child
         await Promise.all(
           children.map(async c => {
             try {
@@ -1638,13 +1611,8 @@
           })
         );
 
-        // Populate student filter
         populateStudentFilter();
-
-        // Populate session filter (from aggregate of sessions found in records)
         populateSessionFilter();
-
-        // Set default term if this term's session isn't represented
         renderAll();
         showContent();
       } catch (err) {
@@ -1666,17 +1634,12 @@
       });
     }
 
-    // We infer sessions from the raw records by taking date years.
-    // Since the schema stores per-day records but no session/term, we
-    // derive a "current" list of sessions using current year and previous year.
     function populateSessionFilter() {
       const filterSession = $('filterSession');
       const now = new Date();
       const currentYear = now.getFullYear();
-      // Build the academic year strings (e.g., 2026/2027, 2025/2026)
       const thisSession = `${currentYear}/${currentYear + 1}`;
       const prevSession = `${currentYear - 1}/${currentYear}`;
-
       filterSession.innerHTML = '';
       [thisSession, prevSession].forEach(s => {
         const opt = document.createElement('option');
@@ -1686,9 +1649,7 @@
       });
     }
 
-    // ============================================================
-    // DERIVED HELPERS
-    // ============================================================
+    // HELPERS
     function statusPillClass(status) {
       const s = (status || '').toLowerCase();
       if (s === 'present') return 'pill-present';
@@ -1707,16 +1668,13 @@
       return 'badge-present';
     }
 
-    // Determine what "currentStatus" is for a child based on most recent record
     function currentStatusFor(records) {
       if (!records || records.length === 0) return 'No Data';
       const sorted = [...records].sort((a, b) => new Date(b.date) - new Date(a.date));
       return sorted[0].status || 'Present';
     }
 
-    // ============================================================
-    // RENDER — CARDS + RECENT LOG
-    // ============================================================
+    // RENDER
     const filterStudent = $('filterStudent');
     const filterSession = $('filterSession');
     const filterTerm = $('filterTerm');
@@ -1792,7 +1750,6 @@
         ? children
         : children.filter(c => c.id === studentFilter);
 
-      // Flatten all records across filtered students
       const allRecords = [];
       filtered.forEach(c => {
         const data = attendanceByStudent[c.id];
@@ -1802,7 +1759,6 @@
         });
       });
 
-      // Sort by date descending, take the 6 most recent
       allRecords.sort((a, b) => new Date(b.date) - new Date(a.date));
       const recent = allRecords.slice(0, 6);
 
@@ -1859,9 +1815,7 @@
     filterSession.addEventListener('change', renderAll);
     filterTerm.addEventListener('change', renderAll);
 
-    // ============================================================
     // ATTENDANCE HISTORY MODAL
-    // ============================================================
     const modalOverlay = $('modalOverlay');
     const modalBody = $('modalBody');
     const modalTitle = $('modalTitle');
@@ -1885,7 +1839,6 @@
         return;
       }
 
-      // Build daily rows
       const rows = records.map(r => `
         <tr>
           <td>${esc(formatDate(r.date))}</td>
@@ -1895,7 +1848,6 @@
         </tr>
       `).join('');
 
-      // Monthly summary
       const monthlyMap = {};
       records.forEach(r => {
         const d = new Date(r.date);
@@ -1921,7 +1873,6 @@
         </tr>`;
       }).join('');
 
-      // Absence history
       const absences = records.filter(r => r.status === 'Absent');
       const absenceRows = absences.length
         ? absences.map(r => `
@@ -1933,7 +1884,6 @@
           `).join('')
         : `<tr><td colspan="3" style="text-align:center; color:var(--muted); padding:0.75rem;">No absence records.</td></tr>`;
 
-      // Late arrivals
       const lates = records.filter(r => r.status === 'Late');
       const lateRows = lates.length
         ? lates.map(r => `
@@ -2005,7 +1955,6 @@
     function closeHistoryModal() {
       modalOverlay.classList.remove('open');
     }
-
     modalClose.addEventListener('click', closeHistoryModal);
     modalOverlay.addEventListener('click', (e) => {
       if (e.target === modalOverlay) closeHistoryModal();
@@ -2013,12 +1962,9 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeHistoryModal();
     });
-
     window.openAttendanceHistory = openAttendanceHistory;
 
-    // ============================================================
-    // SIGN-OUT MODAL
-    // ============================================================
+    // SIGN-OUT
     const signOutModal = $('signOutModal');
     const modalCancel = $('modalCancel');
     const modalConfirm = $('modalConfirm');
@@ -2027,27 +1973,21 @@
       signOutModal.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
-
     function closeSignOutModal() {
       signOutModal.classList.remove('open');
       document.body.style.overflow = '';
     }
-
     $('topbarSignOut').addEventListener('click', openSignOutModal);
     modalCancel.addEventListener('click', closeSignOutModal);
-
     signOutModal.addEventListener('click', (e) => {
       if (e.target === signOutModal) closeSignOutModal();
     });
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && signOutModal.classList.contains('open')) closeSignOutModal();
     });
-
     modalConfirm.addEventListener('click', async () => {
       modalConfirm.disabled = true;
       modalConfirm.textContent = 'Signing out…';
-
       try {
         if (SUPABASE_URL && SUPABASE_ANON_KEY) {
           const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
@@ -2055,17 +1995,13 @@
           await supabase.auth.signOut();
         }
       } catch (_) {}
-
       sessionStorage.removeItem('saintAcademy_access_token');
       sessionStorage.removeItem('saintAcademy_refresh_token');
       window.location.replace('/parent/login');
     });
 
-    // ============================================================
     // INIT
-    // ============================================================
     loadAttendance();
-
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) loadAttendance();
     });

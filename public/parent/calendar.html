@@ -18,32 +18,42 @@
 
   <style>
     :root {
-      --navy: #14243B;
-      --navy-deep: #0F1C2E;
-      --bg: #F3F5F8;
+      /* ═══════════════════════════════════════════════════════════
+         MIDNIGHT BLUE & SKY — Official Design System
+      ═══════════════════════════════════════════════════════════ */
+      --navy: #142B4A;
+      --navy-deep: #0D1F38;
+      --blue: #3478C8;
+      --blue-hover: #2B66AE;
+      --cyan: #35B9C5;
+      --cyan-hover: #2A9CA7;
+      --cyan-bg: #E6F7F9;
+      --cyan-border: #B8E5EA;
+
+      --bg: #F2F6FB;
       --card: #FFFFFF;
       --text: #18283D;
       --muted: #718096;
-      --green: #16845A;
-      --blue: #356BB5;
-      --gold: #B77932;
+
       --border: #E2E8F0;
       --border-strong: #CBD5E0;
+
       --danger: #B33A3A;
       --danger-bg: #FDF2F2;
       --danger-border: #F0D0D0;
-      --success-bg: #E6F3EF;
-      --success-border: #B8DFD3;
-      --success-text: #1C6B58;
+      --success-bg: #E6F7F9;
+      --success-border: #B8E5EA;
+      --success-text: #1E7A83;
       --warning-bg: #FBF4E6;
       --warning-text: #8A6A1F;
       --warning-border: #EADCB8;
-      --info-bg: #EEF4FA;
+      --info-bg: #E8F0FB;
       --info-text: #2B5C8A;
       --info-border: #C3D6E8;
       --purple-bg: #F2EEFA;
       --purple-text: #5B3F8A;
       --purple-border: #D8CCEA;
+
       --sidebar-w: 270px;
       --sidebar-w-mobile: 260px;
       --ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -64,13 +74,11 @@
       overflow-x: hidden;
     }
 
-    /* ============================================================
-       SIDEBAR & OVERLAY
-    ============================================================ */
+    /* SIDEBAR & OVERLAY */
     .sidebar-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 28, 46, 0.55);
+      background: rgba(20, 43, 74, 0.55);
       backdrop-filter: blur(2px);
       opacity: 0;
       visibility: hidden;
@@ -81,13 +89,13 @@
 
     .sidebar {
       width: var(--sidebar-w);
-      background: linear-gradient(180deg, #14243B 0%, #0F1C2E 100%);
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
       color: #FFFFFF;
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
       padding: 1.75rem 0 1.5rem 0;
-      box-shadow: 2px 0 8px rgba(15, 28, 46, 0.06);
+      box-shadow: 2px 0 8px rgba(20, 43, 74, 0.08);
       transition: transform 0.35s var(--ease), width 0.35s var(--ease);
       z-index: 999;
     }
@@ -114,7 +122,7 @@
       font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #94A9C7;
+      color: #7EB8E8;
       margin-top: 0.3rem;
     }
     .sidebar-close {
@@ -159,8 +167,8 @@
     }
     .nav-item:hover { background-color: rgba(255, 255, 255, 0.05); color: #FFFFFF; }
     .nav-item.active {
-      background-color: rgba(255, 255, 255, 0.08);
-      border-left-color: var(--green);
+      background-color: rgba(53, 185, 197, 0.12);
+      border-left-color: var(--cyan);
       color: #FFFFFF;
       font-weight: 500;
     }
@@ -175,7 +183,7 @@
       transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
     }
     .nav-item:hover .nav-icon { transform: scale(1.08); opacity: 1; }
-    .nav-item.active .nav-icon { opacity: 1; color: #4FD1A5; }
+    .nav-item.active .nav-icon { opacity: 1; color: var(--cyan); }
 
     .account-section {
       margin-top: auto;
@@ -183,9 +191,7 @@
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* ============================================================
-       HEADER BAR
-    ============================================================ */
+    /* HEADER BAR */
     .topbar {
       display: flex;
       align-items: center;
@@ -193,7 +199,7 @@
       background: #FFFFFF;
       border-bottom: 1px solid var(--border);
       padding: 0.85rem 2rem;
-      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.04);
+      box-shadow: 0 1px 3px rgba(20, 43, 74, 0.05);
       position: sticky;
       top: 0;
       z-index: 900;
@@ -221,7 +227,7 @@
       flex-shrink: 0;
       transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
     }
-    .hamburger:hover { background: #F3F5F8; border-color: var(--border-strong); }
+    .hamburger:hover { background: var(--bg); border-color: var(--border-strong); }
     .topbar-titles { display: flex; flex-direction: column; min-width: 0; }
     .topbar-title {
       font-size: 1rem;
@@ -252,8 +258,8 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--navy);
-      background: #F3F5F8;
-      border: 1px solid var(--border-strong);
+      background: var(--cyan-bg);
+      border: 1px solid var(--cyan-border);
       border-radius: 60px;
       padding: 0.3rem 0.75rem;
       white-space: nowrap;
@@ -279,9 +285,7 @@
     }
     .topbar-signout i { font-size: 0.9rem; }
 
-    /* ============================================================
-       MAIN
-    ============================================================ */
+    /* MAIN */
     .main {
       flex: 1;
       padding: 2rem 2.5rem 2rem 2.5rem;
@@ -320,11 +324,9 @@
       max-width: 680px;
     }
 
-    /* ============================================================
-       SKELETON
-    ============================================================ */
+    /* SKELETON */
     .sk {
-      background: linear-gradient(90deg, #E8ECF2 0%, #F4F6FA 50%, #E8ECF2 100%);
+      background: linear-gradient(90deg, #E5ECF5 0%, #F2F6FB 50%, #E5ECF5 100%);
       background-size: 200% 100%;
       animation: shimmer 1.4s infinite ease-in-out;
       border-radius: 6px;
@@ -342,9 +344,7 @@
     .page-content.loaded { display: block; }
     .page-skeleton.hidden { display: none; }
 
-    /* ============================================================
-       STATS
-    ============================================================ */
+    /* STATS */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -356,9 +356,18 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1.15rem 1.35rem;
-      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.03);
+      box-shadow: 0 1px 2px rgba(20, 43, 74, 0.04);
       transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
       animation: cardRise 0.45s var(--ease) both;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 100%);
     }
     .stat-card:nth-child(1) { animation-delay: 0.05s; }
     .stat-card:nth-child(2) { animation-delay: 0.1s; }
@@ -370,7 +379,7 @@
     }
     .stat-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(20, 36, 59, 0.06);
+      box-shadow: 0 6px 18px rgba(20, 43, 74, 0.08);
       border-color: var(--border-strong);
     }
     .stat-label {
@@ -395,9 +404,7 @@
       margin-top: 0.2rem;
     }
 
-    /* ============================================================
-       FILTER BAR
-    ============================================================ */
+    /* FILTER BAR */
     .filter-bar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -408,7 +415,7 @@
       gap: 1.5rem;
       align-items: flex-end;
       margin-bottom: 1.5rem;
-      box-shadow: 0 1px 2px rgba(20, 36, 59, 0.03);
+      box-shadow: 0 1px 2px rgba(20, 43, 74, 0.04);
       animation: cardRise 0.5s var(--ease) both;
       animation-delay: 0.1s;
     }
@@ -435,7 +442,7 @@
       padding: 0.5rem 2rem 0.5rem 0.75rem;
       cursor: pointer;
       appearance: none;
-      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%23728095%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E");
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%23718096%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E");
       background-repeat: no-repeat;
       background-position: right 0.65rem center;
       background-size: 9px;
@@ -444,18 +451,16 @@
     }
     .filter-select:focus {
       outline: none;
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(22, 132, 90, 0.12);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(52, 120, 200, 0.14);
     }
 
-    /* ============================================================
-       PANEL
-    ============================================================ */
+    /* PANEL */
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.03);
+      box-shadow: 0 1px 3px rgba(20, 43, 74, 0.04);
       margin-bottom: 1.5rem;
       overflow: hidden;
       animation: cardRise 0.5s var(--ease) both;
@@ -482,20 +487,8 @@
       font-weight: 500;
       letter-spacing: 0.02em;
     }
-    .subhead-strip {
-      padding: 0.7rem 1.5rem 0.6rem 1.5rem;
-      font-size: 0.65rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      background: #F9FAFC;
-      border-bottom: 1px solid var(--border);
-    }
 
-    /* ============================================================
-       CALENDAR LAYOUT
-    ============================================================ */
+    /* CALENDAR LAYOUT */
     .calendar-layout {
       display: grid;
       grid-template-columns: 1.4fr 1fr;
@@ -539,7 +532,7 @@
       font-family: inherit;
       transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
     }
-    .cal-nav-btn:hover { background: #F3F5F8; border-color: var(--border-strong); }
+    .cal-nav-btn:hover { background: var(--bg); border-color: var(--border-strong); color: var(--blue); }
 
     .cal-grid { padding: 0 1rem 1.25rem 1rem; }
 
@@ -580,18 +573,18 @@
     }
     .cal-day.outside { color: #C4CEDB; font-weight: 400; }
     .cal-day.has-event {
-      background: #F9FCFB;
-      border-color: #E2EDE9;
+      background: var(--cyan-bg);
+      border-color: var(--cyan-border);
       cursor: pointer;
       font-weight: 600;
       color: var(--navy);
     }
     .cal-day.has-event:hover {
-      background: #EAF4F1;
-      border-color: #B8DFD3;
+      background: #D4F0F2;
+      border-color: var(--cyan);
     }
     .cal-day.today {
-      border: 1.5px solid var(--green);
+      border: 1.5px solid var(--cyan);
       font-weight: 700;
     }
     .cal-day.selected {
@@ -605,13 +598,13 @@
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: var(--green);
+      background: var(--cyan);
       margin-top: 3px;
     }
-    .event-dot.dot-meeting { background: #2B5C8A; }
-    .event-dot.dot-sports { background: #8A6A1F; }
-    .event-dot.dot-holiday { background: #B33A3A; }
-    .event-dot.dot-cultural { background: #5B3F8A; }
+    .event-dot.dot-meeting { background: var(--blue); }
+    .event-dot.dot-sports { background: #C99A3A; }
+    .event-dot.dot-holiday { background: var(--danger); }
+    .event-dot.dot-cultural { background: var(--purple-text); }
 
     .cal-legend {
       display: flex;
@@ -619,7 +612,7 @@
       gap: 1rem;
       padding: 0.85rem 1.5rem;
       border-top: 1px solid #EDF0F4;
-      background: #FAFBFC;
+      background: var(--bg);
       font-size: 0.72rem;
       color: #5A6C84;
     }
@@ -630,15 +623,13 @@
       border-radius: 50%;
       display: inline-block;
     }
-    .legend-dot.legend-academic { background: var(--green); }
-    .legend-dot.legend-meeting { background: #2B5C8A; }
-    .legend-dot.legend-sports { background: #8A6A1F; }
-    .legend-dot.legend-holiday { background: #B33A3A; }
-    .legend-dot.legend-cultural { background: #5B3F8A; }
+    .legend-dot.legend-academic { background: var(--cyan); }
+    .legend-dot.legend-meeting { background: var(--blue); }
+    .legend-dot.legend-sports { background: #C99A3A; }
+    .legend-dot.legend-holiday { background: var(--danger); }
+    .legend-dot.legend-cultural { background: var(--purple-text); }
 
-    /* ============================================================
-       SELECTED DATE PANEL
-    ============================================================ */
+    /* SELECTED DATE PANEL */
     .selected-panel { margin-bottom: 0; }
 
     .selected-head {
@@ -670,9 +661,9 @@
       border-radius: 4px;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      background: var(--success-bg);
+      background: var(--cyan-bg);
       color: var(--success-text);
-      border: 1px solid var(--success-border);
+      border: 1px solid var(--cyan-border);
     }
 
     .selected-body {
@@ -689,7 +680,7 @@
       overflow: hidden;
     }
     .day-card-head {
-      background: #F9FAFC;
+      background: var(--bg);
       padding: 0.75rem 1rem;
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -755,9 +746,7 @@
       border-color: var(--purple-border);
     }
 
-    /* ============================================================
-       TIMETABLES SECTION
-    ============================================================ */
+    /* TIMETABLES SECTION */
     .timetable-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -771,7 +760,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      box-shadow: 0 1px 3px rgba(20, 36, 59, 0.03);
+      box-shadow: 0 1px 3px rgba(20, 43, 74, 0.04);
       overflow: hidden;
     }
     .tt-header {
@@ -792,8 +781,8 @@
       font-size: 0.7rem;
       font-weight: 600;
       color: var(--muted);
-      background: #F3F5F8;
-      border: 1px solid var(--border);
+      background: var(--cyan-bg);
+      border: 1px solid var(--cyan-border);
       border-radius: 20px;
       padding: 0.15rem 0.6rem;
     }
@@ -808,7 +797,7 @@
       flex-wrap: wrap;
     }
     .tt-row:last-child { border-bottom: none; }
-    .tt-row:hover { background: #FAFBFC; }
+    .tt-row:hover { background: var(--bg); }
     .tt-student-info {
       display: flex;
       flex-direction: column;
@@ -828,7 +817,7 @@
     .tt-link {
       font-size: 0.75rem;
       font-weight: 600;
-      color: var(--green);
+      color: var(--cyan);
       cursor: pointer;
       text-decoration: none;
       white-space: nowrap;
@@ -839,12 +828,11 @@
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
+      transition: color 0.2s var(--ease);
     }
-    .tt-link:hover { color: var(--navy); text-decoration: underline; }
+    .tt-link:hover { color: var(--cyan-hover); text-decoration: underline; }
 
-    /* ============================================================
-       UPCOMING EVENTS
-    ============================================================ */
+    /* UPCOMING EVENTS */
     .upcoming-list { display: flex; flex-direction: column; }
     .event-item {
       display: flex;
@@ -856,7 +844,7 @@
       align-items: flex-start;
     }
     .event-item:last-child { border-bottom: none; }
-    .event-item:hover { background: #FAFBFC; }
+    .event-item:hover { background: var(--bg); }
     .event-date-badge {
       flex-shrink: 0;
       width: 54px;
@@ -914,16 +902,16 @@
       text-transform: uppercase;
       white-space: nowrap;
       border: 1px solid var(--border);
-      background: #F9FAFC;
+      background: var(--bg);
       color: #5A6C84;
       align-self: flex-start;
     }
-    .cat-academic { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+    .cat-academic { background: var(--cyan-bg); color: var(--success-text); border-color: var(--cyan-border); }
     .cat-meeting { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
     .cat-sports { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
     .cat-holiday { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
     .cat-cultural { background: var(--purple-bg); color: var(--purple-text); border-color: var(--purple-border); }
-    .cat-activity { background: #F3F5F8; color: #5A6C84; border-color: var(--border); }
+    .cat-activity { background: var(--bg); color: #5A6C84; border-color: var(--border); }
 
     .empty-state {
       padding: 2rem 1.5rem;
@@ -933,9 +921,7 @@
       font-weight: 450;
     }
 
-    /* ============================================================
-       TOOLS SECTION
-    ============================================================ */
+    /* TOOLS SECTION */
     .tools-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -949,7 +935,7 @@
       padding: 0.85rem 1rem;
       border: 1px solid var(--border);
       border-radius: 8px;
-      background: #FAFBFC;
+      background: var(--bg);
       color: var(--navy);
       font-family: inherit;
       font-size: 0.82rem;
@@ -958,7 +944,7 @@
       cursor: pointer;
       transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
     }
-    .tool-btn:hover { background: #FFFFFF; border-color: var(--border-strong); }
+    .tool-btn:hover { background: #FFFFFF; border-color: var(--blue); color: var(--blue); }
     .tool-btn i {
       width: 28px;
       height: 28px;
@@ -966,15 +952,13 @@
       align-items: center;
       justify-content: center;
       border-radius: 6px;
-      background: var(--success-bg);
+      background: var(--cyan-bg);
       color: var(--success-text);
       font-size: 0.8rem;
       flex-shrink: 0;
     }
 
-    /* ============================================================
-       FOOTER
-    ============================================================ */
+    /* FOOTER */
     .footer {
       border-top: 1px solid var(--border);
       padding-top: 1.35rem;
@@ -989,14 +973,12 @@
     }
     .footer-copy { text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
 
-    /* ============================================================
-       MODALS
-    ============================================================ */
+    /* MODALS */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 28, 46, 0.55);
+      background: rgba(20, 43, 74, 0.55);
       z-index: 1000;
       align-items: flex-start;
       justify-content: center;
@@ -1010,10 +992,11 @@
       border-radius: 12px;
       max-width: 720px;
       width: 100%;
-      box-shadow: 0 20px 50px rgba(15, 28, 46, 0.25);
+      box-shadow: 0 20px 50px rgba(20, 43, 74, 0.28);
       border: 1px solid var(--border);
       animation: modalIn 0.2s var(--ease);
       margin: auto;
+      overflow: hidden;
     }
     @keyframes modalIn {
       from { opacity: 0; transform: translateY(10px) scale(0.98); }
@@ -1031,6 +1014,14 @@
       background: #FFFFFF;
       border-radius: 12px 12px 0 0;
       z-index: 2;
+      position: relative;
+    }
+    .modal-header::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 100%);
     }
     .modal-title-group { display: flex; flex-direction: column; gap: 0.25rem; }
     .modal-title {
@@ -1059,7 +1050,7 @@
       flex-shrink: 0;
       transition: background 0.2s var(--ease);
     }
-    .modal-close:hover { background: #F3F5F8; color: var(--navy); }
+    .modal-close:hover { background: var(--bg); color: var(--navy); }
     .modal-body {
       padding: 1.5rem 1.75rem 1.75rem 1.75rem;
       max-height: calc(100vh - 220px);
@@ -1109,13 +1100,13 @@
       padding: 0.6rem 0.9rem;
       border: 1px solid var(--border);
       border-radius: 6px;
-      background: #FAFBFC;
+      background: var(--bg);
       font-size: 0.82rem;
       cursor: pointer;
       transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
     }
     .attachment-item:hover { background: #FFFFFF; border-color: var(--border-strong); }
-    .attachment-icon { font-size: 0.9rem; color: var(--green); flex-shrink: 0; }
+    .attachment-icon { font-size: 0.9rem; color: var(--cyan); flex-shrink: 0; }
     .attachment-name { font-weight: 550; color: var(--text); flex: 1; }
     .attachment-size { font-size: 0.7rem; color: var(--muted); font-weight: 450; }
     .modal-actions {
@@ -1134,14 +1125,22 @@
       padding: 0.6rem 1.2rem;
       border-radius: 8px;
       cursor: pointer;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
       border: 1px solid transparent;
       white-space: nowrap;
     }
-    .btn-primary { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
-    .btn-primary:hover { background: var(--navy-deep); }
+    .btn-primary {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue);
+    }
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      border-color: var(--blue-hover);
+      box-shadow: 0 4px 12px rgba(52, 120, 200, 0.25);
+    }
     .btn-secondary { background: #FFFFFF; color: var(--navy); border-color: var(--border-strong); }
-    .btn-secondary:hover { background: #F3F5F8; }
+    .btn-secondary:hover { background: var(--bg); border-color: var(--blue); color: var(--blue); }
     .btn-danger { background: var(--danger); color: #FFFFFF; border-color: var(--danger); }
     .btn-danger:hover { background: #9A2F2F; border-color: #9A2F2F; }
 
@@ -1149,7 +1148,7 @@
     .signout-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 28, 46, 0.55);
+      background: rgba(20, 43, 74, 0.55);
       backdrop-filter: blur(2px);
       display: flex;
       align-items: center;
@@ -1165,7 +1164,7 @@
       background: #FFFFFF;
       border-radius: 12px;
       border: 1px solid var(--border);
-      box-shadow: 0 20px 50px rgba(15, 28, 46, 0.25);
+      box-shadow: 0 20px 50px rgba(20, 43, 74, 0.28);
       max-width: 400px;
       width: 100%;
       padding: 1.5rem 1.5rem 1.35rem 1.5rem;
@@ -1201,9 +1200,7 @@
     }
     .signout-actions { display: flex; justify-content: flex-end; gap: 0.6rem; flex-wrap: wrap; }
 
-    /* ============================================================
-       RESPONSIVE
-    ============================================================ */
+    /* RESPONSIVE */
     @media (max-width: 1100px) {
       :root { --sidebar-w: 230px; }
       .main { padding: 1.5rem; }
@@ -1222,7 +1219,7 @@
         width: var(--sidebar-w-mobile);
         max-width: 85vw;
         transform: translateX(-100%);
-        box-shadow: 6px 0 24px rgba(15, 28, 46, 0.25);
+        box-shadow: 6px 0 24px rgba(20, 43, 74, 0.28);
         padding: 1.25rem 0 1.25rem 0;
         overflow-y: auto;
       }
@@ -1277,7 +1274,7 @@
 <body>
   <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
-  <!-- ========== SIDEBAR ========== -->
+  <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar" aria-label="Parent portal navigation">
     <div class="sidebar-header">
       <div class="sidebar-header-text">
@@ -1338,7 +1335,7 @@
     </div>
   </aside>
 
-  <!-- ========== PAGE COLUMN ========== -->
+  <!-- PAGE COLUMN -->
   <div style="flex:1; display:flex; flex-direction:column; min-width:0;">
     <header class="topbar">
       <div class="topbar-left">
@@ -1400,7 +1397,6 @@
 
       <!-- CONTENT -->
       <div class="page-content" id="pageContent">
-        <!-- Stats -->
         <div class="stats-row">
           <div class="stat-card">
             <div class="stat-label">Session</div>
@@ -1424,7 +1420,6 @@
           </div>
         </div>
 
-        <!-- Filter bar -->
         <div class="filter-bar">
           <div class="filter-group">
             <label class="filter-label" for="filterStudent">Student</label>
@@ -1446,7 +1441,6 @@
           </div>
         </div>
 
-        <!-- Calendar + Selected Date -->
         <div class="calendar-layout">
           <div class="panel cal-panel">
             <div class="cal-nav">
@@ -1491,7 +1485,6 @@
           </div>
         </div>
 
-        <!-- Timetables -->
         <div class="timetable-grid" style="margin-bottom:1.5rem;">
           <div class="tt-panel">
             <div class="tt-header">
@@ -1514,7 +1507,6 @@
           </div>
         </div>
 
-        <!-- Upcoming Events -->
         <div class="panel">
           <div class="panel-header">
             <span class="panel-title">Upcoming School Events</span>
@@ -1523,7 +1515,6 @@
           <div class="upcoming-list" id="upcomingList"></div>
         </div>
 
-        <!-- Tools -->
         <div class="panel">
           <div class="panel-header">
             <span class="panel-title">Download &amp; Print</span>
@@ -1556,7 +1547,7 @@
     </main>
   </div>
 
-  <!-- ========== EVENT MODAL ========== -->
+  <!-- EVENT MODAL -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
@@ -1572,7 +1563,7 @@
     </div>
   </div>
 
-  <!-- ========== SIGN-OUT MODAL ========== -->
+  <!-- SIGN-OUT MODAL -->
   <div class="signout-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
     <div class="signout-modal">
       <div class="signout-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
@@ -1588,9 +1579,7 @@
   </div>
 
   <script type="module">
-    // ============================================================
     // CONFIG
-    // ============================================================
     const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
     const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
@@ -1600,11 +1589,8 @@
       window.location.replace('/parent/login');
     }
 
-    // ============================================================
     // HELPERS
-    // ============================================================
     const $ = (id) => document.getElementById(id);
-
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
@@ -1651,9 +1637,7 @@
       return map[cat] || 'dot-academic';
     }
 
-    // ============================================================
     // SIDEBAR TOGGLE
-    // ============================================================
     const sidebar = $('sidebar');
     const overlay = $('sidebarOverlay');
     const hamburgerBtn = $('hamburgerBtn');
@@ -1689,9 +1673,7 @@
       if (window.innerWidth > 820) closeSidebar();
     });
 
-    // ============================================================
     // AUTHENTICATED FETCH
-    // ============================================================
     async function api(path, options = {}) {
       if (!API_BASE_URL) throw new Error('API base URL not configured');
       const res = await fetch(`${API_BASE_URL}${path}`, {
@@ -1725,9 +1707,7 @@
       $('pageContent').classList.add('loaded');
     }
 
-    // ============================================================
     // STATE
-    // ============================================================
     let children = [];
     let events = [];
     let schoolSession = '';
@@ -1742,12 +1722,9 @@
       category: 'all'
     };
 
-    // ============================================================
     // LOAD
-    // ============================================================
     async function loadAll() {
       showSkeleton();
-
       try {
         const [summary, list, school] = await Promise.all([
           api('/api/summary').catch(() => null),
@@ -1769,18 +1746,15 @@
         children = Array.isArray(list) ? list : [];
         $('statChildren').textContent = String(children.length).padStart(2, '0');
 
-        // Fetch events
         try {
           events = await api('/api/events');
         } catch (_) {
           events = [];
         }
 
-        // Populate filters
         populateStudentFilter();
         populateSessionFilter();
 
-        // Default view month to first upcoming event or now
         const today = new Date();
         const firstEvent = (events || []).find(e => new Date(e.event_date + 'T00:00:00') >= today);
         if (firstEvent) {
@@ -1811,7 +1785,6 @@
     function populateSessionFilter() {
       const sessions = new Set();
       if (schoolSession) sessions.add(schoolSession);
-      // Derive from events too
       events.forEach(e => {
         const d = new Date(e.event_date + 'T00:00:00');
         const y = d.getFullYear();
@@ -1837,16 +1810,11 @@
       $('filterSession').value = state.session;
     }
 
-    // ============================================================
     // STATS
-    // ============================================================
     function renderStats() {
       $('statChildren').textContent = String(children.length).padStart(2, '0');
-
       const upcoming = events.filter(e => new Date(e.event_date + 'T00:00:00') >= new Date());
       $('statEvents').textContent = String(upcoming.length).padStart(2, '0');
-
-      // Exam schedules: count of event rows whose category is Academic AND audience contains "exam" in title... simpler: count visible events categorized "Academic" with "Exam" in title
       const exams = events.filter(e =>
         (e.category || '').toLowerCase() === 'academic' &&
         (e.title || '').toLowerCase().includes('exam')
@@ -1854,9 +1822,7 @@
       $('statExams').textContent = String(exams.length).padStart(2, '0');
     }
 
-    // ============================================================
     // CALENDAR
-    // ============================================================
     function renderCalendar() {
       const year = state.viewYear;
       const month = state.viewMonth;
@@ -1936,9 +1902,7 @@
       renderCalendar();
     });
 
-    // ============================================================
     // SELECTED DAY
-    // ============================================================
     function renderSelectedDay() {
       const date = state.selectedDate;
       if (!date) {
@@ -1963,7 +1927,6 @@
 
       const dayEvents = events.filter(e => e.event_date === date);
 
-      // Show school events for this date
       const eventsHtml = dayEvents.length
         ? dayEvents.map(e => `
             <div class="day-card">
@@ -1985,9 +1948,7 @@
           `).join('')
         : '';
 
-      // Show per-child timetable entries for this date (we only have current term timetable — approximate by showing schedule when the day matches a school event or leave blank)
       const childrenHtml = filteredChildren.map(c => {
-        // Real timetable entries would come from a timetable API; here we present the child panel only if there are events that day.
         if (dayEvents.length === 0) return '';
         return `
           <div class="day-card">
@@ -2017,9 +1978,7 @@
       $('selectedBody').innerHTML = eventsHtml + childrenHtml;
     }
 
-    // ============================================================
     // TIMETABLES
-    // ============================================================
     function renderTimetables() {
       const filteredChildren = state.student === 'all'
         ? children
@@ -2041,7 +2000,6 @@
           `).join('')
         : `<div class="empty-state">No students match the current filter.</div>`;
 
-      // Exam timetables — show children who have any exam event for this term
       const examChildren = filteredChildren.filter(c => {
         return events.some(e =>
           (e.category || '').toLowerCase() === 'academic' &&
@@ -2068,9 +2026,7 @@
         : `<div class="empty-state">No published exam timetables for the selected children.</div>`;
     }
 
-    // ============================================================
     // UPCOMING EVENTS
-    // ============================================================
     function renderUpcoming() {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
@@ -2113,9 +2069,7 @@
       }).join('');
     }
 
-    // ============================================================
     // FILTERS
-    // ============================================================
     $('filterStudent').addEventListener('change', (e) => {
       state.student = e.target.value;
       renderTimetables();
@@ -2132,9 +2086,7 @@
       renderSelectedDay();
     });
 
-    // ============================================================
     // EVENT MODAL
-    // ============================================================
     const modalOverlay = $('modalOverlay');
     const modalBody = $('modalBody');
     const modalTitle = $('modalTitle');
@@ -2236,9 +2188,7 @@
     });
     window.openEvent = openEvent;
 
-    // ============================================================
     // SIGN-OUT
-    // ============================================================
     const signOutModal = $('signOutModal');
     const modalCancel = $('modalCancel');
     const modalConfirm = $('modalConfirm');
@@ -2274,9 +2224,7 @@
       window.location.replace('/parent/login');
     });
 
-    // ============================================================
     // MASTER RENDER
-    // ============================================================
     function renderAll() {
       renderStats();
       renderCalendar();
@@ -2285,9 +2233,7 @@
       renderUpcoming();
     }
 
-    // ============================================================
     // INIT
-    // ============================================================
     loadAll();
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) loadAll();
