@@ -980,7 +980,7 @@
                   sessionStorage.setItem('saintAcademy_staff_token', auth.session.access_token);
                   sessionStorage.setItem('saintAcademy_staff_refresh', auth.session.refresh_token);
 
-                  window.location.href = '/staff/dashboard';
+                  window.location.href = '/staff/st-home';
                   return;
                 }
               }
@@ -1007,7 +1007,7 @@
           sessionStorage.setItem('saintAcademy_staff_token', data.session.access_token);
           sessionStorage.setItem('saintAcademy_staff_refresh', data.session.refresh_token);
 
-          window.location.href = '/staff/dashboard';
+          window.location.href = '/staff/st-home';
           return;
         } catch (err) {
           console.error('Sign-in error:', err);
