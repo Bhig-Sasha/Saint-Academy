@@ -4,64 +4,57 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saint Academy · Staff Dashboard</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
-    rel="stylesheet"
-  />
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-  />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
+    /* ============================================================
+       MIDNIGHT BLUE & SKY — Design System
+       ========================================================= */
+
     :root {
-      /* MIDNIGHT BLUE & SKY — Official Design System */
       --navy: #142B4A;
-      --navy-deep: #0D1F38;
+      --navy-deep: #0B1B31;
       --blue: #3478C8;
       --blue-hover: #2B66AE;
       --cyan: #35B9C5;
-      --cyan-hover: #2A9CA7;
       --cyan-bg: #E6F7F9;
       --cyan-border: #B8E5EA;
-
       --bg: #F2F6FB;
-      --card: #FFFFFF;
+      --card: #fff;
       --text: #18283D;
-      --muted: #718096;
-
+      --muted: #6B7C93;
       --border: #E2E8F0;
       --border-strong: #CBD5E0;
-
       --danger: #B33A3A;
       --danger-bg: #FDF2F2;
       --danger-border: #F0D0D0;
-      --success-bg: #E6F7F9;
-      --success-border: #B8E5EA;
-      --success-text: #1E7A83;
-      --warning-bg: #FBF4E6;
-      --warning-text: #8A6A1F;
-      --warning-border: #EADCB8;
+      --warn: #8A6A1F;
+      --warn-bg: #FBF4E6;
+      --warn-border: #EADCB8;
+      --info: #2B5C8A;
       --info-bg: #E8F0FB;
-      --info-text: #2B5C8A;
       --info-border: #C3D6E8;
-
-      --sidebar-w: 260px;
-      --sidebar-w-collapsed: 76px;
-      --sidebar-w-mobile: 264px;
-      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --ok: #1E7A83;
+      --sidebar: 262px;
+      --ease: cubic-bezier(.22,1,.36,1);
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { height: 100%; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
 
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       line-height: 1.5;
       display: flex;
       min-height: 100vh;
@@ -69,1077 +62,1519 @@
       overflow-x: hidden;
     }
 
-    /* ---------- SIDEBAR ---------- */
-    .sidebar-overlay {
+    button {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: #B7C6DA var(--bg);
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #B7C6DA;
+      border-radius: 99px;
+      border: 2px solid var(--bg);
+    }
+
+    /* ============================================================
+       SIDEBAR
+       ========================================================= */
+
+    .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(20, 43, 74, 0.55);
-      backdrop-filter: blur(2px);
+      background: rgba(11,27,49,.55);
+      backdrop-filter: blur(3px);
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
+      transition: .3s;
       z-index: 998;
     }
-    .sidebar-overlay.active { opacity: 1; visibility: visible; }
+
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
 
     .sidebar {
-      width: var(--sidebar-w);
-      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
-      color: #FFFFFF;
+      width: var(--sidebar);
+      background: linear-gradient(180deg,var(--navy),var(--navy-deep));
+      color: #fff;
       display: flex;
       flex-direction: column;
-      flex-shrink: 0;
-      padding: 1.5rem 0 1.25rem 0;
-      box-shadow: 2px 0 8px rgba(20, 43, 74, 0.08);
-      transition: width 0.28s var(--ease), transform 0.35s var(--ease);
+      padding: 1.5rem .85rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
       z-index: 999;
-      position: relative;
+      transition: transform .4s var(--ease);
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
     }
 
-    .sidebar.collapsed { width: var(--sidebar-w-collapsed); }
+    .sidebar:hover {
+      scrollbar-color: rgba(255,255,255,.18) transparent;
+    }
 
-    .sidebar-header {
-      padding: 0 1.15rem 1.25rem 1.15rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    .sidebar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: transparent;
+      border: 0;
+      border-radius: 99px;
+      transition: background .3s;
+    }
+
+    .sidebar:hover::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,.18);
+    }
+
+    .brand {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
+      gap: .75rem;
+      padding: .25rem .65rem 1.4rem;
+      margin-bottom: .5rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
     }
 
-    .sidebar-brand {
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg,var(--blue),var(--cyan));
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      box-shadow: 0 6px 16px rgba(53,185,197,.35);
+    }
+
+    .brand-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .school-name {
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+
+    .portal-label {
+      font-size: .72rem;
+      color: #7EB8E8;
+      font-weight: 500;
+    }
+
+    .sidebar-close {
+      display: none;
+      background: rgba(255,255,255,.07);
+      border: 0;
+      color: #C9D6E6;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .nav-title {
+      font-size: .72rem;
+      font-weight: 600;
+      color: #7A8CA6;
+      padding: 1rem .75rem .45rem;
+    }
+
+    .nav-list {
+      list-style: none;
       display: flex;
       flex-direction: column;
-      min-width: 0;
-      overflow: hidden;
-    }
-    .school-name {
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #FFFFFF;
-      line-height: 1.25;
-      white-space: nowrap;
-    }
-    .portal-label {
-      font-size: 0.6rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #7EB8E8;
-      margin-top: 0.25rem;
-      white-space: nowrap;
+      gap: 2px;
     }
 
-    .sidebar.collapsed .sidebar-brand { display: none; }
-
-    .collapse-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #C9D6E6;
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      flex-shrink: 0;
-      transition: background 0.2s var(--ease), transform 0.25s var(--ease);
-    }
-    .collapse-btn:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
-
-    .nav-section { margin-top: 1.25rem; }
-    .nav-section-title {
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #7A8CA6;
-      padding: 0 1.15rem 0.5rem 1.15rem;
-      white-space: nowrap;
-      overflow: hidden;
-    }
-    .sidebar.collapsed .nav-section-title { opacity: 0; padding-top: 0; padding-bottom: 0; height: 0; }
-
-    .nav-list { list-style: none; }
     .nav-item {
       display: flex;
       align-items: center;
-      padding: 0.6rem 1.15rem;
-      font-size: 0.85rem;
-      font-weight: 450;
-      color: #C9D6E6;
-      cursor: pointer;
-      transition: background 0.2s var(--ease), color 0.2s var(--ease);
-      border-left: 3px solid transparent;
-      text-decoration: none;
-      white-space: nowrap;
-      overflow: hidden;
-    }
-    .nav-item:hover { background-color: rgba(255, 255, 255, 0.05); color: #FFFFFF; }
-    .nav-item.active {
-      background-color: rgba(53, 185, 197, 0.12);
-      border-left-color: var(--cyan);
-      color: #FFFFFF;
+      gap: .8rem;
+      padding: .65rem .75rem;
+      border-radius: 10px;
+      font-size: .88rem;
       font-weight: 500;
+      color: #B9C8DC;
+      cursor: pointer;
+      position: relative;
+      transition: background .25s, color .25s, transform .25s var(--ease);
     }
-    .nav-item .nav-icon {
+
+    .nav-item:hover {
+      background: rgba(255,255,255,.06);
+      color: #fff;
+      transform: translateX(3px);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg,rgba(53,185,197,.22),rgba(53,185,197,.04));
+      color: #fff;
+    }
+
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      left: -.85rem;
+      top: 20%;
+      bottom: 20%;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--cyan);
+    }
+
+    .nav-icon {
       width: 20px;
-      margin-right: 0.8rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      opacity: 0.85;
-      flex-shrink: 0;
+      text-align: center;
+      font-size: .9rem;
     }
-    .nav-item:hover .nav-icon { opacity: 1; }
-    .nav-item.active .nav-icon { opacity: 1; color: var(--cyan); }
 
-    .sidebar.collapsed .nav-item { padding-left: 0; padding-right: 0; justify-content: center; }
-    .sidebar.collapsed .nav-item .nav-icon { margin-right: 0; }
-    .sidebar.collapsed .nav-item span:not(.nav-icon) { display: none; }
+    .nav-item.active .nav-icon {
+      color: var(--cyan);
+    }
 
-    .account-section {
+    .account {
       margin-top: auto;
-      padding-top: 1.15rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* ---------- HEADER BAR ---------- */
-    .topbar {
+    /* ============================================================
+       HEADER BAR
+       ========================================================= */
+
+    .page {
+      flex: 1;
       display: flex;
-      align-items: center;
-      gap: 1rem;
-      background: #FFFFFF;
-      border-bottom: 1px solid var(--border);
-      padding: 0.85rem 1.75rem;
-      box-shadow: 0 1px 3px rgba(20, 43, 74, 0.05);
+      flex-direction: column;
+      min-width: 0;
+      margin-left: var(--sidebar);
+    }
+
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 900;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: .8rem 2.25rem;
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(14px) saturate(1.4);
+      border-bottom: 1px solid var(--border);
     }
+
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
-      min-width: 0;
+      gap: .85rem;
       flex: 1;
+      min-width: 0;
     }
+
     .hamburger {
       display: none;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 8px;
       width: 38px;
       height: 38px;
-      align-items: center;
-      justify-content: center;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
       color: var(--navy);
-      font-size: 1rem;
       cursor: pointer;
-      flex-shrink: 0;
     }
-    .hamburger:hover { background: var(--bg); border-color: var(--border-strong); }
-    .topbar-titles { display: flex; flex-direction: column; min-width: 0; }
+
+    .topbar-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
     .topbar-title {
-      font-size: 0.98rem;
       font-weight: 700;
       color: var(--navy);
-      letter-spacing: -0.01em;
+      font-size: .98rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
     .topbar-subtitle {
-      font-size: 0.72rem;
+      font-size: .75rem;
       color: var(--muted);
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
+
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      flex-shrink: 0;
+      gap: .7rem;
     }
-    .topbar-session {
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+
+    .session {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .78rem;
+      font-weight: 600;
       color: var(--navy);
       background: var(--cyan-bg);
       border: 1px solid var(--cyan-border);
-      border-radius: 60px;
-      padding: 0.3rem 0.75rem;
-      white-space: nowrap;
+      border-radius: 99px;
+      padding: .32rem .8rem;
     }
-    .topbar-signout {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      color: var(--navy);
+
+    .session::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(53,185,197,.6);
+      }
+      70% {
+        box-shadow: 0 0 0 7px rgba(53,185,197,0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(53,185,197,0);
+      }
+    }
+
+    .signout {
       width: 38px;
       height: 38px;
-      border-radius: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
       cursor: pointer;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
-      flex-shrink: 0;
+      transition: .25s;
     }
-    .topbar-signout:hover {
+
+    .signout:hover {
       background: var(--danger-bg);
       border-color: var(--danger-border);
       color: var(--danger);
+      transform: rotate(-8deg);
     }
-    .topbar-signout i { font-size: 0.9rem; }
 
-    /* ---------- MAIN ---------- */
+    /* ============================================================
+       MAIN
+       ========================================================= */
+
     .main {
-      flex: 1;
-      padding: 1.75rem 2rem 2rem;
-      overflow-y: auto;
-      min-width: 0;
-      animation: fadeInUp 0.5s var(--ease) both;
-    }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      padding: 1.75rem 2.25rem 2rem;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
     }
 
-    /* Welcome row */
-    .welcome-row {
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-14px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(.98);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+    }
+
+    .loaded .reveal {
+      animation: rise .7s var(--ease) both;
+      animation-delay: calc(var(--i,0)*90ms);
+    }
+
+    /* ============================================================
+       STATS
+       ========================================================= */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    }
+
+    .stat:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px -16px rgba(20,43,74,.3);
+    }
+
+    .stat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      transition: transform .4s var(--ease);
+    }
+
+    .stat:hover .stat-icon {
+      transform: rotate(-8deg) scale(1.1);
+    }
+
+    .stat-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-size: .82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub {
+      font-size: .76rem;
+      color: var(--muted);
+    }
+
+    .meter {
+      height: 5px;
+      background: #EAF0F7;
+      border-radius: 9px;
+      margin-top: .4rem;
+      overflow: hidden;
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 9px;
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
+      transition: width 1.4s var(--ease) .5s;
+    }
+
+    .t-pending {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: var(--warn-border);
+    }
+
+    .t-submitted {
+      background: var(--info-bg);
+      color: var(--info);
+      border-color: var(--info-border);
+    }
+
+    .t-overdue {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .t-reviewed {
+      background: var(--cyan-bg);
+      color: var(--ok);
+      border-color: var(--cyan-border);
+    }
+
+    .t-total {
+      background: #E8EEF7;
+      color: var(--navy);
+    }
+
+    /* ============================================================
+       WELCOME, HERO, SCHEDULE & PANELS
+       ========================================================= */
+
+    .welcome {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 1rem;
-      margin-bottom: 1.5rem;
       flex-wrap: wrap;
+      margin-bottom: 1.25rem;
     }
-    .welcome-text h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
+
+    .welcome h1 {
+      font-size: clamp(1.35rem,2.4vw,1.7rem);
+      font-weight: 800;
       color: var(--navy);
-      letter-spacing: -0.01em;
-      margin-bottom: 0.15rem;
+      letter-spacing: -.02em;
+      animation: slideIn .6s var(--ease) both;
     }
-    .welcome-text p {
-      font-size: 0.85rem;
+
+    .welcome p {
+      font-size: .9rem;
       color: var(--muted);
-      font-weight: 450;
-    }
-    .welcome-actions {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
+      animation: slideIn .6s var(--ease) .08s both;
     }
 
     .pill-active {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      font-size: 0.62rem;
-      font-weight: 700;
-      padding: 0.35rem 0.75rem;
-      border-radius: 30px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      gap: .45rem;
+      font-size: .78rem;
+      font-weight: 600;
+      padding: .35rem .85rem;
+      border-radius: 99px;
       background: var(--cyan-bg);
-      color: var(--success-text);
+      color: var(--ok);
       border: 1px solid var(--cyan-border);
     }
+
     .pill-active::before {
       content: "";
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--cyan);
-      display: inline-block;
+      animation: pulse 2s infinite;
     }
 
-    /* Assignment banner */
-    .assignment-banner {
-      background: linear-gradient(120deg, var(--navy) 0%, var(--blue) 100%);
-      color: #FFFFFF;
-      border-radius: 12px;
-      padding: 1.5rem 1.75rem;
-      margin-bottom: 1.5rem;
+    .hero {
       position: relative;
       overflow: hidden;
-      box-shadow: 0 6px 24px rgba(20, 43, 74, 0.14);
+      border-radius: 20px;
+      padding: 1.7rem 2rem;
+      color: #fff;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(120deg,var(--navy) 0%,#1B3C69 60%,#215A8E 100%);
+      box-shadow: 0 18px 40px -18px rgba(20,43,74,.6);
     }
-    .assignment-banner::after {
+
+    .hero::before, .hero::after {
       content: "";
       position: absolute;
-      width: 300px;
-      height: 300px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(53, 185, 197, 0.28) 0%, rgba(53, 185, 197, 0) 70%);
-      top: -120px;
-      right: -80px;
-      filter: blur(20px);
+      filter: blur(50px);
+      opacity: .5;
       pointer-events: none;
     }
-    .assignment-banner > * { position: relative; z-index: 1; }
-    .banner-eyebrow {
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #A7C8F0;
-      margin-bottom: 0.5rem;
+
+    .hero::before {
+      width: 300px;
+      height: 300px;
+      right: -60px;
+      top: -120px;
+      background: var(--cyan);
+      animation: drift 14s ease-in-out infinite alternate;
     }
-    .banner-title {
-      font-size: 1.65rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.35rem;
+
+    .hero::after {
+      width: 240px;
+      height: 240px;
+      left: 35%;
+      bottom: -150px;
+      background: var(--blue);
+      animation: drift 18s ease-in-out infinite alternate-reverse;
     }
-    .banner-sub {
-      font-size: 0.88rem;
+
+    @keyframes drift {
+      to {
+        transform: translate(-50px,40px) scale(1.15);
+      }
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-art {
+      position: absolute !important;
+      right: 2.2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 5.5rem;
+      color: rgba(255,255,255,.1);
+    }
+
+    .hero-eyebrow {
+      font-size: .8rem;
+      color: #A9CBEA;
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-size: clamp(1.4rem,2.6vw,1.9rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin: .2rem 0 .3rem;
+    }
+
+    .hero-sub {
       color: #D0DEF0;
-      margin-bottom: 1.1rem;
-      line-height: 1.5;
+      font-size: .92rem;
+      margin-bottom: 1rem;
     }
-    .banner-chips {
+
+    .hero-chips {
       display: flex;
-      gap: 0.5rem;
+      gap: .5rem;
       flex-wrap: wrap;
     }
-    .banner-chip {
-      font-size: 0.72rem;
+
+    .hero-chip {
+      font-size: .78rem;
       font-weight: 600;
-      padding: 0.35rem 0.85rem;
-      border-radius: 30px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #FFFFFF;
+      padding: .35rem .85rem;
+      border-radius: 99px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
       backdrop-filter: blur(4px);
+      animation: pop .5s var(--ease) both;
     }
 
-    /* Stats */
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.1rem 1.25rem;
-      box-shadow: 0 1px 2px rgba(20, 43, 74, 0.04);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
-    }
-    .stat-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 100%);
-    }
-    .stat-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(20, 43, 74, 0.08);
-      border-color: var(--border-strong);
-    }
-    .stat-label {
-      font-size: 0.65rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 0.4rem;
-    }
-    .stat-value {
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-    }
-    .stat-sub {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 0.3rem;
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: scale(.6);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
 
-    /* Two column layout */
-    .grid-2 {
+    .layout {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: minmax(0,1.35fr) minmax(0,1fr);
       gap: 1.25rem;
-      margin-bottom: 1.5rem;
+      align-items: start;
     }
-    @media (max-width: 1024px) {
-      .grid-2 { grid-template-columns: 1fr; }
+
+    .stack {
+      margin-top: 1.25rem;
     }
 
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(20, 43, 74, 0.04);
+      border-radius: 16px;
       overflow: hidden;
-      animation: cardRise 0.5s var(--ease) both;
     }
-    @keyframes cardRise {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+
     .panel-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.15rem 1.35rem 0.9rem;
+      gap: .75rem;
+      padding: 1.1rem 1.35rem;
       border-bottom: 1px solid #EDF0F4;
-      gap: 0.75rem;
-      flex-wrap: wrap;
     }
+
     .panel-title {
-      font-size: 0.95rem;
       font-weight: 700;
       color: var(--navy);
-      letter-spacing: -0.01em;
+      font-size: 1rem;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: .55rem;
     }
-    .panel-action {
-      font-size: 0.72rem;
-      font-weight: 600;
+
+    .panel-title i {
       color: var(--cyan);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      cursor: pointer;
+    }
+
+    .link {
       background: none;
-      border: none;
+      border: 0;
+      color: var(--blue);
       font-family: inherit;
-      padding: 0;
-      transition: color 0.2s var(--ease);
-    }
-    .panel-action:hover { color: var(--cyan-hover); text-decoration: underline; }
-    .panel-body { padding: 1.15rem 1.35rem; }
-
-    /* Timetable list */
-    .lesson-list { display: flex; flex-direction: column; gap: 0.65rem; }
-    .lesson-row {
-      display: grid;
-      grid-template-columns: 68px 1fr auto;
-      gap: 0.85rem;
-      align-items: center;
-      padding: 0.85rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #FAFBFC;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
-    }
-    .lesson-row:hover { background: #FFFFFF; border-color: var(--border-strong); }
-    .lesson-row.next {
-      background: var(--cyan-bg);
-      border-color: var(--cyan-border);
-    }
-    .lesson-time {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--navy);
-      font-variant-numeric: tabular-nums;
-    }
-    .lesson-info { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
-    .lesson-subject {
-      font-size: 0.9rem;
       font-weight: 600;
-      color: var(--navy);
-    }
-    .lesson-meta {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-    .lesson-chip {
-      font-size: 0.6rem;
-      font-weight: 700;
-      padding: 0.2rem 0.55rem;
-      border-radius: 20px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      background: var(--navy);
-      color: #FFFFFF;
-      white-space: nowrap;
-    }
-
-    /* Responsibilities */
-    .resp-list { display: flex; flex-direction: column; gap: 0.75rem; }
-    .resp-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-      padding: 0.9rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #FAFBFC;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
-    }
-    .resp-row:hover { background: #FFFFFF; border-color: var(--border-strong); }
-    .resp-info { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
-    .resp-title {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--navy);
-    }
-    .resp-desc {
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-    .resp-status {
-      font-size: 0.62rem;
-      font-weight: 700;
-      padding: 0.2rem 0.55rem;
-      border-radius: 20px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .resp-status.done { background: var(--cyan-bg); color: var(--success-text); border: 1px solid var(--cyan-border); }
-    .resp-status.pending { background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border); }
-
-    .resp-link {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--cyan);
-      text-decoration: none;
+      font-size: .84rem;
       cursor: pointer;
-      background: none;
-      border: none;
-      font-family: inherit;
-      padding: 0;
-      white-space: nowrap;
-    }
-    .resp-link:hover { text-decoration: underline; color: var(--cyan-hover); }
-
-    /* Quick actions */
-    .quick-actions {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
-      padding: 1.15rem 1.35rem;
-    }
-    .quick-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 1rem 0.5rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #FAFBFC;
-      color: var(--navy);
-      font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
-      text-align: center;
-    }
-    .quick-btn:hover {
-      background: #FFFFFF;
-      border-color: var(--cyan);
-      transform: translateY(-2px);
-    }
-    .quick-btn i {
-      width: 34px;
-      height: 34px;
       display: inline-flex;
+      gap: .4rem;
       align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      background: var(--cyan-bg);
-      color: var(--success-text);
-      font-size: 0.95rem;
+      padding: 0;
     }
 
-    /* Announcements */
-    .announce-list { display: flex; flex-direction: column; }
-    .announce-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-      padding: 0.9rem 1.35rem;
-      border-bottom: 1px solid #EDF0F4;
+    .link i {
+      font-size: .72rem;
+      transition: transform .3s var(--ease);
     }
-    .announce-item:last-child { border-bottom: none; }
-    .announce-title {
-      font-size: 0.88rem;
+
+    .link:hover i {
+      transform: translateX(5px);
+    }
+
+    .badge {
+      font-size: .72rem;
       font-weight: 600;
-      color: var(--navy);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-    .announce-meta {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 450;
-    }
-    .announce-cat {
-      font-size: 0.58rem;
-      font-weight: 700;
-      padding: 0.15rem 0.5rem;
-      border-radius: 4px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      background: var(--info-bg);
-      color: var(--info-text);
-      border: 1px solid var(--info-border);
-      white-space: nowrap;
-    }
-
-    /* Skeleton */
-    .sk {
-      background: linear-gradient(90deg, #E5ECF5 0%, #F2F6FB 50%, #E5ECF5 100%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite ease-in-out;
-      border-radius: 6px;
-    }
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-    .sk-line { height: 0.8rem; }
-    .sk-w-40 { width: 40%; } .sk-w-60 { width: 60%; } .sk-w-80 { width: 80%; } .sk-w-30 { width: 30%; }
-    .sk-mb-8 { margin-bottom: 0.5rem; } .sk-mb-12 { margin-bottom: 0.75rem; }
-
-    .page-content { display: none; }
-    .page-content.loaded { display: block; }
-    .page-skeleton.hidden { display: none; }
-
-    /* Footer */
-    .footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.15rem;
-      margin-top: 1.5rem;
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    /* Modals */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 43, 74, 0.55);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-      backdrop-filter: blur(2px);
-    }
-    .modal-overlay.open { display: flex; }
-    .modal {
-      background: #FFFFFF;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 20px 50px rgba(20, 43, 74, 0.28);
-      max-width: 400px;
-      width: 100%;
-      padding: 1.5rem 1.5rem 1.35rem 1.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .modal::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 100%);
-    }
-    .modal-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: var(--danger-bg);
-      color: var(--danger);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      margin-bottom: 0.9rem;
-      border: 1px solid var(--danger-border);
-    }
-    .modal-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -0.01em;
-      margin-bottom: 0.35rem;
-    }
-    .modal-text {
-      font-size: 0.86rem;
-      color: var(--muted);
-      line-height: 1.55;
-      margin-bottom: 1.35rem;
-    }
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-    .btn {
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 0.6rem 1.1rem;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+      padding: .18rem .65rem;
+      border-radius: 99px;
       border: 1px solid transparent;
       white-space: nowrap;
     }
-    .btn-secondary {
-      background: #FFFFFF;
+
+    .tl {
+      padding: .6rem 1.35rem 1rem;
+    }
+
+    .lesson {
+      display: grid;
+      grid-template-columns: 62px 14px minmax(0,1fr);
+      gap: .8rem;
+      align-items: flex-start;
+      padding: .45rem 0;
+      position: relative;
+      animation: slideRow .55s var(--ease) both;
+      animation-delay: calc(var(--i,0)*80ms);
+    }
+
+    @keyframes slideRow {
+      from {
+        opacity: 0;
+        transform: translateX(-18px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .lesson:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: calc(62px + .8rem + 6px);
+      top: 1.5rem;
+      bottom: -.5rem;
+      width: 2px;
+      background: #EDF0F4;
+    }
+
+    .ltime {
+      font-weight: 700;
       color: var(--navy);
+      font-size: .9rem;
+      font-variant-numeric: tabular-nums;
+      padding-top: .7rem;
+    }
+
+    .ldot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--border-strong);
+      margin-top: .85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lesson.next .ldot {
+      border-color: var(--cyan);
+      animation: pulse 2s infinite;
+    }
+
+    .lbody {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: .7rem .95rem;
+      background: #FAFBFC;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .6rem;
+      transition: transform .35s var(--ease), border-color .2s, background .2s;
+    }
+
+    .lbody:hover {
+      transform: translateX(4px);
+      background: #fff;
       border-color: var(--border-strong);
     }
-    .btn-secondary:hover { background: var(--bg); border-color: var(--blue); color: var(--blue); }
+
+    .lesson.next .lbody {
+      background: var(--cyan-bg);
+      border-color: var(--cyan-border);
+    }
+
+    .lsub {
+      font-weight: 600;
+      color: var(--navy);
+      font-size: .92rem;
+    }
+
+    .lmeta {
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    .lchip {
+      font-size: .72rem;
+      font-weight: 700;
+      padding: .2rem .65rem;
+      border-radius: 99px;
+      background: var(--navy);
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .resp-list {
+      padding: 1rem 1.2rem .5rem;
+    }
+
+    .resp {
+      display: flex;
+      justify-content: space-between;
+      gap: .8rem;
+      padding: .9rem 1rem;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 12px;
+      background: #FAFBFC;
+      margin-bottom: .7rem;
+      transition: transform .35s var(--ease), background .2s;
+      animation: slideRow .55s var(--ease) both;
+      animation-delay: calc(var(--i,0)*80ms);
+    }
+
+    .resp.done {
+      border-left-color: var(--cyan);
+    }
+
+    .resp:hover {
+      transform: translateX(4px);
+      background: #fff;
+    }
+
+    .resp-title {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: .9rem;
+    }
+
+    .resp-desc {
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    .resp-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: .35rem;
+    }
+
+    .qa {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: .8rem;
+      padding: 1.15rem 1.35rem;
+    }
+
+    .qbtn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .6rem;
+      padding: 1.1rem .5rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: .84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: transform .35s var(--ease), border-color .2s, background .2s, box-shadow .35s;
+    }
+
+    .qbtn:hover {
+      transform: translateY(-4px);
+      background: #fff;
+      border-color: var(--cyan);
+      box-shadow: 0 16px 28px -16px rgba(20,43,74,.35);
+    }
+
+    .qbtn i {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--cyan-bg);
+      color: var(--ok);
+      font-size: 1rem;
+      transition: transform .45s var(--ease), background .3s, color .3s;
+    }
+
+    .qbtn:hover i {
+      transform: rotate(-8deg) scale(1.1);
+      background: var(--cyan);
+      color: #fff;
+    }
+
+    .ann {
+      display: flex;
+      gap: .9rem;
+      align-items: center;
+      padding: .9rem 1.35rem;
+      border-bottom: 1px solid #EDF0F4;
+      transition: background .3s;
+      animation: slideRow .55s var(--ease) both;
+      animation-delay: calc(var(--i,0)*80ms);
+    }
+
+    .ann:last-child {
+      border-bottom: 0;
+    }
+
+    .ann:hover {
+      background: #F7FAFD;
+    }
+
+    .ann-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--info-bg);
+      color: var(--info);
+      flex-shrink: 0;
+    }
+
+    .ann-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ann-title {
+      font-weight: 600;
+      color: var(--navy);
+      font-size: .92rem;
+    }
+
+    .ann-meta {
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    .empty {
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .empty i {
+      display: block;
+      font-size: 1.6rem;
+      color: #B7C6DA;
+      margin-bottom: .5rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .collapse-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.07);
+      color: #C9D6E6;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: .8rem;
+      flex-shrink: 0;
+      transition: background .2s, transform .2s;
+    }
+
+    .collapse-btn:hover {
+      background: rgba(255,255,255,.14);
+      color: #fff;
+    }
+
+    .collapse-btn i {
+      transition: transform .4s var(--ease);
+    }
+
+    .collapsed .collapse-btn i {
+      transform: rotate(180deg);
+    }
+
+    body.collapsed {
+      --sidebar: 78px;
+    }
+
+    .sidebar {
+      transition: width .3s var(--ease), transform .4s var(--ease);
+    }
+
+    .page {
+      transition: margin-left .3s var(--ease);
+    }
+
+    .collapsed .sidebar {
+      padding-left: .5rem;
+      padding-right: .5rem;
+    }
+
+    .collapsed .brand {
+      flex-direction: column;
+      gap: .7rem;
+      padding: .25rem 0 1.1rem;
+    }
+
+    .collapsed .brand-text, .collapsed .nav-label, .collapsed .nav-title {
+      display: none;
+    }
+
+    .collapsed .nav-item {
+      justify-content: center;
+      padding: .75rem 0;
+    }
+
+    .collapsed .nav-item::before {
+      left: -.5rem;
+    }
+
+    /* ============================================================
+       SKELETON
+       ========================================================= */
+
+    .sk {
+      background: linear-gradient(90deg,#E5ECF5,#F6F9FD,#E5ECF5);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite;
+      border-radius: 14px;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: -200% 0;
+      }
+    }
+
+    .sk-stats {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .sk-stats .sk {
+      height: 88px;
+    }
+
+    .sk-bar {
+      height: 60px;
+      margin-bottom: 1.25rem;
+    }
+
+    .sk-list {
+      height: 380px;
+    }
+
+    .page-content {
+      display: none;
+    }
+
+    .loaded .page-content {
+      display: block;
+    }
+
+    .loaded .page-skeleton {
+      display: none;
+    }
+
+    /* ============================================================
+       FOOTER
+       ========================================================= */
+
+    .footer {
+      margin-top: 1.75rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       TOAST
+       ========================================================= */
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translate(-50%,30px);
+      background: var(--navy);
+      color: #fff;
+      font-size: .86rem;
+      font-weight: 500;
+      padding: .7rem 1.2rem;
+      border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(11,27,49,.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: .4s var(--ease);
+      z-index: 3000;
+      display: flex;
+      gap: .6rem;
+      align-items: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%,0);
+    }
+
+    /* ============================================================
+       SIGN-OUT MODAL
+       ========================================================= */
+
+    .so-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11,27,49,.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: .25s;
+      z-index: 2000;
+    }
+
+    .so-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .so-modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 410px;
+      width: 100%;
+      padding: 1.6rem;
+      transform: translateY(14px) scale(.96);
+      transition: transform .4s var(--ease);
+      box-shadow: 0 30px 60px rgba(11,27,49,.35);
+    }
+
+    .so-overlay.open .so-modal {
+      transform: none;
+    }
+
+    .so-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      display: grid;
+      place-items: center;
+      margin-bottom: .9rem;
+    }
+
+    .so-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--navy);
+    }
+
+    .so-text {
+      font-size: .88rem;
+      color: var(--muted);
+      margin: .35rem 0 1.4rem;
+    }
+
+    .so-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: .6rem;
+    }
+
+    .btn {
+      font-size: .86rem;
+      font-weight: 600;
+      padding: .62rem 1.15rem;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: .2s;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--navy);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg);
+    }
+
     .btn-danger {
       background: var(--danger);
-      color: #FFFFFF;
-      border-color: var(--danger);
+      color: #fff;
     }
-    .btn-danger:hover { background: #9A2F2F; border-color: #9A2F2F; }
 
-    /* Responsive */
+    .btn-danger:hover {
+      background: #9A2F2F;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ========================================================= */
+
+    @media (max-width: 1180px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 1100px) {
-      .stats-row { grid-template-columns: repeat(2, 1fr); }
-      .quick-actions { grid-template-columns: repeat(2, 1fr); }
+      .topbar {
+        padding: .8rem 1.5rem;
+      }
+      .main {
+        padding: 1.5rem;
+      }
+      .stats, .sk-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+      .qa {
+        grid-template-columns: 1fr 1fr;
+      }
     }
 
     @media (max-width: 820px) {
-      body { flex-direction: column; }
-
-      .topbar { padding: 0.75rem 1rem; }
-      .hamburger { display: inline-flex; }
-
-      .sidebar {
-        position: fixed;
-        top: 0; left: 0; bottom: 0;
-        width: var(--sidebar-w-mobile);
-        max-width: 85vw;
-        transform: translateX(-100%);
-        box-shadow: 6px 0 24px rgba(20, 43, 74, 0.28);
-        padding: 1.15rem 0 1.15rem 0;
-        overflow-y: auto;
+      body {
+        flex-direction: column;
       }
-      .sidebar.open { transform: translateX(0); }
-      .sidebar.collapsed { width: var(--sidebar-w-mobile); }
-      .sidebar.collapsed .sidebar-brand { display: flex; }
-      .sidebar.collapsed .nav-item { padding: 0.7rem 1.15rem; justify-content: flex-start; }
-      .sidebar.collapsed .nav-item .nav-icon { margin-right: 0.8rem; }
-      .sidebar.collapsed .nav-item span:not(.nav-icon) { display: inline; }
-
-      .main { padding: 1.25rem 1rem 1.5rem; width: 100%; }
-      .topbar-session { display: none; }
-
-      .stats-row { gap: 0.75rem; }
-      .stat-card { padding: 1rem; }
-      .stat-value { font-size: 1.5rem; }
-
-      .quick-actions { grid-template-columns: repeat(2, 1fr); padding: 1rem; }
-
-      .welcome-row { flex-direction: column; align-items: flex-start; }
+      .page {
+        margin-left: 0;
+      }
+      .hamburger {
+        display: inline-grid;
+        place-items: center;
+      }
+      .sidebar {
+        transform: translateX(-100%);
+        max-width: 85vw;
+        box-shadow: 8px 0 30px rgba(11,27,49,.3);
+      }
+      .sidebar.open {
+        transform: none;
+      }
+      .sidebar-close {
+        display: grid;
+        place-items: center;
+      }
+      .topbar {
+        padding: .7rem 1rem;
+      }
+      .session {
+        display: none;
+      }
+      .main {
+        padding: 1.1rem 1rem 1.5rem;
+      }
+      .selects {
+        margin-left: 0;
+        width: 100%;
+      }
+      .select {
+        flex: 1;
+        min-width: 0;
+      }
     }
 
-    @media (max-width: 480px) {
-      .stats-row { grid-template-columns: 1fr; }
-      .quick-actions { grid-template-columns: repeat(2, 1fr); }
-      .welcome-text h1 { font-size: 1.3rem; }
-      .banner-title { font-size: 1.35rem; }
-      .lesson-row { grid-template-columns: 56px 1fr auto; gap: 0.5rem; padding: 0.7rem 0.75rem; }
-      .lesson-time { font-size: 0.82rem; }
-      .modal-actions { flex-direction: column; }
-      .modal-actions .btn { width: 100%; }
+    @media (max-width: 820px) {
+      .collapse-btn {
+        display: none;
+      }
+      .hero-art {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .stats, .sk-stats {
+        gap: .75rem;
+      }
+      .stat {
+        padding: .9rem;
+      }
+      .stat-icon {
+        display: none;
+      }
+      .hero {
+        padding: 1.4rem 1.2rem;
+      }
+      .lesson {
+        grid-template-columns: 52px 14px minmax(0,1fr);
+        gap: .6rem;
+      }
+      .lesson:not(:last-child)::after {
+        left: calc(52px + .6rem + 6px);
+      }
+      .resp {
+        flex-direction: column;
+      }
+      .resp-side {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
+        animation: none !important;
+        transition-duration: .001ms !important;
+        transition-delay: 0s !important;
+      }
+      .reveal {
+        opacity: 1;
       }
     }
   </style>
 </head>
-
 <body>
-  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+  <div class="overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
   <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar" aria-label="Staff navigation">
-    <div class="sidebar-header">
-      <div class="sidebar-brand">
+    <div class="brand">
+      <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="brand-text">
         <div class="school-name">Saint Academy</div>
         <div class="portal-label">Staff Portal</div>
       </div>
-      <button class="collapse-btn" id="collapseBtn" aria-label="Collapse sidebar">
-        <i class="fa-solid fa-angles-left"></i>
-      </button>
+      <button class="collapse-btn" id="collapseBtn" aria-label="Collapse sidebar" title="Collapse sidebar"><i class="fa-solid fa-angles-left"></i></button>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
     </div>
-
-    <div class="nav-section">
-      <div class="nav-section-title">Workspace</div>
+    <div class="nav-title">Workspace</div>
+    <ul class="nav-list">
+      <li class="nav-item active" data-route="dashboard" role="link" tabindex="0" title="Dashboard">
+        <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
+        <span class="nav-label">Dashboard</span>
+      </li>
+      <li class="nav-item" data-route="classes" role="link" tabindex="0" title="My Classes">
+        <span class="nav-icon"><i class="fa-solid fa-chalkboard"></i></span>
+        <span class="nav-label">My Classes</span>
+      </li>
+      <li class="nav-item" data-route="students" role="link" tabindex="0" title="My Students">
+        <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
+        <span class="nav-label">My Students</span>
+      </li>
+      <li class="nav-item" data-route="attendance" role="link" tabindex="0" title="Attendance">
+        <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
+        <span class="nav-label">Attendance</span>
+      </li>
+      <li class="nav-item" data-route="assignments" role="link" tabindex="0" title="Assignments">
+        <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
+        <span class="nav-label">Assignments</span>
+      </li>
+      <li class="nav-item" data-route="results" role="link" tabindex="0" title="Results">
+        <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span class="nav-label">Results</span>
+      </li>
+      <li class="nav-item" data-route="timetable" role="link" tabindex="0" title="Timetable">
+        <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
+        <span class="nav-label">Timetable</span>
+      </li>
+      <li class="nav-item" data-route="announcements" role="link" tabindex="0" title="Announcements">
+        <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
+        <span class="nav-label">Announcements</span>
+      </li>
+    </ul>
+    <div class="account">
+      <div class="nav-title">Account</div>
       <ul class="nav-list">
-        <li class="nav-item active">
-          <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
-          <span>Dashboard</span>
-        </li>
-        <li class="nav-item">
-          <span class="nav-icon"><i class="fa-solid fa-chalkboard"></i></span>
-          <span>My Classes</span>
-        </li>
-        <li class="nav-item">
-          <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
-          <span>My Students</span>
-        </li>
-        <li class="nav-item">
-          <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
-          <span>Attendance</span>
-        </li>
-        <li class="nav-item">
-          <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
-          <span>Assignments</span>
-        </li>
-        <li class="nav-item">
-          <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
-          <span>Results</span>
-        </li>
-        <li class="nav-item">
-          <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
-          <span>Timetable</span>
-        </li>
-        <li class="nav-item">
-          <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
-          <span>Announcements</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="nav-section account-section">
-      <div class="nav-section-title">Account</div>
-      <ul class="nav-list">
-        <li class="nav-item">
+        <li class="nav-item" data-route="profile" role="link" tabindex="0" title="My Profile">
           <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span>
-          <span>My Profile</span>
+          <span class="nav-label">My Profile</span>
         </li>
       </ul>
     </div>
   </aside>
 
   <!-- PAGE COLUMN -->
-  <div style="flex:1; display:flex; flex-direction:column; min-width:0;">
-    <!-- HEADER -->
+  <div class="page">
     <header class="topbar">
       <div class="topbar-left">
-        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
-          <i class="fa-solid fa-bars"></i>
-        </button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
         <div class="topbar-titles">
           <span class="topbar-title" id="topbarStaffName">Staff Member</span>
-          <span class="topbar-subtitle">Saint Academy · Staff Portal</span>
+          <span class="topbar-subtitle">Saint Academy Staff Portal</span>
         </div>
       </div>
       <div class="topbar-right">
-        <span class="topbar-session" id="sessionBadge">Session · —</span>
-        <button class="topbar-signout" id="topbarSignOut" aria-label="Sign out" title="Sign out">
-          <i class="fa-solid fa-right-from-bracket"></i>
-        </button>
+        <span class="session" id="sessionBadge">Session —</span>
+        <button class="signout" id="topbarSignOut" aria-label="Sign out" title="Sign out"><i class="fa-solid fa-right-from-bracket"></i></button>
       </div>
     </header>
 
-    <main class="main">
+    <main class="main" id="main">
       <!-- SKELETON -->
-      <div class="page-skeleton" id="pageSkeleton">
-        <div class="welcome-row">
-          <div style="flex:1;">
-            <div class="sk sk-line sk-w-40 sk-mb-8" style="height:1.4rem;"></div>
-            <div class="sk sk-line sk-w-60"></div>
-          </div>
-        </div>
-        <div class="sk" style="height:140px; border-radius:12px; margin-bottom:1.5rem;"></div>
-        <div class="stats-row">
-          <div class="stat-card"><div class="sk sk-line sk-w-60 sk-mb-8"></div><div class="sk" style="height:1.8rem; width:50%;"></div></div>
-          <div class="stat-card"><div class="sk sk-line sk-w-60 sk-mb-8"></div><div class="sk" style="height:1.8rem; width:50%;"></div></div>
-          <div class="stat-card"><div class="sk sk-line sk-w-60 sk-mb-8"></div><div class="sk" style="height:1.8rem; width:50%;"></div></div>
-          <div class="stat-card"><div class="sk sk-line sk-w-60 sk-mb-8"></div><div class="sk" style="height:1.8rem; width:50%;"></div></div>
-        </div>
-        <div class="grid-2">
-          <div class="sk" style="height:260px; border-radius:12px;"></div>
-          <div class="sk" style="height:260px; border-radius:12px;"></div>
-        </div>
+      <div class="page-skeleton">
+        <div class="sk sk-bar"></div>
+        <div class="sk" style="height:150px;border-radius:20px;margin-bottom:1.25rem"></div>
+        <div class="sk-stats"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+        <div class="sk sk-list"></div>
       </div>
 
       <!-- CONTENT -->
-      <div class="page-content" id="pageContent">
-        <!-- Welcome row -->
-        <div class="welcome-row">
-          <div class="welcome-text">
-            <h1 id="welcomeName">Good morning</h1>
+      <div class="page-content">
+        <section class="welcome">
+          <div>
+            <h1 id="welcomeName">Welcome</h1>
             <p id="welcomeMeta">—</p>
           </div>
-          <div class="welcome-actions">
-            <span class="pill-active">Active</span>
-          </div>
-        </div>
+          <span class="pill-active">Active</span>
+        </section>
 
-        <!-- Teaching assignment banner -->
-        <div class="assignment-banner">
-          <div class="banner-eyebrow">Your Teaching Assignment</div>
-          <div class="banner-title" id="bannerTitle">—</div>
-          <div class="banner-sub" id="bannerSub">—</div>
-          <div class="banner-chips" id="bannerChips"></div>
-        </div>
+        <section class="hero reveal" style="--i:0">
+          <i class="fa-solid fa-chalkboard-user hero-art"></i>
+          <div class="hero-eyebrow">Your teaching assignment</div>
+          <div class="hero-title" id="bannerTitle">—</div>
+          <div class="hero-sub" id="bannerSub">—</div>
+          <div class="hero-chips" id="bannerChips"></div>
+        </section>
 
-        <!-- Stats -->
-        <div class="stats-row">
-          <div class="stat-card">
-            <div class="stat-label">My Classes</div>
-            <div class="stat-value" id="statClasses">—</div>
-            <div class="stat-sub">Assigned to me</div>
+        <section class="stats">
+          <div class="stat reveal" style="--i:1">
+            <div class="stat-icon t-submitted"><i class="fa-solid fa-chalkboard"></i></div>
+            <div class="stat-body"><div class="stat-label">My classes</div><div class="stat-value" id="statClasses">00</div><div class="stat-sub">Assigned to me</div></div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">My Students</div>
-            <div class="stat-value" id="statStudents">—</div>
-            <div class="stat-sub">Across all classes</div>
+          <div class="stat reveal" style="--i:2">
+            <div class="stat-icon t-reviewed"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-body"><div class="stat-label">My students</div><div class="stat-value" id="statStudents">0</div><div class="stat-sub">Across all classes</div></div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Assignments</div>
-            <div class="stat-value" id="statAssignments">—</div>
-            <div class="stat-sub">Open submissions</div>
+          <div class="stat reveal" style="--i:3">
+            <div class="stat-icon t-pending"><i class="fa-solid fa-book-open"></i></div>
+            <div class="stat-body"><div class="stat-label">Assignments</div><div class="stat-value" id="statAssignments">00</div><div class="stat-sub">Open submissions</div></div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Pending Results</div>
-            <div class="stat-value" id="statResults">—</div>
-            <div class="stat-sub">Awaiting submission</div>
+          <div class="stat reveal" style="--i:4">
+            <div class="stat-icon t-overdue"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="stat-body"><div class="stat-label">Pending results</div><div class="stat-value" id="statResults">00</div><div class="stat-sub">Awaiting submission</div></div>
           </div>
-        </div>
+        </section>
 
-        <!-- Today's Schedule + Responsibilities -->
-        <div class="grid-2">
-          <!-- Today's schedule -->
-          <div class="panel">
+        <section class="layout">
+          <div class="panel reveal" style="--i:5">
             <div class="panel-header">
-              <span class="panel-title">
-                <i class="fa-solid fa-clock" style="color: var(--cyan);"></i>
-                Today's Schedule
-              </span>
-              <button class="panel-action" onclick="alert('Opening full timetable...')">Full timetable →</button>
+              <span class="panel-title"><i class="fa-solid fa-clock"></i>Today's schedule</span>
+              <button class="link" data-go="timetable">Full timetable <i class="fa-solid fa-arrow-right"></i></button>
             </div>
-            <div class="panel-body">
-              <div class="lesson-list" id="lessonList">
-                <div class="sk sk-line sk-w-80 sk-mb-8"></div>
-                <div class="sk sk-line sk-w-60 sk-mb-8"></div>
-                <div class="sk sk-line sk-w-80"></div>
-              </div>
-            </div>
+            <div class="tl" id="lessonList"></div>
           </div>
-
-          <!-- Responsibilities -->
-          <div class="panel">
-            <div class="panel-header">
-              <span class="panel-title">
-                <i class="fa-solid fa-list-check" style="color: var(--cyan);"></i>
-                My Responsibilities
-              </span>
-            </div>
-            <div class="panel-body">
-              <div class="resp-list" id="respList">
-                <div class="sk sk-line sk-w-80 sk-mb-8"></div>
-                <div class="sk sk-line sk-w-60"></div>
-              </div>
-            </div>
+          <div class="panel reveal" style="--i:6">
+            <div class="panel-header"><span class="panel-title"><i class="fa-solid fa-list-check"></i>My responsibilities</span></div>
+            <div class="resp-list" id="respList"></div>
           </div>
-        </div>
+        </section>
 
-        <!-- Quick actions -->
-        <div class="panel" style="margin-bottom:1.5rem;">
+        <section class="panel stack reveal" style="--i:7">
+          <div class="panel-header"><span class="panel-title"><i class="fa-solid fa-bolt"></i>Quick actions</span></div>
+          <div class="qa">
+            <button class="qbtn" data-go="attendance"><i class="fa-solid fa-calendar-check"></i>Record attendance</button>
+            <button class="qbtn" data-go="assignments"><i class="fa-solid fa-book-open"></i>Create assignment</button>
+            <button class="qbtn" data-go="results"><i class="fa-solid fa-graduation-cap"></i>Upload results</button>
+            <button class="qbtn" data-go="notes"><i class="fa-solid fa-pen-to-square"></i>Write lesson note</button>
+          </div>
+        </section>
+
+        <section class="panel stack reveal" style="--i:8">
           <div class="panel-header">
-            <span class="panel-title">
-              <i class="fa-solid fa-bolt" style="color: var(--cyan);"></i>
-              Quick Actions
-            </span>
+            <span class="panel-title"><i class="fa-solid fa-bullhorn"></i>Recent announcements</span>
+            <button class="link" data-go="announcements">View all <i class="fa-solid fa-arrow-right"></i></button>
           </div>
-          <div class="quick-actions">
-            <button class="quick-btn" onclick="alert('Opening attendance for today...')">
-              <i class="fa-solid fa-calendar-check"></i>
-              Record Attendance
-            </button>
-            <button class="quick-btn" onclick="alert('Opening new assignment form...')">
-              <i class="fa-solid fa-book-open"></i>
-              Create Assignment
-            </button>
-            <button class="quick-btn" onclick="alert('Opening results upload...')">
-              <i class="fa-solid fa-graduation-cap"></i>
-              Upload Results
-            </button>
-            <button class="quick-btn" onclick="alert('Opening lesson notes...')">
-              <i class="fa-solid fa-pen-to-square"></i>
-              Write Lesson Note
-            </button>
-          </div>
-        </div>
-
-        <!-- Announcements -->
-        <div class="panel">
-          <div class="panel-header">
-            <span class="panel-title">
-              <i class="fa-solid fa-bullhorn" style="color: var(--cyan);"></i>
-              Recent Announcements
-            </span>
-          </div>
-          <div class="announce-list" id="announceList">
-            <div class="announce-item">
-              <div class="sk sk-line sk-w-60 sk-mb-8"></div>
-              <div class="sk sk-line sk-w-40"></div>
-            </div>
-            <div class="announce-item">
-              <div class="sk sk-line sk-w-60 sk-mb-8"></div>
-              <div class="sk sk-line sk-w-40"></div>
-            </div>
-          </div>
-        </div>
-
-        <footer class="footer">
-          © 2026 Saint Academy · Staff Portal
-        </footer>
+          <div id="announceList"></div>
+        </section>
       </div>
+
+      <footer class="footer">© 2026 Saint Academy, Staff Portal</footer>
     </main>
   </div>
 
+  <div class="toast" id="toast" role="status"></div>
+
   <!-- SIGN-OUT MODAL -->
-  <div class="modal-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
-    <div class="modal">
-      <div class="modal-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
-      <div class="modal-title" id="signOutTitle">Sign out of Staff Portal?</div>
-      <div class="modal-text">
-        You will be returned to the login page and will need to sign in again to access your account.
-      </div>
-      <div class="modal-actions">
+  <div class="so-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
+    <div class="so-modal">
+      <div class="so-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+      <div class="so-title" id="signOutTitle">Sign out of Staff Portal?</div>
+      <div class="so-text">You will return to the login page and need to sign in again to access your account.</div>
+      <div class="so-actions">
         <button class="btn btn-secondary" id="modalCancel">Cancel</button>
-        <button class="btn btn-danger" id="modalConfirm">Sign Out</button>
+        <button class="btn btn-danger" id="modalConfirm">Sign out</button>
       </div>
     </div>
   </div>
@@ -1160,24 +1595,39 @@
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pad = (v) => String(v).padStart(2, '0');
 
-    function greetingForHour(h) {
-      if (h < 12) return 'Good morning';
-      if (h < 17) return 'Good afternoon';
-      return 'Good evening';
+    // Animated counter (counts from the previous value)
+    function countUp(el, to, dur = 1000) {
+      const from = Number(el.dataset.v || 0);
+      el.dataset.v = to;
+      if (reduced || from === to) {
+        el.textContent = pad(to);
+        return;
+      }
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - t0) / dur, 1);
+        el.textContent = pad(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 4))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
     }
 
-    function formatLongDate(d) {
-      return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    let toastTimer;
+    function toast(msg) {
+      const t = $('toast');
+      t.innerHTML = `<i class="fa-solid fa-circle-check" style="color:#35B9C5"></i>${esc(msg)}`;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
     }
 
-    // SIDEBAR — collapse & mobile
+    // SIDEBAR TOGGLE
     const sidebar = $('sidebar');
     const overlay = $('sidebarOverlay');
     const hamburgerBtn = $('hamburgerBtn');
-    const collapseBtn = $('collapseBtn');
-
-    function isMobile() { return window.matchMedia('(max-width: 820px)').matches; }
 
     function openSidebar() {
       sidebar.classList.add('open');
@@ -1185,6 +1635,7 @@
       hamburgerBtn.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
     }
+
     function closeSidebar() {
       sidebar.classList.remove('open');
       overlay.classList.remove('active');
@@ -1196,33 +1647,15 @@
       if (sidebar.classList.contains('open')) closeSidebar();
       else openSidebar();
     });
+    $('sidebarClose').addEventListener('click', closeSidebar);
     overlay.addEventListener('click', closeSidebar);
     sidebar.querySelectorAll('.nav-item').forEach(item => {
       item.addEventListener('click', () => {
-        if (isMobile()) closeSidebar();
+        if (matchMedia('(max-width: 820px)').matches) closeSidebar();
       });
     });
-
-    // Collapse (desktop only)
-    collapseBtn.addEventListener('click', () => {
-      if (isMobile()) return;
-      sidebar.classList.toggle('collapsed');
-      const icon = collapseBtn.querySelector('i');
-      if (sidebar.classList.contains('collapsed')) {
-        icon.className = 'fa-solid fa-angles-right';
-        collapseBtn.setAttribute('aria-label', 'Expand sidebar');
-      } else {
-        icon.className = 'fa-solid fa-angles-left';
-        collapseBtn.setAttribute('aria-label', 'Collapse sidebar');
-      }
-    });
-
     window.addEventListener('resize', () => {
-      if (!isMobile()) closeSidebar();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && sidebar.classList.contains('open')) closeSidebar();
+      if (innerWidth > 820) closeSidebar();
     });
 
     // AUTHENTICATED FETCH
@@ -1236,32 +1669,124 @@
           ...(options.headers || {}),
         },
       });
+
       if (res.status === 401) {
         sessionStorage.removeItem('saintAcademy_staff_token');
         sessionStorage.removeItem('saintAcademy_staff_refresh');
         window.location.replace('/staff/st-login');
         throw new Error('Session expired');
       }
+
       if (!res.ok) {
         let msg = `Request failed (${res.status})`;
-        try { const j = await res.json(); if (j?.error) msg = j.error; } catch (_) {}
+        try {
+          const j = await res.json();
+          if (j && j.error) msg = j.error;
+        } catch (_) {}
         throw new Error(msg);
       }
+
       return res.json();
     }
 
-    function showSkeleton() {
-      $('pageSkeleton').classList.remove('hidden');
-      $('pageContent').classList.remove('loaded');
+    // ROUTES: set each page's address here. Leave one empty to show "not available yet".
+    const ROUTES = {
+      dashboard: '/staff/st-home',
+      classes: '/staff/st-classes',
+      students: '/staff/st-students',
+      attendance: '/staff/st-attendance',
+      assignments: '/staff/st-assignments',
+      results: '/staff/st-results',
+      timetable: '/staff/st-timetable',
+      announcements: '/staff/st-announcements',
+      profile: '/staff/st-profile',
+      notes: '',
+    };
+
+    function go(key) {
+      const path = ROUTES[key];
+      if (!path) return toast("That page isn't available yet.");
+      if (key === 'dashboard') return;
+      location.href = path;
     }
-    function showContent() {
-      $('pageSkeleton').classList.add('hidden');
-      $('pageContent').classList.add('loaded');
+
+    // Find a route from free text, for example a responsibility's link label
+    function routeKeyFor(text) {
+      const t = String(text || '').toLowerCase();
+      return Object.keys(ROUTES).find(k => t.includes(k.replace(/s$/, ''))) || '';
+    }
+
+    // NAVIGATION: sidebar links and any element with data-go
+    sidebar.addEventListener('click', (e) => {
+      const item = e.target.closest('.nav-item[data-route]');
+      if (item) go(item.dataset.route);
+    });
+    sidebar.addEventListener('keydown', (e) => {
+      const item = e.target.closest('.nav-item[data-route]');
+      if (item && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        go(item.dataset.route);
+      }
+    });
+    $('main').addEventListener('click', (e) => {
+      const el = e.target.closest('[data-go]');
+      if (el) go(el.dataset.go);
+    });
+
+    // COLLAPSIBLE SIDEBAR (desktop). The choice is remembered on this device.
+    const COLLAPSE_KEY = 'saintAcademy_staff_sidebar';
+    const isMobile = () => matchMedia('(max-width: 820px)').matches;
+
+    function setCollapsed(on) {
+      document.body.classList.toggle('collapsed', on);
+      const label = on ? 'Expand sidebar' : 'Collapse sidebar';
+      $('collapseBtn').setAttribute('aria-label', label);
+      $('collapseBtn').title = label;
+      try { localStorage.setItem(COLLAPSE_KEY, on ? '1' : '0'); } catch (_) {}
+    }
+
+    $('collapseBtn').addEventListener('click', () => setCollapsed(!document.body.classList.contains('collapsed')));
+    try {
+      if (localStorage.getItem(COLLAPSE_KEY) === '1' && !isMobile()) document.body.classList.add('collapsed');
+    } catch (_) {}
+    window.addEventListener('resize', () => {
+      if (isMobile()) document.body.classList.remove('collapsed');
+    });
+
+    // HELPERS
+    let firstLoad = true;
+
+    function greetingForHour(h) {
+      if (h < 12) return 'Good morning';
+      if (h < 17) return 'Good afternoon';
+      return 'Good evening';
+    }
+
+    function formatLongDate(d) {
+      return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    // Count a plain number up (no leading zero)
+    function countNum(el, to, dur = 1000) {
+      const from = Number(el.dataset.v || 0);
+      el.dataset.v = to;
+      if (reduced || from === to) {
+        el.textContent = to;
+        return;
+      }
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - t0) / dur, 1);
+        el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 4)));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
     }
 
     // LOAD DASHBOARD
     async function loadDashboard() {
-      showSkeleton();
+      const main = $('main');
+      if (firstLoad) main.classList.remove('loaded');
 
       try {
         const [staff, school, stats] = await Promise.all([
@@ -1270,19 +1795,15 @@
           api('/api/staff/summary').catch(() => null),
         ]);
 
-        // Session badge
-        if (school?.session) {
-          $('sessionBadge').textContent = `Session · ${school.session}`;
-        }
+        if (school?.session) $('sessionBadge').textContent = `Session ${school.session}`;
 
-        // Greeting
         const name = staff?.full_name || 'Staff Member';
         const title = staff?.title || '';
+        const full = `${title ? title + ' ' : ''}${name}`;
         const now = new Date();
-        const hour = now.getHours();
-        $('welcomeName').textContent = `${greetingForHour(hour)}, ${title ? title + ' ' : ''}${name}`;
-        $('welcomeMeta').textContent = `${formatLongDate(now)} · Academic Session ${school?.session || '—'}`;
-        $('topbarStaffName').textContent = `${title ? title + ' ' : ''}${name}`;
+        $('welcomeName').textContent = `${greetingForHour(now.getHours())}, ${full}`;
+        $('welcomeMeta').textContent = `${formatLongDate(now)}, Academic Session ${school?.session || '—'}`;
+        $('topbarStaffName').textContent = full;
 
         // Teaching assignment banner
         const section = staff?.section || stats?.section || 'School';
@@ -1292,108 +1813,97 @@
         const subjectsCount = stats?.subjects_count ?? 0;
 
         $('bannerTitle').textContent = `${section} School`;
-        $('bannerSub').textContent = formClass
-          ? `${role} · Form Teacher, ${formClass}`
-          : role;
+        $('bannerSub').textContent = formClass ? `${role}, Form Teacher of ${formClass}` : role;
 
-        const chips = [];
-        chips.push(`${classesCount} Assigned Class${classesCount === 1 ? '' : 'es'}`);
-        if (subjectsCount > 0) chips.push(`${subjectsCount} Subject${subjectsCount === 1 ? '' : 's'}`);
-        if (formClass) chips.push(`Form Teacher · ${formClass}`);
-        $('bannerChips').innerHTML = chips.map(c => `<span class="banner-chip">${esc(c)}</span>`).join('');
+        const chips = [`${classesCount} assigned class${classesCount === 1 ? '' : 'es'}`];
+        if (subjectsCount > 0) chips.push(`${subjectsCount} subject${subjectsCount === 1 ? '' : 's'}`);
+        if (formClass) chips.push(`Form teacher: ${formClass}`);
+        $('bannerChips').innerHTML = chips.map((c, i) => `<span class="hero-chip" style="animation-delay:${0.4 + i * 0.1}s">${esc(c)}</span>`).join('');
 
-        // Stats
-        $('statClasses').textContent = String(classesCount).padStart(2, '0');
-        $('statStudents').textContent = String(stats?.students_count ?? 0);
-        $('statAssignments').textContent = String(stats?.assignments_count ?? 0).padStart(2, '0');
-        $('statResults').textContent = String(stats?.pending_results ?? 0).padStart(2, '0');
+        countUp($('statClasses'), classesCount);
+        countNum($('statStudents'), stats?.students_count ?? 0);
+        countUp($('statAssignments'), stats?.assignments_count ?? 0);
+        countUp($('statResults'), stats?.pending_results ?? 0);
 
         // Today's schedule
         const lessons = Array.isArray(stats?.today_schedule) ? stats.today_schedule : [];
-        const lessonList = $('lessonList');
-        if (lessons.length === 0) {
-          lessonList.innerHTML = `<div style="padding:1rem 0; text-align:center; color:var(--muted); font-size:0.85rem;">No lessons scheduled for today.</div>`;
-        } else {
-          lessonList.innerHTML = lessons.slice(0, 5).map((l, i) => `
-            <div class="lesson-row ${i === 0 ? 'next' : ''}">
-              <div class="lesson-time">${esc(l.time || '—')}</div>
-              <div class="lesson-info">
-                <div class="lesson-subject">${esc(l.subject || '—')}</div>
-                <div class="lesson-meta">${esc(l.class || '')} · ${esc(l.room || '')}</div>
-              </div>
-              ${i === 0 ? '<span class="lesson-chip">Next</span>' : ''}
-            </div>
-          `).join('');
-        }
+        $('lessonList').innerHTML = lessons.length === 0
+          ? `<div class="empty"><i class="fa-regular fa-calendar-check"></i>No lessons scheduled for today.</div>`
+          : lessons.slice(0, 6).map((l, i) => `
+              <div class="lesson ${i === 0 ? 'next' : ''}" style="--i:${i}">
+                <div class="ltime">${esc(l.time || '—')}</div>
+                <div class="ldot"></div>
+                <div class="lbody">
+                  <div>
+                    <div class="lsub">${esc(l.subject || '—')}</div>
+                    <div class="lmeta">${esc([l.class, l.room].filter(Boolean).join(', '))}</div>
+                  </div>
+                  ${i === 0 ? '<span class="lchip">Next</span>' : ''}
+                </div>
+              </div>`).join('');
 
         // Responsibilities
-        const responsibilities = Array.isArray(stats?.responsibilities) ? stats.responsibilities : [];
-        const respList = $('respList');
-        if (responsibilities.length === 0) {
-          respList.innerHTML = `<div style="padding:1rem 0; text-align:center; color:var(--muted); font-size:0.85rem;">No additional responsibilities.</div>`;
-        } else {
-          respList.innerHTML = responsibilities.map(r => `
-            <div class="resp-row">
-              <div class="resp-info">
-                <span class="resp-title">${esc(r.title || '—')}</span>
-                <span class="resp-desc">${esc(r.description || '')}</span>
-              </div>
-              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.35rem;">
-                <span class="resp-status ${r.done ? 'done' : 'pending'}">${r.done ? 'Recorded' : 'Pending'}</span>
-                ${r.link ? `<button class="resp-link" onclick="alert('Opening ${esc(r.link)}...')">${esc(r.link)} →</button>` : ''}
-              </div>
-            </div>
-          `).join('');
-        }
+        const resp = Array.isArray(stats?.responsibilities) ? stats.responsibilities : [];
+        $('respList').innerHTML = resp.length === 0
+          ? `<div class="empty"><i class="fa-regular fa-circle-check"></i>No additional responsibilities.</div>`
+          : resp.map((r, i) => `
+              <div class="resp ${r.done ? 'done' : ''}" style="--i:${i}">
+                <div>
+                  <div class="resp-title">${esc(r.title || '—')}</div>
+                  <div class="resp-desc">${esc(r.description || '')}</div>
+                </div>
+                <div class="resp-side">
+                  <span class="badge ${r.done ? 't-reviewed' : 't-pending'}">${r.done ? 'Recorded' : 'Pending'}</span>
+                  ${r.link ? `<button class="link" data-go="${esc(routeKeyFor(r.link) || 'none')}">${esc(r.link)} <i class="fa-solid fa-arrow-right"></i></button>` : ''}
+                </div>
+              </div>`).join('');
 
         // Announcements
-        const announcements = Array.isArray(stats?.announcements) ? stats.announcements : [];
-        const announceList = $('announceList');
-        if (announcements.length === 0) {
-          announceList.innerHTML = `<div style="padding:1rem 1.35rem; text-align:center; color:var(--muted); font-size:0.85rem;">No recent announcements.</div>`;
-        } else {
-          announceList.innerHTML = announcements.slice(0, 3).map(a => `
-            <div class="announce-item">
-              <div class="announce-title">
-                ${esc(a.title || '—')}
-                ${a.category ? `<span class="announce-cat">${esc(a.category)}</span>` : ''}
-              </div>
-              <div class="announce-meta">${esc(a.sender || 'School')} · ${esc(a.when || '')}</div>
-            </div>
-          `).join('');
-        }
+        const news = Array.isArray(stats?.announcements) ? stats.announcements : [];
+        $('announceList').innerHTML = news.length === 0
+          ? `<div class="empty"><i class="fa-regular fa-bell"></i>No recent announcements.</div>`
+          : news.slice(0, 3).map((a, i) => `
+              <div class="ann" style="--i:${i}">
+                <div class="ann-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                <div class="ann-main">
+                  <div class="ann-title">${esc(a.title || '—')}</div>
+                  <div class="ann-meta">${esc(a.sender || 'School')}${a.when ? ', ' + esc(a.when) : ''}</div>
+                </div>
+                ${a.category ? `<span class="badge t-submitted">${esc(a.category)}</span>` : ''}
+              </div>`).join('');
 
-        showContent();
+        main.classList.add('loaded');
+        firstLoad = false;
       } catch (err) {
         console.error('Dashboard load failed:', err);
-        showContent();
+        main.classList.add('loaded');
       }
     }
 
-    // SIGN OUT
+    // SIGN-OUT
     const signOutModal = $('signOutModal');
-    const modalCancel = $('modalCancel');
     const modalConfirm = $('modalConfirm');
 
     function openSignOutModal() {
       signOutModal.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
+
     function closeSignOutModal() {
       signOutModal.classList.remove('open');
       document.body.style.overflow = '';
     }
+
     $('topbarSignOut').addEventListener('click', openSignOutModal);
-    modalCancel.addEventListener('click', closeSignOutModal);
+    $('modalCancel').addEventListener('click', closeSignOutModal);
     signOutModal.addEventListener('click', (e) => {
       if (e.target === signOutModal) closeSignOutModal();
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && signOutModal.classList.contains('open')) closeSignOutModal();
-    });
+
     modalConfirm.addEventListener('click', async () => {
       modalConfirm.disabled = true;
       modalConfirm.textContent = 'Signing out…';
+
       try {
         if (SUPABASE_URL && SUPABASE_ANON_KEY) {
           const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
@@ -1401,13 +1911,22 @@
           await supabase.auth.signOut();
         }
       } catch (_) {}
+
       sessionStorage.removeItem('saintAcademy_staff_token');
       sessionStorage.removeItem('saintAcademy_staff_refresh');
       window.location.replace('/staff/st-login');
     });
 
+    // ESCAPE closes the top-most layer first
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (signOutModal.classList.contains('open')) closeSignOutModal();
+      else if (sidebar.classList.contains('open')) closeSidebar();
+    });
+
     // INIT
     loadDashboard();
+
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) loadDashboard();
     });
