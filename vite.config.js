@@ -1,3 +1,4 @@
+
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
 
@@ -10,7 +11,10 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       input: {
-        index:               resolve(__dirname, 'public/index.html'),
+        // Main
+        index: resolve(__dirname, 'public/index.html'),
+
+        // Parent Portal
         parentLogin:         resolve(__dirname, 'public/parent/login.html'),
         parentDashboard:     resolve(__dirname, 'public/parent/home.html'),
         parentChildren:      resolve(__dirname, 'public/parent/student.html'),
@@ -20,7 +24,14 @@ export default defineConfig({
         parentAssignments:   resolve(__dirname, 'public/parent/assignment.html'),
         parentCalendar:      resolve(__dirname, 'public/parent/calendar.html'),
         parentAnnouncements: resolve(__dirname, 'public/parent/inform.html'),
-        parentProfile:       resolve(__dirname, 'public/parent/profile.html')
+        parentProfile:       resolve(__dirname, 'public/parent/profile.html'),
+
+        // Staff Portal
+        staffLogin:      resolve(__dirname, 'public/staff/st-login.html'),
+        staffDashboard:  resolve(__dirname, 'public/staff/st-home.html'),
+        staffClasses:    resolve(__dirname, 'public/staff/st-classes.html'),
+        staffSubjects:   resolve(__dirname, 'public/staff/st-subjects.html'),
+        staffStudents:   resolve(__dirname, 'public/staff/st-students.html')
       }
     }
   }

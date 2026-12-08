@@ -629,6 +629,71 @@ app.get('/api/staff/classes', requireStaffAuth, async (req, res) => {
   }
 });
 
+// GET /api/staff/subjects — subjects assigned to this staff member with their classes
+app.get('/api/staff/subjects', requireStaffAuth, async (req, res) => {
+  try {
+    const staff = await getStaffRecord(req.authUser.id);
+
+    // Fetch all assignments with class details
+    const { data: assignments, error } = await supabase
+      .from('staff_assignments')
+      .select(`
+        subject,
+        class_id,
+        classes:class_id (
+          id, class_code, class_name, level, arm
+        )
+      `)
+      .eq('staff_id', staff.id)
+      .not('subject', 'is', null);
+
+    if (error) throw error;
+
+    // Group by subject name (case-insensitive to avoid duplicates)
+    const subjectMap = {};
+
+    for (const a of assignments || []) {
+      const subjectName = a.subject;
+      if (!subjectName) continue;
+      const key = subjectName.toLowerCase();
+
+      if (!subjectMap[key]) {
+        subjectMap[key] = {
+          id: key, // deterministic id
+          name: subjectName,
+          code: subjectName.slice(0, 3).toUpperCase(),
+          level: a.classes?.level || '',
+          classes: []
+        };
+      }
+
+      // Avoid duplicating the same class under the same subject
+      const alreadyAdded = subjectMap[key].classes.some(c => c.class_id === a.class_id);
+      if (!alreadyAdded && a.classes) {
+        // Count students in this class
+        const { count } = await supabase
+          .from('students')
+          .select('id', { count: 'exact', head: true })
+          .eq('class_id', a.class_id);
+
+        subjectMap[key].classes.push({
+          class_id: a.class_id,
+          class_code: a.classes.class_code,
+          class_name: a.classes.class_name,
+          level: a.classes.level,
+          arm: a.classes.arm,
+          student_count: count || 0
+        });
+      }
+    }
+
+    const result = Object.values(subjectMap).sort((a, b) => a.name.localeCompare(b.name));
+    res.json(result);
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
 // ------------------------------------------------------------
 // GET /api/staff/summary — dashboard stats, schedule, responsibilities
 // ------------------------------------------------------------
