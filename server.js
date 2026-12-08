@@ -1,10 +1,12 @@
 // Saint Academy — API Server
 // Single-file Express server for Render deployment
 // Database: Supabase (PostgreSQL) — service_role key, bypasses RLS
+// Auth: Direct table auth against public.parents and public.staff with scoped tokens
 
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const crypto = require('crypto');
 const { createClient } = require('@supabase/supabase-js');
 
 const app = express();
@@ -36,6 +38,93 @@ const supabase = createClient(
 );
 
 // ============================================================
+// SCOPED PORTAL TOKEN HELPERS (HS256)
+// ============================================================
+const TOKEN_SECRET =
+  process.env.PORTAL_JWT_SECRET ||
+  process.env.JWT_SECRET ||
+  'saint-academy-dev-secret-change-in-production';
+
+function signPortalToken(payload, expiresInSeconds = 60 * 60 * 24) {
+  const header = Buffer.from(
+    JSON.stringify({ alg: 'HS256', typ: 'JWT' })
+  ).toString('base64url');
+
+  const body = Buffer.from(
+    JSON.stringify({
+      ...payload,
+      exp: Math.floor(Date.now() / 1000) + expiresInSeconds
+    })
+  ).toString('base64url');
+
+  const signature = crypto
+    .createHmac('sha256', TOKEN_SECRET)
+    .update(`${header}.${body}`)
+    .digest('base64url');
+
+  return `${header}.${body}.${signature}`;
+}
+
+function verifyPortalToken(token) {
+  const parts = String(token || '').split('.');
+  if (parts.length !== 3) return null;
+
+  const [header, body, signature] = parts;
+  const expectedSig = crypto
+    .createHmac('sha256', TOKEN_SECRET)
+    .update(`${header}.${body}`)
+    .digest('base64url');
+
+  const sigBuf = Buffer.from(signature);
+  const expBuf = Buffer.from(expectedSig);
+  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+    return null;
+  }
+
+  let payload;
+  try {
+    payload = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
+  } catch (_) {
+    return null;
+  }
+
+  if (!payload?.exp || payload.exp < Math.floor(Date.now() / 1000)) {
+    return null;
+  }
+
+  return payload;
+}
+
+// Verify bcrypt/pgcrypto password_hash stored on public.parents or public.staff
+async function verifyDbPassword(plainPassword, passwordHash) {
+  if (!plainPassword || !passwordHash) return false;
+
+  const { data, error } = await supabase.rpc('verify_password_hash', {
+    plain_password: plainPassword,
+    stored_hash: passwordHash
+  });
+
+  if (error) {
+    console.error('Password verification RPC error:', error.message);
+    return false;
+  }
+
+  return data === true;
+}
+
+function sanitizeParent(parentRow) {
+  if (!parentRow) return null;
+  const { password_hash, ...safe } = parentRow;
+  return safe;
+}
+
+function sanitizeStaff(staffRow) {
+  if (!staffRow) return null;
+  const { password_hash, ...safe } = staffRow;
+  return safe;
+}
+
+// ============================================================
 // HEALTH CHECK
 // ============================================================
 app.get('/health', async (req, res) => {
@@ -55,102 +144,89 @@ app.get('/health', async (req, res) => {
 });
 
 // ============================================================
-// HELPERS — RECORD FETCHERS
+// AUTH MIDDLEWARE — STRICT PORTAL ISOLATION
 // ============================================================
 
-// Fetch parent record tied to auth.users.id (returns null if not a parent)
-async function findParentByAuthUserId(authUserId) {
-  const { data, error } = await supabase
-    .from('parents')
-    .select('*')
-    .eq('auth_user_id', authUserId)
-    .maybeSingle();
-
-  if (error) throw error;
-  return data;
-}
-
-// Fetch staff record tied to auth.users.id (returns null if not a staff member)
-async function findStaffByAuthUserId(authUserId) {
-  const { data, error } = await supabase
-    .from('staff')
-    .select('*')
-    .eq('auth_user_id', authUserId)
-    .maybeSingle();
-
-  if (error) throw error;
-  return data;
-}
-
-async function getParentRecord(authUserId) {
-  const parent = await findParentByAuthUserId(authUserId);
-  if (!parent) {
-    const e = new Error('Parent access only: no parent profile is linked to this account');
-    e.status = 403;
-    throw e;
-  }
-  return parent;
-}
-
-async function getStaffRecord(authUserId) {
-  const staff = await findStaffByAuthUserId(authUserId);
-  if (!staff) {
-    const e = new Error('Staff access only: parents or unlinked accounts cannot access the Staff Portal');
-    e.status = 403;
-    throw e;
-  }
-  if (staff.status && staff.status.toLowerCase() !== 'active') {
-    const e = new Error(`Staff account is currently ${staff.status}. Contact school administration.`);
-    e.status = 403;
-    throw e;
-  }
-  return staff;
-}
-
-// ============================================================
-// AUTH MIDDLEWARE — STRICT PORTAL SEPARATION
-// ============================================================
-
-async function verifyBearerToken(req) {
-  const authHeader = req.headers.authorization;
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+function extractBearerToken(req) {
+  const authHeader = req.headers.authorization || '';
+  if (!authHeader.startsWith('Bearer ')) {
     const e = new Error('Missing or invalid authorization header');
     e.status = 401;
     throw e;
   }
-
-  const token = authHeader.split(' ')[1];
-  const { data: { user }, error } = await supabase.auth.getUser(token);
-
-  if (error || !user) {
-    const e = new Error('Invalid or expired token');
-    e.status = 401;
-    throw e;
-  }
-
-  return user;
+  return authHeader.slice(7).trim();
 }
 
-// Parent-only middleware: rejects staff-only accounts and unlinked users
+// Parent-only middleware: accepts ONLY tokens scoped to portal === 'parent'
 async function requireParentAuth(req, res, next) {
   try {
-    const user = await verifyBearerToken(req);
-    const parent = await getParentRecord(user.id);
-    req.authUser = user;
-    req.parent = parent;
+    const token = extractBearerToken(req);
+    const payload = verifyPortalToken(token);
+
+    if (!payload || !payload.sub) {
+      return res.status(401).json({ error: 'Invalid or expired session token' });
+    }
+
+    if (payload.portal !== 'parent') {
+      return res.status(403).json({
+        error: 'Parent Portal access only: staff or unauthorized accounts cannot access parent endpoints'
+      });
+    }
+
+    const { data: parent, error } = await supabase
+      .from('parents')
+      .select('*')
+      .eq('id', payload.sub)
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!parent) {
+      return res.status(403).json({ error: 'Parent profile not found' });
+    }
+    if (parent.status && parent.status.toLowerCase() !== 'active') {
+      return res.status(403).json({ error: `Parent account is ${parent.status}` });
+    }
+
+    req.parent = sanitizeParent(parent);
     next();
   } catch (err) {
     res.status(err.status || 401).json({ error: err.message });
   }
 }
 
-// Staff-only middleware: rejects parent accounts and unlinked users
+// Staff-only middleware: accepts ONLY tokens scoped to portal === 'staff'
 async function requireStaffAuth(req, res, next) {
   try {
-    const user = await verifyBearerToken(req);
-    const staff = await getStaffRecord(user.id);
-    req.authUser = user;
-    req.staff = staff;
+    const token = extractBearerToken(req);
+    const payload = verifyPortalToken(token);
+
+    if (!payload || !payload.sub) {
+      return res.status(401).json({ error: 'Invalid or expired session token' });
+    }
+
+    if (payload.portal !== 'staff') {
+      return res.status(403).json({
+        error: 'Staff Portal access only: parent or unauthorized accounts cannot access staff endpoints'
+      });
+    }
+
+    const { data: staff, error } = await supabase
+      .from('staff')
+      .select('*')
+      .eq('id', payload.sub)
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!staff) {
+      return res.status(403).json({ error: 'Staff profile not found' });
+    }
+    if (staff.status && staff.status.toLowerCase() !== 'active') {
+      return res.status(403).json({
+        error: `Staff account is currently ${staff.status}. Contact school administration.`
+      });
+    }
+
+    req.staff = sanitizeStaff(staff);
     next();
   } catch (err) {
     res.status(err.status || 401).json({ error: err.message });
@@ -175,7 +251,6 @@ function requireStaffPermission(permissionKey) {
 // PARENT HELPERS
 // ============================================================
 
-// Verify a student belongs to this parent; returns the student or throws 404
 async function assertStudentOwnership(parentId, studentId) {
   const { data: student, error } = await supabase
     .from('students')
@@ -192,7 +267,6 @@ async function assertStudentOwnership(parentId, studentId) {
   return student;
 }
 
-// Audience filter for announcements: parents see only what applies to their children
 function buildAudienceFilter(children) {
   const classes = [...new Set(children.map(c => `class:${c.class}`))];
   const levels = [...new Set(children.map(c => `level:${c.level}`))];
@@ -203,7 +277,6 @@ function buildAudienceFilter(children) {
 // PUBLIC ROUTES
 // ============================================================
 
-// School identity — consumed by index.html and login pages
 app.get('/api/school', (req, res) => {
   res.json({
     name: 'Saint Academy',
@@ -216,15 +289,113 @@ app.get('/api/school', (req, res) => {
 });
 
 // ============================================================
+// SEPARATE PORTAL LOGIN ENDPOINTS
+// ============================================================
+
+// POST /api/auth/parent/login — ONLY authenticates against public.parents
+app.post('/api/auth/parent/login', async (req, res) => {
+  try {
+    const email = String(req.body?.email || '').trim().toLowerCase();
+    const password = String(req.body?.password || '');
+
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email and password are required' });
+    }
+
+    const { data: parent, error } = await supabase
+      .from('parents')
+      .select('*')
+      .ilike('email', email)
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!parent) {
+      return res.status(401).json({ error: 'Invalid email or password' });
+    }
+
+    if (parent.status && parent.status.toLowerCase() !== 'active') {
+      return res.status(403).json({ error: `Parent account is ${parent.status}` });
+    }
+
+    const isValid = await verifyDbPassword(password, parent.password_hash);
+    if (!isValid) {
+      return res.status(401).json({ error: 'Invalid email or password' });
+    }
+
+    const accessToken = signPortalToken({
+      portal: 'parent',
+      sub: parent.id
+    });
+
+    res.json({
+      access_token: accessToken,
+      portal: 'parent',
+      parent: sanitizeParent(parent)
+    });
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
+// POST /api/auth/staff/login — ONLY authenticates against public.staff (Staff ID or Email)
+app.post('/api/auth/staff/login', async (req, res) => {
+  try {
+    const identifier = String(
+      req.body?.identifier || req.body?.email || req.body?.staff_id || ''
+    ).trim();
+    const password = String(req.body?.password || '');
+
+    if (!identifier || !password) {
+      return res.status(400).json({ error: 'Staff ID or email and password are required' });
+    }
+
+    const isEmail = identifier.includes('@');
+    let query = supabase.from('staff').select('*');
+    query = isEmail
+      ? query.ilike('email', identifier.toLowerCase())
+      : query.ilike('staff_id', identifier);
+
+    const { data: staff, error } = await query.maybeSingle();
+    if (error) throw error;
+
+    if (!staff) {
+      return res.status(401).json({ error: 'Invalid Staff ID, email, or password' });
+    }
+
+    if (staff.status && staff.status.toLowerCase() !== 'active') {
+      return res.status(403).json({
+        error: `Staff account is currently ${staff.status}. Contact school administration.`
+      });
+    }
+
+    const isValid = await verifyDbPassword(password, staff.password_hash);
+    if (!isValid) {
+      return res.status(401).json({ error: 'Invalid Staff ID, email, or password' });
+    }
+
+    const accessToken = signPortalToken({
+      portal: 'staff',
+      sub: staff.id
+    });
+
+    res.json({
+      access_token: accessToken,
+      portal: 'staff',
+      staff: sanitizeStaff(staff)
+    });
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
+// ============================================================
 // AUTHENTICATED — PARENT PROFILE
 // ============================================================
 
-// GET /api/me — parent's own profile
 app.get('/api/me', requireParentAuth, async (req, res) => {
   res.json(req.parent);
 });
 
-// PATCH /api/me — update parent profile
 app.patch('/api/me', requireParentAuth, async (req, res) => {
   try {
     const allowed = [
@@ -240,6 +411,8 @@ app.patch('/api/me', requireParentAuth, async (req, res) => {
       return res.status(400).json({ error: 'No valid fields provided for update' });
     }
 
+    updates.updated_at = new Date().toISOString();
+
     const { data, error } = await supabase
       .from('parents')
       .update(updates)
@@ -248,7 +421,7 @@ app.patch('/api/me', requireParentAuth, async (req, res) => {
       .single();
 
     if (error) throw error;
-    res.json(data);
+    res.json(sanitizeParent(data));
   } catch (err) {
     res.status(err.status || 500).json({ error: err.message });
   }
@@ -574,21 +747,21 @@ app.get('/api/summary', requireParentAuth, async (req, res) => {
 });
 
 // ============================================================
-// STAFF PORTAL — ENDPOINTS (STAFF TABLE ENFORCED)
+// STAFF PORTAL — ENDPOINTS (STAFF TABLE & TOKEN ENFORCED)
 // ============================================================
 
-// Map a Staff ID to an email ONLY for active staff accounts
+// Optional lookup for active staff email by Staff ID
 app.post('/api/staff/resolve', async (req, res) => {
   try {
-    const { staff_id } = req.body || {};
-    if (!staff_id) {
+    const staffId = String(req.body?.staff_id || '').trim();
+    if (!staffId) {
       return res.status(400).json({ error: 'staff_id is required' });
     }
 
     const { data, error } = await supabase
       .from('staff')
       .select('email, status')
-      .eq('staff_id', staff_id.trim())
+      .ilike('staff_id', staffId)
       .maybeSingle();
 
     if (error) throw error;
@@ -633,7 +806,7 @@ app.patch('/api/staff/me', requireStaffAuth, async (req, res) => {
       .single();
 
     if (error) throw error;
-    res.json(data);
+    res.json(sanitizeStaff(data));
   } catch (err) {
     res.status(err.status || 500).json({ error: err.message });
   }
@@ -658,33 +831,42 @@ app.get('/api/staff/classes', requireStaffAuth, async (req, res) => {
 
     if (error) throw error;
 
-    const classIds = [...new Set((assignments || []).map(a => a.class_id).filter(Boolean))];
+    const classCodes = [...new Set(
+      (assignments || [])
+        .map(a => a.classes?.class_code)
+        .filter(Boolean)
+    )];
 
-    const studentCounts = {};
-    if (classIds.length > 0) {
+    const studentCountsByCode = {};
+    if (classCodes.length > 0) {
       const { data: studentRows, error: countErr } = await supabase
         .from('students')
-        .select('class_id')
-        .in('class_id', classIds);
+        .select('class')
+        .in('class', classCodes);
 
       if (countErr) throw countErr;
 
       (studentRows || []).forEach(s => {
-        studentCounts[s.class_id] = (studentCounts[s.class_id] || 0) + 1;
+        if (s.class) {
+          studentCountsByCode[s.class] = (studentCountsByCode[s.class] || 0) + 1;
+        }
       });
     }
 
-    const result = (assignments || []).map(a => ({
-      class_id: a.class_id,
-      class_code: a.classes?.class_code || '—',
-      class_name: a.classes?.class_name || '—',
-      level: a.classes?.level || '',
-      arm: a.classes?.arm || '',
-      subject: a.subject || null,
-      student_count: studentCounts[a.class_id] || 0,
-      is_form_class: a.assignment_type === 'form_teacher',
-      assignment_type: a.assignment_type || 'subject_teacher'
-    }));
+    const result = (assignments || []).map(a => {
+      const code = a.classes?.class_code || '—';
+      return {
+        class_id: a.class_id,
+        class_code: code,
+        class_name: a.classes?.class_name || '—',
+        level: a.classes?.level || '',
+        arm: a.classes?.arm || '',
+        subject: a.subject || null,
+        student_count: code !== '—' ? (studentCountsByCode[code] || 0) : 0,
+        is_form_class: a.assignment_type === 'form_teacher',
+        assignment_type: a.assignment_type || 'subject_teacher'
+      };
+    });
 
     res.json(result);
   } catch (err) {
@@ -711,6 +893,28 @@ app.get('/api/staff/subjects', requireStaffAuth, async (req, res) => {
 
     if (error) throw error;
 
+    const classCodes = [...new Set(
+      (assignments || [])
+        .map(a => a.classes?.class_code)
+        .filter(Boolean)
+    )];
+
+    const studentCountsByCode = {};
+    if (classCodes.length > 0) {
+      const { data: studentRows, error: countErr } = await supabase
+        .from('students')
+        .select('class')
+        .in('class', classCodes);
+
+      if (countErr) throw countErr;
+
+      (studentRows || []).forEach(s => {
+        if (s.class) {
+          studentCountsByCode[s.class] = (studentCountsByCode[s.class] || 0) + 1;
+        }
+      });
+    }
+
     const subjectMap = {};
 
     for (const a of assignments || []) {
@@ -730,18 +934,14 @@ app.get('/api/staff/subjects', requireStaffAuth, async (req, res) => {
 
       const alreadyAdded = subjectMap[key].classes.some(c => c.class_id === a.class_id);
       if (!alreadyAdded && a.classes) {
-        const { count } = await supabase
-          .from('students')
-          .select('id', { count: 'exact', head: true })
-          .eq('class_id', a.class_id);
-
+        const code = a.classes.class_code;
         subjectMap[key].classes.push({
           class_id: a.class_id,
-          class_code: a.classes.class_code,
+          class_code: code,
           class_name: a.classes.class_name,
           level: a.classes.level,
           arm: a.classes.arm,
-          student_count: count || 0
+          student_count: code ? (studentCountsByCode[code] || 0) : 0
         });
       }
     }
@@ -760,20 +960,33 @@ app.get('/api/staff/summary', requireStaffAuth, async (req, res) => {
 
     const { data: assignments, error: aErr } = await supabase
       .from('staff_assignments')
-      .select('class_id, subject')
+      .select(`
+        class_id,
+        subject,
+        classes:class_id (
+          class_code
+        )
+      `)
       .eq('staff_id', staff.id);
 
     if (aErr) throw aErr;
 
     const classIds = [...new Set((assignments || []).map(a => a.class_id).filter(Boolean))];
+    const classCodes = [...new Set(
+      (assignments || [])
+        .map(a => a.classes?.class_code)
+        .filter(Boolean)
+    )];
     const subjects = [...new Set((assignments || []).map(a => a.subject).filter(Boolean))];
 
     let studentsCount = 0;
-    if (classIds.length > 0) {
-      const { count } = await supabase
+    if (classCodes.length > 0) {
+      const { count, error: sErr } = await supabase
         .from('students')
         .select('id', { count: 'exact', head: true })
-        .in('class_id', classIds);
+        .in('class', classCodes);
+
+      if (sErr) throw sErr;
       studentsCount = count || 0;
     }
 

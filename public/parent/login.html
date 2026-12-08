@@ -786,7 +786,7 @@
       <div class="modal-header">
         <div>
           <h3 id="forgotTitle">Reset your password</h3>
-          <p>Enter your registered email address. We'll send a password reset link.</p>
+          <p>Enter your registered email address. Contact school administration if you need a password reset.</p>
         </div>
         <button class="modal-close" type="button" data-close="forgotModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
       </div>
@@ -798,12 +798,12 @@
             <input type="text" id="forgotId" placeholder="Enter registered email address" />
           </div>
           <div class="field-hint">
-            If this matches a parent account, a reset link will be sent.
+            Parent account password resets are handled by the school administration.
           </div>
         </div>
         <div class="modal-actions">
           <button class="btn btn-secondary" type="button" data-close="forgotModal">Cancel</button>
-          <button class="btn btn-primary" type="button" id="sendResetBtn">Send reset link</button>
+          <button class="btn btn-primary" type="button" id="sendResetBtn">Request reset help</button>
         </div>
       </div>
     </div>
@@ -873,12 +873,9 @@
   <script type="module">
     // CONFIG
     const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
-    const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
-    const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 
     const STORAGE_KEY = 'saintAcademy_parent_rememberedId';
     const ACCESS_TOKEN_KEY = 'saintAcademy_access_token';
-    const REFRESH_TOKEN_KEY = 'saintAcademy_refresh_token';
     const PARENT_PROFILE_KEY = 'saintAcademy_parent_profile';
 
     // DOM REFS
@@ -940,7 +937,6 @@
     function clearParentSession() {
       try {
         sessionStorage.removeItem(ACCESS_TOKEN_KEY);
-        sessionStorage.removeItem(REFRESH_TOKEN_KEY);
         sessionStorage.removeItem(PARENT_PROFILE_KEY);
       } catch (_) {}
     }
@@ -967,35 +963,6 @@
       } catch (_) {}
     }
 
-    // VERIFY THAT AUTHENTICATED ACCOUNT BELONGS TO A REGISTERED PARENT
-    async function verifyParentAccount(accessToken, supabaseClient) {
-      if (!API_BASE_URL) {
-        return { ok: false, message: 'Portal API is not configured.' };
-      }
-
-      const meRes = await fetch(`${API_BASE_URL}/api/me`, {
-        headers: { Authorization: `Bearer ${accessToken}` },
-      });
-
-      if (!meRes.ok) {
-        let errMsg = 'This account is not registered for Parent Portal access.';
-        try {
-          const body = await meRes.json();
-          if (body?.error) errMsg = body.error;
-        } catch (_) {}
-
-        try {
-          await supabaseClient.auth.signOut();
-        } catch (_) {}
-        clearParentSession();
-
-        return { ok: false, message: errMsg };
-      }
-
-      const parentProfile = await meRes.json();
-      return { ok: true, parentProfile };
-    }
-
     // PASSWORD TOGGLE
     togglePassword.addEventListener('click', () => {
       const isPwd = password.type === 'password';
@@ -1015,7 +982,7 @@
       }
     } catch (_) {}
 
-    // SIGN IN
+    // SIGN IN DIRECTLY AGAINST /api/auth/parent/login
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       clearNotice(loginNotice);
@@ -1045,7 +1012,7 @@
         else localStorage.removeItem(STORAGE_KEY);
       } catch (_) {}
 
-      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+      if (!API_BASE_URL) {
         showNotice(loginNotice, 'Sign-in is not configured. Please contact the school administration.', 'error');
         return;
       }
@@ -1053,39 +1020,37 @@
       setSubmitLoading(true);
 
       try {
-        const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
-        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email: idValue,
-          password: passValue,
+        const res = await fetch(`${API_BASE_URL}/api/auth/parent/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: idValue,
+            password: passValue,
+          }),
         });
 
-        if (error || !data?.session?.access_token) {
-          showNotice(loginNotice, 'Incorrect email or password. Please try again.', 'error');
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok || !data?.access_token) {
+          showNotice(
+            loginNotice,
+            data?.error || 'Incorrect email or password. Please try again.',
+            'error'
+          );
           setSubmitLoading(false);
           return;
         }
 
-        // Enforce strict Parent Portal membership (rejects staff-only or unlinked accounts)
-        const check = await verifyParentAccount(data.session.access_token, supabase);
-        if (!check.ok) {
-          showNotice(loginNotice, check.message, 'error');
-          setSubmitLoading(false);
-          return;
+        sessionStorage.setItem(ACCESS_TOKEN_KEY, data.access_token);
+        if (data.parent) {
+          sessionStorage.setItem(PARENT_PROFILE_KEY, JSON.stringify(data.parent));
         }
-
-        sessionStorage.setItem(ACCESS_TOKEN_KEY, data.session.access_token);
-        if (data.session.refresh_token) {
-          sessionStorage.setItem(REFRESH_TOKEN_KEY, data.session.refresh_token);
-        }
-        sessionStorage.setItem(PARENT_PROFILE_KEY, JSON.stringify(check.parentProfile));
 
         window.location.href = '/parent/home';
       } catch (err) {
-        console.error('Sign-in error:', err);
+        console.error('Parent sign-in error:', err);
         clearParentSession();
-        showNotice(loginNotice, 'Unable to sign in right now. Please try again.', 'error');
+        showNotice(loginNotice, 'Unable to reach the server right now. Please try again.', 'error');
         setSubmitLoading(false);
       }
     });
@@ -1097,9 +1062,8 @@
       openModal('forgotModal');
     });
 
-    $('sendResetBtn').addEventListener('click', async () => {
+    $('sendResetBtn').addEventListener('click', () => {
       const errEl = $('forgotNotice');
-      const btn = $('sendResetBtn');
       clearNotice(errEl);
       const idValue = $('forgotId').value.trim();
 
@@ -1112,26 +1076,11 @@
         return;
       }
 
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
-
-      try {
-        if (SUPABASE_URL && SUPABASE_ANON_KEY) {
-          const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
-          const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-          await supabase.auth.resetPasswordForEmail(idValue, {
-            redirectTo: `${window.location.origin}/parent/reset-password`,
-          });
-        }
-      } catch (_) {}
-
-      btn.disabled = false;
-      btn.textContent = 'Send reset link';
       closeModal('forgotModal');
       showNotice(
         loginNotice,
-        'If this email matches a parent account, a password reset link has been sent.',
-        'success'
+        'Parent password resets are handled by school administration. Please contact the school office with your registered email.',
+        'info'
       );
     });
 
