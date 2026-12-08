@@ -30,8 +30,7 @@ export default defineConfig({
         staffLogin:      resolve(__dirname, 'public/staff/st-login.html'),
         staffDashboard:  resolve(__dirname, 'public/staff/st-home.html'),
         staffClasses:    resolve(__dirname, 'public/staff/st-classes.html'),
-        staffSubjects:   resolve(__dirname, 'public/staff/st-subjects.html'),
-        staffStudents:   resolve(__dirname, 'public/staff/st-students.html')
+        staffSubjects:   resolve(__dirname, 'public/staff/st-subjects.html')
       }
     }
   }

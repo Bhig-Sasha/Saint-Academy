@@ -24,8 +24,7 @@
     { "source": "/staff/login", "destination": "/staff/st-login.html" },
     { "source": "/staff/home", "destination": "/staff/st-home.html" },
     { "source": "/staff/classes", "destination": "/staff/st-classes.html" },
-    { "source": "/staff/subjects", "destination": "/staff/st-subjects.html" },
-    { "source": "/staff/students", "destination": "/staff/st-students.html" }
+    { "source": "/staff/subjects", "destination": "/staff/st-subjects.html" }
   ],
   "redirects": [],
   "headers": [
