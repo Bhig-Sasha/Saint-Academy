@@ -278,7 +278,6 @@
       background: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 100%);
     }
 
-    /* error */
     .error-msg {
       display: none;
       font-size: 0.82rem;
@@ -299,7 +298,6 @@
       border-color: var(--success-border);
     }
 
-    /* fields */
     .field { margin-bottom: 1.15rem; }
 
     .field-label {
@@ -369,7 +367,6 @@
       background: var(--bg);
     }
 
-    /* options row */
     .options-row {
       display: flex;
       align-items: center;
@@ -414,7 +411,6 @@
       text-underline-offset: 3px;
     }
 
-    /* primary button */
     .btn-primary {
       width: 100%;
       padding: 0.8rem 1.2rem;
@@ -446,7 +442,6 @@
       box-shadow: none;
     }
 
-    /* security note */
     .secure-row {
       display: flex;
       align-items: flex-start;
@@ -471,7 +466,6 @@
       font-weight: 700;
     }
 
-    /* support note */
     .support-note {
       text-align: center;
       font-size: 0.82rem;
@@ -491,7 +485,6 @@
       font-size: 0.82rem;
     }
 
-    /* footer note */
     .footer-note {
       text-align: center;
       font-size: 0.72rem;
@@ -646,7 +639,7 @@
     <aside class="brand-panel">
       <div class="brand-content">
         <div class="brand-identity">
-          <div class="brand-school">Saint Academy</div>
+          <div class="brand-school" id="brandSchoolName">Saint Academy</div>
           <div class="brand-system">Staff Management System</div>
         </div>
 
@@ -673,12 +666,12 @@
           </div>
 
           <div class="brand-note">
-            A connected platform for Nursery, Primary and Secondary teachers.
+            A connected platform for Nursery, Primary and Secondary staff.
           </div>
         </div>
 
         <div class="brand-footer">
-          <span>© 2026 Saint Academy</span>
+          <span id="brandCopyright">© 2026 Saint Academy</span>
           <a href="#" id="brandPrivacy">Privacy · Help &amp; Support</a>
         </div>
       </div>
@@ -753,7 +746,7 @@
             <i class="fa-solid fa-shield-halved"></i>
             <div>
               <strong>Protected Staff Account</strong><br>
-              Your account and school records are securely managed.
+              Staff accounts only. Parent accounts cannot sign in here.
             </div>
           </div>
         </div>
@@ -766,7 +759,7 @@
           </button>
         </div>
 
-        <div class="footer-note">
+        <div class="footer-note" id="footerCopyright">
           © 2026 Saint Academy. All rights reserved.<br />
           Privacy · Help &amp; Support
         </div>
@@ -780,7 +773,7 @@
       <div class="modal-header">
         <div>
           <h3>Reset your password</h3>
-          <p>Enter your registered Staff ID or email. We'll send a secure verification code.</p>
+          <p>Enter your registered Staff ID or email. We'll send a password reset link.</p>
         </div>
         <button class="modal-close" data-close="forgotModal" aria-label="Close">✕</button>
       </div>
@@ -792,12 +785,12 @@
             <input type="text" id="forgotId" placeholder="Enter registered Staff ID or email" />
           </div>
           <div style="font-size:0.72rem; color:var(--muted); margin-top:0.35rem;">
-            If this matches an account, a reset code will be sent.
+            If this matches an active staff account, a reset link will be sent.
           </div>
         </div>
         <div class="modal-actions">
           <button class="btn-secondary" data-close="forgotModal">Cancel</button>
-          <button class="btn-primary" id="sendResetBtn">Send Reset Code</button>
+          <button class="btn-primary" id="sendResetBtn">Send Reset Link</button>
         </div>
       </div>
     </div>
@@ -836,6 +829,9 @@
     const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 
     const STORAGE_KEY = 'saintAcademy_staff_rememberedId';
+    const TOKEN_KEY = 'saintAcademy_staff_token';
+    const REFRESH_KEY = 'saintAcademy_staff_refresh';
+    const STAFF_PROFILE_KEY = 'saintAcademy_staff_profile';
 
     // DOM REFS
     const $ = (id) => document.getElementById(id);
@@ -851,7 +847,6 @@
     const forgotPasswordBtn = $('forgotPasswordBtn');
     const contactAdminBtn = $('contactAdminBtn');
 
-    // modal toggles
     const modals = {
       forgotModal: $('forgotModal'),
       contactModal: $('contactModal'),
@@ -872,7 +867,6 @@
     function openModal(id) { if (modals[id]) modals[id].classList.add('open'); }
     function closeModal(id) { if (modals[id]) modals[id].classList.remove('open'); }
 
-    // HELPERS
     function showError(el, msg, isSuccess = false) {
       el.textContent = msg;
       el.classList.add('show');
@@ -885,6 +879,19 @@
     function looksLikeEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
     function looksLikeStaffId(v) { return /^[A-Za-z0-9\-_/]{3,}$/.test(v); }
 
+    function clearStaffSession() {
+      try {
+        sessionStorage.removeItem(TOKEN_KEY);
+        sessionStorage.removeItem(REFRESH_KEY);
+        sessionStorage.removeItem(STAFF_PROFILE_KEY);
+      } catch (_) {}
+    }
+
+    function setSubmitLoading(isLoading) {
+      signInBtn.disabled = isLoading;
+      signInBtn.textContent = isLoading ? 'Signing in…' : 'Sign In to Staff Portal';
+    }
+
     // LOAD SCHOOL IDENTITY FROM API
     async function loadSchoolIdentity() {
       if (!API_BASE_URL) return;
@@ -892,9 +899,61 @@
         const res = await fetch(`${API_BASE_URL}/api/school`);
         if (!res.ok) return;
         const s = await res.json();
+        if (s.name) {
+          $('brandSchoolName').textContent = s.name;
+          $('brandCopyright').textContent = `© 2026 ${s.name}`;
+          $('footerCopyright').innerHTML = `© 2026 ${s.name}. All rights reserved.<br />Privacy · Help &amp; Support`;
+          document.title = `${s.name} · Staff Portal Sign In`;
+        }
         if (s.phone) $('contactPhone').textContent = s.phone;
         if (s.email) $('contactEmail').textContent = s.email;
       } catch (_) { /* silent */ }
+    }
+
+    // Resolve email for either direct email input or Staff ID
+    async function resolveStaffEmail(identifier) {
+      if (looksLikeEmail(identifier)) {
+        return identifier;
+      }
+      if (!API_BASE_URL) return null;
+
+      const res = await fetch(`${API_BASE_URL}/api/staff/resolve`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ staff_id: identifier }),
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data.email || null;
+    }
+
+    // Verify with backend that the authenticated user is an active staff member (not a parent)
+    async function verifyStaffAccount(accessToken, supabaseClient) {
+      if (!API_BASE_URL) {
+        return { ok: false, message: 'Portal API is not configured.' };
+      }
+
+      const meRes = await fetch(`${API_BASE_URL}/api/staff/me`, {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+
+      if (!meRes.ok) {
+        let errMsg = 'This account does not have Staff Portal access.';
+        try {
+          const body = await meRes.json();
+          if (body?.error) errMsg = body.error;
+        } catch (_) {}
+
+        try {
+          await supabaseClient.auth.signOut();
+        } catch (_) {}
+        clearStaffSession();
+
+        return { ok: false, message: errMsg };
+      }
+
+      const staffProfile = await meRes.json();
+      return { ok: true, staffProfile };
     }
 
     // PASSWORD TOGGLE
@@ -920,6 +979,7 @@
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       clearError(loginError);
+      clearStaffSession();
 
       const idValue = loginId.value.trim();
       const passValue = password.value;
@@ -940,88 +1000,67 @@
         return;
       }
 
-      // Save remembered identifier
       try {
         if (rememberMe.checked) localStorage.setItem(STORAGE_KEY, idValue);
         else localStorage.removeItem(STORAGE_KEY);
       } catch (_) {}
 
-      signInBtn.disabled = true;
-      signInBtn.textContent = 'Signing in…';
-
-      // Real flow: authenticate with Supabase Auth
-      if (SUPABASE_URL && SUPABASE_ANON_KEY) {
-        try {
-          const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
-          const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-          // Staff sign in uses email. If a staff ID is entered, the server-side
-          // mapping of staff_id -> email is resolved by the /api/staff/resolve
-          // endpoint (or the client keeps the email as the identifier).
-          const emailToUse = looksLikeEmail(idValue) ? idValue : null;
-
-          if (!emailToUse) {
-            // For staff IDs, resolve to their email via the API
-            try {
-              const res = await fetch(`${API_BASE_URL}/api/staff/resolve`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ staff_id: idValue }),
-              });
-              if (res.ok) {
-                const data = await res.json();
-                if (data.email) {
-                  const { data: auth, error } = await supabase.auth.signInWithPassword({
-                    email: data.email,
-                    password: passValue,
-                  });
-                  if (error) throw error;
-
-                  sessionStorage.setItem('saintAcademy_staff_token', auth.session.access_token);
-                  sessionStorage.setItem('saintAcademy_staff_refresh', auth.session.refresh_token);
-
-                  window.location.href = '/staff/st-home';
-                  return;
-                }
-              }
-            } catch (_) { /* fall through to error */ }
-
-            showError(loginError, 'Incorrect Staff ID or password. Please try again.');
-            signInBtn.disabled = false;
-            signInBtn.textContent = 'Sign In to Staff Portal';
-            return;
-          }
-
-          const { data, error } = await supabase.auth.signInWithPassword({
-            email: emailToUse,
-            password: passValue,
-          });
-
-          if (error) {
-            showError(loginError, 'Incorrect email or password. Please try again.');
-            signInBtn.disabled = false;
-            signInBtn.textContent = 'Sign In to Staff Portal';
-            return;
-          }
-
-          sessionStorage.setItem('saintAcademy_staff_token', data.session.access_token);
-          sessionStorage.setItem('saintAcademy_staff_refresh', data.session.refresh_token);
-
-          window.location.href = '/staff/st-home';
-          return;
-        } catch (err) {
-          console.error('Sign-in error:', err);
-          showError(loginError, 'Unable to sign in right now. Please try again.');
-          signInBtn.disabled = false;
-          signInBtn.textContent = 'Sign In to Staff Portal';
-          return;
-        }
+      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+        showError(loginError, 'Sign-in is not configured. Please contact the school administration.');
+        return;
       }
 
-      // Fallback (no Supabase configured)
-      showError(loginError, 'Sign-in is not configured. Please contact the school administration.');
-      signInBtn.disabled = false;
-      signInBtn.textContent = 'Sign In to Staff Portal';
+      setSubmitLoading(true);
+
+      try {
+        const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        let emailToUse = null;
+        try {
+          emailToUse = await resolveStaffEmail(idValue);
+        } catch (_) {
+          emailToUse = null;
+        }
+
+        if (!emailToUse) {
+          showError(loginError, 'Incorrect Staff ID, email, or password. Please try again.');
+          setSubmitLoading(false);
+          return;
+        }
+
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: emailToUse,
+          password: passValue,
+        });
+
+        if (error || !data?.session?.access_token) {
+          showError(loginError, 'Incorrect email, Staff ID, or password. Please try again.');
+          setSubmitLoading(false);
+          return;
+        }
+
+        // Enforce strict Staff Portal membership (rejects parent-only accounts)
+        const check = await verifyStaffAccount(data.session.access_token, supabase);
+        if (!check.ok) {
+          showError(loginError, check.message);
+          setSubmitLoading(false);
+          return;
+        }
+
+        sessionStorage.setItem(TOKEN_KEY, data.session.access_token);
+        if (data.session.refresh_token) {
+          sessionStorage.setItem(REFRESH_KEY, data.session.refresh_token);
+        }
+        sessionStorage.setItem(STAFF_PROFILE_KEY, JSON.stringify(check.staffProfile));
+
+        window.location.href = '/staff/st-home';
+      } catch (err) {
+        console.error('Sign-in error:', err);
+        clearStaffSession();
+        showError(loginError, 'Unable to sign in right now. Please try again.');
+        setSubmitLoading(false);
+      }
     });
 
     // FORGOT PASSWORD
@@ -1033,6 +1072,7 @@
 
     $('sendResetBtn').addEventListener('click', async () => {
       const errEl = $('forgotError');
+      const btn = $('sendResetBtn');
       clearError(errEl);
       const idValue = $('forgotId').value.trim();
 
@@ -1045,18 +1085,40 @@
         return;
       }
 
-      // Simulate server request — always respond the same way to prevent account enumeration
-      await new Promise(r => setTimeout(r, 500));
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+
+      try {
+        if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+          const emailToUse = await resolveStaffEmail(idValue).catch(() => null);
+          if (emailToUse) {
+            const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+            const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            await supabase.auth.resetPasswordForEmail(emailToUse, {
+              redirectTo: `${window.location.origin}/staff/reset-password`,
+            });
+          }
+        }
+      } catch (_) {
+        // Intentionally swallow to avoid account enumeration
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Send Reset Link';
       closeModal('forgotModal');
       showError(
         loginError,
-        'If the details you entered match an account, a reset code has been sent to the registered email.',
+        'If the details you entered match an active staff account, a password reset link has been sent.',
         true
       );
     });
 
     // CONTACT ADMIN
     contactAdminBtn.addEventListener('click', () => openModal('contactModal'));
+    $('brandPrivacy').addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal('contactModal');
+    });
 
     // INIT
     loadSchoolIdentity();

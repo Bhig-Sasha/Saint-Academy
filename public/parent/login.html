@@ -692,7 +692,7 @@
         </div>
 
         <div class="brand-footer">
-          Secure access for verified parents and guardians.
+          Secure access for verified parents and guardians only.
         </div>
       </div>
     </aside>
@@ -710,13 +710,13 @@
 
           <form id="loginForm" novalidate>
             <div class="field">
-              <label class="field-label" for="loginId">Email or phone number</label>
+              <label class="field-label" for="loginId">Email address</label>
               <div class="input-wrap">
                 <input
                   type="text"
                   id="loginId"
                   name="loginId"
-                  placeholder="Enter your email or phone number"
+                  placeholder="Enter your registered email address"
                   autocomplete="username"
                   required
                 />
@@ -746,7 +746,7 @@
             <div class="options-row">
               <label class="remember-label">
                 <input type="checkbox" id="rememberMe" />
-                Remember my email or phone
+                Remember my email
               </label>
               <button type="button" class="link-btn" id="forgotPasswordBtn">
                 Forgot password?
@@ -772,9 +772,9 @@
           </div>
         </div>
 
-        <div class="footer-note">
+        <div class="footer-note" id="footerCopyright">
           © 2026 Saint Academy. All rights reserved.<br />
-          Secure School Management System
+          Parent Portal · School Management System
         </div>
       </div>
     </main>
@@ -786,24 +786,24 @@
       <div class="modal-header">
         <div>
           <h3 id="forgotTitle">Reset your password</h3>
-          <p>Enter your registered email or phone number. We'll send a secure verification code.</p>
+          <p>Enter your registered email address. We'll send a password reset link.</p>
         </div>
         <button class="modal-close" type="button" data-close="forgotModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body">
         <div class="notice error" id="forgotNotice" role="alert"></div>
         <div class="field">
-          <label class="field-label" for="forgotId">Email or phone number</label>
+          <label class="field-label" for="forgotId">Registered email address</label>
           <div class="input-wrap">
-            <input type="text" id="forgotId" placeholder="Enter registered email or phone" />
+            <input type="text" id="forgotId" placeholder="Enter registered email address" />
           </div>
           <div class="field-hint">
-            If this matches an account, a reset code will be sent.
+            If this matches a parent account, a reset link will be sent.
           </div>
         </div>
         <div class="modal-actions">
           <button class="btn btn-secondary" type="button" data-close="forgotModal">Cancel</button>
-          <button class="btn btn-primary" type="button" id="sendResetBtn">Send reset code</button>
+          <button class="btn btn-primary" type="button" id="sendResetBtn">Send reset link</button>
         </div>
       </div>
     </div>
@@ -875,7 +875,11 @@
     const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
     const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+
     const STORAGE_KEY = 'saintAcademy_parent_rememberedId';
+    const ACCESS_TOKEN_KEY = 'saintAcademy_access_token';
+    const REFRESH_TOKEN_KEY = 'saintAcademy_refresh_token';
+    const PARENT_PROFILE_KEY = 'saintAcademy_parent_profile';
 
     // DOM REFS
     const $ = (id) => document.getElementById(id);
@@ -918,7 +922,6 @@
       if (modals[id]) modals[id].classList.remove('open');
     }
 
-    // HELPERS
     function showNotice(el, msg, tone = 'error') {
       el.textContent = msg;
       el.classList.remove('error', 'success', 'info');
@@ -934,8 +937,17 @@
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
     }
 
-    function looksLikePhone(v) {
-      return /^[\d\s\-+()]{7,}$/.test(v);
+    function clearParentSession() {
+      try {
+        sessionStorage.removeItem(ACCESS_TOKEN_KEY);
+        sessionStorage.removeItem(REFRESH_TOKEN_KEY);
+        sessionStorage.removeItem(PARENT_PROFILE_KEY);
+      } catch (_) {}
+    }
+
+    function setSubmitLoading(isLoading) {
+      signInBtn.disabled = isLoading;
+      signInBtn.textContent = isLoading ? 'Signing in…' : 'Sign in to Parent Portal';
     }
 
     // LOAD SCHOOL IDENTITY
@@ -945,10 +957,43 @@
         const res = await fetch(`${API_BASE_URL}/api/school`);
         if (!res.ok) return;
         const s = await res.json();
-        if (s.name) $('brandSchoolName').textContent = s.name;
+        if (s.name) {
+          $('brandSchoolName').textContent = s.name;
+          $('footerCopyright').innerHTML = `© 2026 ${s.name}. All rights reserved.<br />Parent Portal · School Management System`;
+          document.title = `${s.name} · Parent Portal Sign In`;
+        }
         if (s.phone) $('contactPhone').textContent = s.phone;
         if (s.email) $('contactEmail').textContent = s.email;
       } catch (_) {}
+    }
+
+    // VERIFY THAT AUTHENTICATED ACCOUNT BELONGS TO A REGISTERED PARENT
+    async function verifyParentAccount(accessToken, supabaseClient) {
+      if (!API_BASE_URL) {
+        return { ok: false, message: 'Portal API is not configured.' };
+      }
+
+      const meRes = await fetch(`${API_BASE_URL}/api/me`, {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+
+      if (!meRes.ok) {
+        let errMsg = 'This account is not registered for Parent Portal access.';
+        try {
+          const body = await meRes.json();
+          if (body?.error) errMsg = body.error;
+        } catch (_) {}
+
+        try {
+          await supabaseClient.auth.signOut();
+        } catch (_) {}
+        clearParentSession();
+
+        return { ok: false, message: errMsg };
+      }
+
+      const parentProfile = await meRes.json();
+      return { ok: true, parentProfile };
     }
 
     // PASSWORD TOGGLE
@@ -974,12 +1019,13 @@
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       clearNotice(loginNotice);
+      clearParentSession();
 
       const idValue = loginId.value.trim();
       const passValue = password.value;
 
       if (!idValue) {
-        showNotice(loginNotice, 'Please enter your email or phone number.', 'error');
+        showNotice(loginNotice, 'Please enter your registered email address.', 'error');
         loginId.focus();
         return;
       }
@@ -988,8 +1034,8 @@
         password.focus();
         return;
       }
-      if (!looksLikeEmail(idValue) && !looksLikePhone(idValue)) {
-        showNotice(loginNotice, 'Please enter a valid email address or phone number.', 'error');
+      if (!looksLikeEmail(idValue)) {
+        showNotice(loginNotice, 'Please enter a valid registered email address.', 'error');
         loginId.focus();
         return;
       }
@@ -999,51 +1045,49 @@
         else localStorage.removeItem(STORAGE_KEY);
       } catch (_) {}
 
-      signInBtn.disabled = true;
-      signInBtn.textContent = 'Signing in…';
-
-      if (SUPABASE_URL && SUPABASE_ANON_KEY) {
-        try {
-          const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
-          const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-          const emailToUse = looksLikeEmail(idValue) ? idValue : null;
-          if (!emailToUse) {
-            showNotice(loginNotice, 'Phone sign-in requires an email on file. Please use your registered email address.', 'error');
-            signInBtn.disabled = false;
-            signInBtn.textContent = 'Sign in to Parent Portal';
-            return;
-          }
-
-          const { data, error } = await supabase.auth.signInWithPassword({
-            email: emailToUse,
-            password: passValue,
-          });
-
-          if (error) {
-            showNotice(loginNotice, 'Incorrect email or password. Please try again.', 'error');
-            signInBtn.disabled = false;
-            signInBtn.textContent = 'Sign in to Parent Portal';
-            return;
-          }
-
-          sessionStorage.setItem('saintAcademy_access_token', data.session.access_token);
-          sessionStorage.setItem('saintAcademy_refresh_token', data.session.refresh_token);
-
-          window.location.href = '/parent/home';
-          return;
-        } catch (err) {
-          console.error('Sign-in error:', err);
-          showNotice(loginNotice, 'Unable to sign in right now. Please try again.', 'error');
-          signInBtn.disabled = false;
-          signInBtn.textContent = 'Sign in to Parent Portal';
-          return;
-        }
+      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+        showNotice(loginNotice, 'Sign-in is not configured. Please contact the school administration.', 'error');
+        return;
       }
 
-      showNotice(loginNotice, 'Sign-in is not configured. Please contact the school administration.', 'error');
-      signInBtn.disabled = false;
-      signInBtn.textContent = 'Sign in to Parent Portal';
+      setSubmitLoading(true);
+
+      try {
+        const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: idValue,
+          password: passValue,
+        });
+
+        if (error || !data?.session?.access_token) {
+          showNotice(loginNotice, 'Incorrect email or password. Please try again.', 'error');
+          setSubmitLoading(false);
+          return;
+        }
+
+        // Enforce strict Parent Portal membership (rejects staff-only or unlinked accounts)
+        const check = await verifyParentAccount(data.session.access_token, supabase);
+        if (!check.ok) {
+          showNotice(loginNotice, check.message, 'error');
+          setSubmitLoading(false);
+          return;
+        }
+
+        sessionStorage.setItem(ACCESS_TOKEN_KEY, data.session.access_token);
+        if (data.session.refresh_token) {
+          sessionStorage.setItem(REFRESH_TOKEN_KEY, data.session.refresh_token);
+        }
+        sessionStorage.setItem(PARENT_PROFILE_KEY, JSON.stringify(check.parentProfile));
+
+        window.location.href = '/parent/home';
+      } catch (err) {
+        console.error('Sign-in error:', err);
+        clearParentSession();
+        showNotice(loginNotice, 'Unable to sign in right now. Please try again.', 'error');
+        setSubmitLoading(false);
+      }
     });
 
     // FORGOT PASSWORD
@@ -1055,23 +1099,38 @@
 
     $('sendResetBtn').addEventListener('click', async () => {
       const errEl = $('forgotNotice');
+      const btn = $('sendResetBtn');
       clearNotice(errEl);
       const idValue = $('forgotId').value.trim();
 
       if (!idValue) {
-        showNotice(errEl, 'Please enter your registered email or phone number.', 'error');
+        showNotice(errEl, 'Please enter your registered email address.', 'error');
         return;
       }
-      if (!looksLikeEmail(idValue) && !looksLikePhone(idValue)) {
-        showNotice(errEl, 'Please enter a valid email address or phone number.', 'error');
+      if (!looksLikeEmail(idValue)) {
+        showNotice(errEl, 'Please enter a valid registered email address.', 'error');
         return;
       }
 
-      await new Promise(r => setTimeout(r, 450));
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+
+      try {
+        if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+          const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+          const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          await supabase.auth.resetPasswordForEmail(idValue, {
+            redirectTo: `${window.location.origin}/parent/reset-password`,
+          });
+        }
+      } catch (_) {}
+
+      btn.disabled = false;
+      btn.textContent = 'Send reset link';
       closeModal('forgotModal');
       showNotice(
         loginNotice,
-        'If the details you entered match an account, a reset code has been sent. Please check your inbox or messages.',
+        'If this email matches a parent account, a password reset link has been sent.',
         'success'
       );
     });

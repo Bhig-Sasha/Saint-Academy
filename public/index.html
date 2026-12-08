@@ -7,36 +7,29 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
-    rel="stylesheet"
-  />
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <style>
+    /* ============================================================
+       MIDNIGHT BLUE & SKY — Design System
+       ========================================================= */
+
     :root {
-      /* ═══════════════════════════════════════════════════════════
-         MIDNIGHT BLUE & SKY — Official Design System
-      ═══════════════════════════════════════════════════════════ */
       --navy: #142B4A;
-      --navy-deep: #0D1F38;
+      --navy-deep: #0B1B31;
       --blue: #3478C8;
       --blue-hover: #2B66AE;
       --cyan: #35B9C5;
-      --cyan-hover: #2A9CA7;
       --cyan-bg: #E6F7F9;
       --cyan-border: #B8E5EA;
-
       --bg: #F2F6FB;
-      --card: #FFFFFF;
+      --card: #fff;
       --text: #18283D;
-      --muted: #718096;
-
+      --muted: #6B7C93;
       --border: #E2E8F0;
       --border-strong: #CBD5E0;
+      --ease: cubic-bezier(.22,1,.36,1);
     }
 
     * {
@@ -46,13 +39,13 @@
     }
 
     html, body {
-      height: 100%;
+      min-height: 100%;
     }
 
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       line-height: 1.5;
       display: flex;
       flex-direction: column;
@@ -60,40 +53,66 @@
       padding: 0 1.5rem;
       position: relative;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle decorative background shapes */
-    body::before,
-    body::after {
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    body::before, body::after {
       content: "";
       position: fixed;
       border-radius: 50%;
       pointer-events: none;
       z-index: 0;
       filter: blur(90px);
-      opacity: 0.55;
     }
 
     body::before {
-      width: 560px;
-      height: 560px;
-      background: radial-gradient(circle, rgba(52, 120, 200, 0.14) 0%, rgba(52, 120, 200, 0) 70%);
-      top: -200px;
-      left: -180px;
+      width: 620px;
+      height: 620px;
+      background: radial-gradient(circle,rgba(52,120,200,.22),transparent 70%);
+      top: -220px;
+      left: -200px;
+      animation: drift 16s ease-in-out infinite alternate;
     }
 
     body::after {
-      width: 640px;
-      height: 640px;
-      background: radial-gradient(circle, rgba(53, 185, 197, 0.12) 0%, rgba(53, 185, 197, 0) 70%);
-      bottom: -280px;
-      right: -240px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle,rgba(53,185,197,.2),transparent 70%);
+      bottom: -300px;
+      right: -260px;
+      animation: drift 20s ease-in-out infinite alternate-reverse;
     }
 
-    .main-container {
+    @keyframes drift {
+      to {
+        transform: translate(70px,50px) scale(1.12);
+      }
+    }
+
+    .dots {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(20,43,74,.09) 1px,transparent 1px);
+      background-size: 26px 26px;
+      -webkit-mask-image: radial-gradient(ellipse at center,#000 25%,transparent 72%);
+      mask-image: radial-gradient(ellipse at center,#000 25%,transparent 72%);
+    }
+
+    /* ============================================================
+       LAYOUT
+       ========================================================= */
+
+    .main {
       position: relative;
       z-index: 1;
-      max-width: 1240px;
+      max-width: 1180px;
       margin: 0 auto;
       width: 100%;
       flex: 1;
@@ -104,97 +123,189 @@
       padding: 3rem 0 2rem;
     }
 
-    /* SCHOOL IDENTITY */
+    /* ============================================================
+       SCHOOL IDENTITY
+       ========================================================= */
+
     .school-header {
       text-align: center;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 22px;
+      background: linear-gradient(135deg,var(--blue),var(--cyan));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1.7rem;
+      margin: 0 auto 1.2rem;
+      box-shadow: 0 18px 34px -12px rgba(52,120,200,.65);
+      animation: logoIn .9s var(--ease) both, bob 6s ease-in-out 1s infinite;
+    }
+
+    @keyframes logoIn {
+      from {
+        opacity: 0;
+        transform: scale(.4) rotate(-20deg);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes bob {
+      50% {
+        transform: translateY(-6px);
+      }
     }
 
     .school-name {
-      font-size: 2.9rem;
+      font-size: clamp(1.9rem,4.6vw,2.9rem);
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: .04em;
       color: var(--navy);
       text-transform: uppercase;
       line-height: 1.15;
+      animation: up .8s var(--ease) .1s both;
+      transition: opacity .4s;
     }
 
     .school-motto {
-      font-size: 0.78rem;
+      font-size: .78rem;
       font-weight: 600;
-      letter-spacing: 0.32em;
+      letter-spacing: .32em;
       color: var(--muted);
       text-transform: uppercase;
-      margin-top: 0.75rem;
+      margin-top: .75rem;
+      animation: up .8s var(--ease) .18s both;
+      transition: opacity .4s;
     }
 
-    .portal-badge {
-      display: inline-block;
+    .is-loading .school-name, .is-loading .school-motto {
+      opacity: .5;
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
       margin-top: 1.1rem;
-      font-size: 0.68rem;
+      font-size: .68rem;
       font-weight: 700;
-      letter-spacing: 0.22em;
+      letter-spacing: .22em;
       text-transform: uppercase;
       color: var(--navy);
-      background: #FFFFFF;
+      background: #fff;
       border: 1px solid var(--border-strong);
-      border-radius: 60px;
-      padding: 0.4rem 1.15rem;
-      position: relative;
+      border-radius: 99px;
+      padding: .42rem 1.15rem;
+      animation: up .8s var(--ease) .26s both;
     }
 
-    .portal-badge::before {
+    .badge::before {
       content: "";
-      display: inline-block;
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--cyan);
-      margin-right: 0.55rem;
-      vertical-align: middle;
+      animation: pulse 2s infinite;
     }
 
-    /* WELCOME */
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(53,185,197,.6);
+      }
+      70% {
+        box-shadow: 0 0 0 8px rgba(53,185,197,0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(53,185,197,0);
+      }
+    }
+
+    /* ============================================================
+       WELCOME
+       ========================================================= */
+
     .welcome {
       text-align: center;
-      margin-bottom: 3rem;
-      max-width: 620px;
+      margin-bottom: 2.8rem;
+      max-width: 640px;
+      animation: up .8s var(--ease) .34s both;
     }
 
     .welcome h1 {
-      font-size: 2rem;
-      font-weight: 700;
+      font-size: clamp(1.55rem,3.4vw,2.1rem);
+      font-weight: 800;
       color: var(--navy);
-      letter-spacing: -0.02em;
-      margin-bottom: 0.65rem;
+      letter-spacing: -.02em;
+      margin-bottom: .65rem;
+    }
+
+    .grad {
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .welcome p {
       font-size: 1.02rem;
       color: var(--muted);
-      font-weight: 400;
     }
 
-    /* PORTAL CARDS */
+    /* ============================================================
+       PORTAL CARDS
+       ========================================================= */
+
     .portal-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.6rem;
+      grid-template-columns: repeat(3,1fr);
+      gap: 1.5rem;
       width: 100%;
-      margin-bottom: 2.8rem;
+      margin-bottom: 2.6rem;
     }
 
     .portal-card {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 2.2rem 1.9rem 2rem;
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 2px rgba(20, 43, 74, 0.05), 0 8px 24px rgba(20, 43, 74, 0.06);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      --c: #3478C8;
+      --glow: 52, 120, 200;
       position: relative;
       overflow: hidden;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 2.1rem 1.9rem 1.9rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(20,43,74,.05), 0 10px 28px rgba(20,43,74,.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .3s;
+      animation: up .8s var(--ease) both;
+      animation-delay: calc(.42s + var(--k)*110ms);
+    }
+
+    .portal-card.staff {
+      --c: #1E8E99;
+      --glow: 53, 185, 197;
+    }
+
+    .portal-card.management {
+      --c: #142B4A;
+      --glow: 20, 43, 74;
     }
 
     .portal-card::before {
@@ -203,166 +314,192 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 3px;
-      background: transparent;
-      transition: background 0.22s ease;
+      height: 4px;
+      background: var(--c);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .55s var(--ease);
+    }
+
+    .portal-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(var(--glow),.13),transparent 60%);
+      opacity: 0;
+      transition: opacity .35s;
     }
 
     .portal-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 1px 2px rgba(20, 43, 74, 0.05), 0 22px 44px rgba(20, 43, 74, 0.10);
+      transform: translateY(-8px);
+      box-shadow: 0 2px 4px rgba(20,43,74,.05), 0 28px 50px -14px rgba(20,43,74,.25);
       border-color: var(--border-strong);
     }
 
-    .portal-card.parent:hover::before {
-      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    .portal-card:hover::before {
+      transform: scaleX(1);
     }
-    .portal-card.staff:hover::before {
-      background: linear-gradient(90deg, var(--cyan), var(--blue));
-    }
-    .portal-card.management:hover::before {
-      background: linear-gradient(90deg, var(--blue), var(--navy));
+
+    .portal-card:hover::after {
+      opacity: 1;
     }
 
     .card-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.4rem;
-      font-size: 1.4rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      width: 58px;
+      height: 58px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      margin-bottom: 1.3rem;
+      color: var(--c);
+      background: rgba(var(--glow),.1);
+      border: 1px solid rgba(var(--glow),.22);
+      transition: transform .5s var(--ease), background .3s, color .3s;
     }
 
-    .parent .card-icon {
-      background: var(--cyan-bg);
-      color: var(--blue);
-      border: 1px solid var(--cyan-border);
-    }
-
-    .staff .card-icon {
-      background: var(--cyan-bg);
-      color: var(--success-text, #1E7A83);
-      border: 1px solid var(--cyan-border);
-    }
-
-    .management .card-icon {
-      background: #E8F0FB;
-      color: var(--navy);
-      border: 1px solid #C3D6E8;
+    .portal-card:hover .card-icon {
+      transform: rotate(-8deg) scale(1.1);
+      background: var(--c);
+      color: #fff;
     }
 
     .portal-card h2 {
-      font-size: 1.22rem;
+      font-size: 1.25rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -.01em;
       color: var(--navy);
-      margin-bottom: 0.6rem;
+      margin-bottom: .55rem;
     }
 
     .portal-card p {
-      font-size: 0.92rem;
+      font-size: .92rem;
       color: var(--muted);
-      margin-bottom: 1.9rem;
-      line-height: 1.55;
+      margin-bottom: 1.1rem;
+      line-height: 1.6;
       flex: 1;
     }
 
-    .portal-btn {
-      display: inline-block;
-      text-align: center;
-      padding: 0.8rem 1.3rem;
-      border-radius: 8px;
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .chip {
+      font-size: .74rem;
       font-weight: 600;
-      font-size: 0.9rem;
+      padding: .25rem .65rem;
+      border-radius: 99px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #5A6C84;
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+    }
+
+    .chip i {
+      font-size: .68rem;
+      color: var(--c);
+    }
+
+    .portal-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      padding: .85rem 1.3rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: .92rem;
       text-decoration: none;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      color: var(--c);
       background: transparent;
-      border: 1.5px solid currentColor;
-      letter-spacing: 0.01em;
+      border: 1.5px solid var(--c);
       cursor: pointer;
       width: 100%;
       font-family: inherit;
+      transition: background .3s, color .3s, box-shadow .3s, transform .3s var(--ease);
     }
 
-    .parent .portal-btn {
-      color: var(--blue);
-      border-color: var(--blue);
+    .portal-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
     }
 
-    .parent .portal-btn:hover {
-      background: var(--blue);
-      color: #FFFFFF;
-      border-color: var(--blue);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(52, 120, 200, 0.28);
+    .portal-btn i {
+      font-size: .8rem;
+      transition: transform .35s var(--ease);
     }
 
-    .staff .portal-btn {
-      color: var(--cyan);
-      border-color: var(--cyan);
+    .portal-card:hover .portal-btn {
+      background: var(--c);
+      color: #fff;
+      box-shadow: 0 14px 24px -10px rgba(var(--glow),.8);
     }
 
-    .staff .portal-btn:hover {
-      background: var(--cyan);
-      color: #FFFFFF;
-      border-color: var(--cyan);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(53, 185, 197, 0.28);
+    .portal-card:hover .portal-btn i {
+      transform: translateX(5px);
     }
 
-    .management .portal-btn {
-      color: var(--navy);
-      border-color: var(--navy);
-    }
-
-    .management .portal-btn:hover {
-      background: var(--navy);
-      color: #FFFFFF;
-      border-color: var(--navy);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(20, 43, 74, 0.28);
+    .portal-card:active .portal-btn {
+      transform: scale(.98);
     }
 
     .portal-btn:focus-visible {
-      outline: 2px solid var(--navy);
+      outline: 2px solid var(--c);
       outline-offset: 3px;
     }
 
-    /* HELP NOTE */
+    /* ============================================================
+       HELP NOTE
+       ========================================================= */
+
     .help-note {
-      text-align: center;
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-      padding: 0.75rem 1.4rem;
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid var(--border);
-      border-radius: 60px;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      flex-wrap: wrap;
       justify-content: center;
+      gap: .5rem;
+      flex-wrap: wrap;
+      font-size: .9rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      padding: .75rem 1.4rem;
+      background: rgba(255,255,255,.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      text-align: center;
+      animation: up .8s var(--ease) .8s both;
     }
 
-    .help-note a {
+    .help-note button {
+      background: none;
+      border: 0;
+      font-family: inherit;
+      font-size: inherit;
       color: var(--blue);
       font-weight: 600;
-      text-decoration: none;
-      transition: color 0.15s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
     }
 
-    .help-note a:hover {
+    .help-note button:hover {
       color: var(--navy);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
-    /* FOOTER */
+    /* ============================================================
+       FOOTER
+       ========================================================= */
+
     .footer {
       position: relative;
       z-index: 1;
@@ -372,43 +509,232 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.35rem;
+      gap: .35rem;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: .82rem;
       color: var(--muted);
     }
 
     .footer-secure {
-      font-size: 0.68rem;
+      font-size: .68rem;
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: .18em;
       text-transform: uppercase;
-      color: #94A3B8;
+      color: #8294AD;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: .45rem;
     }
 
-    .footer-secure::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--cyan);
-      display: inline-block;
+    .footer-secure i {
+      color: var(--cyan);
     }
 
-    /* RESPONSIVE */
+    /* ============================================================
+       CONTACT DIALOG
+       ========================================================= */
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11,27,49,.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s, visibility .3s;
+      z-index: 100;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .dialog {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      padding: 1.6rem;
+      transform: translateY(18px) scale(.95);
+      transition: transform .5s var(--ease);
+      box-shadow: 0 30px 60px rgba(11,27,49,.35);
+    }
+
+    .overlay.open .dialog {
+      transform: none;
+    }
+
+    .dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .dialog-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--cyan-bg);
+      color: #1E8E99;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      margin-bottom: .8rem;
+    }
+
+    .dialog h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .dialog-sub {
+      font-size: .88rem;
+      color: var(--muted);
+    }
+
+    .x {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: transform .35s var(--ease), background .2s;
+    }
+
+    .x:hover {
+      background: var(--bg);
+      color: var(--navy);
+      transform: rotate(90deg);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      padding: .85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: .6rem;
+      background: var(--bg);
+      transition: transform .3s var(--ease), border-color .2s;
+    }
+
+    .contact-row:hover {
+      transform: translateX(4px);
+      border-color: var(--cyan-border);
+    }
+
+    .contact-row > i {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .contact-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .contact-main small {
+      display: block;
+      font-size: .74rem;
+      color: var(--muted);
+    }
+
+    .contact-main a {
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .contact-main a:hover {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+
+    .copy {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #5A6C84;
+      border-radius: 9px;
+      padding: .4rem .7rem;
+      font-family: inherit;
+      font-size: .78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, color .2s, transform .2s var(--ease);
+    }
+
+    .copy:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .copy:active {
+      transform: scale(.93);
+    }
+
+    /* ============================================================
+       TOAST
+       ========================================================= */
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translate(-50%,30px);
+      background: var(--navy);
+      color: #fff;
+      font-size: .86rem;
+      font-weight: 500;
+      padding: .7rem 1.2rem;
+      border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(11,27,49,.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: .4s var(--ease);
+      z-index: 200;
+      display: flex;
+      gap: .6rem;
+      align-items: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%,0);
+    }
+
+    .toast i {
+      color: var(--cyan);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ========================================================= */
+
     @media (max-width: 980px) {
       .portal-grid {
         grid-template-columns: 1fr;
-        max-width: 460px;
+        max-width: 480px;
         margin-left: auto;
         margin-right: auto;
-      }
-
-      .school-name {
-        font-size: 2.4rem;
       }
     }
 
@@ -416,190 +742,172 @@
       body {
         padding: 0 1rem;
       }
-
-      .main-container {
+      .main {
         padding: 2rem 0 1.5rem;
       }
-
-      .school-name {
-        font-size: 1.9rem;
-      }
-
       .school-motto {
-        font-size: 0.68rem;
-        letter-spacing: 0.24em;
+        font-size: .66rem;
+        letter-spacing: .22em;
       }
-
-      .portal-badge {
-        font-size: 0.6rem;
+      .badge {
+        font-size: .6rem;
       }
-
-      .welcome h1 {
-        font-size: 1.55rem;
-      }
-
       .welcome p {
-        font-size: 0.92rem;
+        font-size: .92rem;
       }
-
       .portal-card {
         padding: 1.7rem 1.5rem 1.6rem;
       }
-
       .help-note {
-        font-size: 0.82rem;
-        padding: 0.65rem 1rem;
-        border-radius: 14px;
+        font-size: .82rem;
+        padding: .65rem 1rem;
+        border-radius: 16px;
       }
-
       .footer {
-        font-size: 0.75rem;
+        font-size: .75rem;
       }
     }
-
-    @media (max-width: 400px) {
-      .school-name {
-        font-size: 1.6rem;
-      }
-
-      .portal-card h2 {
-        font-size: 1.1rem;
-      }
-    }
-
-    /* LOAD ANIMATION */
-    .portal-card {
-      animation: gentleRise 0.5s ease-out both;
-    }
-
-    @keyframes gentleRise {
-      0% { opacity: 0; transform: translateY(12px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    .portal-card:nth-child(1) { animation-delay: 0.06s; }
-    .portal-card:nth-child(2) { animation-delay: 0.14s; }
-    .portal-card:nth-child(3) { animation-delay: 0.22s; }
 
     @media (prefers-reduced-motion: reduce) {
-      .portal-card { animation: none; }
-      .portal-card:hover { transform: none; }
-    }
-
-    /* API-driven identity fallback shimmer */
-    .is-loading .school-name,
-    .is-loading .school-motto {
-      opacity: 0.55;
-      transition: opacity 0.3s ease;
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: .001ms !important;
+      }
+      .portal-card, .school-name, .school-motto, .badge, .welcome, .help-note {
+        opacity: 1;
+      }
     }
   </style>
 </head>
 
 <body class="is-loading">
-  <div class="main-container">
+  <div class="dots" aria-hidden="true"></div>
 
-    <!-- School identity (populated from API) -->
+  <div class="main">
+
+    <!-- School identity (filled in from the API) -->
     <header class="school-header">
+      <div class="logo" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
       <div class="school-name" id="schoolName">SAINT ACADEMY</div>
       <div class="school-motto" id="schoolMotto">EXCELLENCE · KNOWLEDGE · INTEGRITY</div>
-      <div class="portal-badge">Official School Portal</div>
+      <div class="badge">Official School Portal</div>
     </header>
 
     <!-- Welcome -->
     <div class="welcome">
-      <h1>Welcome to Our School Portal</h1>
-      <p>
-        A central platform for parents, staff and school management to access
-        important school services.
-      </p>
+      <h1>Welcome to our <span class="grad">school portal</span></h1>
+      <p>One place for parents, staff and school management to reach important school services.</p>
     </div>
 
     <!-- Portal cards -->
     <div class="portal-grid">
-      <!-- Parent -->
-      <div class="portal-card parent">
+      <article class="portal-card parent" style="--k:0">
         <div class="card-icon"><i class="fa-solid fa-children"></i></div>
         <h2>Parent Portal</h2>
-        <p>
-          Access your children's academic records, attendance, fees, timetables
-          and school updates.
-        </p>
-        <a href="/parent/login" class="portal-btn" role="button">
-          Continue to Parent Portal
-        </a>
-      </div>
+        <p>Follow your children's academic records, attendance, fees, timetables and school updates.</p>
+        <div class="chips">
+          <span class="chip"><i class="fa-solid fa-graduation-cap"></i>Results</span>
+          <span class="chip"><i class="fa-solid fa-calendar-check"></i>Attendance</span>
+          <span class="chip"><i class="fa-solid fa-naira-sign"></i>Fees</span>
+        </div>
+        <a href="/parent/login" class="portal-btn">Continue to Parent Portal <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
 
-      <!-- Staff -->
-      <div class="portal-card staff">
+      <article class="portal-card staff" style="--k:1">
         <div class="card-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
         <h2>Staff Portal</h2>
-        <p>
-          Manage classes, students, attendance, assignments, results and
-          teaching responsibilities.
-        </p>
-        <a href="./staff/st-login.html" class="portal-btn" role="button">
-          Continue to Staff Portal
-        </a>
-      </div>
+        <p>Manage classes, students, attendance, assignments, results and teaching responsibilities.</p>
+        <div class="chips">
+          <span class="chip"><i class="fa-solid fa-users"></i>Classes</span>
+          <span class="chip"><i class="fa-solid fa-book-open"></i>Assignments</span>
+          <span class="chip"><i class="fa-solid fa-pen-to-square"></i>Results</span>
+        </div>
+        <a href="./staff/st-login.html" class="portal-btn">Continue to Staff Portal <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
 
-      <!-- Management -->
-      <div class="portal-card management">
+      <article class="portal-card management" style="--k:2">
         <div class="card-icon"><i class="fa-solid fa-building-columns"></i></div>
         <h2>Management Portal</h2>
-        <p>
-          Oversee school operations, administration, finance, academics, staff
-          and reports.
-        </p>
-        <a href="/management/login" class="portal-btn" role="button">
-          Continue to Management Portal
-        </a>
-      </div>
+        <p>Oversee school operations, administration, finance, academics, staff and reports.</p>
+        <div class="chips">
+          <span class="chip"><i class="fa-solid fa-chart-line"></i>Reports</span>
+          <span class="chip"><i class="fa-solid fa-wallet"></i>Finance</span>
+          <span class="chip"><i class="fa-solid fa-user-tie"></i>Staff</span>
+        </div>
+        <a href="/management/login" class="portal-btn">Continue to Management Portal <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
     </div>
 
     <!-- Help -->
     <div class="help-note">
-      Need assistance accessing your account?
-      <a href="#" id="contactOffice">Contact School Administration</a>
+      <span>Need help getting into your account?</span>
+      <button type="button" id="contactOffice"><i class="fa-solid fa-headset"></i> Contact School Administration</button>
     </div>
   </div>
 
   <!-- Footer -->
   <footer class="footer">
     <div>© 2026 <span id="footerSchoolName">Saint Academy</span>. All rights reserved.</div>
-    <div class="footer-secure">Secure School Management System</div>
+    <div class="footer-secure"><i class="fa-solid fa-lock"></i> Secure School Management System</div>
   </footer>
 
+  <!-- Contact dialog -->
+  <div class="overlay" id="contactOverlay">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+      <div class="dialog-head">
+        <div>
+          <div class="dialog-icon"><i class="fa-solid fa-headset"></i></div>
+          <h3 id="contactTitle">School administration</h3>
+          <div class="dialog-sub">We're happy to help with sign-in problems.</div>
+        </div>
+        <button class="x" id="contactClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="contact-row">
+        <i class="fa-solid fa-phone"></i>
+        <div class="contact-main"><small>Phone</small><a id="contactPhone" href="#">—</a></div>
+        <button class="copy" data-copy="contactPhone">Copy</button>
+      </div>
+      <div class="contact-row">
+        <i class="fa-solid fa-envelope"></i>
+        <div class="contact-main"><small>Email</small><a id="contactEmail" href="#">—</a></div>
+        <button class="copy" data-copy="contactEmail">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
   <script type="module">
-    // CONFIG — read from Vite env vars (no hardcoding)
-    const API_BASE_URL =
-      import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || '';
+    // CONFIG: read from Vite env vars (no hardcoding)
+    const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || '';
+
+    const $ = (id) => document.getElementById(id);
+
+    // Fallback contact details, used when the API has none
+    const FALLBACK = { phone: '(555) 123-4567', email: 'office@saintacademy.edu.ng' };
+    let school = null;
+
+    async function fetchSchool() {
+      if (!API_BASE_URL) return null;
+      const res = await fetch(`${API_BASE_URL}/api/school`, { headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(`API responded with ${res.status}`);
+      return res.json();
+    }
 
     // Load school identity from the API
     async function loadSchoolInfo() {
       if (!API_BASE_URL) {
-        console.warn(
-          '[Saint Academy] VITE_API_BASE_URL is not set. Using fallback identity.'
-        );
+        console.warn('[Saint Academy] VITE_API_BASE_URL is not set. Using fallback identity.');
         document.body.classList.remove('is-loading');
         return;
       }
 
       try {
-        const res = await fetch(`${API_BASE_URL}/api/school`, {
-          headers: { Accept: 'application/json' },
-        });
+        school = await fetchSchool();
 
-        if (!res.ok) throw new Error(`API responded with ${res.status}`);
-
-        const school = await res.json();
-
-        const name = (school.name || 'Saint Academy').toUpperCase();
-        document.getElementById('schoolName').textContent = name;
-        document.getElementById('footerSchoolName').textContent = school.name || 'Saint Academy';
-
-        if (school.motto) {
-          document.getElementById('schoolMotto').textContent = school.motto;
-        }
+        $('schoolName').textContent = (school.name || 'Saint Academy').toUpperCase();
+        $('footerSchoolName').textContent = school.name || 'Saint Academy';
+        if (school.motto) $('schoolMotto').textContent = school.motto;
       } catch (err) {
         console.error('[Saint Academy] Failed to load school info:', err);
       } finally {
@@ -607,38 +915,77 @@
       }
     }
 
-    // Contact office — uses school contact from API when available
-    async function handleContact(e) {
-      e.preventDefault();
+    // CARD SPOTLIGHT: the glow follows the pointer
+    document.querySelectorAll('.portal-card').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
 
-      let phone = '(555) 123-4567';
-      let email = 'office@saintacademy.edu.ng';
-
-      if (API_BASE_URL) {
-        try {
-          const res = await fetch(`${API_BASE_URL}/api/school`);
-          if (res.ok) {
-            const school = await res.json();
-            phone = school.phone || phone;
-            email = school.email || email;
-          }
-        } catch (_) {
-          /* fall back to defaults */
-        }
-      }
-
-      window.alert(
-        `📬 Saint Academy School Administration\n\nPhone: ${phone}\nEmail: ${email}`
-      );
+    // TOAST
+    let toastTimer;
+    function toast(msg) {
+      const t = $('toast');
+      t.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+      t.append(msg);
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
     }
 
-    // INIT
-    document.addEventListener('DOMContentLoaded', () => {
-      loadSchoolInfo();
-      document
-        .getElementById('contactOffice')
-        .addEventListener('click', handleContact);
+    // CONTACT DIALOG
+    const overlay = $('contactOverlay');
+    let lastFocus = null;
+
+    async function openContact() {
+      lastFocus = document.activeElement;
+
+      // Try again if the first load failed
+      if (!school && API_BASE_URL) {
+        try { school = await fetchSchool(); } catch (_) {}
+      }
+
+      const phone = school?.phone || FALLBACK.phone;
+      const email = school?.email || FALLBACK.email;
+      $('contactPhone').textContent = phone;
+      $('contactPhone').href = `tel:${phone.replace(/[^\d+]/g, '')}`;
+      $('contactEmail').textContent = email;
+      $('contactEmail').href = `mailto:${email}`;
+
+      overlay.classList.add('open');
+      $('contactClose').focus();
+    }
+
+    function closeContact() {
+      overlay.classList.remove('open');
+      if (lastFocus) lastFocus.focus();
+    }
+
+    $('contactOffice').addEventListener('click', openContact);
+    $('contactClose').addEventListener('click', closeContact);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeContact();
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay.classList.contains('open')) closeContact();
+    });
+
+    overlay.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.copy');
+      if (!btn) return;
+      const value = $(btn.dataset.copy).textContent;
+      try {
+        await navigator.clipboard.writeText(value);
+        toast(`Copied ${value}`);
+      } catch (_) {
+        toast('Copy is not available here. Please copy it by hand.');
+      }
+    });
+
+    // INIT
+    document.addEventListener('DOMContentLoaded', loadSchoolInfo);
   </script>
 </body>
 </html>
