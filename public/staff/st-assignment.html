@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Saint Academy · Assignments</title>
+  <title>Saint Academy · Assessment &amp; Results</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -238,7 +238,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .topbar-right { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
+    .topbar-right { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; flex-wrap: wrap; }
     .topbar-session {
       font-size: 0.62rem;
       font-weight: 700;
@@ -284,6 +284,14 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    .page-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
     .page-title {
       font-size: 1.5rem;
       font-weight: 700;
@@ -294,7 +302,6 @@
     .page-subhead {
       font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 1.5rem;
       font-weight: 400;
       max-width: 680px;
     }
@@ -344,8 +351,6 @@
       line-height: 1.1;
       font-variant-numeric: tabular-nums;
     }
-    .stat-value.danger { color: var(--danger); }
-    .stat-value.warning { color: var(--warning-text); }
     .stat-sub {
       font-size: 0.72rem;
       color: var(--muted);
@@ -378,99 +383,7 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; animation: fadeInUp 0.3s var(--ease) both; }
 
-    /* TOOLBAR */
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.15rem;
-      flex-wrap: wrap;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.85rem 1.15rem;
-      box-shadow: 0 1px 2px rgba(20, 43, 74, 0.04);
-    }
-    .toolbar-left { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-    .toolbar-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-
-    .search-wrap {
-      display: flex;
-      align-items: center;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.4rem 0.85rem;
-      width: 260px;
-      max-width: 100%;
-      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
-    }
-    .search-wrap:focus-within {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(52, 120, 200, 0.14);
-    }
-    .search-wrap input {
-      border: none;
-      outline: none;
-      font-size: 0.82rem;
-      width: 100%;
-      color: var(--text);
-      background: transparent;
-      font-family: inherit;
-    }
-    .search-wrap input::placeholder { color: #A0B8D4; }
-    .search-icon { font-size: 0.8rem; color: var(--muted); margin-right: 0.5rem; }
-
-    .filter-select {
-      font-family: inherit;
-      font-size: 0.82rem;
-      color: var(--text);
-      background: #FFFFFF;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 0.5rem 2rem 0.5rem 0.75rem;
-      cursor: pointer;
-      appearance: none;
-      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%23718096%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E");
-      background-repeat: no-repeat;
-      background-position: right 0.65rem center;
-      background-size: 9px;
-      min-width: 140px;
-    }
-    .filter-select:focus {
-      outline: none;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(52, 120, 200, 0.14);
-    }
-
-    /* BTNS */
-    .btn {
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.55rem 1.1rem;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
-      border: 1px solid transparent;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .btn i { font-size: 0.78rem; }
-    .btn-primary { background: var(--blue); color: #FFFFFF; border-color: var(--blue); }
-    .btn-primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
-    .btn-secondary { background: #FFFFFF; color: var(--navy); border-color: var(--border-strong); }
-    .btn-secondary:hover { background: var(--bg); border-color: var(--blue); color: var(--blue); }
-    .btn-success { background: var(--cyan); color: #FFFFFF; border-color: var(--cyan); }
-    .btn-success:hover { background: var(--cyan-hover); border-color: var(--cyan-hover); }
-    .btn-danger { background: var(--danger); color: #FFFFFF; border-color: var(--danger); }
-    .btn-danger:hover { background: #9A2F2F; border-color: #9A2F2F; }
-    .btn-sm { font-size: 0.75rem; padding: 0.4rem 0.85rem; }
-
-    /* PANEL */
+    /* PANEL & FORM */
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -499,100 +412,13 @@
       color: var(--muted);
       font-weight: 500;
     }
+    .panel-body { padding: 1.35rem; }
 
-    /* ASSIGNMENT CARD LIST */
-    .assignment-list {
-      display: flex;
-      flex-direction: column;
-    }
-    .assignment-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 1rem;
-      padding: 1rem 1.35rem;
-      border-bottom: 1px solid #EDF0F4;
-      align-items: center;
-      transition: background 0.15s var(--ease);
-    }
-    .assignment-row:last-child { border-bottom: none; }
-    .assignment-row:hover { background: #FAFBFC; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+    .two-col { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.25rem; align-items: start; }
 
-    .assignment-main { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
-    .assignment-title-line {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-    .assignment-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -0.01em;
-    }
-    .assignment-meta {
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-weight: 500;
-      display: flex;
-      gap: 0.7rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .assignment-meta strong { color: var(--text); font-weight: 600; }
-
-    .assignment-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-
-    .status-chip {
-      display: inline-block;
-      font-size: 0.6rem;
-      font-weight: 700;
-      padding: 0.15rem 0.55rem;
-      border-radius: 20px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      border: 1px solid transparent;
-    }
-    .status-draft { background: #F3F5F8; color: var(--muted); border-color: var(--border); }
-    .status-published { background: var(--cyan-bg); color: var(--success-text); border-color: var(--cyan-border); }
-    .status-closed { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
-    .status-archived { background: #F3F5F8; color: var(--muted); border-color: var(--border); }
-
-    .submissions-mini {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .submissions-mini strong { color: var(--navy); }
-
-    .link-btn {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--cyan);
-      background: none;
-      border: none;
-      font-family: inherit;
-      padding: 0;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      white-space: nowrap;
-    }
-    .link-btn:hover { color: var(--cyan-hover); text-decoration: underline; }
-    .link-btn i { font-size: 0.7rem; }
-
-    /* FORM */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.9rem;
-    }
     .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
     .form-group.full { grid-column: 1 / -1; }
     .form-label {
@@ -611,9 +437,8 @@
       border-radius: 8px;
       padding: 0.55rem 0.75rem;
       width: 100%;
-      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
     }
-    .form-textarea { min-height: 100px; resize: vertical; line-height: 1.55; }
+    .form-textarea { min-height: 85px; resize: vertical; }
     .form-select {
       cursor: pointer;
       appearance: none;
@@ -623,221 +448,84 @@
       background-size: 9px;
       padding-right: 2rem;
     }
-    .form-input:focus, .form-select:focus, .form-textarea:focus {
-      outline: none;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(52, 120, 200, 0.14);
-    }
 
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+    .btn {
+      font-family: inherit;
       font-size: 0.82rem;
-      color: var(--text);
-      padding: 0.55rem 0;
-    }
-    .checkbox-row input[type="checkbox"] {
-      width: 15px;
-      height: 15px;
-      accent-color: var(--blue);
-      cursor: pointer;
-    }
-
-    /* SUBMISSIONS DRAWER */
-    .drawer-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 43, 74, 0.55);
-      backdrop-filter: blur(2px);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
-      z-index: 1500;
-    }
-    .drawer-overlay.open { opacity: 1; visibility: visible; }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: 600px;
-      max-width: 95vw;
-      background: #FFFFFF;
-      box-shadow: -8px 0 40px rgba(20, 43, 74, 0.22);
-      display: flex;
-      flex-direction: column;
-      transform: translateX(100%);
-      transition: transform 0.35s var(--ease);
-      z-index: 1501;
-      overflow: hidden;
-    }
-    .drawer.open { transform: translateX(0); }
-
-    .drawer-head {
-      padding: 1.35rem 1.5rem 1.15rem;
-      border-bottom: 1px solid var(--border);
-      background: linear-gradient(120deg, var(--navy) 0%, var(--blue) 100%);
-      color: #FFFFFF;
-      position: relative;
-    }
-    .drawer-head::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--cyan) 0%, var(--blue) 100%);
-    }
-    .drawer-close {
-      position: absolute;
-      top: 1rem; right: 1rem;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #FFFFFF;
-      width: 32px; height: 32px;
-      border-radius: 6px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-    }
-    .drawer-close:hover { background: rgba(255, 255, 255, 0.28); }
-
-    .drawer-eyebrow {
-      font-size: 0.6rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: #A7C8F0;
-      margin-bottom: 0.4rem;
-    }
-    .drawer-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #FFFFFF;
-      letter-spacing: -0.01em;
-    }
-    .drawer-sub {
-      font-size: 0.78rem;
-      color: #C9D6E6;
-      margin-top: 0.2rem;
-    }
-
-    .drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 1.35rem 1.5rem 1.75rem;
-      background: #FFFFFF;
-    }
-
-    .sub-stat-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.6rem;
-      margin-bottom: 1.15rem;
-    }
-    .sub-stat {
-      padding: 0.7rem 0.85rem;
-      border: 1px solid var(--border);
+      font-weight: 600;
+      padding: 0.55rem 1.1rem;
       border-radius: 8px;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
     }
-    .sub-stat-label {
-      font-size: 0.6rem;
+    .btn-primary { background: var(--blue); color: #FFFFFF; border-color: var(--blue); }
+    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-secondary { background: #FFFFFF; color: var(--navy); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--bg); border-color: var(--blue); color: var(--blue); }
+    .btn-success { background: var(--cyan); color: #FFFFFF; border-color: var(--cyan); }
+    .btn-success:hover { background: var(--cyan-hover); }
+    .btn-danger { background: var(--danger); color: #FFFFFF; border-color: var(--danger); }
+    .btn-sm { font-size: 0.75rem; padding: 0.4rem 0.85rem; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin-top: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th {
+      background: #F8FAFC;
+      color: var(--muted);
+      font-size: 0.65rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-    .sub-stat-value {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--navy);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .section-title {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--navy);
-      padding-bottom: 0.5rem;
+      text-align: left;
+      padding: 0.7rem 0.9rem;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 0.85rem;
-      margin-top: 1.35rem;
     }
-    .section-title:first-child { margin-top: 0; }
+    td { padding: 0.7rem 0.9rem; border-bottom: 1px solid #EDF0F4; vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
 
-    .submission-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.85rem;
-      padding: 0.85rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #FAFBFC;
-      margin-bottom: 0.5rem;
-      transition: background 0.15s var(--ease);
-    }
-    .submission-row:hover { background: #FFFFFF; }
-    .submission-info { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
-    .avatar {
-      width: 34px; height: 34px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--blue) 0%, var(--cyan) 100%);
-      color: #FFFFFF;
+    .status-chip {
+      display: inline-block;
+      font-size: 0.6rem;
       font-weight: 700;
-      font-size: 0.72rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      padding: 0.18rem 0.55rem;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border: 1px solid transparent;
     }
-    .submission-meta { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
-    .submission-name { font-size: 0.85rem; font-weight: 600; color: var(--navy); }
-    .submission-adm { font-size: 0.68rem; color: var(--muted); font-weight: 450; }
+    .status-draft { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+    .status-published { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+    .status-closed { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
 
-    /* EMPTY */
-    .empty-state {
-      padding: 2.5rem 1.5rem;
-      text-align: center;
+    .score-input {
+      width: 82px;
+      padding: 0.4rem 0.55rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-align: right;
+    }
+    .score-input.invalid { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+    .score-input.missing { border-color: var(--warning-border); background: var(--warning-bg); }
+
+    .note-box {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
       color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 450;
-    }
-    .empty-state i {
-      font-size: 2.25rem;
-      color: var(--cyan);
-      opacity: 0.5;
-      display: block;
-      margin-bottom: 0.85rem;
     }
 
-    /* SKELETON */
-    .sk {
-      background: linear-gradient(90deg, #E5ECF5 0%, #F2F6FB 50%, #E5ECF5 100%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite ease-in-out;
-      border-radius: 6px;
-    }
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-    .sk-line { height: 0.8rem; }
-    .sk-w-40 { width: 40%; } .sk-w-60 { width: 60%; } .sk-w-80 { width: 80%; }
-    .page-content { display: none; }
-    .page-content.loaded { display: block; }
-    .page-skeleton.hidden { display: none; }
-
-    /* FOOTER */
+    /* FOOTER & MODAL */
     .footer {
       border-top: 1px solid var(--border);
       padding-top: 1.15rem;
@@ -845,8 +533,6 @@
       font-size: 0.72rem;
       color: var(--muted);
     }
-
-    /* MODAL */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -866,7 +552,7 @@
       box-shadow: 0 20px 50px rgba(20, 43, 74, 0.28);
       max-width: 400px;
       width: 100%;
-      padding: 1.5rem 1.5rem 1.35rem;
+      padding: 1.5rem;
       position: relative;
       overflow: hidden;
     }
@@ -889,25 +575,13 @@
       margin-bottom: 0.9rem;
       border: 1px solid var(--danger-border);
     }
-    .modal-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -0.01em;
-      margin-bottom: 0.35rem;
-    }
-    .modal-text {
-      font-size: 0.86rem;
-      color: var(--muted);
-      line-height: 1.55;
-      margin-bottom: 1.35rem;
-    }
+    .modal-title { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 0.35rem; }
+    .modal-text { font-size: 0.86rem; color: var(--muted); line-height: 1.55; margin-bottom: 1.35rem; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 0.6rem; flex-wrap: wrap; }
 
-    /* RESPONSIVE */
     @media (max-width: 1024px) {
-      .stats-row { grid-template-columns: repeat(2, 1fr); }
-      .form-grid { grid-template-columns: 1fr; }
+      .stats-row, .grid-4, .grid-5, .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
     }
     @media (max-width: 820px) {
       body { flex-direction: column; }
@@ -929,34 +603,15 @@
       .sidebar.collapsed .nav-item { padding: 0.7rem 1.15rem; justify-content: flex-start; }
       .sidebar.collapsed .nav-item .nav-icon { margin-right: 0.8rem; }
       .sidebar.collapsed .nav-item span:not(.nav-icon) { display: inline; }
-
       .main { padding: 1.25rem 1rem 1.5rem; width: 100%; }
       .topbar-session { display: none; }
-      .assignment-row { grid-template-columns: 1fr; gap: 0.6rem; }
-      .assignment-actions { justify-content: flex-start; }
-      .drawer { width: 100%; max-width: 100vw; }
-      .sub-stat-row { grid-template-columns: 1fr 1fr 1fr; }
     }
     @media (max-width: 480px) {
-      .stats-row { grid-template-columns: 1fr; }
+      .stats-row, .grid-4, .grid-5, .grid-3 { grid-template-columns: 1fr; }
       .page-title { font-size: 1.3rem; }
-      .toolbar { flex-direction: column; align-items: stretch; }
-      .toolbar-left { flex-direction: column; align-items: stretch; }
-      .search-wrap { width: 100%; }
-      .sub-stat-row { grid-template-columns: 1fr; }
-      .modal-actions { flex-direction: column; }
-      .modal-actions .btn { width: 100%; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
-      }
     }
   </style>
 </head>
-
 <body>
   <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
@@ -975,7 +630,7 @@
     <div class="nav-section">
       <div class="nav-section-title">Workspace</div>
       <ul class="nav-list">
-        <li class="nav-item" onclick="location.href='/staff/dashboard'">
+        <li class="nav-item" onclick="location.href='/staff/st-home'">
           <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span><span>Dashboard</span>
         </li>
         <li class="nav-item" onclick="location.href='/staff/classes'">
@@ -990,22 +645,22 @@
         <li class="nav-item" onclick="location.href='/staff/attendance'">
           <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span><span>Attendance</span>
         </li>
-        <li class="nav-item active">
+        <li class="nav-item" onclick="location.href='/staff/assignments'">
           <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span><span>Assignments</span>
         </li>
-        <li class="nav-item">
+        <li class="nav-item" onclick="location.href='/staff/lesson-notes'">
           <span class="nav-icon"><i class="fa-solid fa-pen-to-square"></i></span><span>Lesson Notes</span>
         </li>
-        <li class="nav-item">
+        <li class="nav-item active" onclick="location.href='/staff/assessments-results'">
           <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span><span>Assessment &amp; Results</span>
         </li>
-        <li class="nav-item">
+        <li class="nav-item" onclick="location.href='/staff/timetable-calendar'">
           <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span><span>Timetable &amp; Calendar</span>
         </li>
-        <li class="nav-item">
+        <li class="nav-item" onclick="location.href='/staff/announcements'">
           <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span><span>Announcements</span>
         </li>
-        <li class="nav-item">
+        <li class="nav-item" onclick="location.href='/staff/messages'">
           <span class="nav-icon"><i class="fa-solid fa-comment-dots"></i></span><span>Messages</span>
         </li>
       </ul>
@@ -1034,7 +689,12 @@
         </div>
       </div>
       <div class="topbar-right">
-        <span class="topbar-session" id="sessionBadge">Session · —</span>
+        <select class="form-select" id="levelContext" style="width:auto; padding:0.35rem 2rem 0.35rem 0.65rem; font-size:0.76rem;" aria-label="Teaching section mode">
+          <option value="Secondary" selected>Secondary</option>
+          <option value="Primary">Primary</option>
+          <option value="Nursery">Nursery</option>
+        </select>
+        <span class="topbar-session" id="sessionBadge">Session · 2026/2027</span>
         <button class="topbar-signout" id="topbarSignOut" aria-label="Sign out" title="Sign out">
           <i class="fa-solid fa-right-from-bracket"></i>
         </button>
@@ -1042,758 +702,380 @@
     </header>
 
     <main class="main">
-      <h1 class="page-title">Assignments</h1>
-      <p class="page-subhead">Create, distribute and manage assignments for your assigned classes and subjects.</p>
-
-      <!-- SKELETON -->
-      <div class="page-skeleton" id="pageSkeleton">
-        <div class="stats-row">
-          <div class="stat-card"><div class="sk sk-line sk-w-60" style="margin-bottom:0.5rem;"></div><div class="sk" style="height:1.8rem; width:50%;"></div></div>
-          <div class="stat-card"><div class="sk sk-line sk-w-60" style="margin-bottom:0.5rem;"></div><div class="sk" style="height:1.8rem; width:50%;"></div></div>
-          <div class="stat-card"><div class="sk sk-line sk-w-60" style="margin-bottom:0.5rem;"></div><div class="sk" style="height:1.8rem; width:50%;"></div></div>
-          <div class="stat-card"><div class="sk sk-line sk-w-60" style="margin-bottom:0.5rem;"></div><div class="sk" style="height:1.8rem; width:50%;"></div></div>
+      <div class="page-head-row">
+        <div>
+          <h1 class="page-title">Assessment &amp; Results</h1>
+          <p class="page-subhead">Manage assessments, enter scores, review student performance and submit results for approval.</p>
         </div>
-        <div class="panel" style="padding:1.5rem;">
-          <div class="sk sk-line sk-w-40" style="margin-bottom:0.75rem;"></div>
-          <div class="sk sk-line sk-w-80" style="margin-bottom:0.75rem;"></div>
-          <div class="sk sk-line sk-w-60"></div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" type="button" onclick="switchTab('assessments')">
+            <i class="fa-solid fa-plus"></i> New Assessment
+          </button>
+          <button class="btn btn-secondary btn-sm" type="button" onclick="switchTab('scores')">
+            <i class="fa-solid fa-pen"></i> Enter Scores
+          </button>
         </div>
       </div>
 
-      <!-- CONTENT -->
-      <div class="page-content" id="pageContent">
-        <!-- Stats -->
-        <div class="stats-row">
-          <div class="stat-card">
-            <div class="stat-label">Total Assignments</div>
-            <div class="stat-value" id="statTotal">—</div>
-            <div class="stat-sub">Created by me</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Awaiting Review</div>
-            <div class="stat-value warning" id="statReview">—</div>
-            <div class="stat-sub">Submissions to mark</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Submitted</div>
-            <div class="stat-value" id="statSubmitted">—</div>
-            <div class="stat-sub">Across all assignments</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Overdue</div>
-            <div class="stat-value danger" id="statOverdue">—</div>
-            <div class="stat-sub">Past deadline</div>
-          </div>
+      <!-- KPI ROW -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Active Assessments</div>
+          <div class="stat-value">8</div>
+          <div class="stat-sub">Tests, quizzes &amp; exams</div>
         </div>
-
-        <!-- Tabs -->
-        <div class="tabs">
-          <button class="tab active" data-tab="all">All Assignments</button>
-          <button class="tab" data-tab="create">Create Assignment</button>
-          <button class="tab" data-tab="submissions">Submissions</button>
-          <button class="tab" data-tab="marking">Marking &amp; Feedback</button>
-          <button class="tab" data-tab="archived">Archived</button>
+        <div class="stat-card">
+          <div class="stat-label">Pending Results</div>
+          <div class="stat-value">4</div>
+          <div class="stat-sub">Drafts &amp; missing marks</div>
         </div>
-
-        <!-- ALL ASSIGNMENTS -->
-        <div class="tab-panel active" id="tab-all">
-          <div class="toolbar">
-            <div class="toolbar-left">
-              <div class="search-wrap">
-                <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
-                <input type="text" id="searchInput" placeholder="Search assignments..." autocomplete="off">
-              </div>
-              <select class="filter-select" id="filterClass">
-                <option value="all">All classes</option>
-              </select>
-              <select class="filter-select" id="filterStatus">
-                <option value="all">All statuses</option>
-                <option value="draft">Draft</option>
-                <option value="published">Published</option>
-                <option value="closed">Closed</option>
-              </select>
-            </div>
-            <div class="toolbar-right">
-              <button class="btn btn-primary" id="newAssignmentBtn">
-                <i class="fa-solid fa-plus"></i> Create New Assignment
-              </button>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-header">
-              <span class="panel-title">Recent Assignments</span>
-              <span class="panel-meta" id="assignmentMeta">—</span>
-            </div>
-            <div class="assignment-list" id="assignmentList">
-              <div class="empty-state"><i class="fa-solid fa-circle-notch fa-spin"></i>Loading assignments…</div>
-            </div>
-          </div>
+        <div class="stat-card">
+          <div class="stat-label">Submitted Results</div>
+          <div class="stat-value">12</div>
+          <div class="stat-sub">Sent for review / approval</div>
         </div>
-
-        <!-- CREATE ASSIGNMENT -->
-        <div class="tab-panel" id="tab-create">
-          <div class="panel">
-            <div class="panel-header">
-              <span class="panel-title">Create Assignment</span>
-              <span class="panel-meta">Fields validate against your assignments</span>
-            </div>
-            <div style="padding: 1.35rem;">
-              <div class="form-grid">
-                <div class="form-group full">
-                  <label class="form-label" for="newTitle">Assignment Title</label>
-                  <input class="form-input" type="text" id="newTitle" placeholder="e.g. Fractions Practice Worksheet">
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="newType">Assignment Type</label>
-                  <select class="form-select" id="newType">
-                    <option value="Homework">Homework</option>
-                    <option value="Classwork">Classwork</option>
-                    <option value="Project">Project</option>
-                    <option value="Revision">Revision Exercise</option>
-                    <option value="Activity">Activity</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="newClass">Class</label>
-                  <select class="form-select" id="newClass"></select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="newSubject">Subject</label>
-                  <select class="form-select" id="newSubject"></select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="newMaxScore">Maximum Score (optional)</label>
-                  <input class="form-input" type="number" min="0" id="newMaxScore" placeholder="e.g. 20">
-                </div>
-                <div class="form-group full">
-                  <label class="form-label" for="newInstructions">Instructions</label>
-                  <textarea class="form-textarea" id="newInstructions" placeholder="Describe the task, expectations, and any reference materials..."></textarea>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="newAssignedDate">Date Assigned</label>
-                  <input class="form-input" type="date" id="newAssignedDate">
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="newDueDate">Submission Deadline</label>
-                  <input class="form-input" type="date" id="newDueDate">
-                </div>
-                <div class="form-group full">
-                  <div class="checkbox-row">
-                    <input type="checkbox" id="newAllowOnline" checked>
-                    <label for="newAllowOnline">Allow online submission</label>
-                  </div>
-                  <div class="checkbox-row">
-                    <input type="checkbox" id="newAllowFiles" checked>
-                    <label for="newAllowFiles">Allow file attachments</label>
-                  </div>
-                  <div class="checkbox-row">
-                    <input type="checkbox" id="newAllowLate">
-                    <label for="newAllowLate">Allow late submissions</label>
-                  </div>
-                </div>
-              </div>
-
-              <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:1.15rem; padding-top:1.15rem; border-top:1px solid var(--border);">
-                <button class="btn btn-secondary" id="saveDraftBtn">
-                  <i class="fa-regular fa-floppy-disk"></i> Save as Draft
-                </button>
-                <button class="btn btn-secondary" id="previewBtn">
-                  <i class="fa-regular fa-eye"></i> Preview
-                </button>
-                <button class="btn btn-success" id="publishBtn">
-                  <i class="fa-solid fa-paper-plane"></i> Publish Assignment
-                </button>
-              </div>
-            </div>
-          </div>
+        <div class="stat-card">
+          <div class="stat-label">Assigned Students</div>
+          <div class="stat-value">124</div>
+          <div class="stat-sub">Across assigned classes</div>
         </div>
-
-        <!-- SUBMISSIONS -->
-        <div class="tab-panel" id="tab-submissions">
-          <div class="panel">
-            <div class="panel-header">
-              <span class="panel-title">Submissions</span>
-              <span class="panel-meta">Select an assignment to review submissions</span>
-            </div>
-            <div style="padding:1.35rem;" id="submissionsPanel">
-              <div class="empty-state">
-                <i class="fa-solid fa-inbox"></i>
-                Open an assignment from the <strong>All Assignments</strong> tab to see its submissions.
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- MARKING -->
-        <div class="tab-panel" id="tab-marking">
-          <div class="panel">
-            <div class="panel-header">
-              <span class="panel-title">Marking &amp; Feedback</span>
-              <span class="panel-meta">Mark and return student work</span>
-            </div>
-            <div style="padding:1.35rem;" id="markingPanel">
-              <div class="empty-state">
-                <i class="fa-solid fa-pen-to-square"></i>
-                Select a student submission from the <strong>Submissions</strong> tab to begin marking.
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ARCHIVED -->
-        <div class="tab-panel" id="tab-archived">
-          <div class="panel">
-            <div class="panel-header">
-              <span class="panel-title">Archived Assignments</span>
-              <span class="panel-meta">Previously closed or archived work</span>
-            </div>
-            <div class="assignment-list" id="archivedList">
-              <div class="empty-state">
-                <i class="fa-solid fa-box-archive"></i>
-                Archived assignments will appear here.
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <footer class="footer">
-          © 2026 Saint Academy · Staff Portal
-        </footer>
       </div>
+
+      <!-- 5 MAIN TABS -->
+      <div class="tabs">
+        <button class="tab active" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="assessments">Assessments</button>
+        <button class="tab" data-tab="scores">Enter Scores</button>
+        <button class="tab" data-tab="analysis">Result Analysis</button>
+        <button class="tab" data-tab="submitted">Submitted Results</button>
+      </div>
+
+      <!-- 1. OVERVIEW -->
+      <div class="tab-panel active" id="tab-overview">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Academic Result Management</span>
+            <span class="status-chip status-draft">Draft — Not Submitted</span>
+          </div>
+          <div class="panel-body">
+            <div class="grid-4">
+              <div class="form-group">
+                <label class="form-label" for="ovSession">Academic session</label>
+                <select class="form-select" id="ovSession">
+                  <option value="2026/2027" selected>2026/2027</option>
+                  <option value="2025/2026">2025/2026</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ovTerm">Select term</label>
+                <select class="form-select" id="ovTerm">
+                  <option value="First Term" selected>First Term</option>
+                  <option value="Second Term">Second Term</option>
+                  <option value="Third Term">Third Term</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ovClass">Select class</label>
+                <select class="form-select" id="ovClass">
+                  <option value="JSS 2A" selected>JSS 2A</option>
+                  <option value="JSS 1A">JSS 1A</option>
+                  <option value="JSS 3B">JSS 3B</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ovSubject">Select subject</label>
+                <select class="form-select" id="ovSubject">
+                  <option value="Mathematics" selected>Mathematics</option>
+                  <option value="Further Mathematics">Further Mathematics</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-top:1.1rem; font-size:0.86rem; font-weight:700; color:var(--navy);" id="previewHeading">
+              Result Entry Preview · Mathematics · JSS 2A · First Term
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>CA</th>
+                    <th>Exam</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Daniel Okoro</td><td>25</td><td>58</td><td><strong>83</strong></td></tr>
+                  <tr><td>Sarah Williams</td><td>22</td><td>54</td><td><strong>76</strong></td></tr>
+                  <tr><td>Michael James</td><td>18</td><td>46</td><td><strong>64</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="note-box">
+              Illustrative marks only. Actual score limits and grading rules are controlled by Management. Nursery pupils use developmental milestones rather than percentage exam totals.
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Result Calculation &amp; Grading</span>
+              <span class="panel-meta" id="gradingModeLabel">Secondary Scale</span>
+            </div>
+            <div class="panel-body">
+              <div class="table-wrap" style="margin-top:0;">
+                <table>
+                  <thead>
+                    <tr><th>Component</th><th>Maximum</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>CA 1</td><td>10</td></tr>
+                    <tr><td>CA 2</td><td>10</td></tr>
+                    <tr><td>Assignment</td><td>10</td></tr>
+                    <tr><td>Examination</td><td>70</td></tr>
+                    <tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Report Card Contributions</span>
+              <span class="panel-meta">Subject, Form &amp; Class Remarks</span>
+            </div>
+            <div class="panel-body">
+              <div class="form-group" style="margin-bottom:0.75rem;">
+                <label class="form-label" for="remarkStudent">Student</label>
+                <select class="form-select" id="remarkStudent">
+                  <option>Daniel Okoro</option>
+                  <option>Sarah Williams</option>
+                  <option>Michael James</option>
+                  <option>Esther Brown</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0.75rem;">
+                <label class="form-label" for="remarkNote">Remark / Development Note</label>
+                <textarea class="form-textarea" id="remarkNote" placeholder="Subject strengths, conduct, or developmental observation..."></textarea>
+              </div>
+              <button class="btn btn-primary btn-sm" type="button" onclick="alert('Report card note saved.')">Save Note</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. ASSESSMENTS -->
+      <div class="tab-panel" id="tab-assessments">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Create Assessment</span>
+            <span class="panel-meta">Assigned classes &amp; subjects</span>
+          </div>
+          <div class="panel-body">
+            <div class="grid-3">
+              <div class="form-group">
+                <label class="form-label" for="asgTitle">Assessment title</label>
+                <input class="form-input" type="text" id="asgTitle" placeholder="e.g. Algebra Quiz 1">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="asgClass">Class</label>
+                <select class="form-select" id="asgClass">
+                  <option>JSS 2A</option>
+                  <option>JSS 1A</option>
+                  <option>JSS 3B</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="asgSubject">Subject</label>
+                <select class="form-select" id="asgSubject">
+                  <option>Mathematics</option>
+                  <option>Further Mathematics</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="asgType">Assessment type</label>
+                <select class="form-select" id="asgType">
+                  <option>Classwork</option>
+                  <option>Homework</option>
+                  <option>Quiz</option>
+                  <option selected>Test</option>
+                  <option>Practical</option>
+                  <option>Project</option>
+                  <option>Midterm Examination</option>
+                  <option>Terminal Examination</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="asgMax">Maximum score</label>
+                <input class="form-input" type="number" id="asgMax" value="10" min="1">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="asgDate">Assessment date</label>
+                <input class="form-input" type="date" id="asgDate" value="2026-12-09">
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="asgInstructions">Instructions (optional)</label>
+                <textarea class="form-textarea" id="asgInstructions" placeholder="Optional assessment instructions..."></textarea>
+              </div>
+            </div>
+            <div style="margin-top:1rem;">
+              <button class="btn btn-primary" type="button" onclick="alert('Assessment created.')">Save Assessment</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. ENTER SCORES -->
+      <div class="tab-panel" id="tab-scores">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Score Entry · Mathematics · JSS 2A</span>
+            <span class="panel-meta" id="scoreCountMeta">4 students · 1 score outstanding</span>
+          </div>
+          <div class="panel-body">
+            <div class="grid-5">
+              <div class="form-group">
+                <label class="form-label">Academic session</label>
+                <select class="form-select"><option>2026/2027</option></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Term</label>
+                <select class="form-select"><option>First Term</option><option>Second Term</option><option>Third Term</option></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Class</label>
+                <select class="form-select"><option>JSS 2A</option><option>JSS 1A</option></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Subject</label>
+                <select class="form-select"><option>Mathematics</option></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Assessment component</label>
+                <select class="form-select"><option>CA 1 — 10 marks</option><option>CA 2 — 10 marks</option><option>Examination — 70 marks</option></select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Student</th><th>Class</th><th>Score (/10)</th></tr>
+                </thead>
+                <tbody id="scoreRows">
+                  <tr><td><strong>Daniel Okoro</strong></td><td>JSS 2A</td><td><input type="number" class="score-input" min="0" max="10" value="9"></td></tr>
+                  <tr><td><strong>Sarah Williams</strong></td><td>JSS 2A</td><td><input type="number" class="score-input" min="0" max="10" value="8"></td></tr>
+                  <tr><td><strong>Michael James</strong></td><td>JSS 2A</td><td><input type="number" class="score-input" min="0" max="10" value="7"></td></tr>
+                  <tr><td><strong>Esther Brown</strong></td><td>JSS 2A</td><td><input type="number" class="score-input missing" min="0" max="10" placeholder="—"></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="display:flex; gap:0.6rem; margin-top:1rem; flex-wrap:wrap;">
+              <button class="btn btn-secondary" type="button" onclick="alert('Draft saved.')">Save as Draft</button>
+              <button class="btn btn-success" type="button" onclick="alert('Scores submitted for approval.')">Submit for Approval</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. RESULT ANALYSIS -->
+      <div class="tab-panel" id="tab-analysis">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Mathematics — Class Performance</span>
+            <span class="panel-meta">JSS 2A · First Term</span>
+          </div>
+          <div class="panel-body">
+            <div class="stats-row" style="margin-bottom:1rem;">
+              <div class="stat-card"><div class="stat-label">Class average</div><div class="stat-value">62.5%</div></div>
+              <div class="stat-card"><div class="stat-label">Pass rate</div><div class="stat-value">93.3%</div></div>
+              <div class="stat-card"><div class="stat-label">Highest / Lowest</div><div class="stat-value">83 / 52</div></div>
+              <div class="stat-card"><div class="stat-label">Missing scores</div><div class="stat-value">1</div></div>
+            </div>
+            <div class="note-box">Grade bands: A (70–100), B (60–69), C (50–59), D (45–49), E (40–44), F (0–39).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. SUBMITTED RESULTS -->
+      <div class="tab-panel" id="tab-submitted">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Submitted Results</span>
+            <span class="panel-meta">Draft → Submitted → Under Review → Returned → Approved → Published</span>
+          </div>
+          <div class="panel-body">
+            <div class="table-wrap" style="margin-top:0;">
+              <table>
+                <thead>
+                  <tr><th>Batch</th><th>Class &amp; Subject</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>RES-2026-019</strong></td><td>JSS 1A · Mathematics</td><td><span class="status-chip status-published">Published</span></td></tr>
+                  <tr><td><strong>RES-2026-021</strong></td><td>JSS 3B · Mathematics</td><td><span class="status-chip status-draft">Under Review</span></td></tr>
+                  <tr><td><strong>RES-2026-024</strong></td><td>SS 1 Science · Mathematics</td><td><span class="status-chip status-closed">Returned for Correction</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">© 2026 Saint Academy · Staff Portal</footer>
     </main>
   </div>
 
-  <!-- SUBMISSIONS DRAWER -->
-  <div class="drawer-overlay" id="drawerOverlay"></div>
-  <aside class="drawer" id="drawer" aria-hidden="true">
-    <div class="drawer-head">
-      <button class="drawer-close" id="drawerClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-      <div class="drawer-eyebrow" id="drawerEyebrow">Assignment</div>
-      <div class="drawer-title" id="drawerTitle">—</div>
-      <div class="drawer-sub" id="drawerSub">—</div>
-    </div>
-    <div class="drawer-body" id="drawerBody">
-      <div class="empty-state">Select an assignment to review submissions.</div>
-    </div>
-  </aside>
-
   <!-- SIGN-OUT MODAL -->
-  <div class="modal-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
+  <div class="modal-overlay" id="signOutModal" role="dialog" aria-modal="true">
     <div class="modal">
       <div class="modal-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
-      <div class="modal-title" id="signOutTitle">Sign out of Staff Portal?</div>
-      <div class="modal-text">
-        You will be returned to the login page and will need to sign in again to access your account.
-      </div>
+      <div class="modal-title">Sign out of Staff Portal?</div>
+      <div class="modal-text">You will be returned to the login page and will need to sign in again.</div>
       <div class="modal-actions">
-        <button class="btn btn-secondary" id="modalCancel">Cancel</button>
-        <button class="btn btn-danger" id="modalConfirm">Sign Out</button>
+        <button class="btn btn-secondary" id="modalCancel" type="button">Cancel</button>
+        <button class="btn btn-danger" id="modalConfirm" type="button">Sign Out</button>
       </div>
     </div>
   </div>
 
   <script type="module">
-    // CONFIG
-    const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
-    const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
-    const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
-
-    const ACCESS_TOKEN = sessionStorage.getItem('saintAcademy_staff_token');
-    if (!ACCESS_TOKEN) window.location.replace('/staff/login');
-
-    // HELPERS
     const $ = (id) => document.getElementById(id);
-    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[c]));
-    const initials = (n) => String(n || '').split(' ').filter(Boolean).map(x => x[0]).slice(0, 2).join('').toUpperCase() || '—';
-    const formatDate = (iso) => {
-      if (!iso) return '—';
-      const d = new Date(iso + (iso.length === 10 ? 'T00:00:00' : ''));
-      if (isNaN(d)) return iso;
-      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-    };
-
-    // SIDEBAR
     const sidebar = $('sidebar');
     const overlay = $('sidebarOverlay');
     const hamburgerBtn = $('hamburgerBtn');
     const collapseBtn = $('collapseBtn');
     const isMobile = () => window.matchMedia('(max-width: 820px)').matches;
 
-    function openSidebar() {
-      sidebar.classList.add('open'); overlay.classList.add('active');
-      hamburgerBtn.setAttribute('aria-expanded', 'true');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeSidebar() {
-      sidebar.classList.remove('open'); overlay.classList.remove('active');
-      hamburgerBtn.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-    }
-    hamburgerBtn.addEventListener('click', () => {
-      if (sidebar.classList.contains('open')) closeSidebar(); else openSidebar();
-    });
+    function openSidebar() { sidebar.classList.add('open'); overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('active'); document.body.style.overflow = ''; }
+
+    hamburgerBtn.addEventListener('click', () => (sidebar.classList.contains('open') ? closeSidebar() : openSidebar()));
     overlay.addEventListener('click', closeSidebar);
-    sidebar.querySelectorAll('.nav-item').forEach(item => {
-      item.addEventListener('click', () => { if (isMobile()) closeSidebar(); });
-    });
     collapseBtn.addEventListener('click', () => {
       if (isMobile()) return;
       sidebar.classList.toggle('collapsed');
-      collapseBtn.querySelector('i').className = sidebar.classList.contains('collapsed')
-        ? 'fa-solid fa-angles-right' : 'fa-solid fa-angles-left';
-    });
-    window.addEventListener('resize', () => { if (!isMobile()) closeSidebar(); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && sidebar.classList.contains('open')) closeSidebar();
+      collapseBtn.querySelector('i').className = sidebar.classList.contains('collapsed') ? 'fa-solid fa-angles-right' : 'fa-solid fa-angles-left';
     });
 
-    // API
-    async function api(path, options = {}) {
-      if (!API_BASE_URL) throw new Error('API base URL not configured');
-      const res = await fetch(`${API_BASE_URL}${path}`, {
-        ...options,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${ACCESS_TOKEN}`,
-          ...(options.headers || {})
-        }
-      });
-      if (res.status === 401) {
-        sessionStorage.removeItem('saintAcademy_staff_token');
-        sessionStorage.removeItem('saintAcademy_staff_refresh');
-        window.location.replace('/staff/login');
-        throw new Error('Session expired');
-      }
-      if (!res.ok) {
-        let msg = `Request failed (${res.status})`;
-        try { const j = await res.json(); if (j?.error) msg = j.error; } catch (_) {}
-        throw new Error(msg);
-      }
-      return res.json();
-    }
-    function showSkeleton() { $('pageSkeleton').classList.remove('hidden'); $('pageContent').classList.remove('loaded'); }
-    function showContent() { $('pageSkeleton').classList.add('hidden'); $('pageContent').classList.add('loaded'); }
-
-    // STATE
-    const state = {
-      classes: [],
-      subjects: [],
-      assignments: [],
-      archived: [],
-      filter: { search: '', classId: 'all', status: 'all' },
-      currentAssignment: null
+    window.switchTab = (tabName) => {
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabName}`));
     };
+    document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
-    // INIT
-    async function init() {
-      showSkeleton();
-      try {
-        const [staff, school, classes, subjects, assignments] = await Promise.all([
-          api('/api/staff/me').catch(() => null),
-          fetch(`${API_BASE_URL}/api/school`).then(r => r.json()).catch(() => null),
-          api('/api/staff/classes').catch(() => []),
-          api('/api/staff/subjects').catch(() => []),
-          api('/api/staff/assignments').catch(() => [])
-        ]);
-
-        if (school?.session) $('sessionBadge').textContent = `Session · ${school.session}`;
-        if (staff) {
-          const name = staff.full_name || 'Staff Member';
-          const title = staff.title || '';
-          $('topbarStaffName').textContent = `${title ? title + ' ' : ''}${name}`;
-        }
-
-        state.classes = Array.isArray(classes) ? classes : [];
-        state.subjects = Array.isArray(subjects) ? subjects : [];
-        state.assignments = Array.isArray(assignments) ? assignments : [];
-
-        populateFilters();
-        populateCreateFormSelectors();
-        renderStats();
-        renderAssignmentList();
-        showContent();
-      } catch (err) {
-        console.error('Init failed:', err);
-        showContent();
-      }
-    }
-
-    function populateFilters() {
-      const classSel = $('filterClass');
-      classSel.innerHTML = '<option value="all">All classes</option>';
-      const seen = new Set();
-      state.classes.forEach(c => {
-        if (!c.class_id || seen.has(c.class_id)) return;
-        seen.add(c.class_id);
-        const o = document.createElement('option');
-        o.value = c.class_id;
-        o.textContent = c.class_code;
-        classSel.appendChild(o);
-      });
-    }
-
-    function populateCreateFormSelectors() {
-      const classSel = $('newClass');
-      classSel.innerHTML = '';
-      const seen = new Set();
-      state.classes.forEach(c => {
-        if (!c.class_id || seen.has(c.class_id)) return;
-        seen.add(c.class_id);
-        const o = document.createElement('option');
-        o.value = c.class_id;
-        o.textContent = `${c.class_code} · ${c.class_name}`;
-        classSel.appendChild(o);
-      });
-
-      const subjSel = $('newSubject');
-      subjSel.innerHTML = '';
-      state.subjects.forEach(s => {
-        const o = document.createElement('option');
-        o.value = s.name;
-        o.textContent = s.name;
-        subjSel.appendChild(o);
-      });
-
-      const today = new Date().toISOString().slice(0, 10);
-      $('newAssignedDate').value = today;
-      $('newDueDate').value = today;
-    }
-
-    function renderStats() {
-      const total = state.assignments.length;
-      const awaiting = state.assignments.reduce((sum, a) => sum + (a.awaiting_review || 0), 0);
-      const submitted = state.assignments.reduce((sum, a) => sum + (a.submitted_count || 0), 0);
-      const overdue = state.assignments.filter(a => {
-        if (!a.due_date) return false;
-        return new Date(a.due_date + 'T00:00:00') < new Date();
-      }).length;
-
-      $('statTotal').textContent = total;
-      $('statReview').textContent = awaiting;
-      $('statSubmitted').textContent = submitted;
-      $('statOverdue').textContent = overdue;
-    }
-
-    function statusChipClass(status) {
-      const s = String(status || '').toLowerCase();
-      if (s === 'draft') return 'status-draft';
-      if (s === 'published') return 'status-published';
-      if (s === 'closed') return 'status-closed';
-      return 'status-archived';
-    }
-
-    function renderAssignmentList() {
-      const list = $('assignmentList');
-      const filtered = state.assignments.filter(a => {
-        if (state.filter.classId !== 'all' && a.class_id !== state.filter.classId) return false;
-        if (state.filter.status !== 'all' && String(a.status || '').toLowerCase() !== state.filter.status) return false;
-        if (state.filter.search) {
-          const term = state.filter.search.toLowerCase();
-          const hay = `${a.title || ''} ${a.subject || ''} ${a.class_code || ''}`.toLowerCase();
-          if (!hay.includes(term)) return false;
-        }
-        return true;
-      });
-
-      $('assignmentMeta').textContent = `${filtered.length} record${filtered.length === 1 ? '' : 's'}`;
-
-      if (filtered.length === 0) {
-        list.innerHTML = `<div class="empty-state"><i class="fa-solid fa-book-open"></i>No assignments match your filters.</div>`;
-        return;
-      }
-
-      list.innerHTML = filtered.map(a => {
-        const chip = statusChipClass(a.status);
-        return `
-          <div class="assignment-row">
-            <div class="assignment-main">
-              <div class="assignment-title-line">
-                <span class="assignment-title">${esc(a.title || '—')}</span>
-                <span class="status-chip ${chip}">${esc(a.status || '—')}</span>
-              </div>
-              <div class="assignment-meta">
-                <span>${esc(a.subject || '—')}</span>
-                <span>·</span>
-                <span>${esc(a.class_code || '—')}</span>
-                <span>·</span>
-                <span>Due <strong>${formatDate(a.due_date)}</strong></span>
-                <span>·</span>
-                <span class="submissions-mini"><strong>${a.submitted_count || 0}</strong>/${a.expected_count || 0} submitted</span>
-              </div>
-            </div>
-            <div class="assignment-actions">
-              <button class="link-btn" onclick='openAssignment("${esc(a.id)}")'>
-                View details <i class="fa-solid fa-arrow-right"></i>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // Filters
-    $('searchInput').addEventListener('input', (e) => {
-      state.filter.search = e.target.value.trim();
-      renderAssignmentList();
-    });
-    $('filterClass').addEventListener('change', (e) => {
-      state.filter.classId = e.target.value;
-      renderAssignmentList();
-    });
-    $('filterStatus').addEventListener('change', (e) => {
-      state.filter.status = e.target.value;
-      renderAssignmentList();
+    $('levelContext').addEventListener('change', (e) => {
+      $('gradingModeLabel').textContent = `${e.target.value} Scale`;
     });
 
-    // Tabs
-    document.querySelectorAll('.tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        $(`tab-${btn.dataset.tab}`).classList.add('active');
-      });
-    });
-
-    // New Assignment Button → switch to Create tab
-    $('newAssignmentBtn').addEventListener('click', () => {
-      document.querySelector('.tab[data-tab="create"]').click();
-    });
-
-    // Create assignment actions
-    $('saveDraftBtn').addEventListener('click', () => createAssignment('draft'));
-    $('publishBtn').addEventListener('click', () => createAssignment('published'));
-    $('previewBtn').addEventListener('click', () => alert('Preview of the assignment would be shown here.'));
-
-    async function createAssignment(status) {
-      const payload = {
-        title: $('newTitle').value.trim(),
-        type: $('newType').value,
-        class_id: $('newClass').value,
-        subject: $('newSubject').value,
-        instructions: $('newInstructions').value.trim(),
-        assigned_date: $('newAssignedDate').value,
-        due_date: $('newDueDate').value,
-        max_score: $('newMaxScore').value ? Number($('newMaxScore').value) : null,
-        allow_online: $('newAllowOnline').checked,
-        allow_files: $('newAllowFiles').checked,
-        allow_late: $('newAllowLate').checked,
-        status
-      };
-
-      if (!payload.title) { alert('Please enter a title.'); return; }
-      if (!payload.class_id) { alert('Please select a class.'); return; }
-      if (!payload.subject) { alert('Please select a subject.'); return; }
-
-      try {
-        await api('/api/staff/assignments', { method: 'POST', body: JSON.stringify(payload) });
-        alert(status === 'draft' ? 'Draft saved.' : 'Assignment published.');
-        // Reset form
-        $('newTitle').value = '';
-        $('newInstructions').value = '';
-        $('newMaxScore').value = '';
-        // Reload
-        state.assignments = await api('/api/staff/assignments').catch(() => state.assignments);
-        renderStats();
-        renderAssignmentList();
-      } catch (err) {
-        alert('Could not save assignment. ' + err.message);
-      }
-    }
-
-    // ---------- DRAWER: SUBMISSIONS ----------
-    const drawer = $('drawer');
-    const drawerOverlay = $('drawerOverlay');
-    const drawerBody = $('drawerBody');
-    const drawerTitle = $('drawerTitle');
-    const drawerSub = $('drawerSub');
-    const drawerEyebrow = $('drawerEyebrow');
-
-    function openDrawer() {
-      drawer.classList.add('open');
-      drawerOverlay.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeDrawer() {
-      drawer.classList.remove('open');
-      drawerOverlay.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-    $('drawerClose').addEventListener('click', closeDrawer);
-    drawerOverlay.addEventListener('click', closeDrawer);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
-    });
-
-    window.openAssignment = async function (assignmentId) {
-      const a = state.assignments.find(x => x.id === assignmentId);
-      if (!a) return;
-      state.currentAssignment = a;
-
-      drawerEyebrow.textContent = 'Assignment';
-      drawerTitle.textContent = a.title || 'Assignment';
-      drawerSub.textContent = `${a.subject || ''} · ${a.class_code || ''} · Due ${formatDate(a.due_date)}`;
-
-      openDrawer();
-      drawerBody.innerHTML = `<div class="empty-state"><i class="fa-solid fa-circle-notch fa-spin"></i>Loading submissions…</div>`;
-
-      try {
-        const subs = await api(`/api/staff/assignments/${assignmentId}/submissions`).catch(() => null);
-
-        if (!subs || !subs.students) {
-          drawerBody.innerHTML = `<div class="empty-state">Unable to load submissions.</div>`;
-          return;
-        }
-
-        const submitted = subs.stats?.submitted || 0;
-        const pending = subs.stats?.pending || 0;
-        const reviewed = subs.stats?.reviewed || 0;
-
-        drawerBody.innerHTML = `
-          <div class="sub-stat-row">
-            <div class="sub-stat">
-              <span class="sub-stat-label">Submitted</span>
-              <span class="sub-stat-value">${submitted}</span>
-            </div>
-            <div class="sub-stat">
-              <span class="sub-stat-label">Pending</span>
-              <span class="sub-stat-value">${pending}</span>
-            </div>
-            <div class="sub-stat">
-              <span class="sub-stat-label">Reviewed</span>
-              <span class="sub-stat-value">${reviewed}</span>
-            </div>
-          </div>
-
-          <div class="section-title">Student Submissions</div>
-
-          ${subs.students.length === 0 ? `<div class="empty-state">No students in this class.</div>` : subs.students.map(s => {
-            const status = s.submission_status || 'Pending';
-            const chipClass = status === 'Submitted' ? 'status-published'
-              : status === 'Reviewed' ? 'status-closed'
-              : status === 'Late' ? 'status-closed'
-              : 'status-draft';
-            return `
-              <div class="submission-row">
-                <div class="submission-info">
-                  <div class="avatar">${initials(s.full_name)}</div>
-                  <div class="submission-meta">
-                    <span class="submission-name">${esc(s.full_name)}</span>
-                    <span class="submission-adm">${esc(s.admission_no || '—')}</span>
-                  </div>
-                </div>
-                <div style="display:flex; align-items:center; gap:0.5rem;">
-                  <span class="status-chip ${chipClass}">${esc(status)}</span>
-                  ${status === 'Submitted' || status === 'Late'
-                    ? `<button class="link-btn" onclick='openMarking("${esc(assignmentId)}","${esc(s.id)}")'>Mark <i class="fa-solid fa-arrow-right"></i></button>`
-                    : ''}
-                </div>
-              </div>
-            `;
-          }).join('')}
-        `;
-      } catch (err) {
-        drawerBody.innerHTML = `<div class="empty-state">Failed to load submissions.</div>`;
-      }
-    };
-
-    window.openMarking = function (assignmentId, studentId) {
-      // Switch to marking tab and display marking form
-      document.querySelector('.tab[data-tab="marking"]').click();
-      const a = state.assignments.find(x => x.id === assignmentId);
-      if (!a) return;
-
-      $('markingPanel').innerHTML = `
-        <div style="margin-bottom:1rem;">
-          <div class="assignment-title">${esc(a.title)}</div>
-          <div class="assignment-meta" style="margin-top:0.35rem;">
-            <span>${esc(a.subject || '')}</span>
-            <span>·</span>
-            <span>${esc(a.class_code || '')}</span>
-          </div>
-        </div>
-
-        <div class="form-grid">
-          <div class="form-group">
-            <label class="form-label">Maximum Score</label>
-            <input class="form-input" type="number" id="markMaxScore" value="${a.max_score || 20}">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Score Awarded</label>
-            <input class="form-input" type="number" id="markScore" min="0" placeholder="Enter score">
-          </div>
-          <div class="form-group full">
-            <label class="form-label">Feedback</label>
-            <textarea class="form-textarea" id="markFeedback" placeholder="Provide feedback, corrections, or observations..."></textarea>
-          </div>
-        </div>
-
-        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:1.15rem; padding-top:1.15rem; border-top:1px solid var(--border);">
-          <button class="btn btn-secondary" onclick="document.querySelector('.tab[data-tab=\\'submissions\\']').click()">Cancel</button>
-          <button class="btn btn-success" id="returnMarkBtn"><i class="fa-solid fa-check"></i> Return Reviewed Work</button>
-        </div>
-      `;
-
-      $('returnMarkBtn').addEventListener('click', async () => {
-        const score = Number($('markScore').value);
-        const feedback = $('markFeedback').value.trim();
-        if (!score) { alert('Please enter a score.'); return; }
-
-        try {
-          await api(`/api/staff/assignments/${assignmentId}/submissions/${studentId}/review`, {
-            method: 'POST',
-            body: JSON.stringify({ score, feedback })
-          });
-          alert('Marking saved and returned.');
-          document.querySelector('.tab[data-tab="submissions"]').click();
-          document.querySelector('.tab[data-tab="all"]').click();
-          state.assignments = await api('/api/staff/assignments').catch(() => state.assignments);
-          renderStats();
-          renderAssignmentList();
-        } catch (err) {
-          alert('Could not save marking. ' + err.message);
-        }
-      });
-    };
-
-    // SIGN-OUT
     const signOutModal = $('signOutModal');
-    const modalCancel = $('modalCancel');
-    const modalConfirm = $('modalConfirm');
-    function openSignOutModal() {
-      signOutModal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeSignOutModal() {
-      signOutModal.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-    $('topbarSignOut').addEventListener('click', openSignOutModal);
-    modalCancel.addEventListener('click', closeSignOutModal);
-    signOutModal.addEventListener('click', (e) => { if (e.target === signOutModal) closeSignOutModal(); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && signOutModal.classList.contains('open')) closeSignOutModal();
-    });
-    modalConfirm.addEventListener('click', async () => {
-      modalConfirm.disabled = true;
-      modalConfirm.textContent = 'Signing out…';
-      try {
-        if (SUPABASE_URL && SUPABASE_ANON_KEY) {
-          const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
-          const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-          await supabase.auth.signOut();
-        }
-      } catch (_) {}
+    $('topbarSignOut').addEventListener('click', () => signOutModal.classList.add('open'));
+    $('modalCancel').addEventListener('click', () => signOutModal.classList.remove('open'));
+    $('modalConfirm').addEventListener('click', () => {
       sessionStorage.removeItem('saintAcademy_staff_token');
-      sessionStorage.removeItem('saintAcademy_staff_refresh');
       window.location.replace('/staff/login');
     });
-
-    // START
-    init();
   </script>
 </body>
 </html>

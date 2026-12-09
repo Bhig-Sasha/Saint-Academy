@@ -497,23 +497,6 @@
       color: var(--muted);
     }
 
-    .meter {
-      height: 5px;
-      background: #EAF0F7;
-      border-radius: 9px;
-      margin-top: .4rem;
-      overflow: hidden;
-    }
-
-    .meter span {
-      display: block;
-      height: 100%;
-      width: 0;
-      border-radius: 9px;
-      background: linear-gradient(90deg,var(--blue),var(--cyan));
-      transition: width 1.4s var(--ease) .5s;
-    }
-
     .t-pending {
       background: var(--warn-bg);
       color: var(--warn);
@@ -526,21 +509,10 @@
       border-color: var(--info-border);
     }
 
-    .t-overdue {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border-color: var(--danger-border);
-    }
-
     .t-reviewed {
       background: var(--cyan-bg);
       color: var(--ok);
       border-color: var(--cyan-border);
-    }
-
-    .t-total {
-      background: #E8EEF7;
-      color: var(--navy);
     }
 
     /* ============================================================
@@ -1191,14 +1163,6 @@
       .main {
         padding: 1.1rem 1rem 1.5rem;
       }
-      .selects {
-        margin-left: 0;
-        width: 100%;
-      }
-      .select {
-        flex: 1;
-        min-width: 0;
-      }
     }
 
     @media (max-width: 820px) {
@@ -1266,9 +1230,13 @@
         <span class="nav-icon"><i class="fa-solid fa-chalkboard"></i></span>
         <span class="nav-label">My Classes</span>
       </li>
-      <li class="nav-item" data-route="students" role="link" tabindex="0" title="My Students">
+      <li class="nav-item" data-route="subjects" role="link" tabindex="0" title="My Subjects">
+        <span class="nav-icon"><i class="fa-solid fa-book"></i></span>
+        <span class="nav-label">My Subjects</span>
+      </li>
+      <li class="nav-item" data-route="students" role="link" tabindex="0" title="Students">
         <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
-        <span class="nav-label">My Students</span>
+        <span class="nav-label">Students</span>
       </li>
       <li class="nav-item" data-route="attendance" role="link" tabindex="0" title="Attendance">
         <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
@@ -1278,17 +1246,25 @@
         <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
         <span class="nav-label">Assignments</span>
       </li>
-      <li class="nav-item" data-route="results" role="link" tabindex="0" title="Results">
-        <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
-        <span class="nav-label">Results</span>
+      <li class="nav-item" data-route="notes" role="link" tabindex="0" title="Lesson Notes">
+        <span class="nav-icon"><i class="fa-solid fa-pen-to-square"></i></span>
+        <span class="nav-label">Lesson Notes</span>
       </li>
-      <li class="nav-item" data-route="timetable" role="link" tabindex="0" title="Timetable">
+      <li class="nav-item" data-route="results" role="link" tabindex="0" title="Assessment & Results">
+        <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span class="nav-label">Assessment &amp; Results</span>
+      </li>
+      <li class="nav-item" data-route="timetable" role="link" tabindex="0" title="Timetable & Calendar">
         <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
-        <span class="nav-label">Timetable</span>
+        <span class="nav-label">Timetable &amp; Calendar</span>
       </li>
       <li class="nav-item" data-route="announcements" role="link" tabindex="0" title="Announcements">
         <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
         <span class="nav-label">Announcements</span>
+      </li>
+      <li class="nav-item" data-route="messages" role="link" tabindex="0" title="Messages">
+        <span class="nav-icon"><i class="fa-solid fa-comment-dots"></i></span>
+        <span class="nav-label">Messages</span>
       </li>
     </ul>
     <div class="account">
@@ -1387,7 +1363,7 @@
 
     const ACCESS_TOKEN = sessionStorage.getItem('saintAcademy_staff_token');
     if (!ACCESS_TOKEN) {
-      window.location.replace('/staff/st-login');
+      window.location.replace('/staff/login');
     }
 
     // HELPERS
@@ -1473,7 +1449,7 @@
       if (res.status === 401) {
         sessionStorage.removeItem('saintAcademy_staff_token');
         sessionStorage.removeItem('saintAcademy_staff_refresh');
-        window.location.replace('/staff/st-login');
+        window.location.replace('/staff/login');
         throw new Error('Session expired');
       }
 
@@ -1491,16 +1467,18 @@
 
     // ROUTES: set each page's address here. Leave one empty to show "not available yet".
     const ROUTES = {
-      dashboard: '/staff/dashboard',
+      dashboard: '/staff/st-home',
       classes: '/staff/classes',
+      subjects: '/staff/subjects',
       students: '/staff/students',
       attendance: '/staff/attendance',
       assignments: '/staff/assignments',
-      results: '/staff/results',
-      timetable: '/staff/timetable',
+      notes: '/staff/lesson-notes',
+      results: '/staff/assessments-results',
+      timetable: '/staff/timetable-calendar',
       announcements: '/staff/announcements',
+      messages: '/staff/messages',
       profile: '/staff/profile',
-      notes: '',
     };
 
     function go(key) {
@@ -1508,12 +1486,6 @@
       if (!path) return toast("That page isn't available yet.");
       if (key === 'classes') return;
       location.href = path;
-    }
-
-    // Find a route from free text, for example a responsibility's link label
-    function routeKeyFor(text) {
-      const t = String(text || '').toLowerCase();
-      return Object.keys(ROUTES).find(k => t.includes(k.replace(/s$/, ''))) || '';
     }
 
     // NAVIGATION: sidebar links and any element with data-go
@@ -1559,7 +1531,7 @@
     const state = { filter: 'all', search: '' };
 
     // Where "Open class" goes. Return '' while the class page doesn't exist yet.
-    // Example once it's built: (id) => `/staff/class/${id}`
+    // Example once it's built: (id) => `/staff/classes/${id}`
     const CLASS_ROUTE = (id) => '';
 
     // Count a plain number up (no leading zero)
@@ -1761,7 +1733,7 @@
 
       sessionStorage.removeItem('saintAcademy_staff_token');
       sessionStorage.removeItem('saintAcademy_staff_refresh');
-      window.location.replace('/staff/st-login');
+      window.location.replace('/staff/login');
     });
 
     // ESCAPE closes the top-most layer first
