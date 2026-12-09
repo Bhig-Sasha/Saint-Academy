@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saint Academy · Assessment &amp; Results</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+    :root {
+      /* MIDNIGHT BLUE & SKY — Official Design System */
+      --navy: #142B4A;
+      --navy-deep: #0D1F38;
+      --blue: #3478C8;
+      --blue-hover: #2B66AE;
+      --cyan: #35B9C5;
+      --cyan-hover: #2A9CA7;
+      --cyan-bg: #E6F7F9;
+      --cyan-border: #B8E5EA;
+      --cyan-text: #1E7A83;
+
+      --bg: #F2F6FB;
+      --card: #FFFFFF;
+      --text: #18283D;
+      --muted: #6B7C93;
+
+      --border: #E2E8F0;
+      --border-strong: #CBD5E0;
+
+      --danger: #B33A3A;
+      --danger-bg: #FDF2F2;
+      --danger-border: #F0D0D0;
+
+      --warn: #9A5B13;
+      --warn-bg: #FEF6E7;
+      --warn-border: #F5DFB0;
+
+      --info: #25578A;
+      --info-bg: #EBF3FC;
+      --info-border: #C4D9F2;
+
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --sidebar-w: 256px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    /* ============================================================
+       APP SHELL (SIDEBAR + MAIN)
+    ============================================================ */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 300;
+      transition: transform 0.22s var(--ease);
+      overflow-y: auto;
+    }
+
+    .sidebar-head {
+      padding: 1.25rem 1.15rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(53, 185, 197, 0.3);
+    }
+
+    .brand-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7EB8E8;
+    }
+
+    .drawer-close {
+      display: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      place-items: center;
+    }
+
+    .nav-list {
+      padding: 0.85rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      flex: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.62rem 0.8rem;
+      border-radius: 9px;
+      color: #C4D2E4;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background 0.15s var(--ease), color 0.15s var(--ease);
+    }
+
+    .nav-item i {
+      width: 18px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #8BA4C4;
+      flex-shrink: 0;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+
+    .nav-item:hover i {
+      color: var(--cyan);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(52, 120, 200, 0.32), rgba(53, 185, 197, 0.16));
+      color: #FFFFFF;
+      font-weight: 600;
+      border: 1px solid rgba(53, 185, 197, 0.35);
+    }
+
+    .nav-item.active i {
+      color: var(--cyan);
+    }
+
+    .sidebar-foot {
+      padding: 0.9rem 1rem 1.15rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .staff-mini {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .staff-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(53, 185, 197, 0.2);
+      border: 1px solid rgba(53, 185, 197, 0.4);
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.78rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .staff-mini-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+
+    .staff-mini-meta {
+      font-size: 0.7rem;
+      color: #96AECB;
+    }
+
+    .logout-btn {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #D7E2F0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: background 0.15s var(--ease), color 0.15s var(--ease);
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 31, 56, 0.55);
+      z-index: 250;
+    }
+
+    .drawer-backdrop.open { display: block; }
+
+    /* ============================================================
+       MAIN CONTENT AREA
+    ============================================================ */
+    .main-wrap {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--navy);
+      cursor: pointer;
+      place-items: center;
+      font-size: 0.95rem;
+    }
+
+    .eyebrow {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .topbar-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--cyan-bg);
+      color: var(--cyan-text);
+      border: 1px solid var(--cyan-border);
+    }
+
+    .mode-select {
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .page-body {
+      padding: 1.5rem;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ============================================================
+       HERO & KPI CARDS
+    ============================================================ */
+    .page-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 1.5rem 1.65rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(53, 185, 197, 0.24) 0%, rgba(53, 185, 197, 0) 70%);
+      right: -80px;
+      top: -110px;
+      pointer-events: none;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #7EB8E8;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-text h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-text p {
+      font-size: 0.88rem;
+      color: #C2D2E6;
+    }
+
+    .hero-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+      box-shadow: 0 1px 2px rgba(20, 43, 74, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ============================================================
+       TABS BAR
+    ============================================================ */
+    .tabs-bar {
+      display: flex;
+      gap: 0.45rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.4rem;
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.58rem 0.95rem;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background 0.15s var(--ease), color 0.15s var(--ease);
+    }
+
+    .tab-btn:hover {
+      color: var(--navy);
+      background: var(--bg);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(20, 43, 74, 0.18);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ============================================================
+       CARDS, FORMS, TABLES & BADGES
+    ============================================================ */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      box-shadow: 0 1px 2px rgba(20, 43, 74, 0.04);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.6rem 0.78rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.86rem;
+      transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(52, 120, 200, 0.14);
+    }
+
+    .btn {
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: background 0.15s var(--ease), border-color 0.15s var(--ease), color 0.15s var(--ease);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      border-color: var(--blue-hover);
+    }
+
+    .btn-cyan {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #FFFFFF;
+    }
+
+    .btn-cyan:hover {
+      background: var(--cyan-hover);
+      border-color: var(--cyan-hover);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      border-color: var(--border-strong);
+      color: var(--navy);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.7rem;
+      font-size: 0.78rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th {
+      background: #F8FAFC;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: 0.72rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.72rem 0.9rem;
+      border-bottom: 1px solid #EDF2F7;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .score-input {
+      width: 82px;
+      padding: 0.42rem 0.55rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-align: right;
+    }
+
+    .score-input.invalid {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .score-input.missing {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+    }
+
+    .score-input:disabled {
+      background: #F8FAFC;
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-draft {
+      background: var(--info-bg);
+      color: var(--info);
+      border-color: var(--info-border);
+    }
+
+    .badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: var(--warn-border);
+    }
+
+    .badge-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .badge-ok {
+      background: var(--cyan-bg);
+      color: var(--cyan-text);
+      border-color: var(--cyan-border);
+    }
+
+    .callout-note {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 9px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .callout-note strong {
+      color: var(--navy);
+    }
+
+    .toast-banner {
+      display: none;
+      margin-bottom: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      border: 1px solid var(--cyan-border);
+      background: var(--cyan-bg);
+      color: var(--cyan-text);
+    }
+
+    .toast-banner.show { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .toast-banner.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn);
+    }
+
+    /* ============================================================
+       ANALYSIS & GRADE DISTRIBUTION
+    ============================================================ */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .mini-metric {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .mini-metric-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .mini-metric-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 0.2rem;
+    }
+
+    .grade-bars {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+      height: 170px;
+      padding: 1rem 0.75rem 0.5rem;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .grade-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 0.35rem;
+    }
+
+    .grade-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .grade-bar-track {
+      width: 100%;
+      max-width: 44px;
+      height: 92px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .grade-bar-fill {
+      width: 100%;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, var(--cyan) 0%, var(--blue) 100%);
+      min-height: 6px;
+      transition: height 0.25s var(--ease);
+    }
+
+    .grade-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .workflow-steps {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .wf-step {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.7rem;
+    }
+
+    .wf-num {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--blue);
+      text-transform: uppercase;
+    }
+
+    .wf-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0.1rem 0 0.2rem;
+    }
+
+    .wf-desc {
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .audit-item {
+      padding: 0.65rem 0.8rem;
+      border-radius: 8px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .audit-item:last-child { margin-bottom: 0; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1080px) {
+      .kpi-grid,
+      .metrics-row,
+      .filter-grid,
+      .filter-grid-5,
+      .form-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .workflow-steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .drawer-close {
+        display: grid;
+      }
+      .menu-btn {
+        display: grid;
+      }
+      .main-wrap {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .page-body { padding: 1rem; }
+      .kpi-grid,
+      .metrics-row,
+      .filter-grid,
+      .filter-grid-5,
+      .form-grid-3,
+      .grade-bars {
+        grid-template-columns: 1fr;
+      }
+      .grade-bars {
+        height: auto;
+        align-items: stretch;
+      }
+      .grade-col {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+      .grade-bar-track {
+        height: 14px;
+        max-width: 140px;
+        align-items: center;
+        justify-content: flex-start;
+      }
+      .grade-bar-fill {
+        height: 100% !important;
+        border-radius: 4px;
+      }
+      .workflow-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- SIDEBAR NAVIGATION (All 12 Staff Portal sections) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="brand-lockup">
+          <div class="brand-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div>
+            <div class="brand-title" id="schoolNameSidebar">Saint Academy</div>
+            <div class="brand-sub">Staff Portal</div>
+          </div>
+        </div>
+        <button class="drawer-close" id="drawerClose" aria-label="Close navigation">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <nav class="nav-list" aria-label="Staff Portal Navigation">
+        <a class="nav-item" href="/staff/st-home"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a class="nav-item" href="/staff/classes"><i class="fa-solid fa-chalkboard"></i> My Classes</a>
+        <a class="nav-item" href="/staff/subjects"><i class="fa-solid fa-book-open"></i> My Subjects</a>
+        <a class="nav-item" href="/staff/students"><i class="fa-solid fa-user-graduate"></i> Students</a>
+        <a class="nav-item" href="/staff/attendance"><i class="fa-solid fa-clipboard-user"></i> Attendance</a>
+        <a class="nav-item" href="/staff/assignments"><i class="fa-solid fa-file-pen"></i> Assignments</a>
+        <a class="nav-item active" href="/staff/assessments-results"><i class="fa-solid fa-square-poll-vertical"></i> Assessment &amp; Results</a>
+        <a class="nav-item" href="/staff/timetable-calendar"><i class="fa-solid fa-calendar-days"></i> Timetable &amp; Calendar</a>
+        <a class="nav-item" href="/staff/announcements"><i class="fa-solid fa-bullhorn"></i> Announcements</a>
+        <a class="nav-item" href="/staff/messages"><i class="fa-solid fa-envelope"></i> Messages</a>
+        <a class="nav-item" href="/staff/profile"><i class="fa-solid fa-id-badge"></i> My Profile</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="staff-mini">
+          <div class="staff-avatar" id="staffAvatar">ST</div>
+          <div>
+            <div class="staff-mini-name" id="staffNameSidebar">Sasha Efosa Troger</div>
+            <div class="staff-mini-meta" id="staffRoleSidebar">Teaching Staff · Secondary</div>
+          </div>
+        </div>
+        <button class="logout-btn" id="logoutBtn" type="button">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" aria-label="Open navigation">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <div class="eyebrow">Academic Assessment &amp; Grading</div>
+            <div class="topbar-title">Assessment &amp; Results</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="mode-pill" id="activeLevelPill">
+            <i class="fa-solid fa-layer-group"></i> Secondary Grading Mode
+          </span>
+          <label for="levelSwitcher" style="font-size:0.74rem; color:var(--muted); font-weight:600;">Context:</label>
+          <select class="mode-select" id="levelSwitcher" aria-label="Switch teaching level context">
+            <option value="Secondary" selected>Secondary (CA + Exam / 100)</option>
+            <option value="Primary">Primary (CA + Exam / 100)</option>
+            <option value="Nursery">Nursery (Developmental)</option>
+          </select>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="toast-banner" id="toastBanner" role="status">
+          <span id="toastText"></span>
+          <button class="btn btn-secondary btn-sm" id="toastDismiss" type="button">Dismiss</button>
+        </div>
+
+        <!-- HERO -->
+        <section class="page-hero">
+          <div class="hero-text">
+            <div class="hero-tag"><i class="fa-solid fa-award"></i> Staff Portal · Nursery, Primary &amp; Secondary</div>
+            <h1>Assessment &amp; Results</h1>
+            <p>
+              Manage assessments, enter scores, review student performance and submit results for approval across your assigned classes and subjects.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-cyan" type="button" data-jump-tab="tab-assessments">
+              <i class="fa-solid fa-plus"></i> New Assessment
+            </button>
+            <button class="btn btn-secondary" type="button" data-jump-tab="tab-scores">
+              <i class="fa-solid fa-pen-to-square"></i> Enter Scores
+            </button>
+          </div>
+        </section>
+
+        <!-- KPI STRIP -->
+        <section class="kpi-grid" aria-label="Key assessment metrics">
+          <div class="kpi-card">
+            <div class="kpi-label">Active Assessments</div>
+            <div class="kpi-value" id="kpiAssessments">8</div>
+            <div class="kpi-sub">Assigned classes &amp; subjects</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pending Results</div>
+            <div class="kpi-value" id="kpiPending">4</div>
+            <div class="kpi-sub">Drafts &amp; missing marks</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Submitted Results</div>
+            <div class="kpi-value" id="kpiSubmitted">12</div>
+            <div class="kpi-sub">Sent for review / approval</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Assigned Students</div>
+            <div class="kpi-value" id="kpiStudents">124</div>
+            <div class="kpi-sub" id="kpiScopeSub">Scoped to your teaching load</div>
+          </div>
+        </section>
+
+        <!-- 5 MAIN TABS -->
+        <div class="tabs-bar" role="tablist" aria-label="Assessment and Results sections">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-overview" type="button">
+            <i class="fa-solid fa-chart-pie"></i> 1. Overview
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-assessments" type="button">
+            <i class="fa-solid fa-list-check"></i> 2. Assessments
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-scores" type="button">
+            <i class="fa-solid fa-keyboard"></i> 3. Enter Scores
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-analysis" type="button">
+            <i class="fa-solid fa-magnifying-glass-chart"></i> 4. Result Analysis
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-submitted" type="button">
+            <i class="fa-solid fa-paper-plane"></i> 5. Submitted Results
+          </button>
+        </div>
+
+        <!-- ========================================================
+             TAB 1: OVERVIEW + RESULT ENTRY PREVIEW + REPORT REMARKS
+        ======================================================== -->
+        <section class="tab-panel active" id="tab-overview">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Academic Result Management</div>
+                <div class="card-desc">Filter by session, term, assigned class, and assigned subject to inspect your result sheet preview.</div>
+              </div>
+              <span class="badge badge-draft" id="overviewDraftBadge">Draft — Not Submitted</span>
+            </div>
+
+            <div class="filter-grid">
+              <div class="field">
+                <label for="ovSession">Academic session</label>
+                <select id="ovSession">
+                  <option value="2026/2027" selected>2026/2027</option>
+                  <option value="2025/2026">2025/2026</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ovTerm">Select term</label>
+                <select id="ovTerm">
+                  <option value="First Term" selected>First Term</option>
+                  <option value="Second Term">Second Term</option>
+                  <option value="Third Term">Third Term</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ovClass">Select class</label>
+                <select id="ovClass"></select>
+              </div>
+              <div class="field">
+                <label for="ovSubject">Select subject</label>
+                <select id="ovSubject"></select>
+              </div>
+            </div>
+
+            <div class="card-head" style="margin-top:0.5rem; margin-bottom:0.65rem;">
+              <div>
+                <strong style="color:var(--navy); font-size:0.92rem;">Result Entry Preview</strong>
+                <div class="card-desc" id="previewMetaLabel">Mathematics · JSS 2A · First Term</div>
+              </div>
+              <button class="btn btn-primary btn-sm" type="button" data-jump-tab="tab-scores">
+                Open Full Score Sheet
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>CA</th>
+                    <th>Exam</th>
+                    <th>Total</th>
+                    <th>Grade</th>
+                  </tr>
+                </thead>
+                <tbody id="previewTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="callout-note">
+              <strong>Note:</strong> Actual score limits, continuous assessment weightings, and grading bands are controlled by Management. Nursery pupils use developmental milestones rather than percentage exam totals.
+            </div>
+          </div>
+
+          <div class="two-col">
+            <!-- Grading & Structure Reference -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title" id="gradingCardTitle">Secondary Assessment &amp; Grading Scale</div>
+                  <div class="card-desc" id="gradingCardDesc">Configured weighting structure and illustrative grade scale.</div>
+                </div>
+              </div>
+
+              <div id="secondaryGradingView">
+                <div class="table-wrap" style="margin-bottom:0.85rem;">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Component</th>
+                        <th>Maximum</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>CA 1</td><td>10</td></tr>
+                      <tr><td>CA 2</td><td>10</td></tr>
+                      <tr><td>Assignment</td><td>10</td></tr>
+                      <tr><td>Examination</td><td>70</td></tr>
+                      <tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Score</th>
+                        <th>Grade</th>
+                        <th>Remark</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>70–100</td><td><strong>A</strong></td><td>Excellent</td></tr>
+                      <tr><td>60–69</td><td><strong>B</strong></td><td>Very Good</td></tr>
+                      <tr><td>50–59</td><td><strong>C</strong></td><td>Good</td></tr>
+                      <tr><td>45–49</td><td><strong>D</strong></td><td>Fair</td></tr>
+                      <tr><td>40–44</td><td><strong>E</strong></td><td>Pass</td></tr>
+                      <tr><td>0–39</td><td><strong>F</strong></td><td>Fail</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div id="nurseryGradingView" style="display:none;">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Developmental Rating</th>
+                        <th>Meaning</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><strong>EM</strong></td><td>Emerging — Beginning to demonstrate skill with guidance</td></tr>
+                      <tr><td><strong>DV</strong></td><td>Developing — Showing steady progress across activities</td></tr>
+                      <tr><td><strong>PR</strong></td><td>Proficient — Consistently demonstrates skill independently</td></tr>
+                      <tr><td><strong>EX</strong></td><td>Exceeding — Advanced mastery and initiative</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Report Card Contributions -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Report Card Contributions</div>
+                  <div class="card-desc" id="remarksRoleDesc">Subject Teacher remarks, strengths, and recommendations.</div>
+                </div>
+              </div>
+
+              <form id="remarkForm">
+                <div class="field" style="margin-bottom:0.75rem;">
+                  <label for="remarkStudent">Student</label>
+                  <select id="remarkStudent"></select>
+                </div>
+                <div class="field" style="margin-bottom:0.75rem;">
+                  <label for="remarkCategory">Contribution Focus</label>
+                  <select id="remarkCategory">
+                    <option value="Subject Remark & Strengths">Subject Remark &amp; Strengths</option>
+                    <option value="Improvement Recommendation">Improvement Recommendation</option>
+                    <option value="Form Teacher Conduct & Attendance">Form Teacher Conduct &amp; Attendance</option>
+                    <option value="Nursery / Primary Developmental Note">Nursery / Primary Developmental Note</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:0.85rem;">
+                  <label for="remarkText">Term / Progress Comment</label>
+                  <textarea id="remarkText" rows="3" placeholder="Enter constructive academic or developmental observation..."></textarea>
+                </div>
+                <button class="btn btn-primary" type="submit">
+                  <i class="fa-solid fa-bookmark"></i> Save Report Card Note
+                </button>
+              </form>
+
+              <div id="savedRemarksList" style="margin-top:1rem;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 2: ASSESSMENTS (CREATE & MANAGE)
+        ======================================================== -->
+        <section class="tab-panel" id="tab-assessments">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Create New Assessment</div>
+                <div class="card-desc">Create tests, quizzes, classwork, practicals, projects, or examinations for your assigned classes and subjects.</div>
+              </div>
+            </div>
+
+            <form id="createAssessmentForm">
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="asgTitle">Assessment title</label>
+                  <input type="text" id="asgTitle" placeholder="e.g. Linear Equations Test" required />
+                </div>
+                <div class="field">
+                  <label for="asgClass">Class</label>
+                  <select id="asgClass"></select>
+                </div>
+                <div class="field">
+                  <label for="asgSubject">Subject</label>
+                  <select id="asgSubject"></select>
+                </div>
+                <div class="field">
+                  <label for="asgType">Assessment type</label>
+                  <select id="asgType">
+                    <option>Classwork</option>
+                    <option>Homework</option>
+                    <option>Quiz</option>
+                    <option selected>Test</option>
+                    <option>Practical</option>
+                    <option>Project</option>
+                    <option>Midterm Examination</option>
+                    <option>Terminal Examination</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="asgMaxScore">Maximum score</label>
+                  <input type="number" id="asgMaxScore" min="1" max="200" value="10" required />
+                </div>
+                <div class="field">
+                  <label for="asgDate">Assessment date</label>
+                  <input type="date" id="asgDate" value="2026-12-09" required />
+                </div>
+              </div>
+
+              <div class="field" style="margin-top:0.85rem;">
+                <label for="asgInstructions">Instructions (optional)</label>
+                <textarea id="asgInstructions" rows="2" placeholder="Optional guidelines, topics covered, or submission notes..."></textarea>
+              </div>
+
+              <div style="margin-top:1rem; display:flex; justify-content:flex-end; gap:0.6rem;">
+                <button class="btn btn-primary" type="submit">
+                  <i class="fa-solid fa-plus"></i> Create Assessment
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Assigned Assessments</div>
+                <div class="card-desc">Click <strong>Enter Scores</strong> on any assessment to open its student score sheet.</div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Class</th>
+                    <th>Subject</th>
+                    <th>Type</th>
+                    <th>Max</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="assessmentsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 3: ENTER SCORES
+        ======================================================== -->
+        <section class="tab-panel" id="tab-scores">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Score Entry</div>
+                <div class="card-desc">Select session, term, class, subject, and assessment component. Missing scores are tracked separately from 0.</div>
+              </div>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button class="btn btn-secondary btn-sm" type="button" id="importSampleCsvBtn">
+                  <i class="fa-solid fa-file-import"></i> Load Sample Scores
+                </button>
+                <button class="btn btn-secondary btn-sm" type="button" id="saveDraftBtn">
+                  <i class="fa-solid fa-floppy-disk"></i> Save Draft
+                </button>
+                <button class="btn btn-primary btn-sm" type="button" id="submitScoresBtn">
+                  <i class="fa-solid fa-paper-plane"></i> Submit for Approval
+                </button>
+              </div>
+            </div>
+
+            <div class="filter-grid-5">
+              <div class="field">
+                <label for="scSession">Academic session</label>
+                <select id="scSession">
+                  <option value="2026/2027" selected>2026/2027</option>
+                  <option value="2025/2026">2025/2026</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="scTerm">Term</label>
+                <select id="scTerm">
+                  <option value="First Term" selected>First Term</option>
+                  <option value="Second Term">Second Term</option>
+                  <option value="Third Term">Third Term</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="scClass">Class</label>
+                <select id="scClass"></select>
+              </div>
+              <div class="field">
+                <label for="scSubject">Subject</label>
+                <select id="scSubject"></select>
+              </div>
+              <div class="field">
+                <label for="scComponent">Assessment component</label>
+                <select id="scComponent"></select>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+              <div>
+                <strong style="color:var(--navy);" id="scoreSheetHeading">Mathematics · JSS 2A</strong>
+                <span class="badge badge-draft" id="scoreSheetStatusBadge" style="margin-left:0.4rem;">Draft</span>
+              </div>
+              <div style="font-size:0.82rem; font-weight:600; color:var(--muted);" id="scoreSummaryMeta">
+                4 students · 1 score outstanding
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Class</th>
+                    <th id="scoreMaxHeader">Score (/10)</th>
+                    <th>State</th>
+                  </tr>
+                </thead>
+                <tbody id="scoreEntryBody"></tbody>
+              </table>
+            </div>
+
+            <div class="callout-note">
+              <strong>Rules enforced:</strong> Scores cannot exceed the configured maximum mark. Blank inputs remain <strong>Missing</strong> (not auto-filled as 0). Once submitted for approval, editing is locked unless returned for correction by Management.
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 4: RESULT ANALYSIS
+        ======================================================== -->
+        <section class="tab-panel" id="tab-analysis">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title" id="analysisHeading">Mathematics — Class Performance</div>
+                <div class="card-desc" id="analysisSub">JSS 2A · First Term · Live class analytics</div>
+              </div>
+              <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                <select class="mode-select" id="anClass"></select>
+                <select class="mode-select" id="anSubject"></select>
+              </div>
+            </div>
+
+            <div class="metrics-row">
+              <div class="mini-metric">
+                <div class="mini-metric-label">Class average</div>
+                <div class="mini-metric-val" id="anAvg">62.5%</div>
+              </div>
+              <div class="mini-metric">
+                <div class="mini-metric-label">Highest / Lowest</div>
+                <div class="mini-metric-val" id="anHighLow">83 / 52</div>
+              </div>
+              <div class="mini-metric">
+                <div class="mini-metric-label">Pass rate</div>
+                <div class="mini-metric-val" id="anPassRate">93.3%</div>
+              </div>
+              <div class="mini-metric">
+                <div class="mini-metric-label">Assessed / Missing</div>
+                <div class="mini-metric-val" id="anAssessedMissing">3 / 1</div>
+              </div>
+            </div>
+
+            <div style="margin-bottom:0.45rem; font-size:0.82rem; font-weight:700; color:var(--navy);">
+              Grade Distribution
+            </div>
+            <div class="grade-bars" id="gradeDistributionChart"></div>
+
+            <div class="card-head" style="margin-top:1.25rem; margin-bottom:0.65rem;">
+              <div>
+                <div class="card-title">Student Performance Breakdown</div>
+                <div class="card-desc">Inspect individual student scores, totals, grades, and term history.</div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>CA</th>
+                    <th>Exam</th>
+                    <th>Total</th>
+                    <th>Grade</th>
+                    <th>Remark</th>
+                  </tr>
+                </thead>
+                <tbody id="analysisTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 5: SUBMITTED RESULTS & WORKFLOW
+        ======================================================== -->
+        <section class="tab-panel" id="tab-submitted">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Result Approval &amp; Publication Workflow</div>
+                <div class="card-desc">Approval and publication are separate stages. Teachers do not self-publish results unless explicitly granted permission.</div>
+              </div>
+            </div>
+
+            <div class="workflow-steps">
+              <div class="wf-step">
+                <div class="wf-num">Stage 1</div>
+                <div class="wf-name">Draft</div>
+                <div class="wf-desc">Scores being entered or edited.</div>
+              </div>
+              <div class="wf-step">
+                <div class="wf-num">Stage 2</div>
+                <div class="wf-name">Submitted</div>
+                <div class="wf-desc">Sent to authorised reviewer.</div>
+              </div>
+              <div class="wf-step">
+                <div class="wf-num">Stage 3</div>
+                <div class="wf-name">Under Review</div>
+                <div class="wf-desc">Checked by exam/management lead.</div>
+              </div>
+              <div class="wf-step">
+                <div class="wf-num">Stage 4</div>
+                <div class="wf-name">Returned</div>
+                <div class="wf-desc">Returned with feedback for edits.</div>
+              </div>
+              <div class="wf-step">
+                <div class="wf-num">Stage 5</div>
+                <div class="wf-name">Approved</div>
+                <div class="wf-desc">Passed school approval process.</div>
+              </div>
+              <div class="wf-step">
+                <div class="wf-num">Stage 6</div>
+                <div class="wf-name">Published</div>
+                <div class="wf-desc">Visible in Parent Portal.</div>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Batch</th>
+                        <th>Class &amp; Subject</th>
+                        <th>Submitted</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="submittedTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size:0.86rem; font-weight:700; color:var(--navy); margin-bottom:0.5rem;">
+                  Audit Trail Log
+                </div>
+                <div id="auditTrailList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+    const TOKEN_KEY = 'saintAcademy_staff_token';
+    const PROFILE_KEY = 'saintAcademy_staff_profile';
+
+    const $ = (id) => document.getElementById(id);
+
+    // Mobile drawer
+    const sidebar = $('sidebar');
+    const backdrop = $('drawerBackdrop');
+    $('menuBtn').addEventListener('click', () => {
+      sidebar.classList.add('open');
+      backdrop.classList.add('open');
+    });
+    const closeDrawer = () => {
+      sidebar.classList.remove('open');
+      backdrop.classList.remove('open');
+    };
+    $('drawerClose').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    $('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem(TOKEN_KEY);
+      sessionStorage.removeItem(PROFILE_KEY);
+      window.location.href = '/staff/login';
+    });
+
+    function showToast(msg, isWarn = false) {
+      const banner = $('toastBanner');
+      $('toastText').textContent = msg;
+      banner.classList.toggle('warn', isWarn);
+      banner.classList.add('show');
+    }
+
+    $('toastDismiss').addEventListener('click', () => {
+      $('toastBanner').classList.remove('show');
+    });
+
+    // Hydrate staff profile from sessionStorage or /api/staff/me
+    function hydrateStaffHeader(profile) {
+      if (!profile) return;
+      const name = profile.full_name || 'Staff Member';
+      const role = profile.role || 'Teaching Staff';
+      const section = profile.section || 'Secondary';
+      $('staffNameSidebar').textContent = name;
+      $('staffRoleSidebar').textContent = `${role} · ${section}`;
+      const initials = name
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(w => w[0].toUpperCase())
+        .join('');
+      if (initials) $('staffAvatar').textContent = initials;
+    }
+
+    try {
+      const cached = sessionStorage.getItem(PROFILE_KEY);
+      if (cached) hydrateStaffHeader(JSON.parse(cached));
+    } catch (_) {}
+
+    const token = sessionStorage.getItem(TOKEN_KEY);
+    if (API_BASE_URL && token) {
+      fetch(`${API_BASE_URL}/api/staff/me`, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => { if (data) hydrateStaffHeader(data); })
+        .catch(() => {});
+    }
+
+    // ============================================================
+    // PORTAL STATE (ADAPTS TO SECONDARY / PRIMARY / NURSERY)
+    // ============================================================
+    const state = {
+      level: 'Secondary',
+      classes: ['JSS 2A', 'JSS 1A', 'JSS 3B', 'SS 1 Science'],
+      subjects: ['Mathematics', 'Further Mathematics', 'General Studies'],
+      assessments: [
+        { id: 'a1', title: 'CA 1 — Algebra & Indices', classCode: 'JSS 2A', subject: 'Mathematics', type: 'Test', maxScore: 10, date: '2026-10-14', instructions: 'Continuous assessment component 1.' },
+        { id: 'a2', title: 'First Term Examination', classCode: 'JSS 2A', subject: 'Mathematics', type: 'Terminal Examination', maxScore: 70, date: '2026-12-04', instructions: 'Paper I & II combined.' },
+        { id: 'a3', title: 'Geometry & Angles Quiz', classCode: 'JSS 1A', subject: 'Mathematics', type: 'Quiz', maxScore: 10, date: '2026-10-22', instructions: 'Short classroom quiz.' }
+      ],
+      students: [
+        { id: 's1', name: 'Daniel Okoro', classCode: 'JSS 2A', ca: 25, exam: 58, score10: 9, nurseryRating: 'PR' },
+        { id: 's2', name: 'Sarah Williams', classCode: 'JSS 2A', ca: 22, exam: 54, score10: 8, nurseryRating: 'PR' },
+        { id: 's3', name: 'Michael James', classCode: 'JSS 2A', ca: 18, exam: 46, score10: 6, nurseryRating: 'DV' },
+        { id: 's4', name: 'Esther Brown', classCode: 'JSS 2A', ca: null, exam: null, score10: null, nurseryRating: 'EM' }
+      ],
+      scoreStatus: 'Draft',
+      submittedBatches: [
+        { batch: 'RES-2026-019', scope: 'JSS 1A · Mathematics', submitted: '04 Dec 2026', status: 'Published' },
+        { batch: 'RES-2026-021', scope: 'JSS 3B · Mathematics', submitted: '07 Dec 2026', status: 'Under Review' },
+        { batch: 'RES-2026-024', scope: 'SS 1 Science · Mathematics', submitted: '08 Dec 2026', status: 'Returned for Correction' }
+      ],
+      auditLog: [
+        { time: '08 Dec 2026, 14:20', actor: 'Exam Officer', detail: 'Returned RES-2026-024 (SS 1 Science · Mathematics) for CA verification.' },
+        { time: '07 Dec 2026, 09:45', actor: 'Sasha Efosa Troger', detail: 'Submitted RES-2026-021 (JSS 3B · Mathematics) for review.' },
+        { time: '04 Dec 2026, 16:10', actor: 'Principal / Management', detail: 'Published RES-2026-019 (JSS 1A · Mathematics) to Parent Portal.' }
+      ],
+      remarks: [
+        { student: 'Daniel Okoro', focus: 'Subject Remark & Strengths', text: 'Strong analytical reasoning and consistent accuracy in problem solving.' }
+      ]
+    };
+
+    function calcGrade(total) {
+      if (total == null || Number.isNaN(total)) return { grade: '—', remark: 'Incomplete' };
+      if (total >= 70) return { grade: 'A', remark: 'Excellent' };
+      if (total >= 60) return { grade: 'B', remark: 'Very Good' };
+      if (total >= 50) return { grade: 'C', remark: 'Good' };
+      if (total >= 45) return { grade: 'D', remark: 'Fair' };
+      if (total >= 40) return { grade: 'E', remark: 'Pass' };
+      return { grade: 'F', remark: 'Fail' };
+    }
+
+    function statusBadgeClass(status) {
+      const s = (status || '').toLowerCase();
+      if (s === 'published' || s === 'approved') return 'badge-ok';
+      if (s.includes('return') || s.includes('missing')) return 'badge-warn';
+      if (s.includes('review') || s.includes('submitted')) return 'badge-draft';
+      return 'badge-draft';
+    }
+
+    function populateSelects() {
+      const classSelectIds = ['ovClass', 'asgClass', 'scClass', 'anClass'];
+      classSelectIds.forEach(id => {
+        const el = $(id);
+        const prev = el.value;
+        el.innerHTML = state.classes.map(c => `<option value="${c}">${c}</option>`).join('');
+        if (prev && state.classes.includes(prev)) el.value = prev;
+      });
+
+      const subjSelectIds = ['ovSubject', 'asgSubject', 'scSubject', 'anSubject'];
+      subjSelectIds.forEach(id => {
+        const el = $(id);
+        const prev = el.value;
+        el.innerHTML = state.subjects.map(s => `<option value="${s}">${s}</option>`).join('');
+        if (prev && state.subjects.includes(prev)) el.value = prev;
+      });
+
+      const compEl = $('scComponent');
+      if (state.level === 'Nursery') {
+        compEl.innerHTML = `
+          <option value="Developmental Observation|10">Developmental Observation (EM / DV / PR / EX)</option>
+          <option value="Motor & Communication|10">Motor &amp; Communication Skills</option>
+        `;
+      } else {
+        compEl.innerHTML = `
+          <option value="CA 1 — 10 marks|10">CA 1 — 10 marks</option>
+          <option value="CA 2 — 10 marks|10">CA 2 — 10 marks</option>
+          <option value="Assignment — 10 marks|10">Assignment — 10 marks</option>
+          <option value="Examination — 70 marks|70">Examination — 70 marks</option>
+        `;
+      }
+
+      const remStu = $('remarkStudent');
+      remStu.innerHTML = state.students.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+    }
+
+    function renderOverview() {
+      const sess = $('ovSession').value;
+      const term = $('ovTerm').value;
+      const cls = $('ovClass').value;
+      const subj = $('ovSubject').value;
+
+      $('previewMetaLabel').textContent = `${subj} · ${cls} · ${term} (${sess})`;
+
+      const tbody = $('previewTableBody');
+      if (state.level === 'Nursery') {
+        tbody.innerHTML = state.students.slice(0, 3).map(s => `
+          <tr>
+            <td><strong>${s.name}</strong></td>
+            <td colspan="2"><span class="badge badge-ok">${s.nurseryRating}</span></td>
+            <td>Developmental</td>
+            <td><span class="badge badge-draft">Observed</span></td>
+          </tr>
+        `).join('');
+      } else {
+        tbody.innerHTML = state.students.slice(0, 3).map(s => {
+          const hasBoth = s.ca != null && s.exam != null;
+          const total = hasBoth ? Number(s.ca) + Number(s.exam) : null;
+          const g = calcGrade(total);
+          return `
+            <tr>
+              <td><strong>${s.name}</strong></td>
+              <td>${s.ca ?? '—'}</td>
+              <td>${s.exam ?? '—'}</td>
+              <td><strong>${total ?? '—'}</strong></td>
+              <td><span class="badge badge-draft">${g.grade}</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const isNursery = state.level === 'Nursery';
+      $('gradingCardTitle').textContent = isNursery
+        ? 'Nursery Developmental Assessment Scale'
+        : `${state.level} Assessment & Grading Scale`;
+      $('secondaryGradingView').style.display = isNursery ? 'none' : 'block';
+      $('nurseryGradingView').style.display = isNursery ? 'block' : 'none';
+
+      $('savedRemarksList').innerHTML = state.remarks.map(r => `
+        <div class="audit-item">
+          <strong>${r.student}</strong> · <span style="color:var(--blue); font-weight:600;">${r.focus}</span>
+          <div style="margin-top:0.2rem; color:var(--text);">${r.text}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderAssessments() {
+      $('assessmentsTableBody').innerHTML = state.assessments.map(a => `
+        <tr>
+          <td><strong>${a.title}</strong></td>
+          <td>${a.classCode}</td>
+          <td>${a.subject}</td>
+          <td><span class="badge badge-draft">${a.type}</span></td>
+          <td>${a.maxScore}</td>
+          <td>${a.date}</td>
+          <td>
+            <button class="btn btn-secondary btn-sm" type="button" onclick="window.__openScoreFor('${a.classCode}', '${a.subject}', ${a.maxScore})">
+              Enter Scores
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.__openScoreFor = (classCode, subject, maxScore) => {
+      $('scClass').value = classCode;
+      $('scSubject').value = subject;
+      activateTab('tab-scores');
+      renderScoreSheet(maxScore);
+    };
+
+    function getCurrentMaxScore() {
+      const compVal = $('scComponent').value || 'CA 1 — 10 marks|10';
+      const parts = compVal.split('|');
+      return Number(parts[1] || 10);
+    }
+
+    function renderScoreSheet(overrideMax) {
+      const cls = $('scClass').value;
+      const subj = $('scSubject').value;
+      const maxScore = overrideMax || getCurrentMaxScore();
+      const isLocked = state.scoreStatus === 'Submitted' || state.scoreStatus === 'Approved' || state.scoreStatus === 'Published';
+
+      $('scoreSheetHeading').textContent = `${subj} · ${cls}`;
+      $('scoreSheetStatusBadge').textContent = state.scoreStatus;
+      $('scoreSheetStatusBadge').className = `badge ${statusBadgeClass(state.scoreStatus)}`;
+      $('scoreMaxHeader').textContent = state.level === 'Nursery' ? 'Developmental Rating' : `Score (/${maxScore})`;
+
+      let missingCount = 0;
+
+      $('scoreEntryBody').innerHTML = state.students.map((st, idx) => {
+        if (state.level === 'Nursery') {
+          const val = st.nurseryRating || '';
+          if (!val) missingCount += 1;
+          return `
+            <tr>
+              <td><strong>${st.name}</strong></td>
+              <td>${cls}</td>
+              <td>
+                <select class="score-input" style="width:120px; text-align:left;" data-idx="${idx}" ${isLocked ? 'disabled' : ''}>
+                  <option value="">— Missing —</option>
+                  <option value="EM" ${val === 'EM' ? 'selected' : ''}>EM (Emerging)</option>
+                  <option value="DV" ${val === 'DV' ? 'selected' : ''}>DV (Developing)</option>
+                  <option value="PR" ${val === 'PR' ? 'selected' : ''}>PR (Proficient)</option>
+                  <option value="EX" ${val === 'EX' ? 'selected' : ''}>EX (Exceeding)</option>
+                </select>
+              </td>
+              <td><span class="badge ${val ? 'badge-ok' : 'badge-warn'}">${val ? 'Recorded' : 'Missing'}</span></td>
+            </tr>
+          `;
+        }
+
+        const rawVal = maxScore === 70 ? st.exam : st.score10;
+        const isMissing = rawVal === null || rawVal === undefined || rawVal === '';
+        if (isMissing) missingCount += 1;
+        const overMax = !isMissing && Number(rawVal) > maxScore;
+
+        return `
+          <tr>
+            <td><strong>${st.name}</strong></td>
+            <td>${cls}</td>
+            <td>
+              <input
+                type="number"
+                min="0"
+                max="${maxScore}"
+                step="0.5"
+                class="score-input ${overMax ? 'invalid' : isMissing ? 'missing' : ''}"
+                value="${isMissing ? '' : rawVal}"
+                placeholder="—"
+                data-idx="${idx}"
+                data-max="${maxScore}"
+                ${isLocked ? 'disabled' : ''}
+              />
+            </td>
+            <td>
+              <span class="badge ${overMax ? 'badge-danger' : isMissing ? 'badge-warn' : 'badge-ok'}">
+                ${overMax ? `Exceeds /${maxScore}` : isMissing ? 'Missing' : 'Saved'}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      $('scoreSummaryMeta').textContent = `${state.students.length} students · ${missingCount} score${missingCount === 1 ? '' : 's'} outstanding`;
+
+      // Bind live input validation
+      document.querySelectorAll('#scoreEntryBody .score-input').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const idx = Number(e.target.dataset.idx);
+          const student = state.students[idx];
+          if (!student) return;
+
+          if (state.level === 'Nursery') {
+            student.nurseryRating = e.target.value || null;
+            renderScoreSheet(maxScore);
+            return;
+          }
+
+          const max = Number(e.target.dataset.max || maxScore);
+          const trimmed = e.target.value.trim();
+          if (trimmed === '') {
+            if (max === 70) student.exam = null;
+            else student.score10 = null;
+            renderScoreSheet(max);
+            return;
+          }
+
+          const num = Number(trimmed);
+          if (Number.isNaN(num) || num < 0 || num > max) {
+            showToast(`Score for ${student.name} must be between 0 and ${max}.`, true);
+            renderScoreSheet(max);
+            return;
+          }
+
+          if (max === 70) student.exam = num;
+          else student.score10 = num;
+          renderScoreSheet(max);
+          renderAnalysis();
+        });
+      });
+    }
+
+    function renderAnalysis() {
+      const cls = $('anClass').value;
+      const subj = $('anSubject').value;
+      $('analysisHeading').textContent = `${subj} — Class Performance`;
+      $('analysisSub').textContent = `${cls} · First Term · ${state.level} Context`;
+
+      const scoredStudents = state.students.filter(s => s.ca != null && s.exam != null);
+      const totals = scoredStudents.map(s => Number(s.ca) + Number(s.exam));
+      const missingCount = state.students.length - scoredStudents.length;
+
+      const avg = totals.length
+        ? (totals.reduce((a, b) => a + b, 0) / totals.length).toFixed(1)
+        : '0.0';
+      const highest = totals.length ? Math.max(...totals) : 0;
+      const lowest = totals.length ? Math.min(...totals) : 0;
+      const passed = totals.filter(t => t >= 40).length;
+      const passRate = totals.length ? ((passed / totals.length) * 100).toFixed(1) : '0.0';
+
+      $('anAvg').textContent = `${avg}%`;
+      $('anHighLow').textContent = `${highest} / ${lowest}`;
+      $('anPassRate').textContent = `${passRate}%`;
+      $('anAssessedMissing').textContent = `${scoredStudents.length} / ${missingCount}`;
+
+      const bands = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 };
+      totals.forEach(t => {
+        const { grade } = calcGrade(t);
+        if (bands[grade] !== undefined) bands[grade] += 1;
+      });
+
+      const maxBand = Math.max(1, ...Object.values(bands));
+      $('gradeDistributionChart').innerHTML = Object.entries(bands).map(([g, count]) => {
+        const pct = Math.max(8, Math.round((count / maxBand) * 100));
+        return `
+          <div class="grade-col">
+            <span class="grade-count">${count}</span>
+            <div class="grade-bar-track">
+              <div class="grade-bar-fill" style="height:${pct}%;"></div>
+            </div>
+            <span class="grade-label">${g}</span>
+          </div>
+        `;
+      }).join('');
+
+      $('analysisTableBody').innerHTML = state.students.map(s => {
+        const hasTotal = s.ca != null && s.exam != null;
+        const total = hasTotal ? Number(s.ca) + Number(s.exam) : null;
+        const info = calcGrade(total);
+        return `
+          <tr>
+            <td><strong>${s.name}</strong></td>
+            <td>${s.ca ?? '<span class="badge badge-warn">Missing</span>'}</td>
+            <td>${s.exam ?? '<span class="badge badge-warn">Missing</span>'}</td>
+            <td><strong>${total ?? '—'}</strong></td>
+            <td><span class="badge badge-draft">${info.grade}</span></td>
+            <td>${info.remark}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderSubmitted() {
+      $('submittedTableBody').innerHTML = state.submittedBatches.map(b => `
+        <tr>
+          <td><strong>${b.batch}</strong></td>
+          <td>${b.scope}</td>
+          <td>${b.submitted}</td>
+          <td><span class="badge ${statusBadgeClass(b.status)}">${b.status}</span></td>
+        </tr>
+      `).join('');
+
+      $('auditTrailList').innerHTML = state.auditLog.map(item => `
+        <div class="audit-item">
+          <div style="font-size:0.7rem; color:var(--muted); font-weight:600;">${item.time} · ${item.actor}</div>
+          <div style="margin-top:0.2rem; color:var(--navy);">${item.detail}</div>
+        </div>
+      `).join('');
+    }
+
+    // Tab switching
+    function activateTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === tabId);
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('[data-jump-tab]').forEach(btn => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.jumpTab));
+    });
+
+    // Level switcher
+    $('levelSwitcher').addEventListener('change', (e) => {
+      state.level = e.target.value;
+      $('activeLevelPill').innerHTML = `<i class="fa-solid fa-layer-group"></i> ${state.level} Grading Mode`;
+      populateSelects();
+      renderOverview();
+      renderScoreSheet();
+      renderAnalysis();
+    });
+
+    // Overview filter listeners
+    ['ovSession', 'ovTerm', 'ovClass', 'ovSubject'].forEach(id => {
+      $(id).addEventListener('change', renderOverview);
+    });
+
+    // Create Assessment form
+    $('createAssessmentForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = $('asgTitle').value.trim();
+      if (!title) return;
+      state.assessments.unshift({
+        id: `a-${Date.now()}`,
+        title,
+        classCode: $('asgClass').value,
+        subject: $('asgSubject').value,
+        type: $('asgType').value,
+        maxScore: Number($('asgMaxScore').value || 10),
+        date: $('asgDate').value || '2026-12-09',
+        instructions: $('asgInstructions').value.trim()
+      });
+      $('kpiAssessments').textContent = String(state.assessments.length + 5);
+      $('asgTitle').value = '';
+      $('asgInstructions').value = '';
+      renderAssessments();
+      showToast(`Created assessment "${title}".`);
+    });
+
+    // Report Card remarks form
+    $('remarkForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = $('remarkText').value.trim();
+      if (!text) return;
+      state.remarks.unshift({
+        student: $('remarkStudent').value,
+        focus: $('remarkCategory').value,
+        text
+      });
+      $('remarkText').value = '';
+      renderOverview();
+      showToast('Report card contribution saved.');
+    });
+
+    // Score sheet actions
+    $('scClass').addEventListener('change', () => renderScoreSheet());
+    $('scSubject').addEventListener('change', () => renderScoreSheet());
+    $('scComponent').addEventListener('change', () => renderScoreSheet());
+
+    $('importSampleCsvBtn').addEventListener('click', () => {
+      state.students[3].score10 = 7;
+      state.students[3].ca = 20;
+      state.students[3].exam = 51;
+      renderScoreSheet();
+      renderAnalysis();
+      showToast('Sample scores loaded for Esther Brown.');
+    });
+
+    $('saveDraftBtn').addEventListener('click', () => {
+      state.scoreStatus = 'Draft';
+      renderScoreSheet();
+      showToast('Score sheet saved as Draft.');
+    });
+
+    $('submitScoresBtn').addEventListener('click', () => {
+      const max = getCurrentMaxScore();
+      const hasInvalid = state.students.some(s => {
+        const v = max === 70 ? s.exam : s.score10;
+        return v !== null && v !== undefined && Number(v) > max;
+      });
+      if (hasInvalid) {
+        showToast('Fix scores exceeding maximum marks before submitting.', true);
+        return;
+      }
+
+      state.scoreStatus = 'Submitted';
+      const cls = $('scClass').value;
+      const subj = $('scSubject').value;
+      state.submittedBatches.unshift({
+        batch: `RES-2026-0${state.submittedBatches.length + 25}`,
+        scope: `${cls} · ${subj}`,
+        submitted: '09 Dec 2026',
+        status: 'Submitted'
+      });
+      state.auditLog.unshift({
+        time: '09 Dec 2026, 09:34',
+        actor: $('staffNameSidebar').textContent,
+        detail: `Submitted scores for ${cls} · ${subj} for approval.`
+      });
+      $('kpiSubmitted').textContent = String(state.submittedBatches.length + 9);
+      renderScoreSheet();
+      renderSubmitted();
+      showToast(`Submitted ${cls} · ${subj} results for approval.`);
+    });
+
+    $('anClass').addEventListener('change', renderAnalysis);
+    $('anSubject').addEventListener('change', renderAnalysis);
+
+    // Initial render
+    populateSelects();
+    renderOverview();
+    renderAssessments();
+    renderScoreSheet();
+    renderAnalysis();
+    renderSubmitted();
+  </script>
+</body>
+</html>

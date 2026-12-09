@@ -24,7 +24,11 @@
     { "source": "/staff/login", "destination": "/staff/st-login.html" },
     { "source": "/staff/home", "destination": "/staff/st-home.html" },
     { "source": "/staff/classes", "destination": "/staff/st-classes.html" },
-    { "source": "/staff/subjects", "destination": "/staff/st-subjects.html" }
+    { "source": "/staff/subjects", "destination": "/staff/st-subjects.html" },
+    { "source": "/staff/students", "destination": "/staff/st-student.html" },
+    { "source": "/staff/attendance", "destination": "/staff/st-attendance.html" },
+    { "source": "/staff/assignments", "destination": "/staff/st-assignment.html" },
+    { "source": "/staff/assessment", "destination": "/staff/st-assessment.html" }
   ],
   "redirects": [],
   "headers": [

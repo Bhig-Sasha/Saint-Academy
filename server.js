@@ -274,6 +274,55 @@ function buildAudienceFilter(children) {
 }
 
 // ============================================================
+// STAFF HELPERS
+// ============================================================
+
+async function getAssignedClassMeta(staffId) {
+  const { data: assignments, error } = await supabase
+    .from('staff_assignments')
+    .select(`
+      class_id,
+      subject,
+      assignment_type,
+      classes:class_id (
+        id, class_code, class_name, level, arm
+      )
+    `)
+    .eq('staff_id', staffId);
+
+  if (error) throw error;
+
+  const list = assignments || [];
+  const classIds = [...new Set(list.map(a => a.class_id).filter(Boolean))];
+  const classCodes = [...new Set(list.map(a => a.classes?.class_code).filter(Boolean))];
+  return { assignments: list, classIds, classCodes };
+}
+
+async function resolveClassByIdOrCode(classIdOrCode) {
+  const raw = String(classIdOrCode || '').trim();
+  if (!raw) return null;
+
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(raw);
+  if (isUuid) {
+    const { data, error } = await supabase
+      .from('classes')
+      .select('id, class_code, class_name, level, arm')
+      .eq('id', raw)
+      .maybeSingle();
+    if (error) throw error;
+    if (data) return data;
+  }
+
+  const { data: byCode, error: codeErr } = await supabase
+    .from('classes')
+    .select('id, class_code, class_name, level, arm')
+    .ilike('class_code', raw)
+    .maybeSingle();
+  if (codeErr) throw codeErr;
+  return byCode || null;
+}
+
+// ============================================================
 // PUBLIC ROUTES
 // ============================================================
 
@@ -815,27 +864,7 @@ app.patch('/api/staff/me', requireStaffAuth, async (req, res) => {
 // GET /api/staff/classes — all classes assigned to this staff member
 app.get('/api/staff/classes', requireStaffAuth, async (req, res) => {
   try {
-    const staff = req.staff;
-
-    const { data: assignments, error } = await supabase
-      .from('staff_assignments')
-      .select(`
-        class_id,
-        subject,
-        assignment_type,
-        classes:class_id (
-          id, class_code, class_name, level, arm
-        )
-      `)
-      .eq('staff_id', staff.id);
-
-    if (error) throw error;
-
-    const classCodes = [...new Set(
-      (assignments || [])
-        .map(a => a.classes?.class_code)
-        .filter(Boolean)
-    )];
+    const { assignments, classCodes } = await getAssignedClassMeta(req.staff.id);
 
     const studentCountsByCode = {};
     if (classCodes.length > 0) {
@@ -853,7 +882,7 @@ app.get('/api/staff/classes', requireStaffAuth, async (req, res) => {
       });
     }
 
-    const result = (assignments || []).map(a => {
+    const result = assignments.map(a => {
       const code = a.classes?.class_code || '—';
       return {
         class_id: a.class_id,
@@ -877,27 +906,7 @@ app.get('/api/staff/classes', requireStaffAuth, async (req, res) => {
 // GET /api/staff/subjects — subjects assigned to this staff member with their classes
 app.get('/api/staff/subjects', requireStaffAuth, async (req, res) => {
   try {
-    const staff = req.staff;
-
-    const { data: assignments, error } = await supabase
-      .from('staff_assignments')
-      .select(`
-        subject,
-        class_id,
-        classes:class_id (
-          id, class_code, class_name, level, arm
-        )
-      `)
-      .eq('staff_id', staff.id)
-      .not('subject', 'is', null);
-
-    if (error) throw error;
-
-    const classCodes = [...new Set(
-      (assignments || [])
-        .map(a => a.classes?.class_code)
-        .filter(Boolean)
-    )];
+    const { assignments, classCodes } = await getAssignedClassMeta(req.staff.id);
 
     const studentCountsByCode = {};
     if (classCodes.length > 0) {
@@ -917,7 +926,7 @@ app.get('/api/staff/subjects', requireStaffAuth, async (req, res) => {
 
     const subjectMap = {};
 
-    for (const a of assignments || []) {
+    for (const a of assignments) {
       const subjectName = a.subject;
       if (!subjectName) continue;
       const key = subjectName.toLowerCase();
@@ -957,27 +966,8 @@ app.get('/api/staff/subjects', requireStaffAuth, async (req, res) => {
 app.get('/api/staff/summary', requireStaffAuth, async (req, res) => {
   try {
     const staff = req.staff;
-
-    const { data: assignments, error: aErr } = await supabase
-      .from('staff_assignments')
-      .select(`
-        class_id,
-        subject,
-        classes:class_id (
-          class_code
-        )
-      `)
-      .eq('staff_id', staff.id);
-
-    if (aErr) throw aErr;
-
-    const classIds = [...new Set((assignments || []).map(a => a.class_id).filter(Boolean))];
-    const classCodes = [...new Set(
-      (assignments || [])
-        .map(a => a.classes?.class_code)
-        .filter(Boolean)
-    )];
-    const subjects = [...new Set((assignments || []).map(a => a.subject).filter(Boolean))];
+    const { assignments, classIds, classCodes } = await getAssignedClassMeta(staff.id);
+    const subjects = [...new Set(assignments.map(a => a.subject).filter(Boolean))];
 
     let studentsCount = 0;
     if (classCodes.length > 0) {
@@ -992,18 +982,17 @@ app.get('/api/staff/summary', requireStaffAuth, async (req, res) => {
 
     let pendingAssignments = 0;
     let pendingResults = 0;
-    if (classIds.length > 0) {
+    if (classCodes.length > 0) {
       const { count: asgCount } = await supabase
         .from('assignments')
         .select('id', { count: 'exact', head: true })
-        .in('class_id', classIds)
+        .in('class', classCodes)
         .eq('status', 'Submitted');
       pendingAssignments = asgCount || 0;
 
       const { count: resCount } = await supabase
         .from('academic_results')
         .select('id', { count: 'exact', head: true })
-        .in('class_id', classIds)
         .eq('published', false);
       pendingResults = resCount || 0;
     }
@@ -1049,7 +1038,6 @@ app.get('/api/staff/summary', requireStaffAuth, async (req, res) => {
         const { count } = await supabase
           .from('attendance')
           .select('id', { count: 'exact', head: true })
-          .eq('class_id', formClassRow.id)
           .eq('date', todayISO);
         attendanceDone = (count || 0) > 0;
       }
@@ -1109,6 +1097,568 @@ app.get('/api/staff/summary', requireStaffAuth, async (req, res) => {
           : ''
       }))
     });
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
+// ============================================================
+// STAFF PORTAL — STUDENTS ENDPOINTS
+// ============================================================
+
+// GET /api/staff/students — list of students across this teacher's classes
+app.get('/api/staff/students', requireStaffAuth, async (req, res) => {
+  try {
+    const { classCodes } = await getAssignedClassMeta(req.staff.id);
+    if (classCodes.length === 0) return res.json([]);
+
+    const requestedClass = req.query?.class ? String(req.query.class).trim() : null;
+    const targetCodes = requestedClass
+      ? classCodes.filter(c => c.toLowerCase() === requestedClass.toLowerCase())
+      : classCodes;
+
+    if (targetCodes.length === 0) return res.json([]);
+
+    const { data: students, error } = await supabase
+      .from('students')
+      .select('*')
+      .in('class', targetCodes)
+      .order('full_name', { ascending: true });
+
+    if (error) throw error;
+    res.json(students || []);
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
+// GET /api/staff/students/:id — full student profile (within assigned classes)
+app.get('/api/staff/students/:id', requireStaffAuth, async (req, res) => {
+  try {
+    const { classCodes } = await getAssignedClassMeta(req.staff.id);
+
+    const { data: student, error } = await supabase
+      .from('students')
+      .select('*')
+      .eq('id', req.params.id)
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!student || !classCodes.includes(student.class)) {
+      return res.status(404).json({ error: 'Student not found in your assigned classes' });
+    }
+
+    res.json(student);
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
+// GET /api/staff/students/:id/attendance — student attendance tab
+app.get('/api/staff/students/:id/attendance', requireStaffAuth, async (req, res) => {
+  try {
+    const { classCodes } = await getAssignedClassMeta(req.staff.id);
+
+    const { data: student } = await supabase
+      .from('students')
+      .select('id, class')
+      .eq('id', req.params.id)
+      .maybeSingle();
+
+    if (!student || !classCodes.includes(student.class)) {
+      return res.status(404).json({ error: 'Student not found in your assigned classes' });
+    }
+
+    const { data: records, error } = await supabase
+      .from('attendance')
+      .select('*')
+      .eq('student_id', req.params.id)
+      .order('date', { ascending: false })
+      .limit(500);
+
+    if (error) throw error;
+    res.json(records || []);
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
+// GET /api/staff/students/:id/academics — student academic tab
+app.get('/api/staff/students/:id/academics', requireStaffAuth, async (req, res) => {
+  try {
+    const { classCodes } = await getAssignedClassMeta(req.staff.id);
+
+    const { data: student } = await supabase
+      .from('students')
+      .select('id, class')
+      .eq('id', req.params.id)
+      .maybeSingle();
+
+    if (!student || !classCodes.includes(student.class)) {
+      return res.status(404).json({ error: 'Student not found in your assigned classes' });
+    }
+
+    const { data: results, error } = await supabase
+      .from('academic_results')
+      .select(`
+        id, session, term, ca_score, exam_score, total_score, grade, published,
+        subject_id,
+        subjects:subject_id ( id, name, class )
+      `)
+      .eq('student_id', req.params.id)
+      .order('session', { ascending: false })
+      .order('term', { ascending: true });
+
+    if (error) throw error;
+    res.json(results || []);
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
+// GET /api/staff/students/:id/assignments — student assignments tab
+app.get('/api/staff/students/:id/assignments', requireStaffAuth, async (req, res) => {
+  try {
+    const { classCodes } = await getAssignedClassMeta(req.staff.id);
+
+    const { data: student } = await supabase
+      .from('students')
+      .select('id, class')
+      .eq('id', req.params.id)
+      .maybeSingle();
+
+    if (!student || !classCodes.includes(student.class)) {
+      return res.status(404).json({ error: 'Student not found in your assigned classes' });
+    }
+
+    const { data: assignments, error } = await supabase
+      .from('assignments')
+      .select('*')
+      .eq('student_id', req.params.id)
+      .order('due_date', { ascending: true });
+
+    if (error) throw error;
+    res.json(assignments || []);
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
+// ============================================================
+// STAFF PORTAL — ATTENDANCE ENDPOINTS
+// ============================================================
+
+// GET /api/staff/classes/:classId/students — load register & fetch draft/submitted attendance
+app.get('/api/staff/classes/:classId/students', requireStaffAuth, async (req, res) => {
+  try {
+    const cls = await resolveClassByIdOrCode(req.params.classId);
+    if (!cls) return res.status(404).json({ error: 'Class not found' });
+
+    const { data: students, error: sErr } = await supabase
+      .from('students')
+      .select('*')
+      .eq('class', cls.class_code)
+      .order('full_name', { ascending: true });
+
+    if (sErr) throw sErr;
+
+    const dateFilter = req.query?.date ? String(req.query.date).trim() : null;
+    const studentIds = (students || []).map(s => s.id);
+
+    let attendanceRecords = [];
+    if (studentIds.length > 0) {
+      let q = supabase
+        .from('attendance')
+        .select('*')
+        .in('student_id', studentIds)
+        .order('date', { ascending: false });
+
+      if (dateFilter) {
+        q = q.eq('date', dateFilter);
+      }
+
+      const { data: attRows, error: aErr } = await q.limit(500);
+      if (aErr) throw aErr;
+      attendanceRecords = attRows || [];
+    }
+
+    res.json({
+      class: cls,
+      students: students || [],
+      attendance: attendanceRecords
+    });
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
+// POST /api/staff/classes/:classId/attendance/draft — save draft attendance records
+app.post('/api/staff/classes/:classId/attendance/draft', requireStaffAuth, async (req, res) => {
+  try {
+    const cls = await resolveClassByIdOrCode(req.params.classId);
+    if (!cls) return res.status(404).json({ error: 'Class not found' });
+
+    const date = req.body?.date || new Date().toISOString().slice(0, 10);
+    const records = Array.isArray(req.body?.records) ? req.body.records : [];
+
+    for (const r of records) {
+      if (!r.student_id) continue;
+      const noteText = r.note || r.remark || 'Draft';
+
+      const { data: existing } = await supabase
+        .from('attendance')
+        .select('id')
+        .eq('student_id', r.student_id)
+        .eq('date', date)
+        .maybeSingle();
+
+      if (existing?.id) {
+        await supabase
+          .from('attendance')
+          .update({
+            status: r.status || 'Present',
+            arrival_time: r.arrival_time || null,
+            note: noteText
+          })
+          .eq('id', existing.id);
+      } else {
+        await supabase
+          .from('attendance')
+          .insert({
+            student_id: r.student_id,
+            date,
+            status: r.status || 'Present',
+            arrival_time: r.arrival_time || null,
+            note: noteText
+          });
+      }
+    }
+
+    res.json({ ok: true, mode: 'draft', date, count: records.length });
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
+// POST /api/staff/classes/:classId/attendance/submit — submit attendance register
+app.post('/api/staff/classes/:classId/attendance/submit', requireStaffAuth, async (req, res) => {
+  try {
+    const cls = await resolveClassByIdOrCode(req.params.classId);
+    if (!cls) return res.status(404).json({ error: 'Class not found' });
+
+    const date = req.body?.date || new Date().toISOString().slice(0, 10);
+    const records = Array.isArray(req.body?.records) ? req.body.records : [];
+
+    for (const r of records) {
+      if (!r.student_id) continue;
+      const noteText = r.note || r.remark || `Submitted by ${req.staff.full_name}`;
+
+      const { data: existing } = await supabase
+        .from('attendance')
+        .select('id')
+        .eq('student_id', r.student_id)
+        .eq('date', date)
+        .maybeSingle();
+
+      if (existing?.id) {
+        await supabase
+          .from('attendance')
+          .update({
+            status: r.status || 'Present',
+            arrival_time: r.arrival_time || null,
+            note: noteText
+          })
+          .eq('id', existing.id);
+      } else {
+        await supabase
+          .from('attendance')
+          .insert({
+            student_id: r.student_id,
+            date,
+            status: r.status || 'Present',
+            arrival_time: r.arrival_time || null,
+            note: noteText
+          });
+      }
+    }
+
+    res.json({ ok: true, mode: 'submitted', date, count: records.length });
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
+// GET /api/staff/attendance/history — attendance history table across teacher's classes
+app.get('/api/staff/attendance/history', requireStaffAuth, async (req, res) => {
+  try {
+    const { classCodes } = await getAssignedClassMeta(req.staff.id);
+    if (classCodes.length === 0) return res.json([]);
+
+    const { data: students, error: sErr } = await supabase
+      .from('students')
+      .select('id, full_name, admission_no, class')
+      .in('class', classCodes);
+
+    if (sErr) throw sErr;
+
+    const studentMap = {};
+    (students || []).forEach(s => { studentMap[s.id] = s; });
+    const studentIds = Object.keys(studentMap);
+
+    if (studentIds.length === 0) return res.json([]);
+
+    const { data: rows, error: aErr } = await supabase
+      .from('attendance')
+      .select('*')
+      .in('student_id', studentIds)
+      .order('date', { ascending: false })
+      .limit(300);
+
+    if (aErr) throw aErr;
+
+    const enriched = (rows || []).map(r => ({
+      ...r,
+      student_name: studentMap[r.student_id]?.full_name || 'Student',
+      admission_no: studentMap[r.student_id]?.admission_no || '',
+      class: studentMap[r.student_id]?.class || ''
+    }));
+
+    res.json(enriched);
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
+// ============================================================
+// STAFF PORTAL — ASSIGNMENTS ENDPOINTS
+// ============================================================
+
+// GET /api/staff/assignments — list of assignments for this teacher's assigned classes
+app.get('/api/staff/assignments', requireStaffAuth, async (req, res) => {
+  try {
+    const { classCodes } = await getAssignedClassMeta(req.staff.id);
+    if (classCodes.length === 0) return res.json([]);
+
+    const { data: students, error: sErr } = await supabase
+      .from('students')
+      .select('id, full_name, admission_no, class')
+      .in('class', classCodes);
+
+    if (sErr) throw sErr;
+
+    const studentMap = {};
+    (students || []).forEach(s => { studentMap[s.id] = s; });
+    const studentIds = Object.keys(studentMap);
+
+    if (studentIds.length === 0) return res.json([]);
+
+    const { data: rows, error } = await supabase
+      .from('assignments')
+      .select('*')
+      .in('student_id', studentIds)
+      .neq('status', 'archived')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    const enriched = (rows || []).map(r => ({
+      ...r,
+      student_name: studentMap[r.student_id]?.full_name || null,
+      class_code: studentMap[r.student_id]?.class || null
+    }));
+
+    res.json(enriched);
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
+// POST /api/staff/assignments — create/draft/publish assignment rows
+app.post('/api/staff/assignments', requireStaffAuth, async (req, res) => {
+  try {
+    const body = req.body || {};
+    const targetClassCode = body.class_code || body.class || null;
+
+    let studentIds = [];
+    if (body.student_id) {
+      studentIds = [body.student_id];
+    } else if (targetClassCode) {
+      const { data: classStudents } = await supabase
+        .from('students')
+        .select('id')
+        .ilike('class', String(targetClassCode).trim());
+      studentIds = (classStudents || []).map(s => s.id);
+    }
+
+    if (studentIds.length === 0) {
+      return res.status(400).json({ error: 'Target student_id or class with students is required' });
+    }
+
+    const inserts = studentIds.map(sid => ({
+      student_id: sid,
+      title: body.title,
+      subject: body.subject || req.staff.department || 'General',
+      teacher: req.staff.full_name,
+      assigned_date: body.assigned_date || new Date().toISOString().slice(0, 10),
+      due_date: body.due_date || new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10),
+      instructions: body.instructions || null,
+      status: body.status || 'Pending',
+      feedback: null,
+      score: null
+    }));
+
+    const { data, error } = await supabase
+      .from('assignments')
+      .insert(inserts)
+      .select();
+
+    if (error) throw error;
+    res.status(201).json(data.length === 1 ? data[0] : data);
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
+// GET /api/staff/assignments/:id/submissions — assignment detail & student submission status
+app.get('/api/staff/assignments/:id/submissions', requireStaffAuth, async (req, res) => {
+  try {
+    const { data: assignment, error } = await supabase
+      .from('assignments')
+      .select('*')
+      .eq('id', req.params.id)
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!assignment) return res.status(404).json({ error: 'Assignment not found' });
+
+    const { data: student } = await supabase
+      .from('students')
+      .select('id, full_name, admission_no, class')
+      .eq('id', assignment.student_id)
+      .maybeSingle();
+
+    const studentsList = student
+      ? [{
+          id: student.id,
+          full_name: student.full_name,
+          admission_no: student.admission_no,
+          class: student.class,
+          submission_status: assignment.status || 'Pending',
+          score: assignment.score || null,
+          feedback: assignment.feedback || null
+        }]
+      : [];
+
+    const stats = {
+      submitted: studentsList.filter(s => s.submission_status === 'Submitted').length,
+      reviewed: studentsList.filter(s => s.submission_status === 'Reviewed').length,
+      pending: studentsList.filter(s => s.submission_status === 'Pending' || s.submission_status === 'Overdue').length
+    };
+
+    res.json({ assignment, students: studentsList, stats });
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
+// POST /api/staff/assignments/:id/submissions/:studentId/review — mark & return assignment
+app.post('/api/staff/assignments/:id/submissions/:studentId/review', requireStaffAuth, async (req, res) => {
+  try {
+    const { score, feedback } = req.body || {};
+
+    const { data, error } = await supabase
+      .from('assignments')
+      .update({
+        status: 'Reviewed',
+        score: score !== undefined && score !== null ? String(score) : null,
+        feedback: feedback || `Reviewed by ${req.staff.full_name}`
+      })
+      .eq('id', req.params.id)
+      .eq('student_id', req.params.studentId)
+      .select()
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!data) return res.status(404).json({ error: 'Assignment submission not found' });
+
+    res.json({ ok: true, assignment: data });
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+});
+
+// ============================================================
+// STAFF PORTAL — LESSON NOTES ENDPOINTS
+// ============================================================
+
+const memoryLessonNotes = [];
+
+// GET /api/staff/lesson-notes — list lesson notes
+app.get('/api/staff/lesson-notes', requireStaffAuth, async (req, res) => {
+  try {
+    const { data, error } = await supabase
+      .from('lesson_notes')
+      .select('*')
+      .eq('staff_id', req.staff.id)
+      .order('created_at', { ascending: false });
+
+    if (!error && Array.isArray(data)) {
+      return res.json(data);
+    }
+
+    const mine = memoryLessonNotes.filter(n => n.staff_id === req.staff.id);
+    res.json(mine);
+  } catch (_) {
+    const mine = memoryLessonNotes.filter(n => n.staff_id === req.staff.id);
+    res.json(mine);
+  }
+});
+
+// POST /api/staff/lesson-notes — create or update lesson note
+app.post('/api/staff/lesson-notes', requireStaffAuth, async (req, res) => {
+  try {
+    const body = req.body || {};
+    const payload = {
+      staff_id: req.staff.id,
+      title: body.title || 'Untitled Lesson Note',
+      subject: body.subject || req.staff.department || 'General',
+      class_code: body.class_code || body.class || null,
+      week: body.week || null,
+      content: body.content || '',
+      status: body.status || 'Draft',
+      updated_at: new Date().toISOString()
+    };
+
+    if (body.id) {
+      const { data, error } = await supabase
+        .from('lesson_notes')
+        .update(payload)
+        .eq('id', body.id)
+        .eq('staff_id', req.staff.id)
+        .select()
+        .maybeSingle();
+
+      if (!error && data) return res.json(data);
+    } else {
+      const { data, error } = await supabase
+        .from('lesson_notes')
+        .insert({ ...payload, created_at: new Date().toISOString() })
+        .select()
+        .maybeSingle();
+
+      if (!error && data) return res.status(201).json(data);
+    }
+
+    const record = {
+      id: body.id || `ln-${Date.now()}`,
+      ...payload,
+      created_at: body.created_at || new Date().toISOString()
+    };
+    const idx = memoryLessonNotes.findIndex(item => item.id === record.id && item.staff_id === req.staff.id);
+    if (idx >= 0) memoryLessonNotes[idx] = record;
+    else memoryLessonNotes.unshift(record);
+
+    res.status(body.id ? 200 : 201).json(record);
   } catch (err) {
     res.status(err.status || 500).json({ error: err.message });
   }
