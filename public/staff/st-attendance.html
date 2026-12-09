@@ -496,23 +496,6 @@
       color: var(--muted);
     }
 
-    .meter {
-      height: 5px;
-      background: #EAF0F7;
-      border-radius: 9px;
-      margin-top: .4rem;
-      overflow: hidden;
-    }
-
-    .meter span {
-      display: block;
-      height: 100%;
-      width: 0;
-      border-radius: 9px;
-      background: linear-gradient(90deg,var(--blue),var(--cyan));
-      transition: width 1.4s var(--ease) .5s;
-    }
-
     .t-pending {
       background: var(--warn-bg);
       color: var(--warn);
@@ -535,11 +518,6 @@
       background: var(--cyan-bg);
       color: var(--ok);
       border-color: var(--cyan-border);
-    }
-
-    .t-total {
-      background: #E8EEF7;
-      color: var(--navy);
     }
 
     /* ============================================================
@@ -645,22 +623,6 @@
       box-shadow: 0 0 0 3px rgba(52,120,200,.15);
     }
 
-    .muted-i {
-      font-size: .84rem;
-      color: var(--muted);
-      font-style: italic;
-    }
-
-    .note {
-      font-size: .78rem;
-      color: #5A6C84;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: .8rem 1rem;
-      line-height: 1.55;
-    }
-
     /* ============================================================
        REGISTER, HISTORY, REPORTS & ALERTS
        ========================================================= */
@@ -759,10 +721,6 @@
       background: var(--bg);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-    }
-
-    .bulk .grow {
-      flex: 1;
     }
 
     .btn i {
@@ -1532,14 +1490,6 @@
       .main {
         padding: 1.1rem 1rem 1.5rem;
       }
-      .selects {
-        margin-left: 0;
-        width: 100%;
-      }
-      .select {
-        flex: 1;
-        min-width: 0;
-      }
     }
 
     @media (max-width: 820px) {
@@ -1598,7 +1548,7 @@
         transition-duration: .001ms !important;
         transition-delay: 0s !important;
       }
-      .reveal, .d-sec {
+      .reveal {
         opacity: 1;
       }
     }
@@ -1848,23 +1798,6 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pad = (v) => String(v).padStart(2, '0');
 
-    // Animated counter (counts from the previous value)
-    function countUp(el, to, dur = 1000) {
-      const from = Number(el.dataset.v || 0);
-      el.dataset.v = to;
-      if (reduced || from === to) {
-        el.textContent = pad(to);
-        return;
-      }
-      const t0 = performance.now();
-      const tick = (now) => {
-        const p = Math.min((now - t0) / dur, 1);
-        el.textContent = pad(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 4))));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }
-
     let toastTimer;
     function toast(msg) {
       const t = $('toast');
@@ -1939,20 +1872,20 @@
       return res.json();
     }
 
-    // ROUTES: set each page's address here. Leave one empty to show "not available yet".
+    // ROUTES aligned to vercel.json rewrites; leave empty if not yet added to vercel.json
     const ROUTES = {
-      dashboard: '/staff/dashboard',
+      dashboard: '/staff/home',
       classes: '/staff/classes',
       subjects: '/staff/subjects',
       students: '/staff/students',
       attendance: '/staff/attendance',
       assignments: '/staff/assignments',
-      notes: '/staff/lesson-notes',
-      results: '/staff/results',
-      timetable: '/staff/timetable',
-      announcements: '/staff/announcements',
-      messages: '/staff/messages',
-      profile: '/staff/profile',
+      notes: '',
+      results: '/staff/assessment',
+      timetable: '',
+      announcements: '',
+      messages: '',
+      profile: '',
     };
 
     function go(key) {
@@ -1960,12 +1893,6 @@
       if (!path) return toast("That page isn't available yet.");
       if (key === 'attendance') return;
       location.href = path;
-    }
-
-    // Find a route from free text, for example a responsibility's link label
-    function routeKeyFor(text) {
-      const t = String(text || '').toLowerCase();
-      return Object.keys(ROUTES).find(k => t.includes(k.replace(/s$/, ''))) || '';
     }
 
     // NAVIGATION: sidebar links and any element with data-go
@@ -2009,7 +1936,6 @@
     const STATUSES = ['Present', 'Absent', 'Late', 'Excused'];
     const state = { classes: [], register: [], classId: '', date: '', type: 'daily', submitted: false, dirty: false, history: [] };
     let loadReq = 0;
-    let firstLoad = true;
 
     const initials = (n) => String(n || '').split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase() || '—';
     const sameId = (a, b) => String(a) === String(b);
@@ -2061,14 +1987,12 @@
           return `<option value="${esc(c.class_id)}">${esc(c.class_code)}, ${esc(c.class_name)}</option>`;
         }).join('');
 
-        // Default to today, using the local date (not UTC)
         $('selectDate').value = localIso();
         $('registerDate').textContent = formatDate($('selectDate').value);
         $('dock').hidden = true;
 
         await loadHistory();
         main.classList.add('loaded');
-        firstLoad = false;
       } catch (err) {
         console.error('Init failed:', err);
         main.classList.add('loaded');
@@ -2111,7 +2035,7 @@
       const date = $('selectDate').value;
       const type = $('selectType').value;
 
-      if (state.dirty && !state.submitted && !state.skipWarn) toast('Unsaved changes were discarded.');
+      if (state.dirty && !state.submitted) toast('Unsaved changes were discarded.');
       Object.assign(state, { classId, date, type, submitted: false, dirty: false });
       const req = ++loadReq;
 
@@ -2175,7 +2099,6 @@
         : state.register.map(rowHtml).join('');
     }
 
-    // Change one student's status without redrawing the whole list
     $('registerList').addEventListener('click', (e) => {
       const btn = e.target.closest('.seg button');
       if (!btn || state.submitted) return;
@@ -2246,7 +2169,7 @@
       btn.disabled = state.submitted;
     });
 
-    // SUBMIT (with an in-page confirmation)
+    // SUBMIT
     const confirmModal = $('confirmModal');
     $('submitRegister').addEventListener('click', () => {
       if (state.submitted) return;
@@ -2281,7 +2204,6 @@
       ok.innerHTML = 'Submit register';
     });
 
-    // Warn before leaving with unsaved changes
     window.addEventListener('beforeunload', (e) => {
       if (state.dirty && !state.submitted) {
         e.preventDefault();
@@ -2289,7 +2211,7 @@
       }
     });
 
-    // HISTORY, REPORTS, ALERTS (all built from the submitted registers)
+    // HISTORY, REPORTS, ALERTS
     async function loadHistory() {
       try {
         const h = await api('/api/staff/attendance/history?limit=30').catch(() => []);
@@ -2326,7 +2248,6 @@
       }).join('');
     }
 
-    // Open a past register in the Take attendance tab
     $('historyList').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-i]');
       if (!btn) return;

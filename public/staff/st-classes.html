@@ -1465,20 +1465,20 @@
       return res.json();
     }
 
-    // ROUTES: set each page's address here. Leave one empty to show "not available yet".
+    // ROUTES aligned to vercel.json rewrites; leave empty if not yet added to vercel.json
     const ROUTES = {
-      dashboard: '/staff/st-home',
+      dashboard: '/staff/home',
       classes: '/staff/classes',
       subjects: '/staff/subjects',
       students: '/staff/students',
       attendance: '/staff/attendance',
       assignments: '/staff/assignments',
-      notes: '/staff/lesson-notes',
-      results: '/staff/assessments-results',
-      timetable: '/staff/timetable-calendar',
-      announcements: '/staff/announcements',
-      messages: '/staff/messages',
-      profile: '/staff/profile',
+      notes: '',
+      results: '/staff/assessment',
+      timetable: '',
+      announcements: '',
+      messages: '',
+      profile: '',
     };
 
     function go(key) {
@@ -1531,7 +1531,6 @@
     const state = { filter: 'all', search: '' };
 
     // Where "Open class" goes. Return '' while the class page doesn't exist yet.
-    // Example once it's built: (id) => `/staff/classes/${id}`
     const CLASS_ROUTE = (id) => '';
 
     // Count a plain number up (no leading zero)
