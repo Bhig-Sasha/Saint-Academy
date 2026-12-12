@@ -4,1186 +4,826 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saint Academy · Assignments</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
-    rel="stylesheet"
-  />
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-  />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
+    /* ============================================================
+       MIDNIGHT BLUE & SKY — Design System (identical to dashboard)
+       ============================================================ */
     :root {
       --navy: #142B4A;
-      --navy-deep: #0D1F38;
+      --navy-deep: #0B1B31;
       --blue: #3478C8;
       --blue-hover: #2B66AE;
       --cyan: #35B9C5;
-      --cyan-hover: #2A9CA7;
       --cyan-bg: #E6F7F9;
       --cyan-border: #B8E5EA;
       --bg: #F2F6FB;
-      --card: #FFFFFF;
+      --card: #fff;
       --text: #18283D;
-      --muted: #5A6C84;
+      --muted: #6B7C93;
       --border: #E2E8F0;
       --border-strong: #CBD5E0;
       --danger: #B33A3A;
       --danger-bg: #FDF2F2;
       --danger-border: #F0D0D0;
-      --success-bg: #E6F7F9;
-      --success-border: #B8E5EA;
-      --success-text: #1E7A83;
-      --warning-bg: #FEF6E7;
-      --warning-text: #8A5A12;
-      --warning-border: #F5DFB0;
-      --info-bg: #EBF3FC;
-      --info-text: #25578A;
-      --info-border: #C4D9F2;
-      --sidebar-w: 260px;
-      --sidebar-w-collapsed: 76px;
-      --sidebar-w-mobile: 264px;
-      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --warn: #8A6A1F;
+      --warn-bg: #FBF4E6;
+      --warn-border: #EADCB8;
+      --info: #2B5C8A;
+      --info-bg: #E8F0FB;
+      --info-border: #C3D6E8;
+      --ok: #1E7A83;
+      --sidebar: 262px;
+      --ease: cubic-bezier(.22,1,.36,1);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { height: 100%; }
-
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       line-height: 1.5;
       display: flex;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
+    button { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    html { scrollbar-width: thin; scrollbar-color: #B7C6DA var(--bg); }
+    ::-webkit-scrollbar { width: 10px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #B7C6DA; border-radius: 99px; border: 2px solid var(--bg); }
 
-    :focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 2px;
+    /* SIDEBAR (identical) */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(11,27,49,.55);
+      backdrop-filter: blur(3px); opacity: 0; visibility: hidden;
+      transition: .3s; z-index: 998;
     }
-
-    /* SIDEBAR */
-    .sidebar-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 43, 74, 0.55);
-      backdrop-filter: blur(2px);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
-      z-index: 998;
-    }
-    .sidebar-overlay.active { opacity: 1; visibility: visible; }
+    .overlay.active { opacity: 1; visibility: visible; }
 
     .sidebar {
-      width: var(--sidebar-w);
-      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
-      color: #FFFFFF;
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
-      padding: 1.5rem 0 1.25rem 0;
-      box-shadow: 2px 0 8px rgba(20, 43, 74, 0.08);
-      transition: width 0.28s var(--ease), transform 0.35s var(--ease);
-      z-index: 999;
+      width: var(--sidebar);
+      background: linear-gradient(180deg,var(--navy),var(--navy-deep));
+      color: #fff;
+      display: flex; flex-direction: column;
+      padding: 1.5rem .85rem;
+      position: fixed; top: 0; left: 0; bottom: 0;
+      overflow-y: auto; overflow-x: hidden;
+      overscroll-behavior: contain; z-index: 999;
+      transition: transform .4s var(--ease), width .3s var(--ease);
+      scrollbar-width: thin; scrollbar-color: transparent transparent;
     }
-    .sidebar.collapsed { width: var(--sidebar-w-collapsed); }
+    .sidebar:hover { scrollbar-color: rgba(255,255,255,.18) transparent; }
+    .sidebar::-webkit-scrollbar { width: 6px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { background: transparent; border: 0; border-radius: 99px; transition: background .3s; }
+    .sidebar:hover::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); }
 
-    .sidebar-header {
-      padding: 0 1.15rem 1.25rem 1.15rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
+    .brand {
+      display: flex; align-items: center; gap: .75rem;
+      padding: .25rem .65rem 1.4rem; margin-bottom: .5rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
     }
-    .sidebar-brand { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
-    .school-name {
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #FFFFFF;
-      line-height: 1.25;
-      white-space: nowrap;
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg,var(--blue),var(--cyan));
+      display: grid; place-items: center; font-size: 1rem;
+      box-shadow: 0 6px 16px rgba(53,185,197,.35);
     }
-    .portal-label {
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #93C5FD;
-      margin-top: 0.25rem;
-      white-space: nowrap;
+    .brand-text { flex: 1; min-width: 0; }
+    .school-name { font-weight: 800; font-size: 1.02rem; }
+    .portal-label { font-size: .72rem; color: #7EB8E8; font-weight: 500; }
+    .sidebar-close {
+      display: none; background: rgba(255,255,255,.07); border: 0;
+      color: #C9D6E6; width: 32px; height: 32px; border-radius: 8px; cursor: pointer;
     }
-    .sidebar.collapsed .sidebar-brand { display: none; }
-    .collapse-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #D2DFEE;
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      flex-shrink: 0;
-    }
-    .collapse-btn:hover { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; }
-
-    .nav-section { margin-top: 1.15rem; }
-    .nav-section-title {
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #8FA5C4;
-      padding: 0 1.15rem 0.5rem 1.15rem;
-      white-space: nowrap;
-      overflow: hidden;
-    }
-    .sidebar.collapsed .nav-section-title { opacity: 0; padding: 0; height: 0; }
-
-    .nav-list { list-style: none; overflow-y: auto; }
+    .nav-title { font-size: .72rem; font-weight: 600; color: #7A8CA6; padding: 1rem .75rem .45rem; }
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
     .nav-item {
-      display: flex;
-      align-items: center;
-      padding: 0.6rem 1.15rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: #D2DFEE;
-      cursor: pointer;
-      transition: background 0.2s var(--ease), color 0.2s var(--ease);
-      border-left: 3px solid transparent;
-      text-decoration: none;
-      white-space: nowrap;
-      overflow: hidden;
+      display: flex; text-decoration: none; align-items: center; gap: .8rem;
+      padding: .65rem .75rem; border-radius: 10px; font-size: .88rem;
+      font-weight: 500; color: #B9C8DC; cursor: pointer; position: relative;
+      transition: background .25s, color .25s, transform .25s var(--ease);
     }
-    .nav-item:hover { background-color: rgba(255, 255, 255, 0.06); color: #FFFFFF; }
+    .nav-item:hover { background: rgba(255,255,255,.06); color: #fff; transform: translateX(3px); }
     .nav-item.active {
-      background-color: rgba(53, 185, 197, 0.14);
-      border-left-color: var(--cyan);
-      color: #FFFFFF;
-      font-weight: 600;
+      background: linear-gradient(90deg,rgba(53,185,197,.22),rgba(53,185,197,.04));
+      color: #fff;
     }
-    .nav-item .nav-icon {
-      width: 20px;
-      margin-right: 0.8rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      color: #9BB3D1;
-      flex-shrink: 0;
+    .nav-item.active::before {
+      content: ""; position: absolute; left: -.85rem;
+      top: 20%; bottom: 20%; width: 3px; border-radius: 0 3px 3px 0;
+      background: var(--cyan);
     }
+    .nav-icon { width: 20px; text-align: center; font-size: .9rem; }
     .nav-item.active .nav-icon { color: var(--cyan); }
-    .sidebar.collapsed .nav-item { padding-left: 0; padding-right: 0; justify-content: center; }
-    .sidebar.collapsed .nav-item .nav-icon { margin-right: 0; }
-    .sidebar.collapsed .nav-item span:not(.nav-icon) { display: none; }
+    .account { margin-top: auto; }
 
-    .account-section {
-      margin-top: auto;
-      padding-top: 1.15rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    /* HEADER BAR (identical) */
+    .page {
+      flex: 1; display: flex; flex-direction: column;
+      min-width: 0; margin-left: var(--sidebar);
+      transition: margin-left .3s var(--ease);
     }
-
-    /* HEADER */
     .topbar {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      background: #FFFFFF;
+      position: sticky; top: 0; z-index: 900;
+      display: flex; align-items: center; gap: 1rem;
+      padding: .8rem 2.25rem;
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(14px) saturate(1.4);
       border-bottom: 1px solid var(--border);
-      padding: 0.85rem 1.75rem;
-      box-shadow: 0 1px 3px rgba(20, 43, 74, 0.05);
-      position: sticky;
-      top: 0;
-      z-index: 900;
     }
-    .topbar-left { display: flex; align-items: center; gap: 0.85rem; min-width: 0; flex: 1; }
+    .topbar-left { display: flex; align-items: center; gap: .85rem; flex: 1; min-width: 0; }
     .hamburger {
-      display: none;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      width: 38px;
-      height: 38px;
-      align-items: center;
-      justify-content: center;
-      color: var(--navy);
-      font-size: 1rem;
-      cursor: pointer;
-      flex-shrink: 0;
+      display: none; width: 38px; height: 38px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff;
+      color: var(--navy); cursor: pointer;
     }
-    .hamburger:hover { background: var(--bg); border-color: var(--border-strong); }
     .topbar-titles { display: flex; flex-direction: column; min-width: 0; }
     .topbar-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-weight: 700; color: var(--navy); font-size: .98rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .topbar-subtitle {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .topbar-subtitle { font-size: .75rem; color: var(--muted); }
+    .topbar-right { display: flex; align-items: center; gap: .7rem; }
+    .session {
+      display: inline-flex; align-items: center; gap: .45rem;
+      font-size: .78rem; font-weight: 600; color: var(--navy);
+      background: var(--cyan-bg); border: 1px solid var(--cyan-border);
+      border-radius: 99px; padding: .32rem .8rem;
     }
-    .topbar-right { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
-    .topbar-session {
-      font-size: 0.64rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--success-text);
-      background: var(--cyan-bg);
-      border: 1px solid var(--cyan-border);
-      border-radius: 60px;
-      padding: 0.3rem 0.75rem;
-      white-space: nowrap;
+    .session::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan); animation: pulse 2s infinite;
     }
-    .topbar-signout {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      color: var(--navy);
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      cursor: pointer;
-      flex-shrink: 0;
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(53,185,197,.6); }
+      70% { box-shadow: 0 0 0 7px rgba(53,185,197,0); }
+      100% { box-shadow: 0 0 0 0 rgba(53,185,197,0); }
     }
-    .topbar-signout:hover {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger);
+    .signout {
+      width: 38px; height: 38px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff;
+      color: var(--navy); cursor: pointer; transition: .25s;
     }
-    .topbar-signout i { font-size: 0.9rem; }
+    .signout:hover {
+      background: var(--danger-bg); border-color: var(--danger-border);
+      color: var(--danger); transform: rotate(-8deg);
+    }
 
     /* MAIN */
     .main {
-      flex: 1;
-      padding: 1.75rem 2rem 2rem;
-      overflow-y: auto;
-      min-width: 0;
-      animation: fadeInUp 0.45s var(--ease) both;
-    }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      padding: 1.75rem 2.25rem 2rem;
+      max-width: 1320px; width: 100%; margin: 0 auto;
     }
 
-    .page-title {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -0.015em;
-      margin-bottom: 0.25rem;
+    /* ANIMATIONS */
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-14px); }
+      to { opacity: 1; transform: none; }
     }
-    .page-subhead {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 1.25rem;
-      font-weight: 400;
-      max-width: 680px;
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px) scale(.98); }
+      to { opacity: 1; transform: none; }
     }
-
-    .feedback-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.75rem 1rem;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 1.15rem;
-      background: var(--info-bg);
-      color: var(--info-text);
-      border: 1px solid var(--info-border);
+    @keyframes slideRow {
+      from { opacity: 0; transform: translateX(-18px); }
+      to { opacity: 1; transform: none; }
     }
-    .feedback-banner.show { display: flex; }
-    .feedback-banner.success {
-      background: var(--success-bg);
-      color: var(--success-text);
-      border-color: var(--success-border);
-    }
-    .feedback-banner.error {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border-color: var(--danger-border);
+    .reveal { opacity: 0; }
+    .loaded .reveal {
+      animation: rise .7s var(--ease) both;
+      animation-delay: calc(var(--i,0)*90ms);
     }
 
-    /* STATS */
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-      margin-bottom: 1.5rem;
+    /* PAGE HEADER */
+    .welcome {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem;
     }
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.1rem 1.25rem;
-      box-shadow: 0 1px 2px rgba(20, 43, 74, 0.04);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+    .welcome h1 {
+      font-size: clamp(1.35rem,2.4vw,1.7rem); font-weight: 800;
+      color: var(--navy); letter-spacing: -.02em;
+      animation: slideIn .6s var(--ease) both;
     }
-    .stat-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 100%);
+    .welcome p {
+      font-size: .9rem; color: var(--muted);
+      animation: slideIn .6s var(--ease) .08s both;
     }
-    .stat-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(20, 43, 74, 0.08);
-      border-color: var(--border-strong);
+    .pill-active {
+      display: inline-flex; align-items: center; gap: .45rem;
+      font-size: .78rem; font-weight: 600; padding: .35rem .85rem;
+      border-radius: 99px; background: var(--cyan-bg);
+      color: var(--ok); border: 1px solid var(--cyan-border);
     }
-    .stat-label {
-      font-size: 0.66rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 0.4rem;
+    .pill-active::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan); animation: pulse 2s infinite;
     }
+
+    /* STATS (identical to dashboard) */
+    .stats {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 1.1rem; margin-bottom: 1.25rem;
+    }
+    .stat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.1rem 1.25rem;
+      display: flex; gap: 1rem; align-items: center;
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    }
+    .stat:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -16px rgba(20,43,74,.3); }
+    .stat-icon {
+      width: 46px; height: 46px; border-radius: 13px;
+      display: grid; place-items: center; font-size: 1.05rem;
+      flex-shrink: 0; transition: transform .4s var(--ease);
+    }
+    .stat:hover .stat-icon { transform: rotate(-8deg) scale(1.1); }
+    .stat-body { flex: 1; min-width: 0; }
+    .stat-label { font-size: .82rem; color: var(--muted); font-weight: 500; }
     .stat-value {
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
+      font-size: 1.8rem; font-weight: 700; color: var(--navy);
+      line-height: 1.2; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
     }
-    .stat-value.danger { color: var(--danger); }
-    .stat-value.warning { color: var(--warning-text); }
-    .stat-sub {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 0.3rem;
-    }
-
-    /* TABS */
-    .tabs {
-      display: flex;
-      gap: 0.15rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 1.25rem;
-      overflow-x: auto;
-    }
-    .tab {
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.85rem 1.1rem;
-      background: none;
-      border: none;
-      border-bottom: 2px solid transparent;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
-    }
-    .tab:hover { color: var(--navy); }
-    .tab.active { color: var(--navy); border-bottom-color: var(--cyan); }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; animation: fadeInUp 0.3s var(--ease) both; }
-
-    /* TOOLBAR */
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.15rem;
-      flex-wrap: wrap;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.85rem 1.15rem;
-      box-shadow: 0 1px 2px rgba(20, 43, 74, 0.04);
-    }
-    .toolbar-left { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-    .toolbar-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-
-    .search-wrap {
-      display: flex;
-      align-items: center;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.4rem 0.85rem;
-      width: 260px;
-      max-width: 100%;
-      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
-    }
-    .search-wrap:focus-within {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(52, 120, 200, 0.14);
-    }
-    .search-wrap input {
-      border: none;
-      outline: none;
-      font-size: 0.82rem;
-      width: 100%;
-      color: var(--text);
-      background: transparent;
-      font-family: inherit;
-    }
-    .search-wrap input::placeholder { color: #7C8FA8; }
-    .search-icon { font-size: 0.8rem; color: var(--muted); margin-right: 0.5rem; }
-
-    .filter-select {
-      font-family: inherit;
-      font-size: 0.82rem;
-      color: var(--text);
-      background: #FFFFFF;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 0.5rem 2rem 0.5rem 0.75rem;
-      cursor: pointer;
-      appearance: none;
-      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%235A6C84%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E");
-      background-repeat: no-repeat;
-      background-position: right 0.65rem center;
-      background-size: 9px;
-      min-width: 140px;
-    }
-    .filter-select:focus {
-      outline: none;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(52, 120, 200, 0.14);
-    }
-
-    /* BTNS */
-    .btn {
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.55rem 1.1rem;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
-      border: 1px solid transparent;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-    }
-    .btn i { font-size: 0.78rem; }
-    .btn-primary { background: var(--blue); color: #FFFFFF; border-color: var(--blue); }
-    .btn-primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
-    .btn-secondary { background: #FFFFFF; color: var(--navy); border-color: var(--border-strong); }
-    .btn-secondary:hover { background: var(--bg); border-color: var(--blue); color: var(--blue); }
-    .btn-success { background: var(--cyan-hover); color: #FFFFFF; border-color: var(--cyan-hover); }
-    .btn-success:hover { background: #1F7A84; border-color: #1F7A84; }
-    .btn-danger { background: var(--danger); color: #FFFFFF; border-color: var(--danger); }
-    .btn-danger:hover { background: #9A2F2F; border-color: #9A2F2F; }
-    .btn-sm { font-size: 0.75rem; padding: 0.35rem 0.75rem; }
+    .stat-sub { font-size: .76rem; color: var(--muted); }
+    .t-pending { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .t-submitted { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
+    .t-overdue { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .t-reviewed { background: var(--cyan-bg); color: var(--ok); border-color: var(--cyan-border); }
 
     /* PANEL */
     .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(20, 43, 74, 0.04);
-      overflow: hidden;
-      margin-bottom: 1.5rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
     }
     .panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.15rem 1.35rem 0.9rem;
-      border-bottom: 1px solid #EDF0F4;
-      gap: 0.75rem;
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: .75rem; padding: 1.1rem 1.35rem;
+      border-bottom: 1px solid #EDF0F4; flex-wrap: wrap;
     }
     .panel-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -0.01em;
+      font-weight: 700; color: var(--navy); font-size: 1rem;
+      display: flex; align-items: center; gap: .55rem;
     }
-    .panel-meta {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 500;
+    .panel-title i { color: var(--cyan); }
+    .panel-meta { font-size: .76rem; color: var(--muted); font-weight: 500; }
+
+    /* TABS */
+    .tabs {
+      display: flex; gap: .25rem; padding: .65rem 1.35rem;
+      border-bottom: 1px solid #EDF0F4; flex-wrap: wrap;
+      background: #FAFBFC;
+    }
+    .tab-btn {
+      font-size: .82rem; font-weight: 600; padding: .45rem .95rem;
+      border-radius: 8px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .tab-btn:hover { background: #fff; color: var(--navy); }
+    .tab-btn.active {
+      background: var(--cyan-bg); color: var(--ok);
+      border-color: var(--cyan-border);
     }
 
-    /* ASSIGNMENT CARD LIST */
-    .assignment-list {
-      display: flex;
-      flex-direction: column;
-    }
-    .assignment-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 1rem;
+    /* TOOLBAR */
+    .toolbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem; flex-wrap: wrap;
       padding: 1rem 1.35rem;
       border-bottom: 1px solid #EDF0F4;
+      background: #fff;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; flex: 1; min-width: 0; }
+    .toolbar-right { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
+
+    .search-wrap {
+      display: flex; align-items: center; gap: .5rem;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: .45rem .85rem;
+      width: 260px; max-width: 100%;
+      transition: border-color .2s, background .2s;
+    }
+    .search-wrap:focus-within { border-color: var(--cyan); background: #fff; }
+    .search-wrap input {
+      border: none; outline: none; background: transparent;
+      font-family: inherit; font-size: .82rem; color: var(--text);
+      width: 100%;
+    }
+    .search-wrap input::placeholder { color: var(--muted); }
+    .search-wrap i { font-size: .78rem; color: var(--muted); }
+
+    .filter-select {
+      font-family: inherit; font-size: .82rem; color: var(--navy);
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 10px; padding: .5rem 2rem .5rem .8rem;
+      cursor: pointer; appearance: none;
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%236B7C93%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E");
+      background-repeat: no-repeat; background-position: right .65rem center;
+      background-size: 9px; min-width: 140px;
+      transition: border-color .2s;
+    }
+    .filter-select:hover { border-color: var(--border-strong); }
+    .filter-select:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(53,185,197,.14); }
+
+    /* BUTTONS */
+    .btn {
+      font-size: .82rem; font-weight: 600; padding: .55rem 1.05rem;
+      border-radius: 10px; cursor: pointer; border: 1px solid transparent;
+      transition: background .2s, border-color .2s, color .2s, transform .2s;
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: .45rem; white-space: nowrap;
+    }
+    .btn i { font-size: .78rem; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-secondary { background: #fff; color: var(--navy); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--bg); border-color: var(--cyan); color: var(--ok); }
+    .btn-success { background: var(--cyan); color: #fff; }
+    .btn-success:hover { background: #2A9CA7; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #9A2F2F; }
+    .btn-sm { font-size: .76rem; padding: .38rem .75rem; }
+
+    /* ASSIGNMENT LIST */
+    .assignment-list { display: flex; flex-direction: column; }
+    .assignment-row {
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 1rem; padding: 1.05rem 1.35rem;
+      border-bottom: 1px solid #EDF0F4;
       align-items: center;
-      transition: background 0.15s var(--ease);
+      transition: background .2s;
+      animation: slideRow .55s var(--ease) both;
+      animation-delay: calc(var(--i,0)*60ms);
     }
     .assignment-row:last-child { border-bottom: none; }
     .assignment-row:hover { background: #FAFBFC; }
-
-    .assignment-main { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+    .assignment-main { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
     .assignment-title-line {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
+      display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
     }
     .assignment-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -0.01em;
+      font-size: .95rem; font-weight: 700; color: var(--navy);
+      letter-spacing: -.01em;
     }
     .assignment-meta {
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-weight: 500;
-      display: flex;
-      gap: 0.7rem;
-      flex-wrap: wrap;
-      align-items: center;
+      font-size: .78rem; color: var(--muted); font-weight: 500;
+      display: flex; gap: .65rem; flex-wrap: wrap; align-items: center;
     }
-    .assignment-meta strong { color: var(--text); font-weight: 600; }
-
-    .assignment-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .assignment-meta strong { color: var(--navy); font-weight: 600; }
+    .assignment-actions { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
 
     .status-chip {
-      display: inline-block;
-      font-size: 0.62rem;
-      font-weight: 700;
-      padding: 0.15rem 0.55rem;
-      border-radius: 20px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      border: 1px solid transparent;
+      display: inline-block; font-size: .68rem; font-weight: 700;
+      padding: .18rem .6rem; border-radius: 99px;
+      letter-spacing: .05em; text-transform: uppercase;
+      white-space: nowrap; border: 1px solid transparent;
     }
     .status-draft { background: #F1F5F9; color: var(--muted); border-color: var(--border); }
-    .status-published { background: var(--cyan-bg); color: var(--success-text); border-color: var(--cyan-border); }
-    .status-closed { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
+    .status-published { background: var(--cyan-bg); color: var(--ok); border-color: var(--cyan-border); }
+    .status-closed { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
     .status-archived { background: #F1F5F9; color: var(--muted); border-color: var(--border); }
 
     .submissions-mini {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 600;
-      white-space: nowrap;
+      font-size: .74rem; color: var(--muted); font-weight: 600;
+      display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap;
     }
     .submissions-mini strong { color: var(--navy); }
 
-    .link-btn {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--blue);
-      background: none;
-      border: none;
-      font-family: inherit;
-      padding: 0.25rem 0.4rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      white-space: nowrap;
-      border-radius: 6px;
+    .link {
+      background: none; border: 0; color: var(--blue); font-family: inherit;
+      font-weight: 600; font-size: .82rem; cursor: pointer;
+      display: inline-flex; gap: .4rem; align-items: center; padding: 0;
+      transition: color .2s;
     }
-    .link-btn:hover { color: var(--blue-hover); background: var(--info-bg); }
-    .link-btn i { font-size: 0.72rem; }
+    .link i { font-size: .7rem; transition: transform .3s var(--ease); }
+    .link:hover { color: var(--blue-hover); }
+    .link:hover i { transform: translateX(5px); }
 
     /* FORM */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.9rem;
-    }
-    .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+    .form-group { display: flex; flex-direction: column; gap: .35rem; }
     .form-group.full { grid-column: 1 / -1; }
     .form-label {
-      font-size: 0.64rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
+      font-size: .72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .06em; color: var(--muted);
     }
     .form-input, .form-select, .form-textarea {
-      font-family: inherit;
-      font-size: 0.85rem;
-      color: var(--text);
-      background: #FFFFFF;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 0.55rem 0.75rem;
-      width: 100%;
-      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+      font-family: inherit; font-size: .86rem; color: var(--text);
+      background: #fff; border: 1px solid var(--border-strong);
+      border-radius: 10px; padding: .6rem .85rem; width: 100%;
+      transition: border-color .2s, box-shadow .2s;
     }
     .form-textarea { min-height: 100px; resize: vertical; line-height: 1.55; }
     .form-select {
-      cursor: pointer;
-      appearance: none;
-      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%235A6C84%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E");
-      background-repeat: no-repeat;
-      background-position: right 0.65rem center;
-      background-size: 9px;
-      padding-right: 2rem;
+      cursor: pointer; appearance: none;
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%236B7C93%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E");
+      background-repeat: no-repeat; background-position: right .65rem center;
+      background-size: 9px; padding-right: 2rem;
     }
     .form-input:focus, .form-select:focus, .form-textarea:focus {
-      outline: none;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(52, 120, 200, 0.14);
+      outline: none; border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(53,185,197,.14);
     }
-
     .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.82rem;
-      color: var(--text);
-      padding: 0.35rem 0;
+      display: flex; align-items: center; gap: .55rem;
+      font-size: .84rem; color: var(--text); padding: .35rem 0;
     }
     .checkbox-row input[type="checkbox"] {
-      width: 15px;
-      height: 15px;
-      accent-color: var(--blue);
-      cursor: pointer;
+      width: 16px; height: 16px; accent-color: var(--blue); cursor: pointer;
     }
-
     .preview-box {
-      margin-top: 1.15rem;
-      padding: 1rem 1.15rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      margin-top: 1.15rem; padding: 1rem 1.15rem;
+      border-radius: 12px; border: 1px solid var(--border);
       background: #F8FAFC;
     }
 
-    /* SUBMISSIONS DRAWER */
+    /* FEEDBACK */
+    .feedback-banner {
+      display: none; align-items: center; justify-content: space-between;
+      gap: .75rem; padding: .75rem 1rem; border-radius: 10px;
+      font-size: .82rem; font-weight: 600; margin-bottom: 1.15rem;
+      background: var(--info-bg); color: var(--info);
+      border: 1px solid var(--info-border);
+    }
+    .feedback-banner.show { display: flex; }
+    .feedback-banner.success { background: var(--cyan-bg); color: var(--ok); border-color: var(--cyan-border); }
+    .feedback-banner.error { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+
+    /* DRAWER */
     .drawer-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 43, 74, 0.55);
-      backdrop-filter: blur(2px);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
-      z-index: 1500;
+      position: fixed; inset: 0; background: rgba(11,27,49,.55);
+      backdrop-filter: blur(3px); opacity: 0; visibility: hidden;
+      transition: .3s; z-index: 1500;
     }
     .drawer-overlay.open { opacity: 1; visibility: visible; }
-
     .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: 600px;
-      max-width: 95vw;
-      background: #FFFFFF;
-      box-shadow: -8px 0 40px rgba(20, 43, 74, 0.22);
-      display: flex;
-      flex-direction: column;
-      transform: translateX(100%);
-      transition: transform 0.35s var(--ease);
-      z-index: 1501;
-      overflow: hidden;
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: 600px; max-width: 95vw; background: #fff;
+      box-shadow: -8px 0 40px rgba(11,27,49,.22);
+      display: flex; flex-direction: column;
+      transform: translateX(100%); transition: transform .4s var(--ease);
+      z-index: 1501; overflow: hidden;
     }
     .drawer.open { transform: translateX(0); }
-
     .drawer-head {
       padding: 1.35rem 1.5rem 1.15rem;
-      border-bottom: 1px solid var(--border);
-      background: linear-gradient(120deg, var(--navy) 0%, var(--blue) 100%);
-      color: #FFFFFF;
-      position: relative;
+      background: linear-gradient(120deg,var(--navy) 0%,var(--blue) 100%);
+      color: #fff; position: relative;
     }
     .drawer-head::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--cyan) 0%, var(--blue) 100%);
+      content: ""; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: linear-gradient(90deg,var(--cyan),var(--blue));
     }
     .drawer-close {
-      position: absolute;
-      top: 1rem; right: 1rem;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #FFFFFF;
-      width: 32px; height: 32px;
-      border-radius: 6px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
+      position: absolute; top: 1rem; right: 1rem;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      color: #fff; width: 32px; height: 32px; border-radius: 8px;
+      cursor: pointer; display: grid; place-items: center; font-size: .95rem;
+      transition: background .2s;
     }
-    .drawer-close:hover { background: rgba(255, 255, 255, 0.28); }
-
+    .drawer-close:hover { background: rgba(255,255,255,.28); }
     .drawer-eyebrow {
-      font-size: 0.62rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: #BAE6FD;
-      margin-bottom: 0.4rem;
+      font-size: .7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .18em; color: #BAE6FD; margin-bottom: .4rem;
     }
-    .drawer-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #FFFFFF;
-      letter-spacing: -0.01em;
-    }
-    .drawer-sub {
-      font-size: 0.78rem;
-      color: #E2E8F0;
-      margin-top: 0.2rem;
-    }
-
+    .drawer-title { font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; }
+    .drawer-sub { font-size: .8rem; color: #E2E8F0; margin-top: .2rem; }
     .drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 1.35rem 1.5rem 1.75rem;
-      background: #FFFFFF;
+      flex: 1; overflow-y: auto; padding: 1.35rem 1.5rem 1.75rem; background: #fff;
     }
 
     .sub-stat-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.6rem;
-      margin-bottom: 1.15rem;
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: .6rem; margin-bottom: 1.15rem;
     }
     .sub-stat {
-      padding: 0.7rem 0.85rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
+      padding: .7rem .85rem; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--bg);
+      display: flex; flex-direction: column; gap: .15rem;
     }
     .sub-stat-label {
-      font-size: 0.62rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      font-weight: 700;
+      font-size: .64rem; text-transform: uppercase; letter-spacing: .06em;
+      color: var(--muted); font-weight: 700;
     }
     .sub-stat-value {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--navy);
+      font-size: 1.15rem; font-weight: 700; color: var(--navy);
       font-variant-numeric: tabular-nums;
     }
-
     .section-title {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--navy);
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 0.85rem;
-      margin-top: 1.35rem;
+      font-size: .72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em; color: var(--navy);
+      padding-bottom: .5rem; border-bottom: 1px solid var(--border);
+      margin-bottom: .85rem; margin-top: 1.35rem;
     }
     .section-title:first-child { margin-top: 0; }
 
     .submission-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.85rem;
-      padding: 0.85rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #FAFBFC;
-      margin-bottom: 0.5rem;
-      transition: background 0.15s var(--ease);
+      display: flex; justify-content: space-between; align-items: center;
+      gap: .85rem; padding: .85rem 1rem; border: 1px solid var(--border);
+      border-radius: 10px; background: #FAFBFC; margin-bottom: .5rem;
+      transition: background .15s;
     }
-    .submission-row:hover { background: #FFFFFF; }
-    .submission-info { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
+    .submission-row:hover { background: #fff; border-color: var(--border-strong); }
+    .submission-info { display: flex; align-items: center; gap: .65rem; min-width: 0; }
     .avatar {
-      width: 34px; height: 34px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--blue) 0%, var(--cyan-hover) 100%);
-      color: #FFFFFF;
-      font-weight: 700;
-      font-size: 0.72rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg,var(--blue),var(--cyan));
+      color: #fff; font-weight: 700; font-size: .74rem;
+      display: grid; place-items: center; flex-shrink: 0;
     }
-    .submission-meta { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
-    .submission-name { font-size: 0.85rem; font-weight: 600; color: var(--navy); }
-    .submission-adm { font-size: 0.68rem; color: var(--muted); font-weight: 500; }
+    .submission-meta { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
+    .submission-name { font-size: .88rem; font-weight: 600; color: var(--navy); }
+    .submission-adm { font-size: .72rem; color: var(--muted); font-weight: 500; }
 
     /* EMPTY */
-    .empty-state {
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 450;
+    .empty {
+      padding: 2.5rem 1.5rem; text-align: center; color: var(--muted); font-size: .9rem;
     }
-    .empty-state i {
-      font-size: 2.25rem;
-      color: var(--blue);
-      opacity: 0.55;
-      display: block;
-      margin-bottom: 0.85rem;
+    .empty i {
+      display: block; font-size: 1.8rem; color: #B7C6DA;
+      margin-bottom: .6rem; animation: float 3s ease-in-out infinite;
     }
+    @keyframes float { 50% { transform: translateY(-6px); } }
 
     /* SKELETON */
     .sk {
-      background: linear-gradient(90deg, #E5ECF5 0%, #F2F6FB 50%, #E5ECF5 100%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite ease-in-out;
-      border-radius: 6px;
+      background: linear-gradient(90deg,#E5ECF5,#F6F9FD,#E5ECF5);
+      background-size: 200% 100%; animation: shimmer 1.3s infinite;
+      border-radius: 14px;
     }
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-    .sk-line { height: 0.8rem; }
-    .sk-w-40 { width: 40%; } .sk-w-60 { width: 60%; } .sk-w-80 { width: 80%; }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    .sk-bar { height: 60px; margin-bottom: 1.25rem; }
+    .sk-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.1rem; margin-bottom: 1.25rem; }
+    .sk-stats .sk { height: 88px; }
+    .sk-panel { height: 400px; }
     .page-content { display: none; }
-    .page-content.loaded { display: block; }
-    .page-skeleton.hidden { display: none; }
+    .loaded .page-content { display: block; }
+    .loaded .page-skeleton { display: none; }
 
     /* FOOTER */
     .footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.15rem;
-      margin-top: 1.5rem;
-      font-size: 0.72rem;
-      color: var(--muted);
+      margin-top: 1.75rem; padding-top: 1.1rem;
+      border-top: 1px solid var(--border); font-size: .78rem; color: var(--muted);
     }
 
-    /* MODAL */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 43, 74, 0.55);
-      z-index: 2000;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-      backdrop-filter: blur(2px);
+    /* TOAST */
+    .toast {
+      position: fixed; left: 50%; bottom: 1.5rem;
+      transform: translate(-50%,30px);
+      background: var(--navy); color: #fff; font-size: .86rem;
+      font-weight: 500; padding: .7rem 1.2rem; border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(11,27,49,.35);
+      opacity: 0; pointer-events: none; transition: .4s var(--ease);
+      z-index: 3000; display: flex; gap: .6rem; align-items: center;
     }
-    .modal-overlay.open { display: flex; }
-    .modal {
-      background: #FFFFFF;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 20px 50px rgba(20, 43, 74, 0.28);
-      max-width: 400px;
-      width: 100%;
-      padding: 1.5rem 1.5rem 1.35rem;
-      position: relative;
-      overflow: hidden;
+    .toast.show { opacity: 1; transform: translate(-50%,0); }
+
+    /* SIGN-OUT MODAL */
+    .so-overlay {
+      position: fixed; inset: 0; background: rgba(11,27,49,.55);
+      backdrop-filter: blur(4px); display: flex; align-items: center;
+      justify-content: center; padding: 1.25rem;
+      opacity: 0; visibility: hidden; transition: .25s; z-index: 2000;
     }
-    .modal::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 100%);
+    .so-overlay.open { opacity: 1; visibility: visible; }
+    .so-modal {
+      background: #fff; border-radius: 18px; max-width: 410px; width: 100%;
+      padding: 1.6rem; transform: translateY(14px) scale(.96);
+      transition: transform .4s var(--ease);
+      box-shadow: 0 30px 60px rgba(11,27,49,.35);
     }
-    .modal-icon {
-      width: 44px; height: 44px;
-      border-radius: 10px;
-      background: var(--danger-bg);
-      color: var(--danger);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      margin-bottom: 0.9rem;
-      border: 1px solid var(--danger-border);
+    .so-overlay.open .so-modal { transform: none; }
+    .so-icon {
+      width: 46px; height: 46px; border-radius: 13px;
+      background: var(--danger-bg); color: var(--danger);
+      display: grid; place-items: center; margin-bottom: .9rem;
     }
-    .modal-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -0.01em;
-      margin-bottom: 0.35rem;
-    }
-    .modal-text {
-      font-size: 0.86rem;
-      color: var(--muted);
-      line-height: 1.55;
-      margin-bottom: 1.35rem;
-    }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 0.6rem; flex-wrap: wrap; }
+    .so-title { font-weight: 700; font-size: 1.1rem; color: var(--navy); }
+    .so-text { font-size: .88rem; color: var(--muted); margin: .35rem 0 1.4rem; }
+    .so-actions { display: flex; justify-content: flex-end; gap: .6rem; }
 
     /* RESPONSIVE */
-    @media (max-width: 1024px) {
-      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 1100px) {
+      .topbar { padding: .8rem 1.5rem; }
+      .main { padding: 1.5rem; }
+      .stats, .sk-stats { grid-template-columns: 1fr 1fr; }
       .form-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 820px) {
       body { flex-direction: column; }
-      .topbar { padding: 0.75rem 1rem; }
-      .hamburger { display: inline-flex; }
-      .sidebar {
-        position: fixed;
-        top: 0; left: 0; bottom: 0;
-        width: var(--sidebar-w-mobile);
-        max-width: 85vw;
-        transform: translateX(-100%);
-        box-shadow: 6px 0 24px rgba(20, 43, 74, 0.28);
-        padding: 1.15rem 0 1.15rem 0;
-        overflow-y: auto;
-      }
-      .sidebar.open { transform: translateX(0); }
-      .sidebar.collapsed { width: var(--sidebar-w-mobile); }
-      .sidebar.collapsed .sidebar-brand { display: flex; }
-      .sidebar.collapsed .nav-item { padding: 0.7rem 1.15rem; justify-content: flex-start; }
-      .sidebar.collapsed .nav-item .nav-icon { margin-right: 0.8rem; }
-      .sidebar.collapsed .nav-item span:not(.nav-icon) { display: inline; }
-
-      .main { padding: 1.25rem 1rem 1.5rem; width: 100%; }
-      .topbar-session { display: none; }
-      .assignment-row { grid-template-columns: 1fr; gap: 0.6rem; }
+      .page { margin-left: 0; }
+      .hamburger { display: inline-grid; place-items: center; }
+      .sidebar { transform: translateX(-100%); max-width: 85vw; box-shadow: 8px 0 30px rgba(11,27,49,.3); }
+      .sidebar.open { transform: none; }
+      .sidebar-close { display: grid; place-items: center; }
+      .topbar { padding: .7rem 1rem; }
+      .session { display: none; }
+      .main { padding: 1.1rem 1rem 1.5rem; }
+      .assignment-row { grid-template-columns: 1fr; gap: .6rem; }
       .assignment-actions { justify-content: flex-start; }
       .drawer { width: 100%; max-width: 100vw; }
-      .sub-stat-row { grid-template-columns: 1fr 1fr 1fr; }
     }
-    @media (max-width: 480px) {
-      .stats-row { grid-template-columns: 1fr; }
-      .page-title { font-size: 1.3rem; }
+    @media (max-width: 640px) {
+      .stats, .sk-stats { gap: .75rem; }
+      .stat { padding: .9rem; }
+      .stat-icon { display: none; }
       .toolbar { flex-direction: column; align-items: stretch; }
       .toolbar-left { flex-direction: column; align-items: stretch; }
       .search-wrap { width: 100%; }
       .sub-stat-row { grid-template-columns: 1fr; }
-      .modal-actions { flex-direction: column; }
-      .modal-actions .btn { width: 100%; }
+      .so-actions { flex-direction: column; }
+      .so-actions .btn { width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
+        animation: none !important; transition-duration: .001ms !important;
+        transition-delay: 0s !important;
       }
+      .reveal { opacity: 1; }
     }
   </style>
 </head>
 
 <body>
-  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+  <div class="overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
-  <!-- SIDEBAR -->
+  <!-- SIDEBAR (identical) -->
   <aside class="sidebar" id="sidebar" aria-label="Staff navigation">
-    <div class="sidebar-header">
-      <div class="sidebar-brand">
+    <div class="brand">
+      <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="brand-text">
         <div class="school-name">Saint Academy</div>
         <div class="portal-label">Staff Portal</div>
       </div>
-      <button class="collapse-btn" id="collapseBtn" aria-label="Collapse sidebar">
-        <i class="fa-solid fa-angles-left"></i>
-      </button>
+      <button class="collapse-btn" id="collapseBtn" aria-label="Collapse sidebar" title="Collapse sidebar"><i class="fa-solid fa-angles-left"></i></button>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
     </div>
-
-    <div class="nav-section">
-      <div class="nav-section-title">Workspace</div>
-      <ul class="nav-list">
-        <li class="nav-item" onclick="location.href='/staff/dashboard'">
-          <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span><span>Dashboard</span>
-        </li>
-        <li class="nav-item" onclick="location.href='/staff/classes'">
-          <span class="nav-icon"><i class="fa-solid fa-chalkboard"></i></span><span>My Classes</span>
-        </li>
-        <li class="nav-item" onclick="location.href='/staff/subjects'">
-          <span class="nav-icon"><i class="fa-solid fa-book"></i></span><span>My Subjects</span>
-        </li>
-        <li class="nav-item" onclick="location.href='/staff/students'">
-          <span class="nav-icon"><i class="fa-solid fa-users"></i></span><span>Students</span>
-        </li>
-        <li class="nav-item" onclick="location.href='/staff/attendance'">
-          <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span><span>Attendance</span>
-        </li>
-        <li class="nav-item active">
-          <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span><span>Assignments</span>
-        </li>
-        <li class="nav-item" onclick="location.href='/staff/lesson-notes'">
-          <span class="nav-icon"><i class="fa-solid fa-pen-to-square"></i></span><span>Lesson Notes</span>
-        </li>
-        <li class="nav-item" onclick="location.href='/staff/assessment'">
-          <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span><span>Assessment &amp; Results</span>
-        </li>
-        <li class="nav-item" onclick="location.href='/staff/timetable'">
-          <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span><span>Timetable &amp; Calendar</span>
-        </li>
-        <li class="nav-item" onclick="location.href='/staff/announcements'">
-          <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span><span>Announcements</span>
-        </li>
-        <li class="nav-item" onclick="location.href='/staff/messages'">
-          <span class="nav-icon"><i class="fa-solid fa-comment-dots"></i></span><span>Messages</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="nav-section account-section">
-      <div class="nav-section-title">Account</div>
-      <ul class="nav-list">
-        <li class="nav-item" onclick="location.href='/staff/profile'">
-          <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span><span>My Profile</span>
-        </li>
-      </ul>
+    <div class="nav-title">Workspace</div>
+    <nav class="nav-list" aria-label="Main menu">
+      <a class="nav-item" href="../staff/st-home.html" title="Dashboard">
+        <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a class="nav-item" href="../staff/st-classes.html" title="My Classes">
+        <span class="nav-icon"><i class="fa-solid fa-chalkboard"></i></span>
+        <span class="nav-label">My Classes</span>
+      </a>
+      <a class="nav-item" href="../staff/st-subjects.html" title="My Subjects">
+        <span class="nav-icon"><i class="fa-solid fa-book"></i></span>
+        <span class="nav-label">My Subjects</span>
+      </a>
+      <a class="nav-item" href="../staff/st-student.html" title="Students">
+        <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
+        <span class="nav-label">Students</span>
+      </a>
+      <a class="nav-item" href="../staff/st-attendance.html" title="Attendance">
+        <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
+        <span class="nav-label">Attendance</span>
+      </a>
+      <a class="nav-item active" href="../staff/st-assignment.html" aria-current="page" title="Assignments">
+        <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
+        <span class="nav-label">Assignments</span>
+      </a>
+      <a class="nav-item" href="../staff/st-assessment.html" title="Assessment & Results">
+        <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span class="nav-label">Assessment &amp; Results</span>
+      </a>
+      <a class="nav-item" href="../staff/st-timetable.html" title="Timetable & Calendar">
+        <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
+        <span class="nav-label">Timetable &amp; Calendar</span>
+      </a>
+      <a class="nav-item" href="../staff/st-announcements.html" title="Announcements">
+        <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
+        <span class="nav-label">Announcements</span>
+      </a>
+      <a class="nav-item" href="../staff/st-messages.html" title="Messages">
+        <span class="nav-icon"><i class="fa-solid fa-comment-dots"></i></span>
+        <span class="nav-label">Messages</span>
+      </a>
+    </nav>
+    <div class="account">
+      <div class="nav-title">Account</div>
+      <nav class="nav-list" aria-label="Account">
+        <a class="nav-item" href="../staff/st-profile.html" title="My Profile">
+          <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span>
+          <span class="nav-label">My Profile</span>
+        </a>
+      </nav>
     </div>
   </aside>
 
   <!-- PAGE COLUMN -->
-  <div style="flex:1; display:flex; flex-direction:column; min-width:0;">
+  <div class="page">
     <header class="topbar">
       <div class="topbar-left">
-        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
-          <i class="fa-solid fa-bars"></i>
-        </button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
         <div class="topbar-titles">
           <span class="topbar-title" id="topbarStaffName">Staff Member</span>
-          <span class="topbar-subtitle">Saint Academy · Staff Portal</span>
+          <span class="topbar-subtitle">Saint Academy Staff Portal</span>
         </div>
       </div>
       <div class="topbar-right">
-        <span class="topbar-session" id="sessionBadge">Session · —</span>
-        <button class="topbar-signout" id="topbarSignOut" aria-label="Sign out" title="Sign out">
-          <i class="fa-solid fa-right-from-bracket"></i>
-        </button>
+        <span class="session" id="sessionBadge">Session —</span>
+        <button class="signout" id="topbarSignOut" aria-label="Sign out" title="Sign out"><i class="fa-solid fa-right-from-bracket"></i></button>
       </div>
     </header>
 
-    <main class="main">
-      <h1 class="page-title">Assignments</h1>
-      <p class="page-subhead">Create, distribute and manage assignments for your assigned classes and subjects.</p>
-
-      <div class="feedback-banner" id="feedbackBanner" role="status" aria-live="polite">
-        <span id="feedbackText"></span>
-        <button class="btn btn-secondary btn-sm" id="feedbackDismiss" type="button">Dismiss</button>
-      </div>
-
+    <main class="main" id="main">
       <!-- SKELETON -->
-      <div class="page-skeleton" id="pageSkeleton">
-        <div class="stats-row">
-          <div class="stat-card"><div class="sk sk-line sk-w-60" style="margin-bottom:0.5rem;"></div><div class="sk" style="height:1.8rem; width:50%;"></div></div>
-          <div class="stat-card"><div class="sk sk-line sk-w-60" style="margin-bottom:0.5rem;"></div><div class="sk" style="height:1.8rem; width:50%;"></div></div>
-          <div class="stat-card"><div class="sk sk-line sk-w-60" style="margin-bottom:0.5rem;"></div><div class="sk" style="height:1.8rem; width:50%;"></div></div>
-          <div class="stat-card"><div class="sk sk-line sk-w-60" style="margin-bottom:0.5rem;"></div><div class="sk" style="height:1.8rem; width:50%;"></div></div>
-        </div>
-        <div class="panel" style="padding:1.5rem;">
-          <div class="sk sk-line sk-w-40" style="margin-bottom:0.75rem;"></div>
-          <div class="sk sk-line sk-w-80" style="margin-bottom:0.75rem;"></div>
-          <div class="sk sk-line sk-w-60"></div>
-        </div>
+      <div class="page-skeleton">
+        <div class="sk sk-bar"></div>
+        <div class="sk-stats"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+        <div class="sk sk-panel"></div>
       </div>
 
       <!-- CONTENT -->
-      <div class="page-content" id="pageContent">
-        <!-- Stats -->
-        <div class="stats-row">
-          <div class="stat-card">
-            <div class="stat-label">Total Assignments</div>
-            <div class="stat-value" id="statTotal">—</div>
-            <div class="stat-sub">Created by me</div>
+      <div class="page-content">
+        <section class="welcome">
+          <div>
+            <h1 id="welcomeName">Assignments</h1>
+            <p id="welcomeMeta">Create, distribute and manage assignments for your classes.</p>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Awaiting Review</div>
-            <div class="stat-value warning" id="statReview">—</div>
-            <div class="stat-sub">Submissions to mark</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Submitted</div>
-            <div class="stat-value" id="statSubmitted">—</div>
-            <div class="stat-sub">Across all assignments</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Overdue</div>
-            <div class="stat-value danger" id="statOverdue">—</div>
-            <div class="stat-sub">Past deadline</div>
-          </div>
+          <span class="pill-active">Active</span>
+        </section>
+
+        <div class="feedback-banner" id="feedbackBanner" role="status" aria-live="polite">
+          <span id="feedbackText"></span>
+          <button class="btn btn-secondary btn-sm" id="feedbackDismiss" type="button">Dismiss</button>
         </div>
 
-        <!-- Tabs -->
-        <div class="tabs" role="tablist" aria-label="Assignment sections">
-          <button class="tab active" role="tab" aria-selected="true" data-tab="all" type="button">All Assignments</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="create" type="button">Create Assignment</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="submissions" type="button">Submissions</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="marking" type="button">Marking &amp; Feedback</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="archived" type="button">Archived</button>
-        </div>
+        <!-- STATS -->
+        <section class="stats">
+          <div class="stat reveal" style="--i:1">
+            <div class="stat-icon t-submitted"><i class="fa-solid fa-book-open"></i></div>
+            <div class="stat-body"><div class="stat-label">Total assignments</div><div class="stat-value" id="statTotal">00</div><div class="stat-sub">Created by me</div></div>
+          </div>
+          <div class="stat reveal" style="--i:2">
+            <div class="stat-icon t-pending"><i class="fa-solid fa-hourglass-half"></i></div>
+            <div class="stat-body"><div class="stat-label">Awaiting review</div><div class="stat-value" id="statReview">00</div><div class="stat-sub">Submissions to mark</div></div>
+          </div>
+          <div class="stat reveal" style="--i:3">
+            <div class="stat-icon t-reviewed"><i class="fa-solid fa-check-double"></i></div>
+            <div class="stat-body"><div class="stat-label">Submitted</div><div class="stat-value" id="statSubmitted">00</div><div class="stat-sub">Across all assignments</div></div>
+          </div>
+          <div class="stat reveal" style="--i:4">
+            <div class="stat-icon t-overdue"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div class="stat-body"><div class="stat-label">Overdue</div><div class="stat-value" id="statOverdue">00</div><div class="stat-sub">Past deadline</div></div>
+          </div>
+        </section>
 
-        <!-- ALL ASSIGNMENTS -->
-        <div class="tab-panel active" id="tab-all">
-          <div class="toolbar">
-            <div class="toolbar-left">
-              <div class="search-wrap">
-                <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
-                <input type="text" id="searchInput" placeholder="Search assignments..." autocomplete="off">
+        <!-- PANEL WITH TABS -->
+        <section class="panel reveal" style="--i:5">
+          <div class="panel-header">
+            <span class="panel-title"><i class="fa-solid fa-book-open"></i>My Assignments</span>
+            <span class="panel-meta" id="assignmentMeta">—</span>
+          </div>
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="all" role="tab" aria-selected="true">All Assignments</button>
+            <button class="tab-btn" data-tab="create" role="tab" aria-selected="false">Create Assignment</button>
+            <button class="tab-btn" data-tab="submissions" role="tab" aria-selected="false">Submissions</button>
+            <button class="tab-btn" data-tab="marking" role="tab" aria-selected="false">Marking &amp; Feedback</button>
+            <button class="tab-btn" data-tab="archived" role="tab" aria-selected="false">Archived</button>
+          </div>
+
+          <!-- ALL -->
+          <div class="tab-panel active" id="tab-all">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <div class="search-wrap">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" id="searchInput" placeholder="Search assignments..." autocomplete="off">
+                </div>
+                <select class="filter-select" id="filterClass" aria-label="Filter by class">
+                  <option value="all">All classes</option>
+                </select>
+                <select class="filter-select" id="filterStatus" aria-label="Filter by status">
+                  <option value="all">All statuses</option>
+                  <option value="draft">Draft</option>
+                  <option value="published">Published</option>
+                  <option value="closed">Closed</option>
+                </select>
               </div>
-              <select class="filter-select" id="filterClass" aria-label="Filter by class">
-                <option value="all">All classes</option>
-              </select>
-              <select class="filter-select" id="filterStatus" aria-label="Filter by status">
-                <option value="all">All statuses</option>
-                <option value="draft">Draft</option>
-                <option value="published">Published</option>
-                <option value="closed">Closed</option>
-              </select>
-            </div>
-            <div class="toolbar-right">
-              <button class="btn btn-primary" id="newAssignmentBtn" type="button">
-                <i class="fa-solid fa-plus"></i> Create New Assignment
-              </button>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-header">
-              <span class="panel-title">Recent Assignments</span>
-              <span class="panel-meta" id="assignmentMeta">—</span>
+              <div class="toolbar-right">
+                <button class="btn btn-primary" id="newAssignmentBtn" type="button">
+                  <i class="fa-solid fa-plus"></i> Create New Assignment
+                </button>
+              </div>
             </div>
             <div class="assignment-list" id="assignmentList">
-              <div class="empty-state"><i class="fa-solid fa-circle-notch fa-spin"></i>Loading assignments…</div>
+              <div class="empty"><i class="fa-solid fa-circle-notch fa-spin"></i>Loading assignments…</div>
             </div>
           </div>
-        </div>
 
-        <!-- CREATE ASSIGNMENT -->
-        <div class="tab-panel" id="tab-create">
-          <div class="panel">
-            <div class="panel-header">
-              <span class="panel-title">Create Assignment</span>
-              <span class="panel-meta">Fields validate against your assigned classes and subjects</span>
-            </div>
+          <!-- CREATE -->
+          <div class="tab-panel" id="tab-create">
             <div style="padding: 1.35rem;">
               <div class="form-grid">
                 <div class="form-group full">
@@ -1239,75 +879,44 @@
                   </div>
                 </div>
               </div>
-
               <div class="preview-box" id="assignmentPreviewBox" style="display:none;"></div>
-
-              <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:1.15rem; padding-top:1.15rem; border-top:1px solid var(--border);">
-                <button class="btn btn-secondary" id="saveDraftBtn" type="button">
-                  <i class="fa-regular fa-floppy-disk"></i> Save as Draft
-                </button>
-                <button class="btn btn-secondary" id="previewBtn" type="button">
-                  <i class="fa-regular fa-eye"></i> Preview
-                </button>
-                <button class="btn btn-success" id="publishBtn" type="button">
-                  <i class="fa-solid fa-paper-plane"></i> Publish Assignment
-                </button>
+              <div style="display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1.15rem; padding-top:1.15rem; border-top:1px solid var(--border);">
+                <button class="btn btn-secondary" id="saveDraftBtn" type="button"><i class="fa-regular fa-floppy-disk"></i> Save as Draft</button>
+                <button class="btn btn-secondary" id="previewBtn" type="button"><i class="fa-regular fa-eye"></i> Preview</button>
+                <button class="btn btn-success" id="publishBtn" type="button"><i class="fa-solid fa-paper-plane"></i> Publish Assignment</button>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- SUBMISSIONS -->
-        <div class="tab-panel" id="tab-submissions">
-          <div class="panel">
-            <div class="panel-header">
-              <span class="panel-title">Submissions</span>
-              <span class="panel-meta">Select an assignment to review submissions</span>
-            </div>
+          <!-- SUBMISSIONS -->
+          <div class="tab-panel" id="tab-submissions">
             <div style="padding:1.35rem;" id="submissionsPanel">
-              <div class="empty-state">
+              <div class="empty">
                 <i class="fa-solid fa-inbox"></i>
                 Open an assignment from the <strong>All Assignments</strong> tab to see its submissions.
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- MARKING -->
-        <div class="tab-panel" id="tab-marking">
-          <div class="panel">
-            <div class="panel-header">
-              <span class="panel-title">Marking &amp; Feedback</span>
-              <span class="panel-meta">Mark and return student work</span>
-            </div>
+          <!-- MARKING -->
+          <div class="tab-panel" id="tab-marking">
             <div style="padding:1.35rem;" id="markingPanel">
-              <div class="empty-state">
+              <div class="empty">
                 <i class="fa-solid fa-pen-to-square"></i>
                 Select a student submission from the <strong>Submissions</strong> tab to begin marking.
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- ARCHIVED -->
-        <div class="tab-panel" id="tab-archived">
-          <div class="panel">
-            <div class="panel-header">
-              <span class="panel-title">Archived Assignments</span>
-              <span class="panel-meta">Previously closed or archived work</span>
-            </div>
+          <!-- ARCHIVED -->
+          <div class="tab-panel" id="tab-archived">
             <div class="assignment-list" id="archivedList">
-              <div class="empty-state">
-                <i class="fa-solid fa-box-archive"></i>
-                Archived assignments will appear here.
-              </div>
+              <div class="empty"><i class="fa-solid fa-box-archive"></i>Archived assignments will appear here.</div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <footer class="footer">
-          © 2026 Saint Academy · Staff Portal
-        </footer>
+        <footer class="footer">© 2026 Saint Academy, Staff Portal</footer>
       </div>
     </main>
   </div>
@@ -1322,26 +931,27 @@
       <div class="drawer-sub" id="drawerSub">—</div>
     </div>
     <div class="drawer-body" id="drawerBody">
-      <div class="empty-state">Select an assignment to review submissions.</div>
+      <div class="empty">Select an assignment to review submissions.</div>
     </div>
   </aside>
 
+  <div class="toast" id="toast" role="status"></div>
+
   <!-- SIGN-OUT MODAL -->
-  <div class="modal-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
-    <div class="modal">
-      <div class="modal-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
-      <div class="modal-title" id="signOutTitle">Sign out of Staff Portal?</div>
-      <div class="modal-text">
-        You will be returned to the login page and will need to sign in again to access your account.
-      </div>
-      <div class="modal-actions">
-        <button class="btn btn-secondary" id="modalCancel" type="button">Cancel</button>
-        <button class="btn btn-danger" id="modalConfirm" type="button">Sign Out</button>
+  <div class="so-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
+    <div class="so-modal">
+      <div class="so-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+      <div class="so-title" id="signOutTitle">Sign out of Staff Portal?</div>
+      <div class="so-text">You will return to the login page and need to sign in again to access your account.</div>
+      <div class="so-actions">
+        <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+        <button class="btn btn-danger" id="modalConfirm">Sign out</button>
       </div>
     </div>
   </div>
 
   <script type="module">
+    // CONFIG
     const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
     const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
@@ -1349,10 +959,13 @@
     const ACCESS_TOKEN = sessionStorage.getItem('saintAcademy_staff_token');
     if (!ACCESS_TOKEN) window.location.replace('/staff/st-login');
 
+    // HELPERS
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pad = (v) => String(v).padStart(2, '0');
     const initials = (n) => String(n || '').split(' ').filter(Boolean).map(x => x[0]).slice(0, 2).join('').toUpperCase() || '—';
     const formatDate = (iso) => {
       if (!iso) return '—';
@@ -1360,6 +973,28 @@
       if (isNaN(d)) return iso;
       return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
     };
+
+    function countUp(el, to, dur = 1000) {
+      const from = Number(el.dataset.v || 0);
+      el.dataset.v = to;
+      if (reduced || from === to) { el.textContent = pad(to); return; }
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - t0) / dur, 1);
+        el.textContent = pad(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 4))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    let toastTimer;
+    function toast(msg) {
+      const t = $('toast');
+      t.innerHTML = `<i class="fa-solid fa-circle-check" style="color:#35B9C5"></i>${esc(msg)}`;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
 
     function showFeedback(message, type = 'info') {
       const banner = $('feedbackBanner');
@@ -1369,12 +1004,9 @@
       $('feedbackText').textContent = message;
       banner.classList.add('show');
     }
+    $('feedbackDismiss').addEventListener('click', () => $('feedbackBanner').classList.remove('show'));
 
-    $('feedbackDismiss').addEventListener('click', () => {
-      $('feedbackBanner').classList.remove('show');
-    });
-
-    // SIDEBAR
+    // SIDEBAR TOGGLE (identical)
     const sidebar = $('sidebar');
     const overlay = $('sidebarOverlay');
     const hamburgerBtn = $('hamburgerBtn');
@@ -1394,22 +1026,48 @@
     hamburgerBtn.addEventListener('click', () => {
       if (sidebar.classList.contains('open')) closeSidebar(); else openSidebar();
     });
+    $('sidebarClose').addEventListener('click', closeSidebar);
     overlay.addEventListener('click', closeSidebar);
     sidebar.querySelectorAll('.nav-item').forEach(item => {
       item.addEventListener('click', () => { if (isMobile()) closeSidebar(); });
     });
-    collapseBtn.addEventListener('click', () => {
-      if (isMobile()) return;
-      sidebar.classList.toggle('collapsed');
-      collapseBtn.querySelector('i').className = sidebar.classList.contains('collapsed')
-        ? 'fa-solid fa-angles-right' : 'fa-solid fa-angles-left';
-    });
     window.addEventListener('resize', () => { if (!isMobile()) closeSidebar(); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && sidebar.classList.contains('open')) closeSidebar();
-    });
 
-    // API
+    // COLLAPSIBLE SIDEBAR (identical)
+    const COLLAPSE_KEY = 'saintAcademy_staff_sidebar';
+    function setCollapsed(on) {
+      document.body.classList.toggle('collapsed', on);
+      const label = on ? 'Expand sidebar' : 'Collapse sidebar';
+      collapseBtn.setAttribute('aria-label', label);
+      collapseBtn.title = label;
+      try { localStorage.setItem(COLLAPSE_KEY, on ? '1' : '0'); } catch (_) {}
+    }
+    collapseBtn.addEventListener('click', () => setCollapsed(!document.body.classList.contains('collapsed')));
+    try {
+      if (localStorage.getItem(COLLAPSE_KEY) === '1' && !isMobile()) document.body.classList.add('collapsed');
+    } catch (_) {}
+    window.addEventListener('resize', () => { if (isMobile()) document.body.classList.remove('collapsed'); });
+
+    // Inline collapse styles (identical to dashboard)
+    (function injectCollapseStyles() {
+      const s = document.createElement('style');
+      s.textContent = `
+        body.collapsed { --sidebar: 78px; }
+        .collapsed .sidebar { padding-left: .5rem; padding-right: .5rem; }
+        .collapsed .brand { flex-direction: column; gap: .7rem; padding: .25rem 0 1.1rem; }
+        .collapsed .brand-text, .collapsed .nav-label, .collapsed .nav-title { display: none; }
+        .collapsed .nav-item { justify-content: center; padding: .75rem 0; }
+        .collapsed .nav-item::before { left: -.5rem; }
+        .collapse-btn { width:30px;height:30px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:#C9D6E6;cursor:pointer;display:grid;place-items:center;font-size:.8rem;flex-shrink:0;transition:background .2s,transform .2s; }
+        .collapse-btn:hover { background: rgba(255,255,255,.14); color: #fff; }
+        .collapse-btn i { transition: transform .4s var(--ease); }
+        .collapsed .collapse-btn i { transform: rotate(180deg); }
+        @media (max-width:820px){ .collapse-btn{display:none;} }
+      `;
+      document.head.appendChild(s);
+    })();
+
+    // AUTHENTICATED FETCH (identical)
     async function api(path, options = {}) {
       if (!API_BASE_URL) throw new Error('API base URL not configured');
       const res = await fetch(`${API_BASE_URL}${path}`, {
@@ -1417,8 +1075,8 @@
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${ACCESS_TOKEN}`,
-          ...(options.headers || {})
-        }
+          ...(options.headers || {}),
+        },
       });
       if (res.status === 401) {
         sessionStorage.removeItem('saintAcademy_staff_token');
@@ -1428,16 +1086,14 @@
       }
       if (!res.ok) {
         let msg = `Request failed (${res.status})`;
-        try { const j = await res.json(); if (j?.error) msg = j.error; } catch (_) {}
+        try { const j = await res.json(); if (j && j.error) msg = j.error; } catch (_) {}
         throw new Error(msg);
       }
       return res.json();
     }
-    function showSkeleton() { $('pageSkeleton').classList.remove('hidden'); $('pageContent').classList.remove('loaded'); }
-    function showContent() { $('pageSkeleton').classList.add('hidden'); $('pageContent').classList.add('loaded'); }
 
     // ============================================================
-    // DEMO FALLBACK DATA
+    // DEMO DATA
     // ============================================================
     const DEMO_CLASSES = [
       { class_id: 'jss2a', class_code: 'JSS 2A', class_name: 'Junior Secondary 2A' },
@@ -1445,109 +1101,22 @@
       { class_id: 'p4a', class_code: 'Primary 4A', class_name: 'Primary 4A' },
       { class_id: 'ss1a', class_code: 'SS 1A', class_name: 'Senior Secondary 1A' },
     ];
-
     const DEMO_SUBJECTS = [
       { name: 'Mathematics' },
       { name: 'Basic Mathematics' },
       { name: 'Further Mathematics' },
     ];
-
     const DEMO_ASSIGNMENTS = [
-      {
-        id: 'a1',
-        title: 'Fractions Practice Worksheet',
-        type: 'Homework',
-        subject: 'Mathematics',
-        class_id: 'jss2a',
-        class_code: 'JSS 2A',
-        due_date: '2026-12-15',
-        assigned_date: '2026-12-10',
-        status: 'published',
-        submitted_count: 24,
-        expected_count: 32,
-        awaiting_review: 24,
-        max_score: 20,
-      },
-      {
-        id: 'a2',
-        title: 'Algebra Revision Exercise',
-        type: 'Revision',
-        subject: 'Mathematics',
-        class_id: 'jss3b',
-        class_code: 'JSS 3B',
-        due_date: '2026-12-14',
-        assigned_date: '2026-12-09',
-        status: 'published',
-        submitted_count: 18,
-        expected_count: 28,
-        awaiting_review: 10,
-        max_score: 20,
-      },
-      {
-        id: 'a3',
-        title: 'Basic Multiplication Tables',
-        type: 'Classwork',
-        subject: 'Basic Mathematics',
-        class_id: 'p4a',
-        class_code: 'Primary 4A',
-        due_date: '2026-12-18',
-        assigned_date: '2026-12-11',
-        status: 'published',
-        submitted_count: 12,
-        expected_count: 30,
-        awaiting_review: 12,
-        max_score: 10,
-      },
-      {
-        id: 'a4',
-        title: 'Geometry Project — Shapes',
-        type: 'Project',
-        subject: 'Mathematics',
-        class_id: 'ss1a',
-        class_code: 'SS 1A',
-        due_date: '2026-12-20',
-        assigned_date: '2026-12-11',
-        status: 'draft',
-        submitted_count: 0,
-        expected_count: 30,
-        awaiting_review: 0,
-        max_score: 50,
-      },
-      {
-        id: 'a5',
-        title: 'Trigonometry Practice Set',
-        type: 'Homework',
-        subject: 'Further Mathematics',
-        class_id: 'ss1a',
-        class_code: 'SS 1A',
-        due_date: '2026-12-10',
-        assigned_date: '2026-12-04',
-        status: 'closed',
-        submitted_count: 28,
-        expected_count: 30,
-        awaiting_review: 4,
-        max_score: 25,
-      },
+      { id: 'a1', title: 'Fractions Practice Worksheet', type: 'Homework', subject: 'Mathematics', class_id: 'jss2a', class_code: 'JSS 2A', due_date: '2026-12-15', assigned_date: '2026-12-10', status: 'published', submitted_count: 24, expected_count: 32, awaiting_review: 24, max_score: 20 },
+      { id: 'a2', title: 'Algebra Revision Exercise', type: 'Revision', subject: 'Mathematics', class_id: 'jss3b', class_code: 'JSS 3B', due_date: '2026-12-14', assigned_date: '2026-12-09', status: 'published', submitted_count: 18, expected_count: 28, awaiting_review: 10, max_score: 20 },
+      { id: 'a3', title: 'Basic Multiplication Tables', type: 'Classwork', subject: 'Basic Mathematics', class_id: 'p4a', class_code: 'Primary 4A', due_date: '2026-12-18', assigned_date: '2026-12-11', status: 'published', submitted_count: 12, expected_count: 30, awaiting_review: 12, max_score: 10 },
+      { id: 'a4', title: 'Geometry Project — Shapes', type: 'Project', subject: 'Mathematics', class_id: 'ss1a', class_code: 'SS 1A', due_date: '2026-12-20', assigned_date: '2026-12-11', status: 'draft', submitted_count: 0, expected_count: 30, awaiting_review: 0, max_score: 50 },
+      { id: 'a5', title: 'Trigonometry Practice Set', type: 'Homework', subject: 'Further Mathematics', class_id: 'ss1a', class_code: 'SS 1A', due_date: '2026-12-10', assigned_date: '2026-12-04', status: 'closed', submitted_count: 28, expected_count: 30, awaiting_review: 4, max_score: 25 },
     ];
-
     const DEMO_ARCHIVED = [
-      {
-        id: 'arc1',
-        title: 'Number Bases Quiz',
-        subject: 'Mathematics',
-        class_code: 'JSS 2A',
-        due_date: '2026-11-28',
-      },
-      {
-        id: 'arc2',
-        title: 'Fractions Word Problems',
-        subject: 'Mathematics',
-        class_code: 'JSS 3B',
-        due_date: '2026-11-22',
-      },
+      { id: 'arc1', title: 'Number Bases Quiz', subject: 'Mathematics', class_code: 'JSS 2A', due_date: '2026-11-28' },
+      { id: 'arc2', title: 'Fractions Word Problems', subject: 'Mathematics', class_code: 'JSS 3B', due_date: '2026-11-22' },
     ];
-
-    // Demo student rosters per class
     const DEMO_STUDENTS = {
       jss2a: [
         { id: 's1', full_name: 'Daniel Adeyemi', admission_no: 'JSS2A-001', submission_status: 'Submitted' },
@@ -1587,43 +1156,37 @@
     };
 
     async function init() {
-      showSkeleton();
+      const main = $('main');
+      main.classList.remove('loaded');
+
       try {
         const [staff, school] = await Promise.all([
           api('/api/staff/me').catch(() => null),
           API_BASE_URL ? fetch(`${API_BASE_URL}/api/school`).then(r => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
         ]);
-
-        if (school?.session) $('sessionBadge').textContent = `Session · ${school.session}`;
+        if (school?.session) $('sessionBadge').textContent = `Session ${school.session}`;
         if (staff) {
           const name = staff.full_name || 'Staff Member';
           const title = staff.title || '';
           $('topbarStaffName').textContent = `${title ? title + ' ' : ''}${name}`;
+          $('welcomeName').textContent = `Assignments, ${name.split(' ')[0] || 'Teacher'}`;
         }
 
-        // Try real data, fall back to demo
         try {
           const classes = await api('/api/staff/classes');
           state.classes = Array.isArray(classes) && classes.length ? classes : DEMO_CLASSES;
           if (!Array.isArray(classes) || !classes.length) state.usingDemo = true;
-        } catch (_) {
-          state.classes = DEMO_CLASSES;
-          state.usingDemo = true;
-        }
+        } catch (_) { state.classes = DEMO_CLASSES; state.usingDemo = true; }
 
         try {
           const subjects = await api('/api/staff/subjects');
           state.subjects = Array.isArray(subjects) && subjects.length ? subjects : DEMO_SUBJECTS;
-        } catch (_) {
-          state.subjects = DEMO_SUBJECTS;
-        }
+        } catch (_) { state.subjects = DEMO_SUBJECTS; }
 
         try {
           const assignments = await api('/api/staff/assignments');
           state.assignments = Array.isArray(assignments) && assignments.length ? assignments : DEMO_ASSIGNMENTS;
-        } catch (_) {
-          state.assignments = DEMO_ASSIGNMENTS;
-        }
+        } catch (_) { state.assignments = DEMO_ASSIGNMENTS; }
 
         state.archived = DEMO_ARCHIVED;
 
@@ -1632,10 +1195,9 @@
         renderStats();
         renderAssignmentList();
         renderArchivedList();
-        showContent();
+        main.classList.add('loaded');
       } catch (err) {
         console.error('Init failed:', err);
-        // Always fall back to demo content so the page is usable
         state.classes = DEMO_CLASSES;
         state.subjects = DEMO_SUBJECTS;
         state.assignments = DEMO_ASSIGNMENTS;
@@ -1646,7 +1208,7 @@
         renderStats();
         renderAssignmentList();
         renderArchivedList();
-        showContent();
+        main.classList.add('loaded');
       }
     }
 
@@ -1676,7 +1238,6 @@
         o.textContent = `${c.class_code} · ${c.class_name}`;
         classSel.appendChild(o);
       });
-
       const subjSel = $('newSubject');
       subjSel.innerHTML = '';
       state.subjects.forEach(s => {
@@ -1685,7 +1246,6 @@
         o.textContent = s.name;
         subjSel.appendChild(o);
       });
-
       const today = new Date().toISOString().slice(0, 10);
       $('newAssignedDate').value = today;
       $('newDueDate').value = today;
@@ -1700,11 +1260,10 @@
         if (!a.due_date || String(a.status || '').toLowerCase() === 'closed') return false;
         return new Date(a.due_date + 'T00:00:00') < now;
       }).length;
-
-      $('statTotal').textContent = total;
-      $('statReview').textContent = awaiting;
-      $('statSubmitted').textContent = submitted;
-      $('statOverdue').textContent = overdue;
+      countUp($('statTotal'), total);
+      countUp($('statReview'), awaiting);
+      countUp($('statSubmitted'), submitted);
+      countUp($('statOverdue'), overdue);
     }
 
     function statusChipClass(status) {
@@ -1727,18 +1286,15 @@
         }
         return true;
       });
-
       $('assignmentMeta').textContent = `${filtered.length} record${filtered.length === 1 ? '' : 's'}`;
-
       if (filtered.length === 0) {
-        list.innerHTML = `<div class="empty-state"><i class="fa-solid fa-book-open"></i>No assignments match your filters.</div>`;
+        list.innerHTML = `<div class="empty"><i class="fa-solid fa-book-open"></i>No assignments match your filters.</div>`;
         return;
       }
-
-      list.innerHTML = filtered.map(a => {
+      list.innerHTML = filtered.map((a, i) => {
         const chip = statusChipClass(a.status);
         return `
-          <div class="assignment-row">
+          <div class="assignment-row" style="--i:${i}">
             <div class="assignment-main">
               <div class="assignment-title-line">
                 <span class="assignment-title">${esc(a.title || '—')}</span>
@@ -1755,7 +1311,7 @@
               </div>
             </div>
             <div class="assignment-actions">
-              <button class="link-btn" type="button" data-open-assignment="${esc(a.id)}">
+              <button class="link" type="button" data-open-assignment="${esc(a.id)}">
                 View details <i class="fa-solid fa-arrow-right"></i>
               </button>
             </div>
@@ -1767,11 +1323,11 @@
     function renderArchivedList() {
       const list = $('archivedList');
       if (!state.archived.length) {
-        list.innerHTML = `<div class="empty-state"><i class="fa-solid fa-box-archive"></i>Archived assignments will appear here.</div>`;
+        list.innerHTML = `<div class="empty"><i class="fa-solid fa-box-archive"></i>Archived assignments will appear here.</div>`;
         return;
       }
-      list.innerHTML = state.archived.map(a => `
-        <div class="assignment-row">
+      list.innerHTML = state.archived.map((a, i) => `
+        <div class="assignment-row" style="--i:${i}">
           <div class="assignment-main">
             <div class="assignment-title-line">
               <span class="assignment-title">${esc(a.title || '—')}</span>
@@ -1808,8 +1364,9 @@
       renderAssignmentList();
     });
 
+    // Tabs
     function switchTab(tabName) {
-      document.querySelectorAll('.tab').forEach(b => {
+      document.querySelectorAll('.tab-btn').forEach(b => {
         const active = b.dataset.tab === tabName;
         b.classList.toggle('active', active);
         b.setAttribute('aria-selected', String(active));
@@ -1818,13 +1375,12 @@
         p.classList.toggle('active', p.id === `tab-${tabName}`);
       });
     }
-
-    document.querySelectorAll('.tab').forEach(btn => {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
-
     $('newAssignmentBtn').addEventListener('click', () => switchTab('create'));
 
+    // Create assignment
     $('saveDraftBtn').addEventListener('click', () => createAssignment('draft'));
     $('publishBtn').addEventListener('click', () => createAssignment('published'));
     $('previewBtn').addEventListener('click', () => {
@@ -1837,10 +1393,10 @@
       const inst = $('newInstructions').value.trim() || 'No instructions entered yet.';
       const box = $('assignmentPreviewBox');
       box.innerHTML = `
-        <div style="font-size:0.68rem; font-weight:700; text-transform:uppercase; color:var(--blue); margin-bottom:0.25rem;">Assignment Preview</div>
-        <div style="font-size:0.95rem; font-weight:700; color:var(--navy);">${esc(title)}</div>
-        <div style="font-size:0.75rem; color:var(--muted); margin:0.25rem 0 0.55rem;">${esc(type)} · ${esc(subj)} · ${esc(clsText)} · Due ${esc(due)} · ${esc(max)}</div>
-        <div style="font-size:0.84rem; color:var(--text); white-space:pre-line;">${esc(inst)}</div>
+        <div style="font-size:.68rem; font-weight:700; text-transform:uppercase; color:var(--blue); margin-bottom:.25rem;">Assignment Preview</div>
+        <div style="font-size:.95rem; font-weight:700; color:var(--navy);">${esc(title)}</div>
+        <div style="font-size:.78rem; color:var(--muted); margin:.25rem 0 .55rem;">${esc(type)} · ${esc(subj)} · ${esc(clsText)} · Due ${esc(due)} · ${esc(max)}</div>
+        <div style="font-size:.86rem; color:var(--text); white-space:pre-line;">${esc(inst)}</div>
       `;
       box.style.display = 'block';
     });
@@ -1860,12 +1416,10 @@
         allow_late: $('newAllowLate').checked,
         status
       };
-
       if (!payload.title) { showFeedback('Please enter an assignment title.', 'error'); return; }
       if (!payload.class_id) { showFeedback('Please select a class.', 'error'); return; }
       if (!payload.subject) { showFeedback('Please select a subject.', 'error'); return; }
 
-      // Build local assignment record
       const cls = state.classes.find(c => c.class_id === payload.class_id);
       const newAssignment = {
         id: 'new-' + Date.now(),
@@ -1882,29 +1436,26 @@
         awaiting_review: 0,
         max_score: payload.max_score,
       };
-
       try {
         if (API_BASE_URL && !state.usingDemo) {
           const saved = await api('/api/staff/assignments', { method: 'POST', body: JSON.stringify(payload) });
           if (saved && saved.id) Object.assign(newAssignment, saved);
         }
-      } catch (err) {
-        console.warn('API save failed, saving locally:', err);
-      }
+      } catch (err) { console.warn('API save failed, saving locally:', err); }
 
       state.assignments.unshift(newAssignment);
       showFeedback(status === 'draft' ? 'Assignment saved as draft.' : 'Assignment published successfully.', 'success');
+      toast(status === 'draft' ? 'Draft saved.' : 'Assignment published.');
       $('newTitle').value = '';
       $('newInstructions').value = '';
       $('newMaxScore').value = '';
       $('assignmentPreviewBox').style.display = 'none';
-
       renderStats();
       renderAssignmentList();
       switchTab('all');
     }
 
-    // ---------- DRAWER: SUBMISSIONS ----------
+    // Drawer
     const drawer = $('drawer');
     const drawerOverlay = $('drawerOverlay');
     const drawerBody = $('drawerBody');
@@ -1934,33 +1485,23 @@
       const a = state.assignments.find(x => x.id === assignmentId);
       if (!a) return;
       state.currentAssignment = a;
-
       drawerEyebrow.textContent = 'Assignment';
       drawerTitle.textContent = a.title || 'Assignment';
       drawerSub.textContent = `${a.subject || ''} · ${a.class_code || ''} · Due ${formatDate(a.due_date)}`;
-
       openDrawer();
-      drawerBody.innerHTML = `<div class="empty-state"><i class="fa-solid fa-circle-notch fa-spin"></i>Loading submissions…</div>`;
+      drawerBody.innerHTML = `<div class="empty"><i class="fa-solid fa-circle-notch fa-spin"></i>Loading submissions…</div>`;
 
       let students = null;
       let stats = null;
-
       try {
         if (API_BASE_URL && !state.usingDemo) {
           const subs = await api(`/api/staff/assignments/${assignmentId}/submissions`);
-          if (subs && subs.students) {
-            students = subs.students;
-            stats = subs.stats || {};
-          }
+          if (subs && subs.students) { students = subs.students; stats = subs.stats || {}; }
         }
-      } catch (err) {
-        console.warn('Submissions API failed, using demo:', err);
-      }
+      } catch (err) { console.warn('Submissions API failed, using demo:', err); }
 
-      // Fall back to demo roster for the assignment's class
       if (!students) {
         const roster = DEMO_STUDENTS[a.class_id] || [];
-        // Randomize statuses a little based on assignment submitted_count
         students = roster.map((s, idx) => {
           let status = s.submission_status;
           if (idx >= (a.submitted_count || 0)) status = 'Pending';
@@ -1977,23 +1518,12 @@
 
       drawerBody.innerHTML = `
         <div class="sub-stat-row">
-          <div class="sub-stat">
-            <span class="sub-stat-label">Submitted</span>
-            <span class="sub-stat-value">${submitted}</span>
-          </div>
-          <div class="sub-stat">
-            <span class="sub-stat-label">Pending</span>
-            <span class="sub-stat-value">${pending}</span>
-          </div>
-          <div class="sub-stat">
-            <span class="sub-stat-label">Reviewed</span>
-            <span class="sub-stat-value">${reviewed}</span>
-          </div>
+          <div class="sub-stat"><span class="sub-stat-label">Submitted</span><span class="sub-stat-value">${submitted}</span></div>
+          <div class="sub-stat"><span class="sub-stat-label">Pending</span><span class="sub-stat-value">${pending}</span></div>
+          <div class="sub-stat"><span class="sub-stat-label">Reviewed</span><span class="sub-stat-value">${reviewed}</span></div>
         </div>
-
         <div class="section-title">Student Submissions</div>
-
-        ${students.length === 0 ? `<div class="empty-state">No students in this class.</div>` : students.map(s => {
+        ${students.length === 0 ? `<div class="empty">No students in this class.</div>` : students.map(s => {
           const status = s.submission_status || 'Pending';
           const chipClass = status === 'Submitted' ? 'status-published'
             : status === 'Reviewed' ? 'status-closed'
@@ -2008,10 +1538,10 @@
                   <span class="submission-adm">${esc(s.admission_no || '—')}</span>
                 </div>
               </div>
-              <div style="display:flex; align-items:center; gap:0.5rem;">
+              <div style="display:flex; align-items:center; gap:.5rem;">
                 <span class="status-chip ${chipClass}">${esc(status)}</span>
                 ${status === 'Submitted' || status === 'Late'
-                  ? `<button class="link-btn" type="button" data-mark-assignment="${esc(assignmentId)}" data-mark-student="${esc(s.id)}" data-mark-name="${esc(s.full_name)}">Mark <i class="fa-solid fa-arrow-right"></i></button>`
+                  ? `<button class="link" type="button" data-mark-assignment="${esc(assignmentId)}" data-mark-student="${esc(s.id)}" data-mark-name="${esc(s.full_name)}">Mark <i class="fa-solid fa-arrow-right"></i></button>`
                   : ''}
               </div>
             </div>
@@ -2031,11 +1561,10 @@
       switchTab('marking');
       const a = state.assignments.find(x => x.id === assignmentId);
       if (!a) return;
-
       $('markingPanel').innerHTML = `
         <div style="margin-bottom:1rem;">
           <div class="assignment-title">${esc(a.title)}</div>
-          <div class="assignment-meta" style="margin-top:0.35rem;">
+          <div class="assignment-meta" style="margin-top:.35rem;">
             <span>${esc(a.subject || '')}</span>
             <span>·</span>
             <span>${esc(a.class_code || '')}</span>
@@ -2043,7 +1572,6 @@
             <span>Student: <strong>${esc(studentName || 'Student')}</strong></span>
           </div>
         </div>
-
         <div class="form-grid">
           <div class="form-group">
             <label class="form-label" for="markMaxScore">Maximum Score</label>
@@ -2058,52 +1586,42 @@
             <textarea class="form-textarea" id="markFeedback" placeholder="Provide feedback, corrections, or observations..."></textarea>
           </div>
         </div>
-
-        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:1.15rem; padding-top:1.15rem; border-top:1px solid var(--border);">
+        <div style="display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1.15rem; padding-top:1.15rem; border-top:1px solid var(--border);">
           <button class="btn btn-secondary" id="cancelMarkBtn" type="button">Cancel</button>
           <button class="btn btn-success" id="returnMarkBtn" type="button"><i class="fa-solid fa-check"></i> Return Reviewed Work</button>
         </div>
       `;
-
       $('cancelMarkBtn').addEventListener('click', () => switchTab('submissions'));
-
       $('returnMarkBtn').addEventListener('click', async () => {
         const rawScore = $('markScore').value.trim();
         const score = Number(rawScore);
         const maxScore = Number($('markMaxScore').value || 20);
         const feedback = $('markFeedback').value.trim();
         if (rawScore === '' || Number.isNaN(score) || score < 0) {
-          showFeedback('Please enter a valid non-negative score.', 'error');
-          return;
+          showFeedback('Please enter a valid non-negative score.', 'error'); return;
         }
         if (maxScore > 0 && score > maxScore) {
-          showFeedback(`Score cannot exceed the maximum score of ${maxScore}.`, 'error');
-          return;
+          showFeedback(`Score cannot exceed the maximum score of ${maxScore}.`, 'error'); return;
         }
-
         try {
           if (API_BASE_URL && !state.usingDemo) {
             await api(`/api/staff/assignments/${assignmentId}/submissions/${studentId}/review`, {
-              method: 'POST',
-              body: JSON.stringify({ score, feedback })
+              method: 'POST', body: JSON.stringify({ score, feedback })
             });
           }
           showFeedback('Marking saved and returned to student.', 'success');
-          // Update local assignment counts
+          toast('Marking saved.');
           const a = state.assignments.find(x => x.id === assignmentId);
           if (a && a.awaiting_review > 0) a.awaiting_review--;
           renderStats();
           renderAssignmentList();
           switchTab('all');
-        } catch (err) {
-          showFeedback(`Could not save marking: ${err.message}`, 'error');
-        }
+        } catch (err) { showFeedback(`Could not save marking: ${err.message}`, 'error'); }
       });
     }
 
     // SIGN-OUT
     const signOutModal = $('signOutModal');
-    const modalCancel = $('modalCancel');
     const modalConfirm = $('modalConfirm');
     function openSignOutModal() {
       signOutModal.classList.add('open');
@@ -2114,10 +1632,13 @@
       document.body.style.overflow = '';
     }
     $('topbarSignOut').addEventListener('click', openSignOutModal);
-    modalCancel.addEventListener('click', closeSignOutModal);
+    $('modalCancel').addEventListener('click', closeSignOutModal);
     signOutModal.addEventListener('click', (e) => { if (e.target === signOutModal) closeSignOutModal(); });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && signOutModal.classList.contains('open')) closeSignOutModal();
+      if (e.key !== 'Escape') return;
+      if (signOutModal.classList.contains('open')) closeSignOutModal();
+      else if (drawer.classList.contains('open')) closeDrawer();
+      else if (sidebar.classList.contains('open')) closeSidebar();
     });
     modalConfirm.addEventListener('click', async () => {
       modalConfirm.disabled = true;
@@ -2134,7 +1655,9 @@
       window.location.replace('/staff/st-login');
     });
 
+    // INIT
     init();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) init(); });
   </script>
 </body>
 </html>
