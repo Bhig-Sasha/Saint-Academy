@@ -1558,7 +1558,7 @@
 
     const ACCESS_TOKEN = sessionStorage.getItem('saintAcademy_staff_token');
     if (!ACCESS_TOKEN) {
-      window.location.replace('/staff/login');
+      window.location.replace('/staff/st-login');
     }
 
     // HELPERS
@@ -1644,7 +1644,7 @@
       if (res.status === 401) {
         sessionStorage.removeItem('saintAcademy_staff_token');
         sessionStorage.removeItem('saintAcademy_staff_refresh');
-        window.location.replace('/staff/login');
+        window.location.replace('/staff/st-login');
         throw new Error('Session expired');
       }
 
@@ -1949,7 +1949,7 @@
 
       sessionStorage.removeItem('saintAcademy_staff_token');
       sessionStorage.removeItem('saintAcademy_staff_refresh');
-      window.location.replace('/staff/login');
+      window.location.replace('/staff/st-login');
     });
 
     // ESCAPE closes the top-most layer first

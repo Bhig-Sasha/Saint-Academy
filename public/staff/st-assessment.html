@@ -1760,7 +1760,7 @@
     $('signOutConfirm').addEventListener('click', () => {
       sessionStorage.removeItem(TOKEN_KEY);
       sessionStorage.removeItem(PROFILE_KEY);
-      window.location.replace('/staff/login');
+      window.location.replace('/staff/st-login');
     });
 
     function showToast(msg, isWarn = false) {
