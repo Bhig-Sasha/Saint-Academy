@@ -27,14 +27,18 @@ export default defineConfig({
         parentProfile:       resolve(__dirname, 'public/parent/profile.html'),
 
         // Staff Portal
-        staffLogin:       resolve(__dirname, 'public/staff/st-login.html'),
-        staffDashboard:   resolve(__dirname, 'public/staff/st-home.html'),
-        staffClasses:     resolve(__dirname, 'public/staff/st-classes.html'),
-        staffSubjects:    resolve(__dirname, 'public/staff/st-subjects.html'),
-        staffStudents:    resolve(__dirname, 'public/staff/st-student.html'),
-        staffAttendance:  resolve(__dirname, 'public/staff/st-attendance.html'),
-        staffAssignments: resolve(__dirname, 'public/staff/st-assignment.html'),
-        staffAssessment:  resolve(__dirname, 'public/staff/st-assessment.html')
+        staffLogin:          resolve(__dirname, 'public/staff/st-login.html'),
+        staffDashboard:      resolve(__dirname, 'public/staff/st-home.html'),
+        staffClasses:        resolve(__dirname, 'public/staff/st-classes.html'),
+        staffSubjects:       resolve(__dirname, 'public/staff/st-subjects.html'),
+        staffStudents:       resolve(__dirname, 'public/staff/st-students.html'),
+        staffAttendance:     resolve(__dirname, 'public/staff/st-attendance.html'),
+        staffAssignments:    resolve(__dirname, 'public/staff/st-assignments.html'),
+        staffAssessment:     resolve(__dirname, 'public/staff/st-assessment.html'),
+        staffTimetable:      resolve(__dirname, 'public/staff/st-timetable.html'),
+        staffAnnouncements:  resolve(__dirname, 'public/staff/st-announcements.html'),
+        staffMessages:       resolve(__dirname, 'public/staff/st-messages.html'),
+        staffProfile:        resolve(__dirname, 'public/staff/st-profile.html')
       }
     }
   }

@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saint Academy · Timetable & Calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    /* ============================================================
+       MIDNIGHT BLUE & SKY — Design System (identical to dashboard)
+       ============================================================ */
+    :root {
+      --navy: #142B4A;
+      --navy-deep: #0B1B31;
+      --blue: #3478C8;
+      --blue-hover: #2B66AE;
+      --cyan: #35B9C5;
+      --cyan-bg: #E6F7F9;
+      --cyan-border: #B8E5EA;
+      --bg: #F2F6FB;
+      --card: #fff;
+      --text: #18283D;
+      --muted: #6B7C93;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E0;
+      --danger: #B33A3A;
+      --danger-bg: #FDF2F2;
+      --danger-border: #F0D0D0;
+      --warn: #8A6A1F;
+      --warn-bg: #FBF4E6;
+      --warn-border: #EADCB8;
+      --info: #2B5C8A;
+      --info-bg: #E8F0FB;
+      --info-border: #C3D6E8;
+      --ok: #1E7A83;
+      --sidebar: 262px;
+      --ease: cubic-bezier(.22,1,.36,1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.5;
+      display: flex;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    html { scrollbar-width: thin; scrollbar-color: #B7C6DA var(--bg); }
+    ::-webkit-scrollbar { width: 10px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #B7C6DA; border-radius: 99px; border: 2px solid var(--bg); }
+
+    /* SIDEBAR (identical) */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(11,27,49,.55);
+      backdrop-filter: blur(3px); opacity: 0; visibility: hidden;
+      transition: .3s; z-index: 998;
+    }
+    .overlay.active { opacity: 1; visibility: visible; }
+
+    .sidebar {
+      width: var(--sidebar);
+      background: linear-gradient(180deg,var(--navy),var(--navy-deep));
+      color: #fff;
+      display: flex; flex-direction: column;
+      padding: 1.5rem .85rem;
+      position: fixed; top: 0; left: 0; bottom: 0;
+      overflow-y: auto; overflow-x: hidden;
+      overscroll-behavior: contain; z-index: 999;
+      transition: transform .4s var(--ease), width .3s var(--ease);
+      scrollbar-width: thin; scrollbar-color: transparent transparent;
+    }
+    .sidebar:hover { scrollbar-color: rgba(255,255,255,.18) transparent; }
+    .sidebar::-webkit-scrollbar { width: 6px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { background: transparent; border: 0; border-radius: 99px; transition: background .3s; }
+    .sidebar:hover::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); }
+
+    .brand {
+      display: flex; align-items: center; gap: .75rem;
+      padding: .25rem .65rem 1.4rem; margin-bottom: .5rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg,var(--blue),var(--cyan));
+      display: grid; place-items: center; font-size: 1rem;
+      box-shadow: 0 6px 16px rgba(53,185,197,.35);
+    }
+    .brand-text { flex: 1; min-width: 0; }
+    .school-name { font-weight: 800; font-size: 1.02rem; }
+    .portal-label { font-size: .72rem; color: #7EB8E8; font-weight: 500; }
+    .sidebar-close {
+      display: none; background: rgba(255,255,255,.07); border: 0;
+      color: #C9D6E6; width: 32px; height: 32px; border-radius: 8px; cursor: pointer;
+    }
+    .nav-title { font-size: .72rem; font-weight: 600; color: #7A8CA6; padding: 1rem .75rem .45rem; }
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+    .nav-item {
+      display: flex; text-decoration: none; align-items: center; gap: .8rem;
+      padding: .65rem .75rem; border-radius: 10px; font-size: .88rem;
+      font-weight: 500; color: #B9C8DC; cursor: pointer; position: relative;
+      transition: background .25s, color .25s, transform .25s var(--ease);
+    }
+    .nav-item:hover { background: rgba(255,255,255,.06); color: #fff; transform: translateX(3px); }
+    .nav-item.active {
+      background: linear-gradient(90deg,rgba(53,185,197,.22),rgba(53,185,197,.04));
+      color: #fff;
+    }
+    .nav-item.active::before {
+      content: ""; position: absolute; left: -.85rem;
+      top: 20%; bottom: 20%; width: 3px; border-radius: 0 3px 3px 0;
+      background: var(--cyan);
+    }
+    .nav-icon { width: 20px; text-align: center; font-size: .9rem; }
+    .nav-item.active .nav-icon { color: var(--cyan); }
+    .account { margin-top: auto; }
+
+    /* HEADER BAR (identical) */
+    .page {
+      flex: 1; display: flex; flex-direction: column;
+      min-width: 0; margin-left: var(--sidebar);
+      transition: margin-left .3s var(--ease);
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 900;
+      display: flex; align-items: center; gap: 1rem;
+      padding: .8rem 2.25rem;
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(14px) saturate(1.4);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-left { display: flex; align-items: center; gap: .85rem; flex: 1; min-width: 0; }
+    .hamburger {
+      display: none; width: 38px; height: 38px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff;
+      color: var(--navy); cursor: pointer;
+    }
+    .topbar-titles { display: flex; flex-direction: column; min-width: 0; }
+    .topbar-title {
+      font-weight: 700; color: var(--navy); font-size: .98rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .topbar-subtitle { font-size: .75rem; color: var(--muted); }
+    .topbar-right { display: flex; align-items: center; gap: .7rem; }
+    .session {
+      display: inline-flex; align-items: center; gap: .45rem;
+      font-size: .78rem; font-weight: 600; color: var(--navy);
+      background: var(--cyan-bg); border: 1px solid var(--cyan-border);
+      border-radius: 99px; padding: .32rem .8rem;
+    }
+    .session::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan); animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(53,185,197,.6); }
+      70% { box-shadow: 0 0 0 7px rgba(53,185,197,0); }
+      100% { box-shadow: 0 0 0 0 rgba(53,185,197,0); }
+    }
+    .signout {
+      width: 38px; height: 38px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff;
+      color: var(--navy); cursor: pointer; transition: .25s;
+    }
+    .signout:hover {
+      background: var(--danger-bg); border-color: var(--danger-border);
+      color: var(--danger); transform: rotate(-8deg);
+    }
+
+    /* MAIN */
+    .main {
+      padding: 1.75rem 2.25rem 2rem;
+      max-width: 1320px; width: 100%; margin: 0 auto;
+    }
+
+    /* ANIMATIONS */
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-14px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px) scale(.98); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes slideRow {
+      from { opacity: 0; transform: translateX(-18px); }
+      to { opacity: 1; transform: none; }
+    }
+    .reveal { opacity: 0; }
+    .loaded .reveal {
+      animation: rise .7s var(--ease) both;
+      animation-delay: calc(var(--i,0)*90ms);
+    }
+
+    /* PAGE HEADER */
+    .welcome {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem;
+    }
+    .welcome h1 {
+      font-size: clamp(1.35rem,2.4vw,1.7rem); font-weight: 800;
+      color: var(--navy); letter-spacing: -.02em;
+      animation: slideIn .6s var(--ease) both;
+    }
+    .welcome p {
+      font-size: .9rem; color: var(--muted);
+      animation: slideIn .6s var(--ease) .08s both;
+    }
+    .pill-active {
+      display: inline-flex; align-items: center; gap: .45rem;
+      font-size: .78rem; font-weight: 600; padding: .35rem .85rem;
+      border-radius: 99px; background: var(--cyan-bg);
+      color: var(--ok); border: 1px solid var(--cyan-border);
+    }
+    .pill-active::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan); animation: pulse 2s infinite;
+    }
+
+    /* STATS */
+    .stats {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 1.1rem; margin-bottom: 1.25rem;
+    }
+    .stat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.1rem 1.25rem;
+      display: flex; gap: 1rem; align-items: center;
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    }
+    .stat:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -16px rgba(20,43,74,.3); }
+    .stat-icon {
+      width: 46px; height: 46px; border-radius: 13px;
+      display: grid; place-items: center; font-size: 1.05rem;
+      flex-shrink: 0; transition: transform .4s var(--ease);
+    }
+    .stat:hover .stat-icon { transform: rotate(-8deg) scale(1.1); }
+    .stat-body { flex: 1; min-width: 0; }
+    .stat-label { font-size: .82rem; color: var(--muted); font-weight: 500; }
+    .stat-value {
+      font-size: 1.8rem; font-weight: 700; color: var(--navy);
+      line-height: 1.2; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+    }
+    .stat-sub { font-size: .76rem; color: var(--muted); }
+    .t-pending { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .t-submitted { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
+    .t-overdue { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .t-reviewed { background: var(--cyan-bg); color: var(--ok); border-color: var(--cyan-border); }
+    .t-total { background: #E8EEF7; color: var(--navy); }
+
+    /* PANEL */
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+    }
+    .panel-header {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: .75rem; padding: 1.1rem 1.35rem;
+      border-bottom: 1px solid #EDF0F4; flex-wrap: wrap;
+    }
+    .panel-title {
+      font-weight: 700; color: var(--navy); font-size: 1rem;
+      display: flex; align-items: center; gap: .55rem;
+    }
+    .panel-title i { color: var(--cyan); }
+
+    /* TABS */
+    .tabs {
+      display: flex; gap: .25rem; padding: .65rem 1.35rem;
+      border-bottom: 1px solid #EDF0F4; flex-wrap: wrap;
+    }
+    .tab-btn {
+      font-size: .82rem; font-weight: 600; padding: .4rem .9rem;
+      border-radius: 8px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .tab-btn:hover { background: var(--bg); color: var(--navy); }
+    .tab-btn.active {
+      background: var(--cyan-bg); color: var(--ok);
+      border-color: var(--cyan-border);
+    }
+
+    /* SELECTS */
+    .selects {
+      display: flex; gap: .6rem; margin-left: auto; flex-wrap: wrap;
+    }
+    .select {
+      font-family: inherit; font-size: .8rem; font-weight: 500;
+      padding: .4rem .8rem; border-radius: 8px;
+      border: 1px solid var(--border); background: #fff;
+      color: var(--navy); cursor: pointer; transition: border-color .2s;
+    }
+    .select:hover { border-color: var(--cyan); }
+    .select:focus { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+    /* TIMETABLE GRID */
+    .timetable-wrap { padding: 1.35rem; overflow-x: auto; }
+    .timetable {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      min-width: 720px;
+    }
+    .timetable th {
+      font-size: .76rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .04em; color: var(--muted);
+      padding: .65rem .5rem; text-align: left;
+      border-bottom: 2px solid var(--border);
+    }
+    .timetable td {
+      padding: .5rem; vertical-align: top;
+      border-bottom: 1px solid #EDF0F4;
+    }
+    .timetable .time-cell {
+      font-size: .78rem; font-weight: 600; color: var(--navy);
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+      padding-top: .7rem;
+    }
+    .lesson-card {
+      background: #FAFBFC; border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: 10px; padding: .55rem .7rem;
+      transition: transform .3s var(--ease), box-shadow .3s, border-color .2s;
+      animation: slideRow .5s var(--ease) both;
+      animation-delay: calc(var(--i,0)*60ms);
+      cursor: default;
+    }
+    .lesson-card:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 8px 20px -10px rgba(20,43,74,.3);
+      border-color: var(--cyan);
+    }
+    .lesson-card.break {
+      border-left-color: var(--warn-border);
+      background: var(--warn-bg);
+      text-align: center;
+      font-size: .78rem; color: var(--warn); font-weight: 600;
+    }
+    .lesson-card.free {
+      border-left-color: var(--border-strong);
+      background: #F8FAFC;
+      text-align: center;
+      font-size: .78rem; color: var(--muted); font-style: italic;
+    }
+    .lc-subject { font-weight: 700; color: var(--navy); font-size: .84rem; line-height: 1.3; }
+    .lc-meta { font-size: .72rem; color: var(--muted); margin-top: .15rem; }
+    .lc-room { font-size: .7rem; color: var(--muted); margin-top: .1rem; }
+    .lc-room i { color: var(--cyan); font-size: .65rem; margin-right: .2rem; }
+
+    /* DAY VIEW */
+    .day-view { padding: 1.35rem; display: flex; flex-direction: column; gap: .6rem; }
+    .day-row {
+      display: grid; grid-template-columns: 110px 1fr;
+      gap: .8rem; align-items: start;
+      animation: slideRow .5s var(--ease) both;
+      animation-delay: calc(var(--i,0)*60ms);
+    }
+    .day-time {
+      font-size: .82rem; font-weight: 700; color: var(--navy);
+      font-variant-numeric: tabular-nums; padding-top: .6rem;
+    }
+    .day-slot {
+      background: #FAFBFC; border: 1px solid var(--border);
+      border-radius: 12px; padding: .8rem 1rem;
+      transition: transform .3s var(--ease), box-shadow .3s;
+    }
+    .day-slot:hover { transform: translateX(4px); box-shadow: 0 8px 20px -12px rgba(20,43,74,.3); }
+    .day-slot.next { background: var(--cyan-bg); border-color: var(--cyan-border); }
+    .day-slot.break { background: var(--warn-bg); border-color: var(--warn-border); }
+    .day-slot.free { background: #F8FAFC; border-style: dashed; }
+    .ds-subject { font-weight: 700; color: var(--navy); font-size: .92rem; }
+    .ds-meta { font-size: .8rem; color: var(--muted); margin-top: .15rem; }
+    .ds-badge {
+      display: inline-block; font-size: .68rem; font-weight: 700;
+      padding: .1rem .5rem; border-radius: 99px;
+      background: var(--navy); color: #fff; margin-left: .5rem;
+    }
+
+    /* LIST VIEW */
+    .list-view { padding: 1.35rem; display: flex; flex-direction: column; gap: .5rem; }
+    .list-item {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: .8rem; padding: .8rem 1rem;
+      background: #FAFBFC; border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: transform .3s var(--ease), background .2s;
+      animation: slideRow .5s var(--ease) both;
+      animation-delay: calc(var(--i,0)*50ms);
+    }
+    .list-item:hover { transform: translateX(4px); background: #fff; }
+    .li-main { flex: 1; min-width: 0; }
+    .li-subject { font-weight: 700; color: var(--navy); font-size: .9rem; }
+    .li-meta { font-size: .78rem; color: var(--muted); }
+    .li-side { display: flex; flex-direction: column; align-items: flex-end; gap: .2rem; }
+    .li-time { font-size: .8rem; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+
+    /* EXAM DUTIES */
+    .exam-list { padding: 1.35rem; display: flex; flex-direction: column; gap: .7rem; }
+    .exam-card {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: .8rem; padding: .9rem 1.1rem;
+      background: #FAFBFC; border: 1px solid var(--border);
+      border-left: 4px solid var(--info-border);
+      border-radius: 12px;
+      transition: transform .3s var(--ease), background .2s;
+      animation: slideRow .5s var(--ease) both;
+      animation-delay: calc(var(--i,0)*70ms);
+    }
+    .exam-card:hover { transform: translateX(4px); background: #fff; }
+    .ec-title { font-weight: 700; color: var(--navy); font-size: .92rem; }
+    .ec-meta { font-size: .8rem; color: var(--muted); margin-top: .1rem; }
+    .ec-side { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; }
+
+    /* CALENDAR */
+    .calendar-wrap { padding: 1.35rem; }
+    .cal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1rem;
+    }
+    .cal-title { font-weight: 700; color: var(--navy); font-size: 1.05rem; }
+    .cal-nav {
+      display: flex; gap: .4rem;
+    }
+    .cal-nav button {
+      width: 32px; height: 32px; border-radius: 8px;
+      border: 1px solid var(--border); background: #fff;
+      color: var(--navy); cursor: pointer; transition: .2s;
+      display: grid; place-items: center;
+    }
+    .cal-nav button:hover { background: var(--cyan-bg); border-color: var(--cyan-border); }
+    .cal-grid {
+      display: grid; grid-template-columns: repeat(7,1fr);
+      gap: 3px;
+    }
+    .cal-day-name {
+      font-size: .7rem; font-weight: 700; color: var(--muted);
+      text-align: center; padding: .4rem 0; text-transform: uppercase;
+    }
+    .cal-day {
+      aspect-ratio: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      border-radius: 8px; font-size: .8rem; font-weight: 500;
+      color: var(--text); cursor: pointer; position: relative;
+      transition: background .2s, transform .2s;
+      border: 1px solid transparent;
+    }
+    .cal-day:hover { background: var(--bg); transform: scale(1.05); }
+    .cal-day.other-month { color: #C5CFDB; }
+    .cal-day.today {
+      background: var(--cyan-bg); color: var(--ok);
+      border-color: var(--cyan-border); font-weight: 700;
+    }
+    .cal-day.selected {
+      background: var(--navy); color: #fff; font-weight: 700;
+      box-shadow: 0 4px 12px rgba(20,43,74,.3);
+    }
+    .cal-day .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      position: absolute; bottom: 5px;
+    }
+    .cal-day .dot.academic { background: var(--blue); }
+    .cal-day .dot.holiday { background: var(--danger); }
+    .cal-day .dot.event { background: var(--cyan); }
+
+    .cal-legend {
+      display: flex; gap: 1rem; padding: 1rem 0 0;
+      flex-wrap: wrap; border-top: 1px solid #EDF0F4; margin-top: 1rem;
+    }
+    .legend-item {
+      display: flex; align-items: center; gap: .4rem;
+      font-size: .76rem; color: var(--muted);
+    }
+    .legend-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+    }
+    .legend-dot.academic { background: var(--blue); }
+    .legend-dot.holiday { background: var(--danger); }
+    .legend-dot.event { background: var(--cyan); }
+
+    .cal-detail {
+      margin-top: 1.1rem; padding: 1rem 1.1rem;
+      background: var(--bg); border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .cal-detail h4 {
+      font-size: .85rem; font-weight: 700; color: var(--navy);
+      margin-bottom: .4rem;
+    }
+    .cal-detail p { font-size: .82rem; color: var(--muted); }
+    .cal-detail .event-chip {
+      display: inline-flex; align-items: center; gap: .35rem;
+      font-size: .78rem; font-weight: 600; padding: .2rem .7rem;
+      border-radius: 99px; margin: .2rem .2rem 0 0;
+    }
+    .event-chip.academic { background: var(--info-bg); color: var(--info); }
+    .event-chip.holiday { background: var(--danger-bg); color: var(--danger); }
+    .event-chip.event { background: var(--cyan-bg); color: var(--ok); }
+
+    /* EVENTS */
+    .event-list { padding: 1rem 1.35rem 1.35rem; }
+    .event-item {
+      display: flex; gap: .9rem; align-items: flex-start;
+      padding: .9rem 0; border-bottom: 1px solid #EDF0F4;
+      animation: slideRow .5s var(--ease) both;
+      animation-delay: calc(var(--i,0)*60ms);
+    }
+    .event-item:last-child { border-bottom: 0; }
+    .event-date {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: var(--bg); border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; flex-shrink: 0;
+    }
+    .event-date .day { font-size: 1.2rem; font-weight: 800; color: var(--navy); line-height: 1; }
+    .event-date .month { font-size: .65rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .event-main { flex: 1; min-width: 0; }
+    .event-title { font-weight: 700; color: var(--navy); font-size: .92rem; }
+    .event-meta { font-size: .78rem; color: var(--muted); margin-top: .15rem; }
+    .event-desc { font-size: .8rem; color: var(--muted); margin-top: .25rem; }
+    .event-side { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; flex-shrink: 0; }
+
+    /* EMPTY STATE */
+    .empty {
+      padding: 2.5rem 1.5rem; text-align: center; color: var(--muted); font-size: .9rem;
+    }
+    .empty i {
+      display: block; font-size: 1.8rem; color: #B7C6DA;
+      margin-bottom: .6rem; animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float { 50% { transform: translateY(-6px); } }
+
+    /* BUTTONS */
+    .btn {
+      font-size: .86rem; font-weight: 600; padding: .62rem 1.15rem;
+      border-radius: 10px; cursor: pointer; border: 1px solid transparent;
+      transition: .2s; display: inline-flex; align-items: center; gap: .45rem;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-secondary { background: #fff; color: var(--navy); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--bg); }
+    .btn-sm { font-size: .78rem; padding: .45rem .85rem; }
+
+    .action-bar {
+      display: flex; gap: .6rem; flex-wrap: wrap;
+      padding: 1.1rem 1.35rem; border-top: 1px solid #EDF0F4;
+    }
+
+    /* BADGES */
+    .badge {
+      font-size: .72rem; font-weight: 600; padding: .18rem .65rem;
+      border-radius: 99px; border: 1px solid transparent; white-space: nowrap;
+    }
+    .badge-info { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
+    .badge-ok { background: var(--cyan-bg); color: var(--ok); border-color: var(--cyan-border); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+
+    /* SKELETON */
+    .sk {
+      background: linear-gradient(90deg,#E5ECF5,#F6F9FD,#E5ECF5);
+      background-size: 200% 100%; animation: shimmer 1.3s infinite;
+      border-radius: 14px;
+    }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    .sk-bar { height: 60px; margin-bottom: 1.25rem; }
+    .sk-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.1rem; margin-bottom: 1.25rem; }
+    .sk-stats .sk { height: 88px; }
+    .sk-panel { height: 400px; }
+    .page-content { display: none; }
+    .loaded .page-content { display: block; }
+    .loaded .page-skeleton { display: none; }
+
+    /* FOOTER */
+    .footer {
+      margin-top: 1.75rem; padding-top: 1.1rem;
+      border-top: 1px solid var(--border); font-size: .78rem; color: var(--muted);
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed; left: 50%; bottom: 1.5rem;
+      transform: translate(-50%,30px);
+      background: var(--navy); color: #fff; font-size: .86rem;
+      font-weight: 500; padding: .7rem 1.2rem; border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(11,27,49,.35);
+      opacity: 0; pointer-events: none; transition: .4s var(--ease);
+      z-index: 3000; display: flex; gap: .6rem; align-items: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%,0); }
+
+    /* SIGN-OUT MODAL (identical) */
+    .so-overlay {
+      position: fixed; inset: 0; background: rgba(11,27,49,.55);
+      backdrop-filter: blur(4px); display: flex; align-items: center;
+      justify-content: center; padding: 1.25rem;
+      opacity: 0; visibility: hidden; transition: .25s; z-index: 2000;
+    }
+    .so-overlay.open { opacity: 1; visibility: visible; }
+    .so-modal {
+      background: #fff; border-radius: 18px; max-width: 410px; width: 100%;
+      padding: 1.6rem; transform: translateY(14px) scale(.96);
+      transition: transform .4s var(--ease);
+      box-shadow: 0 30px 60px rgba(11,27,49,.35);
+    }
+    .so-overlay.open .so-modal { transform: none; }
+    .so-icon {
+      width: 46px; height: 46px; border-radius: 13px;
+      background: var(--danger-bg); color: var(--danger);
+      display: grid; place-items: center; margin-bottom: .9rem;
+    }
+    .so-title { font-weight: 700; font-size: 1.1rem; color: var(--navy); }
+    .so-text { font-size: .88rem; color: var(--muted); margin: .35rem 0 1.4rem; }
+    .so-actions { display: flex; justify-content: flex-end; gap: .6rem; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #9A2F2F; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .topbar { padding: .8rem 1.5rem; }
+      .main { padding: 1.5rem; }
+      .stats, .sk-stats { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 820px) {
+      body { flex-direction: column; }
+      .page { margin-left: 0; }
+      .hamburger { display: inline-grid; place-items: center; }
+      .sidebar { transform: translateX(-100%); max-width: 85vw; box-shadow: 8px 0 30px rgba(11,27,49,.3); }
+      .sidebar.open { transform: none; }
+      .sidebar-close { display: grid; place-items: center; }
+      .topbar { padding: .7rem 1rem; }
+      .session { display: none; }
+      .main { padding: 1.1rem 1rem 1.5rem; }
+      .selects { margin-left: 0; width: 100%; }
+      .select { flex: 1; min-width: 0; }
+    }
+    @media (max-width: 640px) {
+      .stats, .sk-stats { gap: .75rem; }
+      .stat { padding: .9rem; }
+      .stat-icon { display: none; }
+      .day-row { grid-template-columns: 80px 1fr; }
+      .cal-day { font-size: .7rem; }
+      .exam-card { flex-direction: column; }
+      .ec-side { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+      .event-item { flex-direction: column; }
+      .event-side { flex-direction: row; align-items: center; width: 100%; justify-content: space-between; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important; transition-duration: .001ms !important;
+        transition-delay: 0s !important;
+      }
+      .reveal { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+  <!-- SIDEBAR (identical nav) -->
+  <aside class="sidebar" id="sidebar" aria-label="Staff navigation">
+    <div class="brand">
+      <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="brand-text">
+        <div class="school-name">Saint Academy</div>
+        <div class="portal-label">Staff Portal</div>
+      </div>
+      <button class="collapse-btn" id="collapseBtn" aria-label="Collapse sidebar" title="Collapse sidebar"><i class="fa-solid fa-angles-left"></i></button>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="nav-title">Workspace</div>
+    <nav class="nav-list" aria-label="Main menu">
+      <a class="nav-item" href="../staff/st-home.html" title="Dashboard">
+        <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a class="nav-item" href="../staff/st-classes.html" title="My Classes">
+        <span class="nav-icon"><i class="fa-solid fa-chalkboard"></i></span>
+        <span class="nav-label">My Classes</span>
+      </a>
+      <a class="nav-item" href="../staff/st-subjects.html" title="My Subjects">
+        <span class="nav-icon"><i class="fa-solid fa-book"></i></span>
+        <span class="nav-label">My Subjects</span>
+      </a>
+      <a class="nav-item" href="../staff/st-student.html" title="Students">
+        <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
+        <span class="nav-label">Students</span>
+      </a>
+      <a class="nav-item" href="../staff/st-attendance.html" title="Attendance">
+        <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
+        <span class="nav-label">Attendance</span>
+      </a>
+      <a class="nav-item" href="../staff/st-assignment.html" title="Assignments">
+        <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
+        <span class="nav-label">Assignments</span>
+      </a>
+      <a class="nav-item" href="../staff/st-assessment.html" title="Assessment & Results">
+        <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span class="nav-label">Assessment &amp; Results</span>
+      </a>
+      <a class="nav-item active" href="../staff/st-timetable.html" aria-current="page" title="Timetable & Calendar">
+        <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
+        <span class="nav-label">Timetable &amp; Calendar</span>
+      </a>
+      <a class="nav-item" href="../staff/st-announcements.html" title="Announcements">
+        <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
+        <span class="nav-label">Announcements</span>
+      </a>
+      <a class="nav-item" href="../staff/st-messages.html" title="Messages">
+        <span class="nav-icon"><i class="fa-solid fa-comment-dots"></i></span>
+        <span class="nav-label">Messages</span>
+      </a>
+    </nav>
+    <div class="account">
+      <div class="nav-title">Account</div>
+      <nav class="nav-list" aria-label="Account">
+        <a class="nav-item" href="../staff/st-profile.html" title="My Profile">
+          <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span>
+          <span class="nav-label">My Profile</span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- PAGE COLUMN -->
+  <div class="page">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        <div class="topbar-titles">
+          <span class="topbar-title" id="topbarStaffName">Staff Member</span>
+          <span class="topbar-subtitle">Saint Academy Staff Portal</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="session" id="sessionBadge">Session —</span>
+        <button class="signout" id="topbarSignOut" aria-label="Sign out" title="Sign out"><i class="fa-solid fa-right-from-bracket"></i></button>
+      </div>
+    </header>
+
+    <main class="main" id="main">
+      <!-- SKELETON -->
+      <div class="page-skeleton">
+        <div class="sk sk-bar"></div>
+        <div class="sk-stats"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+        <div class="sk sk-panel"></div>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="page-content">
+        <section class="welcome">
+          <div>
+            <h1 id="welcomeName">Timetable &amp; Calendar</h1>
+            <p id="welcomeMeta">—</p>
+          </div>
+          <span class="pill-active">Live</span>
+        </section>
+
+        <!-- STATS -->
+        <section class="stats">
+          <div class="stat reveal" style="--i:1">
+            <div class="stat-icon t-submitted"><i class="fa-solid fa-book-open"></i></div>
+            <div class="stat-body"><div class="stat-label">Weekly lessons</div><div class="stat-value" id="statLessons">00</div><div class="stat-sub">Scheduled periods</div></div>
+          </div>
+          <div class="stat reveal" style="--i:2">
+            <div class="stat-icon t-reviewed"><i class="fa-solid fa-chalkboard"></i></div>
+            <div class="stat-body"><div class="stat-label">Assigned classes</div><div class="stat-value" id="statClasses">0</div><div class="stat-sub">Across the week</div></div>
+          </div>
+          <div class="stat reveal" style="--i:3">
+            <div class="stat-icon t-pending"><i class="fa-solid fa-clipboard-check"></i></div>
+            <div class="stat-body"><div class="stat-label">Exam duties</div><div class="stat-value" id="statExams">00</div><div class="stat-sub">Invigilation &amp; supervision</div></div>
+          </div>
+          <div class="stat reveal" style="--i:4">
+            <div class="stat-icon t-overdue"><i class="fa-solid fa-calendar-star"></i></div>
+            <div class="stat-body"><div class="stat-label">Upcoming events</div><div class="stat-value" id="statEvents">00</div><div class="stat-sub">Next 30 days</div></div>
+          </div>
+        </section>
+
+        <!-- MY WEEKLY TIMETABLE -->
+        <section class="panel reveal" style="--i:5">
+          <div class="panel-header">
+            <span class="panel-title"><i class="fa-solid fa-clock"></i>My weekly timetable</span>
+            <div class="selects">
+              <select class="select" id="classFilter" aria-label="Filter by class">
+                <option value="">All classes</option>
+              </select>
+              <select class="select" id="subjectFilter" aria-label="Filter by subject">
+                <option value="">All subjects</option>
+              </select>
+            </div>
+          </div>
+          <div class="tabs" id="viewTabs">
+            <button class="tab-btn active" data-view="week">Weekly view</button>
+            <button class="tab-btn" data-view="day">Daily view</button>
+            <button class="tab-btn" data-view="list">List view</button>
+            <button class="tab-btn" id="todayBtn" style="margin-left:auto"><i class="fa-solid fa-calendar-day"></i> Today</button>
+          </div>
+          <div id="timetableView">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- EXAMINATION DUTIES -->
+        <section class="panel reveal" style="--i:6; margin-top:1.25rem">
+          <div class="panel-header">
+            <span class="panel-title"><i class="fa-solid fa-clipboard-list"></i>Examination duties</span>
+            <span class="badge badge-info" id="examBadge">0 duties</span>
+          </div>
+          <div class="exam-list" id="examList">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="action-bar">
+            <button class="btn btn-secondary btn-sm" id="downloadExamBtn"><i class="fa-solid fa-download"></i> Download duty schedule</button>
+            <button class="btn btn-secondary btn-sm" id="printExamBtn"><i class="fa-solid fa-print"></i> Print</button>
+          </div>
+        </section>
+
+        <!-- SCHOOL CALENDAR -->
+        <section class="panel reveal" style="--i:7; margin-top:1.25rem">
+          <div class="panel-header">
+            <span class="panel-title"><i class="fa-solid fa-calendar-days"></i>School calendar</span>
+          </div>
+          <div class="calendar-wrap">
+            <div class="cal-header">
+              <div class="cal-title" id="calTitle">December 2026</div>
+              <div class="cal-nav">
+                <button id="calPrev" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+                <button id="calNext" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+            </div>
+            <div class="cal-grid" id="calGrid">
+              <!-- Rendered by JS -->
+            </div>
+            <div class="cal-legend">
+              <span class="legend-item"><span class="legend-dot academic"></span> Academic</span>
+              <span class="legend-item"><span class="legend-dot holiday"></span> Holiday</span>
+              <span class="legend-item"><span class="legend-dot event"></span> Event</span>
+            </div>
+            <div class="cal-detail" id="calDetail">
+              <h4>Select a date</h4>
+              <p>Click any date on the calendar to view the events scheduled for that day.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- UPCOMING EVENTS -->
+        <section class="panel reveal" style="--i:8; margin-top:1.25rem">
+          <div class="panel-header">
+            <span class="panel-title"><i class="fa-solid fa-star"></i>Upcoming events</span>
+            <span class="badge badge-ok" id="eventBadge">0 events</span>
+          </div>
+          <div class="event-list" id="eventList">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="action-bar">
+            <button class="btn btn-secondary btn-sm" id="exportEventsBtn"><i class="fa-solid fa-file-export"></i> Export events</button>
+            <button class="btn btn-secondary btn-sm" id="addCalendarBtn"><i class="fa-solid fa-calendar-plus"></i> Add to my calendar</button>
+          </div>
+        </section>
+
+        <!-- DOWNLOAD & PRINT -->
+        <section class="panel reveal" style="--i:9; margin-top:1.25rem">
+          <div class="panel-header">
+            <span class="panel-title"><i class="fa-solid fa-download"></i>Download &amp; print</span>
+          </div>
+          <div class="action-bar" style="border-top:0">
+            <button class="btn btn-primary" id="downloadTimetableBtn"><i class="fa-solid fa-file-pdf"></i> Download weekly timetable (PDF)</button>
+            <button class="btn btn-secondary" id="printTimetableBtn"><i class="fa-solid fa-print"></i> Print timetable</button>
+            <button class="btn btn-secondary" id="downloadEventsBtn"><i class="fa-solid fa-file-export"></i> Export upcoming events</button>
+          </div>
+        </section>
+      </div>
+
+      <footer class="footer">© 2026 Saint Academy, Staff Portal</footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- SIGN-OUT MODAL (identical) -->
+  <div class="so-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
+    <div class="so-modal">
+      <div class="so-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+      <div class="so-title" id="signOutTitle">Sign out of Staff Portal?</div>
+      <div class="so-text">You will return to the login page and need to sign in again to access your account.</div>
+      <div class="so-actions">
+        <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+        <button class="btn btn-danger" id="modalConfirm">Sign out</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    // CONFIG (identical)
+    const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+    const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
+    const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+
+    const ACCESS_TOKEN = sessionStorage.getItem('saintAcademy_staff_token');
+    if (!ACCESS_TOKEN) {
+      window.location.replace('/staff/st-login');
+    }
+
+    // HELPERS
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pad = (v) => String(v).padStart(2, '0');
+
+    function countUp(el, to, dur = 1000) {
+      const from = Number(el.dataset.v || 0);
+      el.dataset.v = to;
+      if (reduced || from === to) { el.textContent = pad(to); return; }
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - t0) / dur, 1);
+        el.textContent = pad(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 4))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    let toastTimer;
+    function toast(msg) {
+      const t = $('toast');
+      t.innerHTML = `<i class="fa-solid fa-circle-check" style="color:#35B9C5"></i>${esc(msg)}`;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // SIDEBAR TOGGLE (identical)
+    const sidebar = $('sidebar');
+    const overlay = $('sidebarOverlay');
+    const hamburgerBtn = $('hamburgerBtn');
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      overlay.classList.add('active');
+      hamburgerBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('active');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    hamburgerBtn.addEventListener('click', () => {
+      if (sidebar.classList.contains('open')) closeSidebar();
+      else openSidebar();
+    });
+    $('sidebarClose').addEventListener('click', closeSidebar);
+    overlay.addEventListener('click', closeSidebar);
+    sidebar.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        if (matchMedia('(max-width: 820px)').matches) closeSidebar();
+      });
+    });
+    window.addEventListener('resize', () => {
+      if (innerWidth > 820) closeSidebar();
+    });
+
+    // AUTHENTICATED FETCH (identical)
+    async function api(path, options = {}) {
+      if (!API_BASE_URL) throw new Error('API base URL not configured');
+      const res = await fetch(`${API_BASE_URL}${path}`, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${ACCESS_TOKEN}`,
+          ...(options.headers || {}),
+        },
+      });
+      if (res.status === 401) {
+        sessionStorage.removeItem('saintAcademy_staff_token');
+        sessionStorage.removeItem('saintAcademy_staff_refresh');
+        window.location.replace('/staff/st-login');
+        throw new Error('Session expired');
+      }
+      if (!res.ok) {
+        let msg = `Request failed (${res.status})`;
+        try { const j = await res.json(); if (j && j.error) msg = j.error; } catch (_) {}
+        throw new Error(msg);
+      }
+      return res.json();
+    }
+
+    // ROUTES (identical keys)
+    const ROUTES = {
+      dashboard: '/staff/dashboard',
+      classes: '/staff/classes',
+      subjects: '/staff/subjects',
+      students: '/staff/students',
+      attendance: '/staff/attendance',
+      assignments: '/staff/assignments',
+      notes: '/staff/lesson-notes',
+      results: '/staff/results',
+      timetable: '/staff/timetable',
+      announcements: '/staff/announcements',
+      messages: '/staff/messages',
+      profile: '/staff/profile',
+    };
+    function go(key) {
+      const path = ROUTES[key];
+      if (!path) return toast("That page isn't available yet.");
+      if (key === 'dashboard') return;
+      location.href = path;
+    }
+    function routeKeyFor(text) {
+      const t = String(text || '').toLowerCase();
+      return Object.keys(ROUTES).find(k => t.includes(k.replace(/s$/, ''))) || '';
+    }
+    $('main').addEventListener('click', (e) => {
+      const el = e.target.closest('[data-go]');
+      if (el) go(el.dataset.go);
+    });
+
+    // COLLAPSIBLE SIDEBAR (identical)
+    const COLLAPSE_KEY = 'saintAcademy_staff_sidebar';
+    const isMobile = () => matchMedia('(max-width: 820px)').matches;
+    function setCollapsed(on) {
+      document.body.classList.toggle('collapsed', on);
+      const label = on ? 'Expand sidebar' : 'Collapse sidebar';
+      $('collapseBtn').setAttribute('aria-label', label);
+      $('collapseBtn').title = label;
+      try { localStorage.setItem(COLLAPSE_KEY, on ? '1' : '0'); } catch (_) {}
+    }
+    $('collapseBtn').addEventListener('click', () => setCollapsed(!document.body.classList.contains('collapsed')));
+    try {
+      if (localStorage.getItem(COLLAPSE_KEY) === '1' && !isMobile()) document.body.classList.add('collapsed');
+    } catch (_) {}
+    window.addEventListener('resize', () => { if (isMobile()) document.body.classList.remove('collapsed'); });
+
+    // SIDEBAR COLLAPSE STYLES (inline to avoid duplicates)
+    (function injectCollapseStyles() {
+      const s = document.createElement('style');
+      s.textContent = `
+        .collapsed .sidebar { padding-left: .5rem; padding-right: .5rem; }
+        .collapsed .brand { flex-direction: column; gap: .7rem; padding: .25rem 0 1.1rem; }
+        .collapsed .brand-text, .collapsed .nav-label, .collapsed .nav-title { display: none; }
+        .collapsed .nav-item { justify-content: center; padding: .75rem 0; }
+        .collapsed .nav-item::before { left: -.5rem; }
+        .collapse-btn { width:30px;height:30px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:#C9D6E6;cursor:pointer;display:grid;place-items:center;font-size:.8rem;flex-shrink:0;transition:background .2s,transform .2s; }
+        .collapse-btn:hover { background: rgba(255,255,255,.14); color: #fff; }
+        .collapse-btn i { transition: transform .4s var(--ease); }
+        .collapsed .collapse-btn i { transform: rotate(180deg); }
+        @media (max-width:820px){ .collapse-btn{display:none;} }
+      `;
+      document.head.appendChild(s);
+    })();
+
+    // HELPERS
+    let firstLoad = true;
+    function formatLongDate(d) {
+      return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+    function formatShortDate(d) {
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    // DEMO DATA (used when API is unavailable, so the page is always useful)
+    const DEMO_TIMETABLE = {
+      Monday: [
+        { time: '8:00–8:40', subject: 'Mathematics', class: 'JSS 2A', room: 'Room 12' },
+        { time: '9:20–10:00', subject: 'Mathematics', class: 'JSS 3B', room: 'Room 15' },
+        { time: '11:20–12:00', subject: 'Basic Mathematics', class: 'Primary 4A', room: 'Room 04' },
+      ],
+      Tuesday: [
+        { time: '8:00–8:40', subject: 'Mathematics', class: 'JSS 3B', room: 'Room 15' },
+        { time: '8:40–9:20', subject: 'Free period', class: '', room: '' },
+        { time: '9:20–10:00', subject: 'Mathematics', class: 'JSS 2A', room: 'Room 12' },
+      ],
+      Wednesday: [
+        { time: '8:00–8:40', subject: 'Basic Mathematics', class: 'Primary 4A', room: 'Room 04' },
+        { time: '10:00–10:40', subject: 'Break', class: '', room: '' },
+        { time: '11:20–12:00', subject: 'Mathematics', class: 'JSS 2A', room: 'Room 12' },
+      ],
+      Thursday: [
+        { time: '8:40–9:20', subject: 'Mathematics', class: 'JSS 3B', room: 'Room 15' },
+        { time: '9:20–10:00', subject: 'Mathematics', class: 'JSS 2A', room: 'Room 12' },
+      ],
+      Friday: [
+        { time: '8:00–8:40', subject: 'Mathematics', class: 'JSS 2A', room: 'Room 12' },
+        { time: '11:20–12:00', subject: 'Basic Mathematics', class: 'Primary 4A', room: 'Room 04' },
+      ],
+    };
+
+    const DEMO_EXAMS = [
+      { exam: 'First Term Examination', date: '2026-12-14', time: '9:00 – 11:00', class: 'JSS 2A', subject: 'Mathematics', venue: 'Main Hall', duty: 'Invigilator' },
+      { exam: 'First Term Examination', date: '2026-12-16', time: '9:00 – 11:00', class: 'JSS 3B', subject: 'Mathematics', venue: 'Main Hall', duty: 'Supervisor' },
+    ];
+
+    const DEMO_EVENTS = [
+      { title: 'Staff Meeting', date: '2026-12-12', time: '10:00', venue: 'Staff Room', description: 'End-of-term review and planning.', audience: 'All Staff', responsibility: 'Attend' },
+      { title: 'Parent-Teacher Conference', date: '2026-12-15', time: '14:00', venue: 'Assembly Hall', description: 'Discuss student progress with parents.', audience: 'Parents & Staff', responsibility: 'Form teachers' },
+      { title: 'Inter-house Sports', date: '2026-12-18', time: '8:00', venue: 'Sports Field', description: 'Annual inter-house sports competition.', audience: 'Whole School', responsibility: 'House master' },
+      { title: 'Examination Preparation', date: '2026-12-20', time: '9:00', venue: 'Exam Hall', description: 'Final preparation for examinations.', audience: 'Exam officers', responsibility: 'Invigilator' },
+      { title: 'School Closing Ceremony', date: '2026-12-22', time: '11:00', venue: 'Assembly Hall', description: 'End-of-term closing ceremony.', audience: 'Whole School', responsibility: 'Attend' },
+    ];
+
+    const DEMO_CALENDAR_EVENTS = {
+      '2026-12-01': [{ title: 'Resumption', type: 'academic' }],
+      '2026-12-05': [{ title: 'Staff Meeting', type: 'event' }],
+      '2026-12-12': [{ title: 'Staff Meeting', type: 'event' }, { title: 'Midterm Break', type: 'holiday' }],
+      '2026-12-15': [{ title: 'Parent-Teacher Conference', type: 'event' }],
+      '2026-12-18': [{ title: 'Inter-house Sports', type: 'event' }],
+      '2026-12-22': [{ title: 'School Closing', type: 'academic' }],
+      '2026-12-25': [{ title: 'Christmas Day', type: 'holiday' }],
+      '2026-12-26': [{ title: 'Boxing Day', type: 'holiday' }],
+    };
+
+    // STATE
+    let state = {
+      timetable: DEMO_TIMETABLE,
+      exams: DEMO_EXAMS,
+      events: DEMO_EVENTS,
+      calendarEvents: DEMO_CALENDAR_EVENTS,
+      currentView: 'week',
+      selectedClass: '',
+      selectedSubject: '',
+      calMonth: 11, // December (0-indexed)
+      calYear: 2026,
+      selectedDate: null,
+      todayLessons: [],
+    };
+
+    // ============================================================
+    // TIMETABLE RENDERING
+    // ============================================================
+    const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+
+    function getFilteredTimetable() {
+      const filtered = {};
+      DAYS.forEach(day => {
+        const lessons = state.timetable[day] || [];
+        filtered[day] = lessons.filter(l => {
+          if (l.subject === 'Break' || l.subject === 'Free period') return true;
+          if (state.selectedClass && !l.class.toLowerCase().includes(state.selectedClass.toLowerCase())) return false;
+          if (state.selectedSubject && !l.subject.toLowerCase().includes(state.selectedSubject.toLowerCase())) return false;
+          return true;
+        });
+      });
+      return filtered;
+    }
+
+    function renderWeekView() {
+      const data = getFilteredTimetable();
+      const times = ['8:00–8:40', '8:40–9:20', '9:20–10:00', '10:00–10:40', '11:20–12:00', '12:00–12:40'];
+
+      let html = `<div class="timetable-wrap"><table class="timetable"><thead><tr><th>Time</th>`;
+      DAYS.forEach(d => { html += `<th>${d}</th>`; });
+      html += `</tr></thead><tbody>`;
+
+      let idx = 0;
+      times.forEach(time => {
+        html += `<tr><td class="time-cell">${time}</td>`;
+        DAYS.forEach(day => {
+          const lessons = (data[day] || []).filter(l => l.time === time);
+          if (lessons.length === 0) {
+            html += `<td><div class="lesson-card free" style="--i:${idx}">—</div></td>`;
+          } else {
+            lessons.forEach(l => {
+              const isBreak = l.subject === 'Break';
+              const isFree = l.subject === 'Free period';
+              const cls = isBreak ? 'break' : isFree ? 'free' : '';
+              if (isBreak || isFree) {
+                html += `<td><div class="lesson-card ${cls}" style="--i:${idx}">${esc(l.subject)}</div></td>`;
+              } else {
+                html += `<td><div class="lesson-card" style="--i:${idx}">
+                  <div class="lc-subject">${esc(l.subject)}</div>
+                  <div class="lc-meta">${esc(l.class || '')}</div>
+                  ${l.room ? `<div class="lc-room"><i class="fa-solid fa-location-dot"></i>${esc(l.room)}</div>` : ''}
+                </div></td>`;
+              }
+              idx++;
+            });
+          }
+        });
+        html += `</tr>`;
+      });
+      html += `</tbody></table></div>`;
+      $('timetableView').innerHTML = html;
+    }
+
+    function renderDayView() {
+      const today = new Date().toLocaleDateString('en-GB', { weekday: 'long' });
+      const dayName = DAYS.includes(today) ? today : 'Monday';
+      const lessons = getFilteredTimetable()[dayName] || [];
+
+      if (lessons.length === 0) {
+        $('timetableView').innerHTML = `<div class="empty"><i class="fa-regular fa-calendar-xmark"></i>No lessons scheduled for ${esc(dayName)}.</div>`;
+        return;
+      }
+
+      let html = `<div class="day-view">`;
+      lessons.forEach((l, i) => {
+        const isBreak = l.subject === 'Break';
+        const isFree = l.subject === 'Free period';
+        const cls = isBreak ? 'break' : isFree ? 'free' : '';
+        html += `<div class="day-row" style="--i:${i}">
+          <div class="day-time">${esc(l.time)}</div>
+          <div class="day-slot ${cls}">
+            ${isBreak || isFree
+              ? `<div class="ds-subject" style="color:var(--muted);font-style:italic">${esc(l.subject)}</div>`
+              : `<div class="ds-subject">${esc(l.subject)}${i === 0 ? '<span class="ds-badge">Next</span>' : ''}</div>
+                 <div class="ds-meta">${esc(l.class || '')}${l.room ? ' · ' + esc(l.room) : ''}</div>`}
+          </div>
+        </div>`;
+      });
+      html += `</div>`;
+      $('timetableView').innerHTML = html;
+    }
+
+    function renderListView() {
+      const data = getFilteredTimetable();
+      const all = [];
+      DAYS.forEach(day => {
+        (data[day] || []).forEach(l => all.push({ ...l, day }));
+      });
+
+      if (all.length === 0) {
+        $('timetableView').innerHTML = `<div class="empty"><i class="fa-regular fa-calendar-xmark"></i>No lessons match your filters.</div>`;
+        return;
+      }
+
+      let html = `<div class="list-view">`;
+      all.forEach((l, i) => {
+        const isBreak = l.subject === 'Break';
+        const isFree = l.subject === 'Free period';
+        html += `<div class="list-item" style="--i:${i}">
+          <div class="li-main">
+            <div class="li-subject" style="${isBreak || isFree ? 'color:var(--muted);font-style:italic' : ''}">${esc(l.subject)}</div>
+            <div class="li-meta">${esc(l.day)}${l.class ? ' · ' + esc(l.class) : ''}${l.room ? ' · ' + esc(l.room) : ''}</div>
+          </div>
+          <div class="li-side">
+            <span class="li-time">${esc(l.time)}</span>
+            ${!isBreak && !isFree ? `<span class="badge badge-ok">${esc(l.class || 'Lesson')}</span>` : ''}
+          </div>
+        </div>`;
+      });
+      html += `</div>`;
+      $('timetableView').innerHTML = html;
+    }
+
+    function renderTimetable() {
+      if (state.currentView === 'week') renderWeekView();
+      else if (state.currentView === 'day') renderDayView();
+      else renderListView();
+    }
+
+    // ============================================================
+    // EXAM DUTIES
+    // ============================================================
+    function renderExams() {
+      const list = $('examList');
+      if (!state.exams || state.exams.length === 0) {
+        list.innerHTML = `<div class="empty"><i class="fa-regular fa-clipboard"></i>No examination duties assigned.</div>`;
+        $('examBadge').textContent = '0 duties';
+        return;
+      }
+      $('examBadge').textContent = `${state.exams.length} dut${state.exams.length === 1 ? 'y' : 'ies'}`;
+      list.innerHTML = state.exams.map((e, i) => `
+        <div class="exam-card" style="--i:${i}">
+          <div>
+            <div class="ec-title">${esc(e.exam)}</div>
+            <div class="ec-meta"><i class="fa-solid fa-calendar" style="color:var(--cyan);margin-right:.3rem"></i>${esc(formatShortDate(new Date(e.date)))} · ${esc(e.time)}</div>
+            <div class="ec-meta"><i class="fa-solid fa-chalkboard" style="color:var(--cyan);margin-right:.3rem"></i>${esc(e.class)} · ${esc(e.subject)} · ${esc(e.venue)}</div>
+          </div>
+          <div class="ec-side">
+            <span class="badge ${e.duty === 'Supervisor' ? 'badge-warn' : 'badge-info'}">${esc(e.duty)}</span>
+          </div>
+        </div>`).join('');
+    }
+
+    // ============================================================
+    // CALENDAR
+    // ============================================================
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+    function renderCalendar() {
+      const year = state.calYear, month = state.calMonth;
+      $('calTitle').textContent = `${MONTHS[month]} ${year}`;
+
+      const firstDay = new Date(year, month, 1).getDay(); // 0=Sun
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const prevMonthDays = new Date(year, month, 0).getDate();
+
+      let html = '';
+      ['S','M','T','W','T','F','S'].forEach(d => {
+        html += `<div class="cal-day-name">${d}</div>`;
+      });
+
+      // Leading blanks from previous month
+      for (let i = firstDay - 1; i >= 0; i--) {
+        html += `<div class="cal-day other-month">${prevMonthDays - i}</div>`;
+      }
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${year}-${pad(month + 1)}-${pad(d)}`;
+        const isToday = dateStr === todayStr;
+        const isSelected = state.selectedDate === dateStr;
+        const events = state.calendarEvents[dateStr] || [];
+        const dots = events.map(e => `<span class="dot ${e.type}"></span>`).join('');
+        html += `<div class="cal-day ${isToday ? 'today' : ''} ${isSelected ? 'selected' : ''}" data-date="${dateStr}">
+          ${d}${dots}
+        </div>`;
+      }
+
+      // Trailing blanks
+      const total = firstDay + daysInMonth;
+      const trailing = (7 - (total % 7)) % 7;
+      for (let i = 1; i <= trailing; i++) {
+        html += `<div class="cal-day other-month">${i}</div>`;
+      }
+
+      $('calGrid').innerHTML = html;
+
+      // Bind clicks
+      $('calGrid').querySelectorAll('.cal-day[data-date]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.selectedDate = el.dataset.date;
+          renderCalendar();
+          renderCalDetail();
+        });
+      });
+    }
+
+    function renderCalDetail() {
+      const detail = $('calDetail');
+      if (!state.selectedDate) {
+        detail.innerHTML = `<h4>Select a date</h4><p>Click any date on the calendar to view the events scheduled for that day.</p>`;
+        return;
+      }
+      const d = new Date(state.selectedDate);
+      const dateLabel = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const events = state.calendarEvents[state.selectedDate] || [];
+      if (events.length === 0) {
+        detail.innerHTML = `<h4>${dateLabel}</h4><p>No events scheduled for this day.</p>`;
+      } else {
+        detail.innerHTML = `<h4>${dateLabel}</h4>${events.map(e =>
+          `<span class="event-chip ${e.type}"><i class="fa-solid fa-circle" style="font-size:.4rem"></i>${esc(e.title)}</span>`
+        ).join('')}`;
+      }
+    }
+
+    // ============================================================
+    // UPCOMING EVENTS
+    // ============================================================
+    function renderEvents() {
+      const list = $('eventList');
+      const today = new Date();
+      const sorted = [...state.events]
+        .map(e => ({ ...e, _date: new Date(e.date) }))
+        .filter(e => e._date >= new Date(today.getFullYear(), today.getMonth(), today.getDate()))
+        .sort((a, b) => a._date - b._date);
+
+      if (sorted.length === 0) {
+        list.innerHTML = `<div class="empty"><i class="fa-regular fa-calendar"></i>No upcoming events.</div>`;
+        $('eventBadge').textContent = '0 events';
+        return;
+      }
+      $('eventBadge').textContent = `${sorted.length} event${sorted.length === 1 ? '' : 's'}`;
+      list.innerHTML = sorted.map((e, i) => {
+        const d = e._date;
+        return `<div class="event-item" style="--i:${i}">
+          <div class="event-date">
+            <span class="day">${d.getDate()}</span>
+            <span class="month">${d.toLocaleDateString('en-GB', { month: 'short' })}</span>
+          </div>
+          <div class="event-main">
+            <div class="event-title">${esc(e.title)}</div>
+            <div class="event-meta"><i class="fa-solid fa-clock" style="color:var(--cyan);margin-right:.3rem"></i>${esc(e.time)} · ${esc(e.venue)}</div>
+            <div class="event-desc">${esc(e.description)}</div>
+            <div class="event-meta" style="margin-top:.3rem">
+              <span class="badge badge-info">${esc(e.audience)}</span>
+              ${e.responsibility ? `<span class="badge badge-ok" style="margin-left:.3rem">${esc(e.responsibility)}</span>` : ''}
+            </div>
+          </div>
+          <div class="event-side">
+            <span class="badge ${e.responsibility && e.responsibility !== 'Attend' ? 'badge-warn' : 'badge-info'}">${esc(e.responsibility || 'General')}</span>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ============================================================
+    // TODAY'S SCHEDULE HIGHLIGHT
+    // ============================================================
+    function renderTodayLessons() {
+      const today = new Date().toLocaleDateString('en-GB', { weekday: 'long' });
+      const dayName = DAYS.includes(today) ? today : 'Monday';
+      return (state.timetable[dayName] || []).filter(l => l.subject !== 'Break' && l.subject !== 'Free period');
+    }
+
+    // ============================================================
+    // STATS
+    // ============================================================
+    function updateStats() {
+      let lessonCount = 0;
+      DAYS.forEach(d => {
+        (state.timetable[d] || []).forEach(l => {
+          if (l.subject !== 'Break' && l.subject !== 'Free period') lessonCount++;
+        });
+      });
+      const classes = new Set();
+      DAYS.forEach(d => (state.timetable[d] || []).forEach(l => { if (l.class) classes.add(l.class); }));
+
+      countUp($('statLessons'), lessonCount);
+      countUp($('statClasses'), classes.size);
+      countUp($('statExams'), state.exams.length);
+      countUp($('statEvents'), state.events.length);
+    }
+
+    // ============================================================
+    // FILTERS
+    // ============================================================
+    function populateFilters() {
+      const classSet = new Set();
+      const subjectSet = new Set();
+      DAYS.forEach(d => (state.timetable[d] || []).forEach(l => {
+        if (l.class) classSet.add(l.class);
+        if (l.subject && l.subject !== 'Break' && l.subject !== 'Free period') subjectSet.add(l.subject);
+      }));
+
+      const classSelect = $('classFilter');
+      classSelect.innerHTML = `<option value="">All classes</option>` +
+        [...classSet].sort().map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+
+      const subjectSelect = $('subjectFilter');
+      subjectSelect.innerHTML = `<option value="">All subjects</option>` +
+        [...subjectSet].sort().map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+
+      classSelect.addEventListener('change', () => {
+        state.selectedClass = classSelect.value;
+        renderTimetable();
+      });
+      subjectSelect.addEventListener('change', () => {
+        state.selectedSubject = subjectSelect.value;
+        renderTimetable();
+      });
+    }
+
+    // ============================================================
+    // INITIAL LOAD
+    // ============================================================
+    async function loadPage() {
+      const main = $('main');
+      if (firstLoad) main.classList.remove('loaded');
+
+      try {
+        const [staff, school] = await Promise.all([
+          api('/api/staff/me').catch(() => null),
+          fetch(`${API_BASE_URL}/api/school`).then(r => r.json()).catch(() => null),
+        ]);
+
+        if (school?.session) $('sessionBadge').textContent = `Session ${school.session}`;
+
+        const name = staff?.full_name || 'Staff Member';
+        const title = staff?.title || '';
+        const full = `${title ? title + ' ' : ''}${name}`;
+        $('topbarStaffName').textContent = full;
+        $('welcomeName').textContent = `Timetable & Calendar, ${full.split(' ')[0] || 'Teacher'}`;
+        $('welcomeMeta').textContent = `${formatLongDate(new Date())} · Academic Session ${school?.session || '—'}`;
+
+        // Try to load real data; fall back to demo data
+        try {
+          const tt = await api('/api/staff/timetable');
+          if (tt && typeof tt === 'object' && tt.Monday) state.timetable = tt;
+          else if (tt && tt.timetable) state.timetable = tt.timetable;
+        } catch (_) { /* use demo */ }
+
+        try {
+          const ex = await api('/api/staff/exam-duties');
+          if (Array.isArray(ex) && ex.length) state.exams = ex;
+          else if (ex && Array.isArray(ex.duties)) state.exams = ex.duties;
+        } catch (_) { /* use demo */ }
+
+        try {
+          const ev = await api('/api/staff/events');
+          if (Array.isArray(ev) && ev.length) state.events = ev;
+          else if (ev && Array.isArray(ev.events)) state.events = ev.events;
+        } catch (_) { /* use demo */ }
+
+        // Render everything
+        updateStats();
+        populateFilters();
+        renderTimetable();
+        renderExams();
+        renderCalendar();
+        renderCalDetail();
+        renderEvents();
+
+        main.classList.add('loaded');
+        firstLoad = false;
+      } catch (err) {
+        console.error('Page load failed:', err);
+        main.classList.add('loaded');
+        // Still render demo data so the page is never broken
+        updateStats();
+        populateFilters();
+        renderTimetable();
+        renderExams();
+        renderCalendar();
+        renderCalDetail();
+        renderEvents();
+      }
+    }
+
+    // ============================================================
+    // EVENT LISTENERS
+    // ============================================================
+
+    // View tabs
+    $('viewTabs').querySelectorAll('.tab-btn[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $('viewTabs').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.currentView = btn.dataset.view;
+        renderTimetable();
+      });
+    });
+
+    // Today button
+    $('todayBtn').addEventListener('click', () => {
+      state.currentView = 'day';
+      $('viewTabs').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      $('todayBtn').classList.add('active');
+      renderTimetable();
+    });
+
+    // Calendar navigation
+    $('calPrev').addEventListener('click', () => {
+      state.calMonth--;
+      if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+      renderCalendar();
+      renderCalDetail();
+    });
+    $('calNext').addEventListener('click', () => {
+      state.calMonth++;
+      if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+      renderCalendar();
+      renderCalDetail();
+    });
+
+    // Download / print actions (placeholder implementations)
+    $('downloadTimetableBtn').addEventListener('click', () => toast('Weekly timetable PDF download started (demo).'));
+    $('printTimetableBtn').addEventListener('click', () => { toast('Preparing timetable for printing…'); setTimeout(() => window.print(), 600); });
+    $('downloadExamBtn').addEventListener('click', () => toast('Examination duty schedule download started (demo).'));
+    $('printExamBtn').addEventListener('click', () => { toast('Preparing exam schedule for printing…'); setTimeout(() => window.print(), 600); });
+    $('exportEventsBtn').addEventListener('click', () => toast('Upcoming events exported (demo).'));
+    $('downloadEventsBtn').addEventListener('click', () => toast('Upcoming events export started (demo).'));
+    $('addCalendarBtn').addEventListener('click', () => toast('Events added to your personal calendar (demo).'));
+
+    // SIGN-OUT (identical)
+    const signOutModal = $('signOutModal');
+    const modalConfirm = $('modalConfirm');
+
+    function openSignOutModal() {
+      signOutModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSignOutModal() {
+      signOutModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    $('topbarSignOut').addEventListener('click', openSignOutModal);
+    $('modalCancel').addEventListener('click', closeSignOutModal);
+    signOutModal.addEventListener('click', (e) => {
+      if (e.target === signOutModal) closeSignOutModal();
+    });
+    modalConfirm.addEventListener('click', async () => {
+      modalConfirm.disabled = true;
+      modalConfirm.textContent = 'Signing out…';
+      try {
+        if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+          const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+          const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          await supabase.auth.signOut();
+        }
+      } catch (_) {}
+      sessionStorage.removeItem('saintAcademy_staff_token');
+      sessionStorage.removeItem('saintAcademy_staff_refresh');
+      window.location.replace('/staff/st-login');
+    });
+
+    // ESCAPE closes top-most layer
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (signOutModal.classList.contains('open')) closeSignOutModal();
+      else if (sidebar.classList.contains('open')) closeSidebar();
+    });
+
+    // INIT
+    loadPage();
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) loadPage();
+    });
+  </script>
+</body>
+</html>

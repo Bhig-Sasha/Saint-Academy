@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saint Academy · My Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    /* ============================================================
+       MIDNIGHT BLUE & SKY — Standalone Profile Theme
+       ============================================================ */
+    :root {
+      --navy: #142B4A;
+      --navy-deep: #0B1B31;
+      --blue: #3478C8;
+      --blue-hover: #2B66AE;
+      --cyan: #35B9C5;
+      --cyan-bg: #E6F7F9;
+      --cyan-border: #B8E5EA;
+      --bg: #F2F6FB;
+      --card: #fff;
+      --text: #18283D;
+      --muted: #6B7C93;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E0;
+      --danger: #B33A3A;
+      --danger-bg: #FDF2F2;
+      --danger-border: #F0D0D0;
+      --warn: #8A6A1F;
+      --warn-bg: #FBF4E6;
+      --warn-border: #EADCB8;
+      --info: #2B5C8A;
+      --info-bg: #E8F0FB;
+      --info-border: #C3D6E8;
+      --ok: #1E7A83;
+      --ease: cubic-bezier(.22,1,.36,1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      padding: 2rem 1rem 3rem;
+    }
+    button { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    html { scrollbar-width: thin; scrollbar-color: #B7C6DA var(--bg); }
+    ::-webkit-scrollbar { width: 10px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #B7C6DA; border-radius: 99px; border: 2px solid var(--bg); }
+
+    /* LAYOUT */
+    .profile-shell {
+      max-width: 760px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* BACK LINK */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .84rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: .45rem .8rem;
+      border-radius: 10px;
+      transition: background .2s, color .2s, transform .2s var(--ease);
+      margin-bottom: 1.25rem;
+    }
+    .back-link:hover {
+      background: var(--card);
+      color: var(--navy);
+      transform: translateX(-3px);
+    }
+    .back-link i { font-size: .72rem; }
+
+    /* HEADER CARD */
+    .profile-header {
+      background: linear-gradient(120deg,var(--navy) 0%,#1B3C69 60%,#215A8E 100%);
+      border-radius: 20px;
+      padding: 1.75rem 2rem;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 18px 40px -18px rgba(20,43,74,.6);
+      animation: rise .6s var(--ease) both;
+    }
+    .profile-header::before {
+      content: "";
+      position: absolute;
+      width: 280px; height: 280px;
+      right: -80px; top: -120px;
+      border-radius: 50%;
+      background: var(--cyan);
+      filter: blur(60px);
+      opacity: .35;
+      pointer-events: none;
+    }
+    .profile-header::after {
+      content: "";
+      position: absolute;
+      width: 200px; height: 200px;
+      left: 30%; bottom: -140px;
+      border-radius: 50%;
+      background: var(--blue);
+      filter: blur(60px);
+      opacity: .35;
+      pointer-events: none;
+    }
+    .profile-header > * { position: relative; z-index: 1; }
+
+    .ph-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.4rem;
+    }
+    .ph-eyebrow {
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: #A9CBEA;
+      margin-bottom: .5rem;
+    }
+    .ph-status {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .74rem;
+      font-weight: 600;
+      padding: .32rem .75rem;
+      border-radius: 99px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.22);
+      backdrop-filter: blur(4px);
+    }
+    .ph-status::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(53,185,197,.6); }
+      70% { box-shadow: 0 0 0 7px rgba(53,185,197,0); }
+      100% { box-shadow: 0 0 0 0 rgba(53,185,197,0); }
+    }
+
+    .ph-body {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+    .avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 24px;
+      background: linear-gradient(135deg,var(--blue),var(--cyan));
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      border: 3px solid rgba(255,255,255,.3);
+      box-shadow: 0 10px 24px rgba(11,27,49,.4);
+      letter-spacing: -.02em;
+    }
+    .avatar-upload {
+      position: absolute;
+      bottom: -6px;
+      right: -6px;
+      width: 30px; height: 30px;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      display: grid;
+      place-items: center;
+      font-size: .72rem;
+      cursor: pointer;
+      transition: transform .25s var(--ease), background .2s;
+    }
+    .avatar-upload:hover { transform: scale(1.1); background: var(--cyan-bg); }
+
+    .ph-info { flex: 1; min-width: 200px; }
+    .ph-name {
+      font-size: clamp(1.4rem,2.6vw,1.75rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      line-height: 1.2;
+    }
+    .ph-id {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin-top: .35rem;
+      font-size: .84rem;
+      color: #C9DBF0;
+    }
+    .ph-id .dot {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: #7EA8CC;
+    }
+    .ph-tags {
+      display: flex;
+      gap: .45rem;
+      flex-wrap: wrap;
+      margin-top: .8rem;
+    }
+    .ph-tag {
+      font-size: .74rem;
+      font-weight: 600;
+      padding: .28rem .7rem;
+      border-radius: 99px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+    }
+    .ph-tag.verified {
+      background: rgba(53,185,197,.22);
+      border-color: rgba(53,185,197,.5);
+      color: #BDF0F4;
+    }
+    .ph-tag.verified i { margin-right: .25rem; font-size: .65rem; }
+
+    /* SECTION CARD */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 1.1rem;
+      animation: rise .6s var(--ease) both;
+      animation-delay: calc(var(--i,0)*80ms);
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      padding: 1.05rem 1.35rem;
+      border-bottom: 1px solid #EDF0F4;
+    }
+    .section-title {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: .96rem;
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+    }
+    .section-title i { color: var(--cyan); font-size: .9rem; }
+    .section-action {
+      background: none;
+      border: 0;
+      color: var(--blue);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: .8rem;
+      cursor: pointer;
+      display: inline-flex;
+      gap: .4rem;
+      align-items: center;
+      padding: .3rem .5rem;
+      border-radius: 8px;
+      transition: background .2s, color .2s;
+    }
+    .section-action:hover { background: var(--cyan-bg); color: var(--ok); }
+    .section-action i { font-size: .7rem; transition: transform .3s var(--ease); }
+    .section-action:hover i { transform: translateX(3px); }
+
+    .section-body {
+      padding: 1.25rem 1.35rem;
+    }
+
+    /* INFO ROWS */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 1.5rem;
+    }
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      gap: .2rem;
+    }
+    .info-label {
+      font-size: .76rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .info-value {
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--navy);
+      word-break: break-word;
+    }
+    .info-value.mono { font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+
+    /* ACCOUNT LIST (security) */
+    .account-list {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+    .account-item {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      padding: .85rem 1rem;
+      border-radius: 12px;
+      background: #FAFBFC;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform .3s var(--ease), background .2s, border-color .2s;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+    .account-item:hover {
+      background: #fff;
+      border-color: var(--border-strong);
+      transform: translateX(3px);
+    }
+    .account-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--cyan-bg);
+      color: var(--ok);
+      display: grid;
+      place-items: center;
+      font-size: .9rem;
+      flex-shrink: 0;
+      transition: transform .35s var(--ease);
+    }
+    .account-item:hover .account-icon { transform: rotate(-8deg) scale(1.08); }
+    .account-text { flex: 1; min-width: 0; }
+    .account-title {
+      font-weight: 600;
+      font-size: .88rem;
+      color: var(--navy);
+    }
+    .account-desc {
+      font-size: .78rem;
+      color: var(--muted);
+      margin-top: .05rem;
+    }
+    .account-chevron {
+      color: var(--muted);
+      font-size: .75rem;
+      transition: transform .3s var(--ease), color .2s;
+    }
+    .account-item:hover .account-chevron {
+      transform: translateX(3px);
+      color: var(--cyan);
+    }
+
+    /* SIGN OUT */
+    .signout-bar {
+      margin-top: 1.4rem;
+      display: flex;
+      justify-content: center;
+      animation: rise .6s var(--ease) both;
+      animation-delay: .5s;
+    }
+    .signout-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      font-size: .88rem;
+      font-weight: 600;
+      padding: .75rem 1.6rem;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+      cursor: pointer;
+      transition: background .2s, transform .25s var(--ease), box-shadow .25s;
+    }
+    .signout-btn:hover {
+      background: var(--danger-bg);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -12px rgba(179,58,58,.4);
+    }
+
+    /* FOOTER */
+    .profile-footer {
+      text-align: center;
+      font-size: .78rem;
+      color: var(--muted);
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      animation: rise .6s var(--ease) both;
+      animation-delay: .6s;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11,27,49,.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: .25s;
+      z-index: 2000;
+    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 460px;
+      width: 100%;
+      padding: 1.6rem;
+      transform: translateY(14px) scale(.96);
+      transition: transform .4s var(--ease);
+      box-shadow: 0 30px 60px rgba(11,27,49,.35);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-overlay.open .modal { transform: none; }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.1rem;
+    }
+    .modal-title { font-weight: 700; font-size: 1.05rem; color: var(--navy); }
+    .modal-subtitle { font-size: .82rem; color: var(--muted); margin-top: .15rem; }
+    .modal-close {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+      transition: .2s;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .modal-close:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+    .form-group { margin-bottom: 1rem; }
+    .form-label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: .35rem;
+    }
+    .form-control {
+      width: 100%;
+      padding: .6rem .8rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: .86rem;
+      color: var(--text);
+      transition: border-color .2s;
+      background: #fff;
+    }
+    .form-control:focus { outline: none; border-color: var(--cyan); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: .6rem;
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #EDF0F4;
+    }
+    .btn {
+      font-size: .86rem;
+      font-weight: 600;
+      padding: .62rem 1.15rem;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-secondary { background: #fff; color: var(--navy); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--bg); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #9A2F2F; }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: .8rem 0;
+      border-bottom: 1px solid #EDF0F4;
+    }
+    .toggle-row:last-child { border-bottom: 0; }
+    .toggle-text { flex: 1; min-width: 0; }
+    .toggle-title { font-size: .86rem; font-weight: 600; color: var(--navy); }
+    .toggle-desc { font-size: .76rem; color: var(--muted); margin-top: .1rem; }
+    .toggle {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      border: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background .25s;
+    }
+    .toggle::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform .25s var(--ease);
+      box-shadow: 0 1px 4px rgba(11,27,49,.25);
+    }
+    .toggle.on { background: var(--cyan); }
+    .toggle.on::after { transform: translateX(18px); }
+
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+    .activity-item {
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+      padding: .7rem .9rem;
+      background: #FAFBFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .activity-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--info-bg);
+      color: var(--info);
+      display: grid;
+      place-items: center;
+      font-size: .8rem;
+      flex-shrink: 0;
+    }
+    .activity-main { flex: 1; min-width: 0; }
+    .activity-title { font-size: .84rem; font-weight: 600; color: var(--navy); }
+    .activity-meta { font-size: .74rem; color: var(--muted); margin-top: .1rem; }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translate(-50%,30px);
+      background: var(--navy);
+      color: #fff;
+      font-size: .86rem;
+      font-weight: 500;
+      padding: .7rem 1.2rem;
+      border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(11,27,49,.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: .4s var(--ease);
+      z-index: 3000;
+      display: flex;
+      gap: .6rem;
+      align-items: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%,0); }
+
+    /* ANIMATIONS */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px) scale(.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      body { padding: 1.25rem .85rem 2rem; }
+      .profile-header { padding: 1.4rem 1.2rem; }
+      .ph-body { gap: 1rem; }
+      .avatar { width: 76px; height: 76px; font-size: 1.6rem; border-radius: 20px; }
+      .info-grid { grid-template-columns: 1fr; gap: .85rem; }
+      .section-body { padding: 1.1rem 1.15rem; }
+      .section-header { padding: .95rem 1.15rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: .001ms !important;
+        transition-delay: 0s !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="profile-shell">
+    <!-- BACK LINK -->
+    <a class="back-link" href="../staff/st-home.html">
+      <i class="fa-solid fa-arrow-left"></i>
+      Back to dashboard
+    </a>
+
+    <!-- HEADER CARD -->
+    <header class="profile-header">
+      <div class="ph-top">
+        <div class="ph-eyebrow">Staff Account</div>
+        <span class="ph-status">Active</span>
+      </div>
+      <div class="ph-body">
+        <div class="avatar-wrap">
+          <div class="avatar" id="avatarInitials">JA</div>
+          <button class="avatar-upload" id="avatarUpload" aria-label="Change profile picture" title="Change profile picture">
+            <i class="fa-solid fa-camera"></i>
+          </button>
+        </div>
+        <div class="ph-info">
+          <div class="ph-name" id="profileName">Mr. James Anderson</div>
+          <div class="ph-id">
+            <span id="profileStaffId">STF-0024</span>
+            <span class="dot"></span>
+            <span id="profileRole">Teaching Staff</span>
+            <span class="dot"></span>
+            <span id="profileSection">Secondary School</span>
+          </div>
+          <div class="ph-tags">
+            <span class="ph-tag verified"><i class="fa-solid fa-circle-check"></i>Verified</span>
+            <span class="ph-tag" id="profileDeptTag">Mathematics</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- PERSONAL INFORMATION -->
+    <section class="section" style="--i:1">
+      <div class="section-header">
+        <span class="section-title"><i class="fa-solid fa-user"></i>Personal Information</span>
+        <button class="section-action" data-modal="personalModal">Edit <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <div class="section-body">
+        <div class="info-grid">
+          <div class="info-row">
+            <span class="info-label">Full Name</span>
+            <span class="info-value" id="infoFullName">James Anderson</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Gender</span>
+            <span class="info-value" id="infoGender">Male</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Date of Birth</span>
+            <span class="info-value" id="infoDob">12 March 1988</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Staff ID</span>
+            <span class="info-value mono" id="infoStaffId">STF-0024</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT INFORMATION -->
+    <section class="section" style="--i:2">
+      <div class="section-header">
+        <span class="section-title"><i class="fa-solid fa-address-card"></i>Contact Information</span>
+        <button class="section-action" data-modal="contactModal">Edit <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <div class="section-body">
+        <div class="info-grid">
+          <div class="info-row">
+            <span class="info-label">Email</span>
+            <span class="info-value" id="infoEmail">james@school.edu</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Phone</span>
+            <span class="info-value mono" id="infoPhone">0803 XXX XXXX</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFESSIONAL INFORMATION -->
+    <section class="section" style="--i:3">
+      <div class="section-header">
+        <span class="section-title"><i class="fa-solid fa-briefcase"></i>Professional Information</span>
+      </div>
+      <div class="section-body">
+        <div class="info-grid">
+          <div class="info-row">
+            <span class="info-label">Department</span>
+            <span class="info-value" id="infoDept">Mathematics</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Responsibility</span>
+            <span class="info-value" id="infoResponsibility">Form Teacher</span>
+          </div>
+          <div class="info-row" style="grid-column:1/-1">
+            <span class="info-label">Assigned Classes</span>
+            <span class="info-value" id="infoClasses">JSS 2A, SS 1A</span>
+          </div>
+        </div>
+        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid #EDF0F4;font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:.45rem">
+          <i class="fa-solid fa-lock" style="color:var(--border-strong)"></i>
+          Managed by school administration.
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCOUNT & SECURITY -->
+    <section class="section" style="--i:4">
+      <div class="section-header">
+        <span class="section-title"><i class="fa-solid fa-shield-halved"></i>Account &amp; Security</span>
+      </div>
+      <div class="section-body" style="padding-top:.85rem;padding-bottom:.85rem">
+        <div class="account-list">
+          <button class="account-item" data-modal="passwordModal">
+            <div class="account-icon"><i class="fa-solid fa-key"></i></div>
+            <div class="account-text">
+              <div class="account-title">Change Password</div>
+              <div class="account-desc">Update your login password</div>
+            </div>
+            <i class="fa-solid fa-chevron-right account-chevron"></i>
+          </button>
+          <button class="account-item" data-modal="activityModal">
+            <div class="account-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <div class="account-text">
+              <div class="account-title">Login Activity</div>
+              <div class="account-desc">Review your recent account activity</div>
+            </div>
+            <i class="fa-solid fa-chevron-right account-chevron"></i>
+          </button>
+          <button class="account-item" data-modal="notificationsModal">
+            <div class="account-icon"><i class="fa-solid fa-bell"></i></div>
+            <div class="account-text">
+              <div class="account-title">Notification Preferences</div>
+              <div class="account-desc">Manage optional alerts</div>
+            </div>
+            <i class="fa-solid fa-chevron-right account-chevron"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGN OUT -->
+    <div class="signout-bar">
+      <button class="signout-btn" id="signOutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Sign Out
+      </button>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="profile-footer">
+      Saint Academy · Staff Account
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- ============================================================
+       MODALS
+       ============================================================ -->
+
+  <!-- PERSONAL INFORMATION MODAL -->
+  <div class="modal-overlay" id="personalModal" role="dialog" aria-modal="true" aria-labelledby="personalModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="personalModalTitle">Edit Personal Information</div>
+          <div class="modal-subtitle">Update your personal details.</div>
+        </div>
+        <button class="modal-close" data-close="personalModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="personalForm">
+        <div class="form-group">
+          <label class="form-label" for="pFullName">Full Name</label>
+          <input class="form-control" id="pFullName" type="text" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="pGender">Gender</label>
+            <select class="form-control" id="pGender">
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pDob">Date of Birth</label>
+            <input class="form-control" id="pDob" type="date" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Staff ID</label>
+          <input class="form-control" id="pStaffId" type="text" readonly style="background:var(--bg);cursor:not-allowed" />
+          <div style="font-size:.74rem;color:var(--muted);margin-top:.25rem">Staff ID is assigned by the school administration.</div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="personalModal">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div class="modal-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="contactModalTitle">Edit Contact Information</div>
+          <div class="modal-subtitle">Update your email and phone number.</div>
+        </div>
+        <button class="modal-close" data-close="contactModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="contactForm">
+        <div class="form-group">
+          <label class="form-label" for="cEmail">Email</label>
+          <input class="form-control" id="cEmail" type="email" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cPhone">Phone</label>
+          <input class="form-control" id="cPhone" type="tel" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="contactModal">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PASSWORD MODAL -->
+  <div class="modal-overlay" id="passwordModal" role="dialog" aria-modal="true" aria-labelledby="passwordModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="passwordModalTitle">Change Password</div>
+          <div class="modal-subtitle">Choose a strong password to protect your account.</div>
+        </div>
+        <button class="modal-close" data-close="passwordModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="passwordForm">
+        <div class="form-group">
+          <label class="form-label" for="pwCurrent">Current password</label>
+          <input class="form-control" id="pwCurrent" type="password" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pwNew">New password</label>
+          <input class="form-control" id="pwNew" type="password" required minlength="8" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pwConfirm">Confirm new password</label>
+          <input class="form-control" id="pwConfirm" type="password" required minlength="8" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="passwordModal">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-key"></i> Update password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- LOGIN ACTIVITY MODAL -->
+  <div class="modal-overlay" id="activityModal" role="dialog" aria-modal="true" aria-labelledby="activityModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="activityModalTitle">Login Activity</div>
+          <div class="modal-subtitle">Recent sessions on your account.</div>
+        </div>
+        <button class="modal-close" data-close="activityModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="activity-list" id="activityList">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close="activityModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS MODAL -->
+  <div class="modal-overlay" id="notificationsModal" role="dialog" aria-modal="true" aria-labelledby="notificationsModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="notificationsModalTitle">Notification Preferences</div>
+          <div class="modal-subtitle">Manage optional alerts for your account.</div>
+        </div>
+        <button class="modal-close" data-close="notificationsModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="notificationsList">
+        <div class="toggle-row">
+          <div class="toggle-text">
+            <div class="toggle-title">New messages</div>
+            <div class="toggle-desc">Get notified when you receive a new message</div>
+          </div>
+          <button class="toggle on" data-pref="messages" aria-label="Toggle messages notifications"></button>
+        </div>
+        <div class="toggle-row">
+          <div class="toggle-text">
+            <div class="toggle-title">Assignment updates</div>
+            <div class="toggle-desc">Alerts when students submit assignments</div>
+          </div>
+          <button class="toggle on" data-pref="assignments" aria-label="Toggle assignment notifications"></button>
+        </div>
+        <div class="toggle-row">
+          <div class="toggle-text">
+            <div class="toggle-title">Announcements</div>
+            <div class="toggle-desc">School notices and circulars</div>
+          </div>
+          <button class="toggle on" data-pref="announcements" aria-label="Toggle announcement notifications"></button>
+        </div>
+        <div class="toggle-row">
+          <div class="toggle-text">
+            <div class="toggle-title">Timetable changes</div>
+            <div class="toggle-desc">Notifications when your schedule is updated</div>
+          </div>
+          <button class="toggle on" data-pref="timetable" aria-label="Toggle timetable notifications"></button>
+        </div>
+        <div class="toggle-row">
+          <div class="toggle-text">
+            <div class="toggle-title">Weekly summary email</div>
+            <div class="toggle-desc">A digest of your week every Friday</div>
+          </div>
+          <button class="toggle" data-pref="weekly" aria-label="Toggle weekly summary"></button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close="notificationsModal">Close</button>
+        <button type="button" class="btn btn-primary" id="saveNotifications"><i class="fa-solid fa-check"></i> Save preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGN OUT CONFIRM MODAL -->
+  <div class="modal-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="signOutTitle">Sign out of Staff Portal?</div>
+          <div class="modal-subtitle">You will need to sign in again to access your account.</div>
+        </div>
+        <button class="modal-close" data-close="signOutModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close="signOutModal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmSignOut"><i class="fa-solid fa-right-from-bracket"></i> Sign out</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    // CONFIG
+    const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+    const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
+    const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+
+    const ACCESS_TOKEN = sessionStorage.getItem('saintAcademy_staff_token');
+    if (!ACCESS_TOKEN) {
+      window.location.replace('/staff/st-login');
+    }
+
+    // HELPERS
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    let toastTimer;
+    function toast(msg) {
+      const t = $('toast');
+      t.innerHTML = `<i class="fa-solid fa-circle-check" style="color:#35B9C5"></i>${esc(msg)}`;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // AUTHENTICATED FETCH
+    async function api(path, options = {}) {
+      if (!API_BASE_URL) throw new Error('API base URL not configured');
+      const res = await fetch(`${API_BASE_URL}${path}`, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${ACCESS_TOKEN}`,
+          ...(options.headers || {}),
+        },
+      });
+      if (res.status === 401) {
+        sessionStorage.removeItem('saintAcademy_staff_token');
+        sessionStorage.removeItem('saintAcademy_staff_refresh');
+        window.location.replace('/staff/st-login');
+        throw new Error('Session expired');
+      }
+      if (!res.ok) {
+        let msg = `Request failed (${res.status})`;
+        try { const j = await res.json(); if (j && j.error) msg = j.error; } catch (_) {}
+        throw new Error(msg);
+      }
+      return res.json();
+    }
+
+    // ============================================================
+    // MODAL MANAGEMENT
+    // ============================================================
+    function openModal(id) {
+      const modal = $(id);
+      if (!modal) return;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      const modal = $(id);
+      if (!modal) return;
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function closeAllModals() {
+      document.querySelectorAll('.modal-overlay.open').forEach(m => {
+        m.classList.remove('open');
+      });
+      document.body.style.overflow = '';
+    }
+
+    // Bind all modal openers
+    document.querySelectorAll('[data-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const modalId = btn.dataset.modal;
+        openModal(modalId);
+        // Pre-fill forms if relevant
+        if (modalId === 'personalModal') prefillPersonal();
+        if (modalId === 'contactModal') prefillContact();
+        if (modalId === 'activityModal') renderActivity();
+      });
+    });
+
+    // Bind all modal close buttons
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+
+    // Click outside to close
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeModal(overlay.id);
+      });
+    });
+
+    // ESCAPE closes top-most modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const openModals = document.querySelectorAll('.modal-overlay.open');
+      if (openModals.length > 0) {
+        closeModal(openModals[openModals.length - 1].id);
+      }
+    });
+
+    // ============================================================
+    // PROFILE DATA
+    // ============================================================
+    const profile = {
+      fullName: 'James Anderson',
+      title: 'Mr.',
+      gender: 'Male',
+      dob: '1988-03-12',
+      staffId: 'STF-0024',
+      email: 'james@school.edu',
+      phone: '0803 XXX XXXX',
+      department: 'Mathematics',
+      responsibility: 'Form Teacher',
+      classes: 'JSS 2A, SS 1A',
+      role: 'Teaching Staff',
+      section: 'Secondary School',
+    };
+
+    function getInitials(name) {
+      return name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+    }
+
+    function formatDob(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso + 'T00:00:00');
+      if (isNaN(d)) return iso;
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function renderProfile() {
+      $('avatarInitials').textContent = getInitials(profile.fullName);
+      $('profileName').textContent = `${profile.title} ${profile.fullName}`;
+      $('profileStaffId').textContent = profile.staffId;
+      $('profileRole').textContent = profile.role;
+      $('profileSection').textContent = profile.section;
+      $('profileDeptTag').textContent = profile.department;
+
+      $('infoFullName').textContent = profile.fullName;
+      $('infoGender').textContent = profile.gender;
+      $('infoDob').textContent = formatDob(profile.dob);
+      $('infoStaffId').textContent = profile.staffId;
+
+      $('infoEmail').textContent = profile.email;
+      $('infoPhone').textContent = profile.phone;
+
+      $('infoDept').textContent = profile.department;
+      $('infoResponsibility').textContent = profile.responsibility;
+      $('infoClasses').textContent = profile.classes;
+    }
+
+    // ============================================================
+    // PERSONAL MODAL
+    // ============================================================
+    function prefillPersonal() {
+      $('pFullName').value = profile.fullName;
+      $('pGender').value = profile.gender;
+      $('pDob').value = profile.dob;
+      $('pStaffId').value = profile.staffId;
+    }
+
+    $('personalForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      profile.fullName = $('pFullName').value.trim() || profile.fullName;
+      profile.gender = $('pGender').value;
+      profile.dob = $('pDob').value;
+      renderProfile();
+      closeModal('personalModal');
+      toast('Personal information updated.');
+    });
+
+    // ============================================================
+    // CONTACT MODAL
+    // ============================================================
+    function prefillContact() {
+      $('cEmail').value = profile.email;
+      $('cPhone').value = profile.phone;
+    }
+
+    $('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      profile.email = $('cEmail').value.trim() || profile.email;
+      profile.phone = $('cPhone').value.trim() || profile.phone;
+      renderProfile();
+      closeModal('contactModal');
+      toast('Contact information updated.');
+    });
+
+    // ============================================================
+    // PASSWORD MODAL
+    // ============================================================
+    $('passwordForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const current = $('pwCurrent').value;
+      const newPw = $('pwNew').value;
+      const confirm = $('pwConfirm').value;
+      if (!current) return toast('Please enter your current password.');
+      if (newPw.length < 8) return toast('New password must be at least 8 characters.');
+      if (newPw !== confirm) return toast('New passwords do not match.');
+      closeModal('passwordModal');
+      $('passwordForm').reset();
+      toast('Password updated successfully.');
+    });
+
+    // ============================================================
+    // LOGIN ACTIVITY
+    // ============================================================
+    const activityData = [
+      { title: 'Current session', meta: 'Chrome on Windows · Lagos, Nigeria · Just now', icon: 'fa-check' },
+      { title: 'Signed in', meta: 'Chrome on Windows · Lagos, Nigeria · Yesterday at 08:14', icon: 'fa-right-to-bracket' },
+      { title: 'Signed in', meta: 'Safari on iPhone · Lagos, Nigeria · 10 December 2026 at 07:52', icon: 'fa-right-to-bracket' },
+      { title: 'Password changed', meta: 'Chrome on Windows · Lagos, Nigeria · 2 December 2026 at 15:20', icon: 'fa-key' },
+    ];
+
+    function renderActivity() {
+      const list = $('activityList');
+      list.innerHTML = activityData.map(a => `
+        <div class="activity-item">
+          <div class="activity-icon"><i class="fa-solid ${esc(a.icon)}"></i></div>
+          <div class="activity-main">
+            <div class="activity-title">${esc(a.title)}</div>
+            <div class="activity-meta">${esc(a.meta)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ============================================================
+    // NOTIFICATION PREFERENCES
+    // ============================================================
+    document.querySelectorAll('.toggle').forEach(t => {
+      t.addEventListener('click', () => {
+        t.classList.toggle('on');
+      });
+    });
+
+    $('saveNotifications').addEventListener('click', () => {
+      closeModal('notificationsModal');
+      toast('Notification preferences saved.');
+    });
+
+    // ============================================================
+    // PROFILE PICTURE UPLOAD (demo)
+    // ============================================================
+    $('avatarUpload').addEventListener('click', () => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.addEventListener('change', () => {
+        if (input.files.length) toast(`Profile picture selected: ${input.files[0].name} (demo).`);
+      });
+      input.click();
+    });
+
+    // ============================================================
+    // SIGN OUT
+    // ============================================================
+    $('signOutBtn').addEventListener('click', () => openModal('signOutModal'));
+
+    $('confirmSignOut').addEventListener('click', async () => {
+      const btn = $('confirmSignOut');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Signing out…';
+      try {
+        if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+          const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+          const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          await supabase.auth.signOut();
+        }
+      } catch (_) {}
+      sessionStorage.removeItem('saintAcademy_staff_token');
+      sessionStorage.removeItem('saintAcademy_staff_refresh');
+      window.location.replace('/staff/st-login');
+    });
+
+    // ============================================================
+    // INITIAL LOAD
+    // ============================================================
+    async function loadProfile() {
+      try {
+        const staff = await api('/api/staff/me').catch(() => null);
+        if (staff) {
+          if (staff.full_name) profile.fullName = staff.full_name;
+          if (staff.title) profile.title = staff.title;
+          if (staff.gender) profile.gender = staff.gender;
+          if (staff.date_of_birth) profile.dob = staff.date_of_birth;
+          if (staff.staff_id) profile.staffId = staff.staff_id;
+          if (staff.email) profile.email = staff.email;
+          if (staff.phone) profile.phone = staff.phone;
+          if (staff.department) profile.department = staff.department;
+          if (staff.responsibility) profile.responsibility = staff.responsibility;
+          if (staff.classes) {
+            profile.classes = Array.isArray(staff.classes) ? staff.classes.join(', ') : staff.classes;
+          }
+          if (staff.role) profile.role = staff.role;
+          if (staff.section) profile.section = staff.section;
+        }
+      } catch (err) {
+        console.warn('Using demo profile data:', err);
+      }
+      renderProfile();
+    }
+
+    loadProfile();
+  </script>
+</body>
+</html>

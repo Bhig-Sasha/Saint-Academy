@@ -8,6 +8,7 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+
   "rewrites": [
     { "source": "/parent/home", "destination": "/parent/home.html" },
     { "source": "/parent/login", "destination": "/parent/login.html" },
@@ -25,12 +26,18 @@
     { "source": "/staff/home", "destination": "/staff/st-home.html" },
     { "source": "/staff/classes", "destination": "/staff/st-classes.html" },
     { "source": "/staff/subjects", "destination": "/staff/st-subjects.html" },
-    { "source": "/staff/students", "destination": "/staff/st-student.html" },
+    { "source": "/staff/students", "destination": "/staff/st-students.html" },
     { "source": "/staff/attendance", "destination": "/staff/st-attendance.html" },
-    { "source": "/staff/assignments", "destination": "/staff/st-assignment.html" },
-    { "source": "/staff/assessment", "destination": "/staff/st-assessment.html" }
+    { "source": "/staff/assignments", "destination": "/staff/st-assignments.html" },
+    { "source": "/staff/assessment", "destination": "/staff/st-assessment.html" },
+    { "source": "/staff/timetable", "destination": "/staff/st-timetable.html" },
+    { "source": "/staff/announcements", "destination": "/staff/st-announcements.html" },
+    { "source": "/staff/messages", "destination": "/staff/st-messages.html" },
+    { "source": "/staff/profile", "destination": "/staff/st-profile.html" }
   ],
+
   "redirects": [],
+
   "headers": [
     {
       "source": "/(.*)",
