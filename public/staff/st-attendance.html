@@ -217,6 +217,7 @@
 
     .nav-item {
       display: flex;
+      text-decoration: none;
       align-items: center;
       gap: .8rem;
       padding: .65rem .75rem;
@@ -496,6 +497,23 @@
       color: var(--muted);
     }
 
+    .meter {
+      height: 5px;
+      background: #EAF0F7;
+      border-radius: 9px;
+      margin-top: .4rem;
+      overflow: hidden;
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 9px;
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
+      transition: width 1.4s var(--ease) .5s;
+    }
+
     .t-pending {
       background: var(--warn-bg);
       color: var(--warn);
@@ -518,6 +536,11 @@
       background: var(--cyan-bg);
       color: var(--ok);
       border-color: var(--cyan-border);
+    }
+
+    .t-total {
+      background: #E8EEF7;
+      color: var(--navy);
     }
 
     /* ============================================================
@@ -594,6 +617,17 @@
       box-shadow: 0 2px 8px rgba(20,43,74,.12);
     }
 
+    .tab .n {
+      font-size: .72rem;
+      background: #E3EAF4;
+      color: var(--muted);
+      border-radius: 99px;
+      padding: 0 .45rem;
+      min-width: 20px;
+      text-align: center;
+      transition: .3s;
+    }
+
     .tab.active .n {
       background: var(--navy);
       color: #fff;
@@ -621,6 +655,22 @@
       outline: none;
       border-color: var(--blue);
       box-shadow: 0 0 0 3px rgba(52,120,200,.15);
+    }
+
+    .muted-i {
+      font-size: .84rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .note {
+      font-size: .78rem;
+      color: #5A6C84;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: .8rem 1rem;
+      line-height: 1.55;
     }
 
     /* ============================================================
@@ -721,6 +771,10 @@
       background: var(--bg);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
+    }
+
+    .bulk .grow {
+      flex: 1;
     }
 
     .btn i {
@@ -1490,6 +1544,14 @@
       .main {
         padding: 1.1rem 1rem 1.5rem;
       }
+      .selects {
+        margin-left: 0;
+        width: 100%;
+      }
+      .select {
+        flex: 1;
+        min-width: 0;
+      }
     }
 
     @media (max-width: 820px) {
@@ -1548,7 +1610,7 @@
         transition-duration: .001ms !important;
         transition-delay: 0s !important;
       }
-      .reveal {
+      .reveal, .d-sec {
         opacity: 1;
       }
     }
@@ -1569,60 +1631,60 @@
       <button class="sidebar-close" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="nav-title">Workspace</div>
-    <ul class="nav-list">
-      <li class="nav-item" data-route="dashboard" role="link" tabindex="0" title="Dashboard">
+    <nav class="nav-list" aria-label="Main menu">
+      <a class="nav-item" href="/staff/dashboard" title="Dashboard">
         <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
         <span class="nav-label">Dashboard</span>
-      </li>
-      <li class="nav-item" data-route="classes" role="link" tabindex="0" title="My Classes">
+      </a>
+      <a class="nav-item" href="/staff/classes" title="My Classes">
         <span class="nav-icon"><i class="fa-solid fa-chalkboard"></i></span>
         <span class="nav-label">My Classes</span>
-      </li>
-      <li class="nav-item" data-route="subjects" role="link" tabindex="0" title="My Subjects">
+      </a>
+      <a class="nav-item" href="/staff/subjects" title="My Subjects">
         <span class="nav-icon"><i class="fa-solid fa-book"></i></span>
         <span class="nav-label">My Subjects</span>
-      </li>
-      <li class="nav-item" data-route="students" role="link" tabindex="0" title="Students">
+      </a>
+      <a class="nav-item" href="/staff/students" title="Students">
         <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
         <span class="nav-label">Students</span>
-      </li>
-      <li class="nav-item active" data-route="attendance" role="link" tabindex="0" title="Attendance">
+      </a>
+      <a class="nav-item active" href="/staff/attendance" aria-current="page" title="Attendance">
         <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
         <span class="nav-label">Attendance</span>
-      </li>
-      <li class="nav-item" data-route="assignments" role="link" tabindex="0" title="Assignments">
+      </a>
+      <a class="nav-item" href="/staff/assignments" title="Assignments">
         <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
         <span class="nav-label">Assignments</span>
-      </li>
-      <li class="nav-item" data-route="notes" role="link" tabindex="0" title="Lesson Notes">
+      </a>
+      <a class="nav-item" href="/staff/lesson-notes" title="Lesson Notes">
         <span class="nav-icon"><i class="fa-solid fa-pen-to-square"></i></span>
         <span class="nav-label">Lesson Notes</span>
-      </li>
-      <li class="nav-item" data-route="results" role="link" tabindex="0" title="Assessment & Results">
+      </a>
+      <a class="nav-item" href="/staff/results" title="Assessment & Results">
         <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
         <span class="nav-label">Assessment &amp; Results</span>
-      </li>
-      <li class="nav-item" data-route="timetable" role="link" tabindex="0" title="Timetable & Calendar">
+      </a>
+      <a class="nav-item" href="/staff/timetable" title="Timetable & Calendar">
         <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
         <span class="nav-label">Timetable &amp; Calendar</span>
-      </li>
-      <li class="nav-item" data-route="announcements" role="link" tabindex="0" title="Announcements">
+      </a>
+      <a class="nav-item" href="/staff/announcements" title="Announcements">
         <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
         <span class="nav-label">Announcements</span>
-      </li>
-      <li class="nav-item" data-route="messages" role="link" tabindex="0" title="Messages">
+      </a>
+      <a class="nav-item" href="/staff/messages" title="Messages">
         <span class="nav-icon"><i class="fa-solid fa-comment-dots"></i></span>
         <span class="nav-label">Messages</span>
-      </li>
-    </ul>
+      </a>
+    </nav>
     <div class="account">
       <div class="nav-title">Account</div>
-      <ul class="nav-list">
-        <li class="nav-item" data-route="profile" role="link" tabindex="0" title="My Profile">
+      <nav class="nav-list" aria-label="Account">
+        <a class="nav-item" href="/staff/profile" title="My Profile">
           <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span>
           <span class="nav-label">My Profile</span>
-        </li>
-      </ul>
+        </a>
+      </nav>
     </div>
   </aside>
 
@@ -1798,6 +1860,23 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pad = (v) => String(v).padStart(2, '0');
 
+    // Animated counter (counts from the previous value)
+    function countUp(el, to, dur = 1000) {
+      const from = Number(el.dataset.v || 0);
+      el.dataset.v = to;
+      if (reduced || from === to) {
+        el.textContent = pad(to);
+        return;
+      }
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - t0) / dur, 1);
+        el.textContent = pad(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 4))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
     let toastTimer;
     function toast(msg) {
       const t = $('toast');
@@ -1872,20 +1951,20 @@
       return res.json();
     }
 
-    // ROUTES aligned to vercel.json rewrites; leave empty if not yet added to vercel.json
+    // ROUTES: set each page's address here. Leave one empty to show "not available yet".
     const ROUTES = {
-      dashboard: '/staff/home',
+      dashboard: '/staff/dashboard',
       classes: '/staff/classes',
       subjects: '/staff/subjects',
       students: '/staff/students',
       attendance: '/staff/attendance',
       assignments: '/staff/assignments',
-      notes: '',
-      results: '/staff/assessment',
-      timetable: '',
-      announcements: '',
-      messages: '',
-      profile: '',
+      notes: '/staff/lesson-notes',
+      results: '/staff/results',
+      timetable: '/staff/timetable',
+      announcements: '/staff/announcements',
+      messages: '/staff/messages',
+      profile: '/staff/profile',
     };
 
     function go(key) {
@@ -1895,18 +1974,13 @@
       location.href = path;
     }
 
-    // NAVIGATION: sidebar links and any element with data-go
-    sidebar.addEventListener('click', (e) => {
-      const item = e.target.closest('.nav-item[data-route]');
-      if (item) go(item.dataset.route);
-    });
-    sidebar.addEventListener('keydown', (e) => {
-      const item = e.target.closest('.nav-item[data-route]');
-      if (item && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        go(item.dataset.route);
-      }
-    });
+    // Find a route from free text, for example a responsibility's link label
+    function routeKeyFor(text) {
+      const t = String(text || '').toLowerCase();
+      return Object.keys(ROUTES).find(k => t.includes(k.replace(/s$/, ''))) || '';
+    }
+
+    // Buttons marked data-go open one of the pages in ROUTES
     $('main').addEventListener('click', (e) => {
       const el = e.target.closest('[data-go]');
       if (el) go(el.dataset.go);
@@ -1936,6 +2010,7 @@
     const STATUSES = ['Present', 'Absent', 'Late', 'Excused'];
     const state = { classes: [], register: [], classId: '', date: '', type: 'daily', submitted: false, dirty: false, history: [] };
     let loadReq = 0;
+    let firstLoad = true;
 
     const initials = (n) => String(n || '').split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase() || '—';
     const sameId = (a, b) => String(a) === String(b);
@@ -1987,12 +2062,14 @@
           return `<option value="${esc(c.class_id)}">${esc(c.class_code)}, ${esc(c.class_name)}</option>`;
         }).join('');
 
+        // Default to today, using the local date (not UTC)
         $('selectDate').value = localIso();
         $('registerDate').textContent = formatDate($('selectDate').value);
         $('dock').hidden = true;
 
         await loadHistory();
         main.classList.add('loaded');
+        firstLoad = false;
       } catch (err) {
         console.error('Init failed:', err);
         main.classList.add('loaded');
@@ -2035,7 +2112,7 @@
       const date = $('selectDate').value;
       const type = $('selectType').value;
 
-      if (state.dirty && !state.submitted) toast('Unsaved changes were discarded.');
+      if (state.dirty && !state.submitted && !state.skipWarn) toast('Unsaved changes were discarded.');
       Object.assign(state, { classId, date, type, submitted: false, dirty: false });
       const req = ++loadReq;
 
@@ -2099,6 +2176,7 @@
         : state.register.map(rowHtml).join('');
     }
 
+    // Change one student's status without redrawing the whole list
     $('registerList').addEventListener('click', (e) => {
       const btn = e.target.closest('.seg button');
       if (!btn || state.submitted) return;
@@ -2169,7 +2247,7 @@
       btn.disabled = state.submitted;
     });
 
-    // SUBMIT
+    // SUBMIT (with an in-page confirmation)
     const confirmModal = $('confirmModal');
     $('submitRegister').addEventListener('click', () => {
       if (state.submitted) return;
@@ -2204,6 +2282,7 @@
       ok.innerHTML = 'Submit register';
     });
 
+    // Warn before leaving with unsaved changes
     window.addEventListener('beforeunload', (e) => {
       if (state.dirty && !state.submitted) {
         e.preventDefault();
@@ -2211,7 +2290,7 @@
       }
     });
 
-    // HISTORY, REPORTS, ALERTS
+    // HISTORY, REPORTS, ALERTS (all built from the submitted registers)
     async function loadHistory() {
       try {
         const h = await api('/api/staff/attendance/history?limit=30').catch(() => []);
@@ -2248,6 +2327,7 @@
       }).join('');
     }
 
+    // Open a past register in the Take attendance tab
     $('historyList').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-i]');
       if (!btn) return;

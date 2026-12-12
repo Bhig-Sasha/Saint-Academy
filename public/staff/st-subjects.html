@@ -217,6 +217,7 @@
 
     .nav-item {
       display: flex;
+      text-decoration: none;
       align-items: center;
       gap: .8rem;
       padding: .65rem .75rem;
@@ -1421,60 +1422,60 @@
       <button class="sidebar-close" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="nav-title">Workspace</div>
-    <ul class="nav-list">
-      <li class="nav-item" data-route="dashboard" role="link" tabindex="0" title="Dashboard">
+    <nav class="nav-list" aria-label="Main menu">
+      <a class="nav-item" href="/staff/dashboard" title="Dashboard">
         <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
         <span class="nav-label">Dashboard</span>
-      </li>
-      <li class="nav-item" data-route="classes" role="link" tabindex="0" title="My Classes">
+      </a>
+      <a class="nav-item" href="/staff/classes" title="My Classes">
         <span class="nav-icon"><i class="fa-solid fa-chalkboard"></i></span>
         <span class="nav-label">My Classes</span>
-      </li>
-      <li class="nav-item active" data-route="subjects" role="link" tabindex="0" title="My Subjects">
+      </a>
+      <a class="nav-item active" href="/staff/subjects" aria-current="page" title="My Subjects">
         <span class="nav-icon"><i class="fa-solid fa-book"></i></span>
         <span class="nav-label">My Subjects</span>
-      </li>
-      <li class="nav-item" data-route="students" role="link" tabindex="0" title="Students">
+      </a>
+      <a class="nav-item" href="/staff/students" title="Students">
         <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
         <span class="nav-label">Students</span>
-      </li>
-      <li class="nav-item" data-route="attendance" role="link" tabindex="0" title="Attendance">
+      </a>
+      <a class="nav-item" href="/staff/attendance" title="Attendance">
         <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
         <span class="nav-label">Attendance</span>
-      </li>
-      <li class="nav-item" data-route="assignments" role="link" tabindex="0" title="Assignments">
+      </a>
+      <a class="nav-item" href="/staff/assignments" title="Assignments">
         <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
         <span class="nav-label">Assignments</span>
-      </li>
-      <li class="nav-item" data-route="notes" role="link" tabindex="0" title="Lesson Notes">
+      </a>
+      <a class="nav-item" href="/staff/lesson-notes" title="Lesson Notes">
         <span class="nav-icon"><i class="fa-solid fa-pen-to-square"></i></span>
         <span class="nav-label">Lesson Notes</span>
-      </li>
-      <li class="nav-item" data-route="results" role="link" tabindex="0" title="Assessment & Results">
+      </a>
+      <a class="nav-item" href="/staff/results" title="Assessment & Results">
         <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
         <span class="nav-label">Assessment &amp; Results</span>
-      </li>
-      <li class="nav-item" data-route="timetable" role="link" tabindex="0" title="Timetable & Calendar">
+      </a>
+      <a class="nav-item" href="/staff/timetable" title="Timetable & Calendar">
         <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
         <span class="nav-label">Timetable &amp; Calendar</span>
-      </li>
-      <li class="nav-item" data-route="announcements" role="link" tabindex="0" title="Announcements">
+      </a>
+      <a class="nav-item" href="/staff/announcements" title="Announcements">
         <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
         <span class="nav-label">Announcements</span>
-      </li>
-      <li class="nav-item" data-route="messages" role="link" tabindex="0" title="Messages">
+      </a>
+      <a class="nav-item" href="/staff/messages" title="Messages">
         <span class="nav-icon"><i class="fa-solid fa-comment-dots"></i></span>
         <span class="nav-label">Messages</span>
-      </li>
-    </ul>
+      </a>
+    </nav>
     <div class="account">
       <div class="nav-title">Account</div>
-      <ul class="nav-list">
-        <li class="nav-item" data-route="profile" role="link" tabindex="0" title="My Profile">
+      <nav class="nav-list" aria-label="Account">
+        <a class="nav-item" href="/staff/profile" title="My Profile">
           <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span>
           <span class="nav-label">My Profile</span>
-        </li>
-      </ul>
+        </a>
+      </nav>
     </div>
   </aside>
 
@@ -1692,18 +1693,7 @@
       return Object.keys(ROUTES).find(k => t.includes(k.replace(/s$/, ''))) || '';
     }
 
-    // NAVIGATION: sidebar links and any element with data-go
-    sidebar.addEventListener('click', (e) => {
-      const item = e.target.closest('.nav-item[data-route]');
-      if (item) go(item.dataset.route);
-    });
-    sidebar.addEventListener('keydown', (e) => {
-      const item = e.target.closest('.nav-item[data-route]');
-      if (item && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        go(item.dataset.route);
-      }
-    });
+    // Buttons marked data-go open one of the pages in ROUTES
     $('main').addEventListener('click', (e) => {
       const el = e.target.closest('[data-go]');
       if (el) go(el.dataset.go);

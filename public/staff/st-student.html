@@ -4,18 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saint Academy · Students</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
-    rel="stylesheet"
-  />
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-  />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     /* ============================================================
        MIDNIGHT BLUE & SKY — Design System
@@ -27,43 +19,40 @@
       --blue: #3478C8;
       --blue-hover: #2B66AE;
       --cyan: #35B9C5;
-      --cyan-hover: #2A9CA7;
       --cyan-bg: #E6F7F9;
       --cyan-border: #B8E5EA;
-
       --bg: #F2F6FB;
-      --card: #FFFFFF;
+      --card: #fff;
       --text: #18283D;
       --muted: #6B7C93;
-
       --border: #E2E8F0;
       --border-strong: #CBD5E0;
-
       --danger: #B33A3A;
       --danger-bg: #FDF2F2;
       --danger-border: #F0D0D0;
       --warn: #8A6A1F;
-      --warning-bg: #FBF4E6;
-      --warning-text: #8A6A1F;
-      --warning-border: #EADCB8;
+      --warn-bg: #FBF4E6;
+      --warn-border: #EADCB8;
       --info: #2B5C8A;
       --info-bg: #E8F0FB;
-      --info-text: #2B5C8A;
       --info-border: #C3D6E8;
       --ok: #1E7A83;
-      --success-bg: #E6F7F9;
-      --success-border: #B8E5EA;
-      --success-text: #1E7A83;
-
       --sidebar: 262px;
       --ease: cubic-bezier(.22,1,.36,1);
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { height: 100%; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
 
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       font-family: 'Inter', system-ui, sans-serif;
       line-height: 1.5;
@@ -103,7 +92,7 @@
     }
 
     /* ============================================================
-       SIDEBAR & NAVBAR
+       SIDEBAR
        ========================================================= */
 
     .overlay {
@@ -116,7 +105,11 @@
       transition: .3s;
       z-index: 998;
     }
-    .overlay.active { opacity: 1; visibility: visible; }
+
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
 
     .sidebar {
       width: var(--sidebar);
@@ -133,7 +126,7 @@
       overflow-x: hidden;
       overscroll-behavior: contain;
       z-index: 999;
-      transition: width .3s var(--ease), transform .4s var(--ease);
+      transition: transform .4s var(--ease);
       scrollbar-width: thin;
       scrollbar-color: transparent transparent;
     }
@@ -224,6 +217,7 @@
 
     .nav-item {
       display: flex;
+      text-decoration: none;
       align-items: center;
       gap: .8rem;
       padding: .65rem .75rem;
@@ -272,64 +266,6 @@
       margin-top: auto;
     }
 
-    .collapse-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.07);
-      color: #C9D6E6;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      font-size: .8rem;
-      flex-shrink: 0;
-      transition: background .2s, transform .2s;
-    }
-
-    .collapse-btn:hover {
-      background: rgba(255,255,255,.14);
-      color: #fff;
-    }
-
-    .collapse-btn i {
-      transition: transform .4s var(--ease);
-    }
-
-    .collapsed .collapse-btn i {
-      transform: rotate(180deg);
-    }
-
-    body.collapsed {
-      --sidebar: 78px;
-    }
-
-    .collapsed .sidebar {
-      padding-left: .5rem;
-      padding-right: .5rem;
-    }
-
-    .collapsed .brand {
-      flex-direction: column;
-      gap: .7rem;
-      padding: .25rem 0 1.1rem;
-    }
-
-    .collapsed .brand-text,
-    .collapsed .nav-label,
-    .collapsed .nav-title {
-      display: none;
-    }
-
-    .collapsed .nav-item {
-      justify-content: center;
-      padding: .75rem 0;
-    }
-
-    .collapsed .nav-item::before {
-      left: -.5rem;
-    }
-
     /* ============================================================
        HEADER BAR
        ========================================================= */
@@ -340,7 +276,6 @@
       flex-direction: column;
       min-width: 0;
       margin-left: var(--sidebar);
-      transition: margin-left .3s var(--ease);
     }
 
     .topbar {
@@ -412,7 +347,6 @@
       border: 1px solid var(--cyan-border);
       border-radius: 99px;
       padding: .32rem .8rem;
-      white-space: nowrap;
     }
 
     .session::before {
@@ -454,337 +388,963 @@
       transform: rotate(-8deg);
     }
 
-    /* MAIN */
+    /* ============================================================
+       MAIN
+       ========================================================= */
+
     .main {
-      flex: 1;
       padding: 1.75rem 2.25rem 2rem;
       max-width: 1320px;
       width: 100%;
       margin: 0 auto;
-      min-width: 0;
-      animation: fadeInUp 0.45s var(--ease) both;
-    }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
-    .page-title {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -0.015em;
-      margin-bottom: 0.25rem;
-    }
-    .page-subhead {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-      font-weight: 400;
-      max-width: 640px;
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-14px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
 
-    /* STATS */
-    .stats-row {
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(.98);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+    }
+
+    .loaded .reveal {
+      animation: rise .7s var(--ease) both;
+      animation-delay: calc(var(--i,0)*90ms);
+    }
+
+    /* ============================================================
+       STATS
+       ========================================================= */
+
+    .stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-      max-width: 820px;
-    }
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.1rem 1.25rem;
-      box-shadow: 0 1px 2px rgba(20, 43, 74, 0.04);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
-    }
-    .stat-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 100%);
-    }
-    .stat-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(20, 43, 74, 0.08);
-      border-color: var(--border-strong);
-    }
-    .stat-label {
-      font-size: 0.66rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 0.4rem;
-    }
-    .stat-value {
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-    }
-    .stat-sub {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 0.3rem;
-    }
-
-    /* TOOLBAR */
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
+      max-width: 900px;
+      grid-template-columns: repeat(3,1fr);
+      gap: 1.1rem;
       margin-bottom: 1.25rem;
-      flex-wrap: wrap;
+    }
+
+    .stat {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.15rem;
-      box-shadow: 0 1px 2px rgba(20, 43, 74, 0.04);
-    }
-    .toolbar-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-    .search-wrap {
+      border-radius: 16px;
+      padding: 1.1rem 1.25rem;
       display: flex;
+      gap: 1rem;
       align-items: center;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.4rem 0.9rem;
-      width: 320px;
-      max-width: 100%;
-      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
-    }
-    .search-wrap:focus-within {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(52, 120, 200, 0.14);
-    }
-    .search-wrap input {
-      border: none;
-      outline: none;
-      font-size: 0.82rem;
-      width: 100%;
-      color: var(--text);
-      background: transparent;
-      font-family: inherit;
-    }
-    .search-wrap input::placeholder { color: #7C8FA8; font-weight: 400; }
-    .search-icon { font-size: 0.8rem; color: var(--muted); margin-right: 0.5rem; }
-
-    .filter-select {
-      font-family: inherit;
-      font-size: 0.82rem;
-      color: var(--text);
-      background: #FFFFFF;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 0.5rem 2rem 0.5rem 0.75rem;
-      cursor: pointer;
-      appearance: none;
-      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%235A6C84%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E");
-      background-repeat: no-repeat;
-      background-position: right 0.65rem center;
-      background-size: 9px;
-      min-width: 150px;
-      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
-    }
-    .filter-select:focus {
-      outline: none;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(52, 120, 200, 0.14);
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
     }
 
-    .result-count {
-      font-size: 0.75rem;
+    .stat:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px -16px rgba(20,43,74,.3);
+    }
+
+    .stat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      transition: transform .4s var(--ease);
+    }
+
+    .stat:hover .stat-icon {
+      transform: rotate(-8deg) scale(1.1);
+    }
+
+    .stat-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-size: .82rem;
       color: var(--muted);
       font-weight: 500;
     }
-    .result-count strong { color: var(--navy); font-weight: 700; }
 
-    /* TABLE */
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub {
+      font-size: .76rem;
+      color: var(--muted);
+    }
+
+    .meter {
+      height: 5px;
+      background: #EAF0F7;
+      border-radius: 9px;
+      margin-top: .4rem;
+      overflow: hidden;
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 9px;
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
+      transition: width 1.4s var(--ease) .5s;
+    }
+
+    .t-pending {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: var(--warn-border);
+    }
+
+    .t-submitted {
+      background: var(--info-bg);
+      color: var(--info);
+      border-color: var(--info-border);
+    }
+
+    .t-overdue {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .t-reviewed {
+      background: var(--cyan-bg);
+      color: var(--ok);
+      border-color: var(--cyan-border);
+    }
+
+    .t-total {
+      background: #E8EEF7;
+      color: var(--navy);
+    }
+
+    /* ============================================================
+       PAGE HEADER
+       ========================================================= */
+
+    .crumbs {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-bottom: .4rem;
+      animation: slideIn .6s var(--ease) both;
+    }
+
+    .crumbs i {
+      font-size: .6rem;
+      margin: 0 .45rem;
+      color: #A0B8D4;
+    }
+
+    .page-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -.02em;
+      animation: slideIn .6s var(--ease) .05s both;
+    }
+
+    .page-subhead {
+      font-size: .92rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin: .2rem 0 1.5rem;
+      animation: slideIn .6s var(--ease) .1s both;
+    }
+
+    /* ============================================================
+       FILTERS
+       ========================================================= */
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: .9rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .9rem 1.25rem;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: .25rem;
+      background: var(--bg);
+      padding: .25rem;
+      border-radius: 12px;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+
+    .tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 600;
+      padding: .5rem .9rem;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      transition: background .3s var(--ease), color .3s, box-shadow .3s, transform .2s;
+    }
+
+    .tab:hover {
+      color: var(--navy);
+    }
+
+    .tab:active {
+      transform: scale(.96);
+    }
+
+    .tab.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(20,43,74,.12);
+    }
+
+    .tab .n {
+      font-size: .72rem;
+      background: #E3EAF4;
+      color: var(--muted);
+      border-radius: 99px;
+      padding: 0 .45rem;
+      min-width: 20px;
+      text-align: center;
+      transition: .3s;
+    }
+
+    .tab.active .n {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .selects {
+      display: flex;
+      gap: .7rem;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    .select {
+      font-family: inherit;
+      font-size: .85rem;
+      color: var(--text);
+      background: #fff url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%3E%3Cpath%20fill%3D%22%23718096%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E") no-repeat right .7rem center;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: .55rem 2rem .55rem .8rem;
+      appearance: none;
+      cursor: pointer;
+      min-width: 150px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .select:hover {
+      border-color: var(--blue);
+    }
+
+    .select:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(52,120,200,.15);
+    }
+
+    /* ============================================================
+       STUDENT PROFILE DRAWER
+       ========================================================= */
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11,27,49,.5);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .35s, visibility .35s;
+      z-index: 1500;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(540px,100%);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .5s var(--ease);
+      box-shadow: -20px 0 60px rgba(11,27,49,.3);
+    }
+
+    .drawer-overlay.open .drawer {
+      transform: none;
+    }
+
+    .drawer-head {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.5rem 1.5rem 1.1rem;
+      border-bottom: 1px solid #EDF0F4;
+    }
+
+    .drawer-head::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
+    }
+
+    .drawer-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .drawer-sub {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-top: .2rem;
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      cursor: pointer;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: transform .35s var(--ease), background .2s;
+    }
+
+    .drawer-close:hover {
+      background: var(--bg);
+      color: var(--navy);
+      transform: rotate(90deg);
+    }
+
+    .drawer-body {
+      padding: 1.25rem 1.5rem 1.75rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .d-sec {
+      margin-bottom: 1.4rem;
+      opacity: 0;
+    }
+
+    .drawer-overlay.open .d-sec {
+      animation: rise .6s var(--ease) both;
+      animation-delay: calc(.15s + var(--i,0)*70ms);
+    }
+
+    .d-sec h4 {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: .6rem;
+      padding-bottom: .4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .banner {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      padding: .9rem 1rem;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: .88rem;
+      font-weight: 600;
+    }
+
+    .banner i {
+      font-size: 1.1rem;
+    }
+
+    .banner small {
+      display: block;
+      font-weight: 500;
+      opacity: .85;
+    }
+
+    .dgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .85rem 1.25rem;
+    }
+
+    .dl {
+      font-size: .74rem;
+      color: var(--muted);
+    }
+
+    .dv {
+      font-size: .88rem;
+      font-weight: 550;
+    }
+
+    .text {
+      font-size: .88rem;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .muted-i {
+      font-size: .84rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .note {
+      font-size: .78rem;
+      color: #5A6C84;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: .8rem 1rem;
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       SEARCH & STUDENT LIST
+       ========================================================= */
+
+    .search {
+      position: relative;
+      min-width: 260px;
+      transition: min-width .45s var(--ease);
+    }
+
+    .search:focus-within {
+      min-width: 330px;
+    }
+
+    .search i {
+      position: absolute;
+      left: .85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .search input {
+      width: 100%;
+      font-family: inherit;
+      font-size: .88rem;
+      color: var(--text);
+      padding: .6rem .8rem .6rem 2.3rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: #fff;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .search input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(52,120,200,.15);
+    }
+
+    .count {
+      margin-left: auto;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    .count b {
+      color: var(--navy);
+    }
+
+    mark {
+      background: #FFF1B8;
+      color: inherit;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(20, 43, 74, 0.04);
+      border-radius: 16px;
       overflow: hidden;
-      animation: cardRise 0.4s var(--ease) both;
     }
-    @keyframes cardRise {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+
     .panel-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.15rem 1.35rem 0.9rem;
+      gap: .75rem;
+      padding: 1.1rem 1.35rem;
       border-bottom: 1px solid #EDF0F4;
-      gap: 0.75rem;
-      flex-wrap: wrap;
     }
+
     .panel-title {
-      font-size: 0.95rem;
       font-weight: 700;
       color: var(--navy);
-      letter-spacing: -0.01em;
+      font-size: 1rem;
     }
+
     .panel-meta {
-      font-size: 0.72rem;
+      font-size: .8rem;
       color: var(--muted);
       font-weight: 500;
     }
 
-    .table-wrap { width: 100%; overflow-x: auto; }
-    table.students-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-      min-width: 780px;
-    }
-    table.students-table thead th {
-      text-align: left;
-      padding: 0.8rem 1.35rem;
-      font-size: 0.62rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
+    .badge {
+      font-size: .72rem;
+      font-weight: 600;
+      padding: .18rem .65rem;
+      border-radius: 99px;
+      border: 1px solid transparent;
       white-space: nowrap;
     }
-    table.students-table tbody td {
-      padding: 0.85rem 1.35rem;
-      border-bottom: 1px solid #EDF0F4;
-      vertical-align: middle;
-      color: var(--text);
-    }
-    table.students-table tbody tr:last-child td { border-bottom: none; }
-    table.students-table tbody tr:hover { background-color: #FAFBFC; }
 
-    .student-cell {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
+    .t-none {
+      background: var(--bg);
+      color: var(--muted);
+      border-color: var(--border);
     }
-    .avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--blue) 0%, var(--cyan-hover) 100%);
-      color: #FFFFFF;
-      font-weight: 700;
-      font-size: 0.78rem;
-      display: flex;
+
+    .cols {
+      display: grid;
+      grid-template-columns: minmax(0,2.2fr) 1.1fr .9fr 1fr 18px;
+      gap: 1rem;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      letter-spacing: 0.02em;
     }
-    .student-info {
+
+    .list-head {
+      padding: .7rem 1.35rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-size: .76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .stu {
+      position: relative;
+      padding: .8rem 1.35rem;
+      border-bottom: 1px solid #EDF0F4;
+      cursor: pointer;
+      transition: background .3s, padding-left .4s var(--ease);
+      animation: slideRow .5s var(--ease) both;
+      animation-delay: calc(var(--i,0)*45ms);
+    }
+
+    @keyframes slideRow {
+      from {
+        opacity: 0;
+        transform: translateX(-18px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .stu:last-child {
+      border-bottom: 0;
+    }
+
+    .stu::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: linear-gradient(var(--blue),var(--cyan));
+      transform: scaleY(0);
+      transition: transform .35s var(--ease);
+    }
+
+    .stu:hover {
+      background: #F7FAFD;
+      padding-left: 1.6rem;
+    }
+
+    .stu:hover::before {
+      transform: scaleY(1);
+    }
+
+    .stu-id {
       display: flex;
-      flex-direction: column;
-      gap: 0.1rem;
+      gap: .8rem;
+      align-items: center;
       min-width: 0;
     }
-    .student-name {
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: .8rem;
+      color: #fff;
+      flex-shrink: 0;
+      background: linear-gradient(135deg,var(--blue),var(--cyan));
+      transition: transform .4s var(--ease);
+    }
+
+    .stu:hover .avatar {
+      transform: scale(1.1) rotate(-6deg);
+    }
+
+    .stu-name {
       font-weight: 600;
-      font-size: 0.88rem;
       color: var(--navy);
+      font-size: .92rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .student-adm {
-      font-size: 0.72rem;
+
+    .stu-adm {
+      font-size: .78rem;
       color: var(--muted);
-      font-weight: 500;
       font-variant-numeric: tabular-nums;
     }
 
-    .status-badge {
-      display: inline-block;
-      font-size: 0.62rem;
-      font-weight: 700;
-      padding: 0.15rem 0.55rem;
-      border-radius: 20px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      border: 1px solid transparent;
+    .stu-col {
+      font-size: .88rem;
+      color: var(--text);
     }
-    .badge-active { background: var(--cyan-bg); color: var(--success-text); border-color: var(--cyan-border); }
-    .badge-inactive { background: #F1F5F9; color: var(--muted); border-color: var(--border); }
 
-    .view-btn {
-      font-size: 0.78rem;
-      font-weight: 600;
+    .stu-go {
+      font-size: .75rem;
+      color: #A0B0C6;
+      transition: transform .3s var(--ease), color .3s;
+    }
+
+    .stu:hover .stu-go {
+      transform: translateX(4px);
       color: var(--blue);
-      cursor: pointer;
-      background: none;
-      border: none;
-      font-family: inherit;
-      padding: 0.25rem 0.45rem;
-      border-radius: 6px;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      transition: color 0.2s var(--ease), background 0.2s var(--ease);
     }
-    .view-btn:hover { color: var(--blue-hover); background: var(--info-bg); }
-    .view-btn i { font-size: 0.72rem; }
 
-    .empty-state {
-      padding: 2.5rem 1.5rem;
+    .empty {
+      padding: 2.6rem 1.5rem;
       text-align: center;
       color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 450;
+      font-size: .9rem;
     }
-    .empty-state i {
-      font-size: 2.25rem;
-      color: var(--blue);
-      opacity: 0.55;
+
+    .empty i {
       display: block;
-      margin-bottom: 0.85rem;
+      font-size: 2rem;
+      color: #B7C6DA;
+      margin-bottom: .7rem;
+      animation: float 3s ease-in-out infinite;
     }
 
-    /* SKELETON */
-    .sk {
-      background: linear-gradient(90deg, #E5ECF5 0%, #F2F6FB 50%, #E5ECF5 100%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite ease-in-out;
-      border-radius: 6px;
+    @keyframes float {
+      50% {
+        transform: translateY(-6px);
+      }
     }
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-    .sk-line { height: 0.8rem; }
-    .sk-w-40 { width: 40%; } .sk-w-60 { width: 60%; } .sk-w-80 { width: 80%; }
-    .page-content { display: none; }
-    .page-content.loaded { display: block; }
-    .page-skeleton.hidden { display: none; }
 
-    /* FOOTER */
-    .footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.15rem;
-      margin-top: 1.5rem;
-      font-size: 0.78rem;
+    .drawer.wide {
+      width: min(660px,100%);
+    }
+
+    .drawer-head {
+      align-items: center;
+    }
+
+    .phead {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .phead .avatar {
+      width: 58px;
+      height: 58px;
+      font-size: 1.05rem;
+    }
+
+    .dpad {
+      padding: .8rem 1.5rem 0;
+      border-bottom: 1px solid #EDF0F4;
+      padding-bottom: .8rem;
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(90px,1fr));
+      gap: .6rem;
+    }
+
+    .tile {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: .7rem .8rem;
+    }
+
+    .tile small {
+      display: block;
+      font-size: .74rem;
       color: var(--muted);
     }
 
-    /* TOAST */
+    .tile b {
+      font-size: 1.15rem;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prog {
+      height: 8px;
+      background: #EAF0F7;
+      border-radius: 9px;
+      overflow: hidden;
+      margin-top: .7rem;
+    }
+
+    .prog span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 9px;
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
+      transition: width 1.2s var(--ease) .5s;
+    }
+
+    .srow {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) 44px 44px 50px 44px;
+      gap: .5rem;
+      align-items: center;
+      padding: .55rem 0;
+      border-bottom: 1px solid #EDF0F4;
+      font-size: .85rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .srow:last-child {
+      border-bottom: 0;
+    }
+
+    .srow.h {
+      font-size: .74rem;
+      color: var(--muted);
+      font-weight: 600;
+      padding-top: 0;
+    }
+
+    .srow b {
+      color: var(--navy);
+    }
+
+    .hrow {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto auto;
+      gap: .8rem;
+      align-items: center;
+      padding: .6rem 0;
+      border-bottom: 1px solid #EDF0F4;
+      font-size: .85rem;
+    }
+
+    .hrow:last-child {
+      border-bottom: 0;
+    }
+
+    .hrow small {
+      display: block;
+      color: var(--muted);
+      font-size: .76rem;
+    }
+
+    .mini-empty {
+      padding: 1rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .collapse-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.07);
+      color: #C9D6E6;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: .8rem;
+      flex-shrink: 0;
+      transition: background .2s, transform .2s;
+    }
+
+    .collapse-btn:hover {
+      background: rgba(255,255,255,.14);
+      color: #fff;
+    }
+
+    .collapse-btn i {
+      transition: transform .4s var(--ease);
+    }
+
+    .collapsed .collapse-btn i {
+      transform: rotate(180deg);
+    }
+
+    body.collapsed {
+      --sidebar: 78px;
+    }
+
+    .sidebar {
+      transition: width .3s var(--ease), transform .4s var(--ease);
+    }
+
+    .page {
+      transition: margin-left .3s var(--ease);
+    }
+
+    .collapsed .sidebar {
+      padding-left: .5rem;
+      padding-right: .5rem;
+    }
+
+    .collapsed .brand {
+      flex-direction: column;
+      gap: .7rem;
+      padding: .25rem 0 1.1rem;
+    }
+
+    .collapsed .brand-text, .collapsed .nav-label, .collapsed .nav-title {
+      display: none;
+    }
+
+    .collapsed .nav-item {
+      justify-content: center;
+      padding: .75rem 0;
+    }
+
+    .collapsed .nav-item::before {
+      left: -.5rem;
+    }
+
+    /* ============================================================
+       SKELETON
+       ========================================================= */
+
+    .sk {
+      background: linear-gradient(90deg,#E5ECF5,#F6F9FD,#E5ECF5);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite;
+      border-radius: 14px;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: -200% 0;
+      }
+    }
+
+    .sk-stats {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .sk-stats .sk {
+      height: 88px;
+    }
+
+    .sk-bar {
+      height: 60px;
+      margin-bottom: 1.25rem;
+    }
+
+    .sk-list {
+      height: 380px;
+    }
+
+    .page-content {
+      display: none;
+    }
+
+    .loaded .page-content {
+      display: block;
+    }
+
+    .loaded .page-skeleton {
+      display: none;
+    }
+
+    /* ============================================================
+       FOOTER
+       ========================================================= */
+
+    .footer {
+      margin-top: 1.75rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       TOAST
+       ========================================================= */
+
     .toast {
       position: fixed;
       left: 50%;
@@ -811,312 +1371,45 @@
       transform: translate(-50%,0);
     }
 
-    /* ---------- DRAWER / STUDENT PROFILE ---------- */
-    .drawer-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 43, 74, 0.55);
-      backdrop-filter: blur(2px);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
-      z-index: 1500;
-    }
-    .drawer-overlay.open { opacity: 1; visibility: visible; }
+    /* ============================================================
+       SIGN-OUT MODAL
+       ========================================================= */
 
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: 560px;
-      max-width: 92vw;
-      background: #FFFFFF;
-      box-shadow: -8px 0 40px rgba(20, 43, 74, 0.22);
-      display: flex;
-      flex-direction: column;
-      transform: translateX(100%);
-      transition: transform 0.35s var(--ease);
-      z-index: 1501;
-      overflow: hidden;
-    }
-    .drawer.open { transform: translateX(0); }
-
-    .drawer-head {
-      padding: 1.35rem 1.5rem 1.15rem;
-      border-bottom: 1px solid var(--border);
-      position: relative;
-      background: linear-gradient(120deg, var(--navy) 0%, var(--blue) 100%);
-      color: #FFFFFF;
-    }
-    .drawer-head::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--cyan) 0%, var(--blue) 100%);
-    }
-    .drawer-close {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #FFFFFF;
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-      transition: background 0.2s var(--ease);
-    }
-    .drawer-close:hover { background: rgba(255, 255, 255, 0.28); }
-
-    .drawer-identity {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-top: 0.35rem;
-    }
-    .drawer-avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #FFFFFF;
-      font-weight: 700;
-      font-size: 1.35rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      letter-spacing: 0.02em;
-      flex-shrink: 0;
-    }
-    .drawer-titles { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
-    .drawer-name {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #FFFFFF;
-      letter-spacing: -0.01em;
-    }
-    .drawer-meta {
-      font-size: 0.78rem;
-      color: #E2E8F0;
-      font-weight: 500;
-    }
-    .drawer-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      margin-top: 0.65rem;
-      font-size: 0.62rem;
-      font-weight: 700;
-      padding: 0.2rem 0.65rem;
-      border-radius: 20px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.18);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      white-space: nowrap;
-    }
-    .drawer-status::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--cyan);
-      display: inline-block;
-    }
-
-    /* Tabs */
-    .drawer-tabs {
-      display: flex;
-      gap: 0.15rem;
-      padding: 0 1.5rem;
-      border-bottom: 1px solid var(--border);
-      overflow-x: auto;
-      background: #FFFFFF;
-      scrollbar-width: thin;
-    }
-    .tab-btn {
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.85rem 0.9rem;
-      background: none;
-      border: none;
-      border-bottom: 2px solid transparent;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
-    }
-    .tab-btn:hover { color: var(--navy); }
-    .tab-btn.active {
-      color: var(--navy);
-      border-bottom-color: var(--cyan);
-    }
-
-    .drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 1.35rem 1.5rem 1.75rem;
-      background: #FFFFFF;
-    }
-
-    /* Info grid */
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.9rem 1.35rem;
-      margin-bottom: 1.35rem;
-    }
-    .info-item { display: flex; flex-direction: column; gap: 0.1rem; }
-    .info-label {
-      font-size: 0.62rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-    .info-value {
-      font-size: 0.86rem;
-      font-weight: 550;
-      color: var(--text);
-      word-break: break-word;
-    }
-
-    .section-title {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--navy);
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 0.85rem;
-      margin-top: 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .section-title:first-child { margin-top: 0; }
-
-    .mini-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
-    .mini-table th {
-      text-align: left;
-      font-size: 0.62rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      font-weight: 700;
-      padding: 0.45rem 0.5rem;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg);
-    }
-    .mini-table td {
-      padding: 0.55rem 0.5rem;
-      border-bottom: 1px solid #EDF0F4;
-      color: var(--text);
-      font-weight: 450;
-    }
-    .mini-table tr:last-child td { border-bottom: none; }
-
-    .chip {
-      display: inline-block;
-      font-size: 0.62rem;
-      font-weight: 700;
-      padding: 0.15rem 0.55rem;
-      border-radius: 20px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      border: 1px solid transparent;
-    }
-    .chip.done { background: var(--cyan-bg); color: var(--success-text); border-color: var(--cyan-border); }
-    .chip.pending { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
-    .chip.overdue { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
-
-    .metrics-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.6rem;
-      margin-bottom: 1rem;
-    }
-    .metric {
-      padding: 0.65rem 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-    }
-    .metric-label {
-      font-size: 0.6rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-    .metric-value {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--navy);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .empty-tab {
-      padding: 1.5rem 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    /* MODAL (SIGN OUT) */
     .so-overlay {
-      display: none;
       position: fixed;
       inset: 0;
       background: rgba(11,27,49,.55);
-      z-index: 2000;
+      backdrop-filter: blur(4px);
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 1.25rem;
-      backdrop-filter: blur(4px);
       opacity: 0;
       visibility: hidden;
       transition: .25s;
+      z-index: 2000;
     }
+
     .so-overlay.open {
-      display: flex;
       opacity: 1;
       visibility: visible;
     }
+
     .so-modal {
-      background: #FFFFFF;
+      background: #fff;
       border-radius: 18px;
-      border: 1px solid var(--border);
-      box-shadow: 0 30px 60px rgba(11,27,49,.35);
       max-width: 410px;
       width: 100%;
       padding: 1.6rem;
       transform: translateY(14px) scale(.96);
       transition: transform .4s var(--ease);
+      box-shadow: 0 30px 60px rgba(11,27,49,.35);
     }
+
     .so-overlay.open .so-modal {
       transform: none;
     }
+
     .so-icon {
       width: 46px;
       height: 46px;
@@ -1127,21 +1420,25 @@
       place-items: center;
       margin-bottom: .9rem;
     }
+
     .so-title {
       font-weight: 700;
       font-size: 1.1rem;
       color: var(--navy);
     }
+
     .so-text {
       font-size: .88rem;
       color: var(--muted);
       margin: .35rem 0 1.4rem;
     }
+
     .so-actions {
       display: flex;
       justify-content: flex-end;
       gap: .6rem;
     }
+
     .btn {
       font-size: .86rem;
       font-weight: 600;
@@ -1151,68 +1448,133 @@
       border: 1px solid transparent;
       transition: .2s;
     }
+
     .btn-secondary {
       background: #fff;
       color: var(--navy);
       border-color: var(--border);
     }
+
     .btn-secondary:hover {
       background: var(--bg);
     }
+
     .btn-danger {
       background: var(--danger);
       color: #fff;
     }
+
     .btn-danger:hover {
       background: #9A2F2F;
     }
 
-    /* RESPONSIVE */
     @media (max-width: 1100px) {
-      .topbar { padding: .8rem 1.5rem; }
-      .main { padding: 1.5rem; }
+      .topbar {
+        padding: .8rem 1.5rem;
+      }
+      .main {
+        padding: 1.5rem;
+      }
     }
+
     @media (max-width: 820px) {
-      body { flex-direction: column; }
-      .page { margin-left: 0; }
-      .topbar { padding: .7rem 1rem; }
-      .hamburger { display: inline-grid; place-items: center; }
+      body {
+        flex-direction: column;
+      }
+      .page {
+        margin-left: 0;
+      }
+      .hamburger {
+        display: inline-grid;
+        place-items: center;
+      }
       .sidebar {
         transform: translateX(-100%);
         max-width: 85vw;
         box-shadow: 8px 0 30px rgba(11,27,49,.3);
       }
-      .sidebar.open { transform: none; }
-      .sidebar-close { display: grid; place-items: center; }
-      .collapse-btn { display: none; }
+      .sidebar.open {
+        transform: none;
+      }
+      .sidebar-close {
+        display: grid;
+        place-items: center;
+      }
+      .topbar {
+        padding: .7rem 1rem;
+      }
+      .session {
+        display: none;
+      }
+      .main {
+        padding: 1.1rem 1rem 1.5rem;
+      }
+      .selects {
+        margin-left: 0;
+        width: 100%;
+      }
+      .select {
+        flex: 1;
+        min-width: 0;
+      }
+    }
 
-      .main { padding: 1.1rem 1rem 1.5rem; width: 100%; }
-      .session { display: none; }
-      .stats-row { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-      .search-wrap { width: 100%; }
-      .filter-select { min-width: 120px; flex: 1; }
-      .drawer { width: 100%; max-width: 100vw; }
-      .info-grid { grid-template-columns: 1fr; }
-      .metrics-row { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 820px) {
+      .collapse-btn {
+        display: none;
+      }
     }
-    @media (max-width: 480px) {
-      .stats-row { grid-template-columns: 1fr; }
-      .page-title { font-size: 1.3rem; }
-      .toolbar { flex-direction: column; align-items: stretch; }
-      .toolbar-left { flex-direction: column; align-items: stretch; }
-      .so-actions { flex-direction: column; }
-      .so-actions .btn { width: 100%; }
+
+    @media (max-width: 720px) {
+      .list-head {
+        display: none;
+      }
+      .cols {
+        grid-template-columns: minmax(0,1fr) auto 18px;
+      }
+      .stu-col.hide-sm {
+        display: none;
+      }
     }
+
+    @media (max-width: 640px) {
+      .stats, .sk-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: .75rem;
+      }
+      .stat {
+        padding: .9rem;
+      }
+      .stat-icon {
+        display: none;
+      }
+      .search, .search:focus-within {
+        min-width: 0;
+        width: 100%;
+      }
+      .count {
+        margin-left: 0;
+      }
+      .dgrid {
+        grid-template-columns: 1fr;
+      }
+      .srow {
+        grid-template-columns: minmax(0,1fr) 38px 38px 44px 38px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
+        animation: none !important;
+        transition-duration: .001ms !important;
+        transition-delay: 0s !important;
+      }
+      .reveal, .d-sec {
+        opacity: 1;
       }
     }
   </style>
 </head>
-
 <body>
   <div class="overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
@@ -1228,48 +1590,60 @@
       <button class="sidebar-close" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="nav-title">Workspace</div>
-    <ul class="nav-list">
-      <li class="nav-item" data-route="dashboard" role="link" tabindex="0" title="Dashboard">
+    <nav class="nav-list" aria-label="Main menu">
+      <a class="nav-item" href="/staff/dashboard" title="Dashboard">
         <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
         <span class="nav-label">Dashboard</span>
-      </li>
-      <li class="nav-item" data-route="classes" role="link" tabindex="0" title="My Classes">
+      </a>
+      <a class="nav-item" href="/staff/classes" title="My Classes">
         <span class="nav-icon"><i class="fa-solid fa-chalkboard"></i></span>
         <span class="nav-label">My Classes</span>
-      </li>
-      <li class="nav-item active" data-route="students" role="link" tabindex="0" title="My Students">
+      </a>
+      <a class="nav-item" href="/staff/subjects" title="My Subjects">
+        <span class="nav-icon"><i class="fa-solid fa-book"></i></span>
+        <span class="nav-label">My Subjects</span>
+      </a>
+      <a class="nav-item active" href="/staff/students" aria-current="page" title="Students">
         <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
-        <span class="nav-label">My Students</span>
-      </li>
-      <li class="nav-item" data-route="attendance" role="link" tabindex="0" title="Attendance">
+        <span class="nav-label">Students</span>
+      </a>
+      <a class="nav-item" href="/staff/attendance" title="Attendance">
         <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
         <span class="nav-label">Attendance</span>
-      </li>
-      <li class="nav-item" data-route="assignments" role="link" tabindex="0" title="Assignments">
+      </a>
+      <a class="nav-item" href="/staff/assignments" title="Assignments">
         <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
         <span class="nav-label">Assignments</span>
-      </li>
-      <li class="nav-item" data-route="results" role="link" tabindex="0" title="Results">
+      </a>
+      <a class="nav-item" href="/staff/lesson-notes" title="Lesson Notes">
+        <span class="nav-icon"><i class="fa-solid fa-pen-to-square"></i></span>
+        <span class="nav-label">Lesson Notes</span>
+      </a>
+      <a class="nav-item" href="/staff/results" title="Assessment & Results">
         <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
-        <span class="nav-label">Results</span>
-      </li>
-      <li class="nav-item" data-route="timetable" role="link" tabindex="0" title="Timetable">
+        <span class="nav-label">Assessment &amp; Results</span>
+      </a>
+      <a class="nav-item" href="/staff/timetable" title="Timetable & Calendar">
         <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
-        <span class="nav-label">Timetable</span>
-      </li>
-      <li class="nav-item" data-route="announcements" role="link" tabindex="0" title="Announcements">
+        <span class="nav-label">Timetable &amp; Calendar</span>
+      </a>
+      <a class="nav-item" href="/staff/announcements" title="Announcements">
         <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
         <span class="nav-label">Announcements</span>
-      </li>
-    </ul>
+      </a>
+      <a class="nav-item" href="/staff/messages" title="Messages">
+        <span class="nav-icon"><i class="fa-solid fa-comment-dots"></i></span>
+        <span class="nav-label">Messages</span>
+      </a>
+    </nav>
     <div class="account">
       <div class="nav-title">Account</div>
-      <ul class="nav-list">
-        <li class="nav-item" data-route="profile" role="link" tabindex="0" title="My Profile">
+      <nav class="nav-list" aria-label="Account">
+        <a class="nav-item" href="/staff/profile" title="My Profile">
           <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span>
           <span class="nav-label">My Profile</span>
-        </li>
-      </ul>
+        </a>
+      </nav>
     </div>
   </aside>
 
@@ -1290,127 +1664,84 @@
     </header>
 
     <main class="main" id="main">
+      <div class="crumbs">Staff portal <i class="fa-solid fa-chevron-right"></i> Academics</div>
       <h1 class="page-title">Students</h1>
-      <p class="page-subhead">Manage and monitor students assigned to your classes and subjects.</p>
+      <p class="page-subhead">Look up and follow the students in your classes and subjects.</p>
 
       <!-- SKELETON -->
-      <div class="page-skeleton" id="pageSkeleton">
-        <div class="stats-row">
-          <div class="stat-card"><div class="sk sk-line sk-w-60" style="margin-bottom:0.5rem;"></div><div class="sk" style="height:1.8rem; width:50%;"></div></div>
-          <div class="stat-card"><div class="sk sk-line sk-w-60" style="margin-bottom:0.5rem;"></div><div class="sk" style="height:1.8rem; width:50%;"></div></div>
-          <div class="stat-card"><div class="sk sk-line sk-w-60" style="margin-bottom:0.5rem;"></div><div class="sk" style="height:1.8rem; width:50%;"></div></div>
-        </div>
-        <div class="toolbar">
-          <div class="sk sk-line sk-w-40" style="height:2rem; border-radius:8px;"></div>
-        </div>
-        <div class="panel" style="padding:1.5rem;">
-          <div class="sk sk-line sk-w-80" style="margin-bottom:0.75rem;"></div>
-          <div class="sk sk-line sk-w-60" style="margin-bottom:0.75rem;"></div>
-          <div class="sk sk-line sk-w-80"></div>
-        </div>
+      <div class="page-skeleton">
+        <div class="sk-stats"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+        <div class="sk sk-bar"></div>
+        <div class="sk sk-list"></div>
       </div>
 
       <!-- CONTENT -->
-      <div class="page-content" id="pageContent">
-        <div class="stats-row">
-          <div class="stat-card">
-            <div class="stat-label">My Students</div>
-            <div class="stat-value" id="statStudents">—</div>
-            <div class="stat-sub">Across all my classes</div>
+      <div class="page-content">
+        <section class="stats">
+          <div class="stat reveal" style="--i:0">
+            <div class="stat-icon t-submitted"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-body"><div class="stat-label">My students</div><div class="stat-value" id="statStudents">0</div><div class="stat-sub">Across all my classes</div></div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Assigned Classes</div>
-            <div class="stat-value" id="statClasses">—</div>
-            <div class="stat-sub">Connected to me</div>
+          <div class="stat reveal" style="--i:1">
+            <div class="stat-icon t-pending"><i class="fa-solid fa-chalkboard"></i></div>
+            <div class="stat-body"><div class="stat-label">Assigned classes</div><div class="stat-value" id="statClasses">0</div><div class="stat-sub">Connected to me</div></div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Active Students</div>
-            <div class="stat-value" id="statActive">—</div>
-            <div class="stat-sub">Currently enrolled</div>
+          <div class="stat reveal" style="--i:2">
+            <div class="stat-icon t-reviewed"><i class="fa-solid fa-user-check"></i></div>
+            <div class="stat-body"><div class="stat-label">Active students</div><div class="stat-value" id="statActive">0</div><div class="stat-sub">Currently enrolled</div></div>
           </div>
-        </div>
+        </section>
 
-        <!-- Toolbar -->
-        <div class="toolbar">
-          <div class="toolbar-left">
-            <div class="search-wrap">
-              <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
-              <input type="text" id="searchInput" placeholder="Search by name or admission number..." autocomplete="off">
-            </div>
-            <select class="filter-select" id="filterClass" aria-label="Filter by class">
-              <option value="all">All my classes</option>
-            </select>
-            <select class="filter-select" id="filterStatus" aria-label="Filter by status">
-              <option value="all">All statuses</option>
-              <option value="active">Active</option>
-              <option value="inactive">Inactive</option>
-            </select>
+        <section class="toolbar reveal" style="--i:3">
+          <div class="tabs" id="statusTabs">
+            <button class="tab active" data-status="all">All <span class="n">0</span></button>
+            <button class="tab" data-status="active">Active <span class="n">0</span></button>
+            <button class="tab" data-status="inactive">Inactive <span class="n">0</span></button>
           </div>
-          <span class="result-count" id="resultCount">—</span>
-        </div>
+          <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="searchInput" placeholder="Search by name or admission number" autocomplete="off" aria-label="Search students"></div>
+          <select class="select" id="filterClass" aria-label="Filter by class"><option value="all">All my classes</option></select>
+          <span class="count" id="resultCount">—</span>
+        </section>
 
-        <!-- Table panel -->
-        <div class="panel">
-          <div class="panel-header">
-            <span class="panel-title">Student Directory</span>
-            <span class="panel-meta" id="tableMeta">Students assigned to me</span>
-          </div>
-          <div class="table-wrap">
-            <table class="students-table">
-              <thead>
-                <tr>
-                  <th>Student</th>
-                  <th>Admission No.</th>
-                  <th>Class</th>
-                  <th>Gender</th>
-                  <th>Status</th>
-                  <th style="text-align:right;">Action</th>
-                </tr>
-              </thead>
-              <tbody id="studentsTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <footer class="footer">
-          © 2026 Saint Academy, Staff Portal
-        </footer>
+        <section class="panel reveal" style="--i:4">
+          <div class="panel-header"><span class="panel-title">Student directory</span><span class="panel-meta" id="tableMeta">0 records</span></div>
+          <div class="cols list-head"><span>Student</span><span class="hide-sm stu-col">Class</span><span class="hide-sm stu-col">Gender</span><span>Status</span><span></span></div>
+          <div id="studentList"></div>
+        </section>
       </div>
+
+      <footer class="footer">© 2026 Saint Academy, Staff Portal</footer>
     </main>
   </div>
 
-  <div class="toast" id="toast" role="status"></div>
-
-  <!-- DRAWER: STUDENT PROFILE -->
-  <div class="drawer-overlay" id="drawerOverlay"></div>
-  <aside class="drawer" id="studentDrawer" aria-hidden="true" aria-labelledby="drawerName">
-    <div class="drawer-head">
-      <button class="drawer-close" id="drawerClose" aria-label="Close profile" type="button">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <div class="drawer-identity">
-        <div class="drawer-avatar" id="drawerAvatar">—</div>
-        <div class="drawer-titles">
-          <div class="drawer-name" id="drawerName">—</div>
-          <div class="drawer-meta" id="drawerMeta">—</div>
+  <!-- STUDENT PROFILE DRAWER -->
+  <div class="drawer-overlay" id="drawerOverlay">
+    <aside class="drawer wide" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <div class="phead">
+          <div class="avatar" id="drawerAvatar">—</div>
+          <div>
+            <div class="drawer-title" id="drawerTitle">Student</div>
+            <div class="drawer-sub" id="drawerSub"></div>
+          </div>
+        </div>
+        <button class="drawer-close" id="drawerClose" aria-label="Close profile"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="dpad">
+        <div class="tabs" id="drawerTabs">
+          <button class="tab active" data-tab="overview">Overview</button>
+          <button class="tab" data-tab="attendance">Attendance</button>
+          <button class="tab" data-tab="academic">Academic</button>
+          <button class="tab" data-tab="assignments">Assignments</button>
+          <button class="tab" data-tab="behaviour">Behaviour</button>
+          <button class="tab" data-tab="remarks">Remarks</button>
         </div>
       </div>
-      <div class="drawer-status" id="drawerStatus">—</div>
-    </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
 
-    <div class="drawer-tabs" id="drawerTabs" role="tablist" aria-label="Student profile sections">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview" type="button">Overview</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="attendance" type="button">Attendance</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="academic" type="button">Academic</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="assignments" type="button">Assignments</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="behaviour" type="button">Behaviour</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="remarks" type="button">Remarks</button>
-    </div>
-
-    <div class="drawer-body" id="drawerBody">
-      <div class="empty-tab">Select a student to view details.</div>
-    </div>
-  </aside>
+  <div class="toast" id="toast" role="status"></div>
 
   <!-- SIGN-OUT MODAL -->
   <div class="so-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
@@ -1426,28 +1757,39 @@
   </div>
 
   <script type="module">
+    // CONFIG
     const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
     const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 
     const ACCESS_TOKEN = sessionStorage.getItem('saintAcademy_staff_token');
     if (!ACCESS_TOKEN) {
-      window.location.replace('/staff/st-login');
+      window.location.replace('/staff/login');
     }
 
+    // HELPERS
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pad = (v) => String(v).padStart(2, '0');
 
-    function initials(name) {
-      return String(name || '').split(' ').filter(Boolean).map(n => n[0]).slice(0, 2).join('').toUpperCase() || '—';
-    }
-    function formatDate(iso) {
-      if (!iso) return '—';
-      const d = new Date(iso.length === 10 ? `${iso}T00:00:00` : iso);
-      if (isNaN(d)) return iso;
-      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    // Animated counter (counts from the previous value)
+    function countUp(el, to, dur = 1000) {
+      const from = Number(el.dataset.v || 0);
+      el.dataset.v = to;
+      if (reduced || from === to) {
+        el.textContent = pad(to);
+        return;
+      }
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - t0) / dur, 1);
+        el.textContent = pad(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 4))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
     }
 
     let toastTimer;
@@ -1504,32 +1846,40 @@
           ...(options.headers || {}),
         },
       });
+
       if (res.status === 401) {
         sessionStorage.removeItem('saintAcademy_staff_token');
         sessionStorage.removeItem('saintAcademy_staff_refresh');
-        window.location.replace('/staff/st-login');
+        window.location.replace('/staff/login');
         throw new Error('Session expired');
       }
+
       if (!res.ok) {
         let msg = `Request failed (${res.status})`;
-        try { const j = await res.json(); if (j?.error) msg = j.error; } catch (_) {}
+        try {
+          const j = await res.json();
+          if (j && j.error) msg = j.error;
+        } catch (_) {}
         throw new Error(msg);
       }
+
       return res.json();
     }
 
     // ROUTES: set each page's address here. Leave one empty to show "not available yet".
     const ROUTES = {
-      dashboard: '/staff/st-home',
-      classes: '/staff/st-classes',
-      students: '/staff/st-students',
-      attendance: '/staff/st-attendance',
-      assignments: '/staff/st-assignments',
-      results: '/staff/st-results',
-      timetable: '/staff/st-timetable',
-      announcements: '/staff/st-announcements',
-      profile: '/staff/st-profile',
-      notes: '',
+      dashboard: '/staff/dashboard',
+      classes: '/staff/classes',
+      subjects: '/staff/subjects',
+      students: '/staff/students',
+      attendance: '/staff/attendance',
+      assignments: '/staff/assignments',
+      notes: '/staff/lesson-notes',
+      results: '/staff/results',
+      timetable: '/staff/timetable',
+      announcements: '/staff/announcements',
+      messages: '/staff/messages',
+      profile: '/staff/profile',
     };
 
     function go(key) {
@@ -1539,18 +1889,13 @@
       location.href = path;
     }
 
-    // NAVIGATION: sidebar links and any element with data-go
-    sidebar.addEventListener('click', (e) => {
-      const item = e.target.closest('.nav-item[data-route]');
-      if (item) go(item.dataset.route);
-    });
-    sidebar.addEventListener('keydown', (e) => {
-      const item = e.target.closest('.nav-item[data-route]');
-      if (item && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        go(item.dataset.route);
-      }
-    });
+    // Find a route from free text, for example a responsibility's link label
+    function routeKeyFor(text) {
+      const t = String(text || '').toLowerCase();
+      return Object.keys(ROUTES).find(k => t.includes(k.replace(/s$/, ''))) || '';
+    }
+
+    // Buttons marked data-go open one of the pages in ROUTES
     $('main').addEventListener('click', (e) => {
       const el = e.target.closest('[data-go]');
       if (el) go(el.dataset.go);
@@ -1576,46 +1921,70 @@
       if (isMobile()) document.body.classList.remove('collapsed');
     });
 
-    function showSkeleton() {
-      $('pageSkeleton').classList.remove('hidden');
-      $('pageContent').classList.remove('loaded');
-    }
-    function showContent() {
-      $('pageSkeleton').classList.add('hidden');
-      $('pageContent').classList.add('loaded');
-    }
-
-    // STATE
+    // HELPERS
     let allStudents = [];
     let allClasses = [];
-    const state = {
-      search: '',
-      classId: 'all',
-      status: 'all'
-    };
+    let current = null;
+    let schoolSession = '';
+    let firstLoad = true;
+    let profileReq = 0;
+    const state = { search: '', classId: 'all', status: 'all' };
 
-    let currentStudent = null;
-    let profileRequestToken = 0;
+    const sameId = (a, b) => String(a) === String(b);
+    const initials = (n) => String(n || '').split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase() || '—';
+    const isActive = (s) => ['active', 'enrolled'].includes(String(s.status || '').toLowerCase());
 
+    function formatDate(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d)) return iso;
+      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    // Count a plain number up (no leading zero)
+    function countNum(el, to, dur = 1000) {
+      const from = Number(el.dataset.v || 0);
+      el.dataset.v = to;
+      if (reduced || from === to) {
+        el.textContent = to;
+        return;
+      }
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - t0) / dur, 1);
+        el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 4)));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    // Escape text and wrap search matches in <mark>
+    function hl(text) {
+      const t = state.search.trim();
+      if (!t) return esc(text);
+      const re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      return String(text ?? '').split(re).map((p, i) => i % 2 ? `<mark>${esc(p)}</mark>` : esc(p)).join('');
+    }
+
+    // LOAD
     async function loadStudents() {
-      showSkeleton();
+      const main = $('main');
+      if (firstLoad) main.classList.remove('loaded');
 
       try {
         const [staff, school, students, classes] = await Promise.all([
           api('/api/staff/me').catch(() => null),
-          API_BASE_URL ? fetch(`${API_BASE_URL}/api/school`).then(r => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
+          fetch(`${API_BASE_URL}/api/school`).then(r => r.json()).catch(() => null),
           api('/api/staff/students').catch(() => []),
           api('/api/staff/classes').catch(() => []),
         ]);
 
         if (school?.session) {
+          schoolSession = school.session;
           $('sessionBadge').textContent = `Session ${school.session}`;
         }
-
         if (staff) {
-          const name = staff.full_name || 'Staff Member';
-          const title = staff.title || '';
-          $('topbarStaffName').textContent = `${title ? title + ' ' : ''}${name}`;
+          $('topbarStaffName').textContent = `${staff.title ? staff.title + ' ' : ''}${staff.full_name || 'Staff Member'}`;
         }
 
         allStudents = Array.isArray(students) ? students : [];
@@ -1623,325 +1992,252 @@
 
         populateClassFilter();
         renderStats();
-        renderTable();
-        showContent();
+        renderList();
+        main.classList.add('loaded');
+        firstLoad = false;
       } catch (err) {
         console.error('Students load failed:', err);
-        showContent();
-        $('studentsTableBody').innerHTML = `<tr><td colspan="6" class="empty-state"><i class="fa-solid fa-circle-exclamation"></i>Unable to load students right now. Please try again.</td></tr>`;
+        $('studentList').innerHTML = `<div class="empty"><i class="fa-regular fa-face-frown"></i>We couldn't load students. Refresh the page to try again.</div>`;
+        main.classList.add('loaded');
       }
     }
 
     function populateClassFilter() {
-      const sel = $('filterClass');
-      sel.innerHTML = '<option value="all">All my classes</option>';
       const seen = new Set();
+      const opts = [];
       allClasses.forEach(c => {
         if (!c.class_id || seen.has(c.class_id)) return;
         seen.add(c.class_id);
-        const opt = document.createElement('option');
-        opt.value = c.class_id;
-        opt.textContent = `${c.class_code}, ${c.class_name}`;
-        sel.appendChild(opt);
+        opts.push(`<option value="${esc(c.class_id)}">${esc(c.class_code)}, ${esc(c.class_name)}</option>`);
       });
+      $('filterClass').innerHTML = '<option value="all">All my classes</option>' + opts.join('');
+      $('filterClass').value = state.classId;
     }
 
     function renderStats() {
-      const studentCount = allStudents.length;
-      const classSet = new Set();
-      allStudents.forEach(s => {
-        if (s.class_id) classSet.add(s.class_id);
+      countNum($('statStudents'), allStudents.length);
+      countNum($('statClasses'), new Set(allStudents.map(s => s.class_id).filter(Boolean)).size);
+      countNum($('statActive'), allStudents.filter(isActive).length);
+    }
+
+    // LIST
+    const inScope = (s) => state.classId === 'all' || sameId(s.class_id, state.classId);
+
+    function matches(s) {
+      if (!inScope(s)) return false;
+      if (state.status === 'active' && !isActive(s)) return false;
+      if (state.status === 'inactive' && isActive(s)) return false;
+      const term = state.search.trim().toLowerCase();
+      return !term || `${s.full_name || ''} ${s.admission_no || ''}`.toLowerCase().includes(term);
+    }
+
+    function renderTabs() {
+      const base = allStudents.filter(inScope);
+      const counts = { all: base.length, active: base.filter(isActive).length };
+      counts.inactive = base.length - counts.active;
+      document.querySelectorAll('#statusTabs .tab').forEach(t => {
+        t.querySelector('.n').textContent = counts[t.dataset.status];
       });
-      const activeCount = allStudents.filter(s => {
-        const st = (s.status || '').toLowerCase();
-        return st === 'active' || st === 'enrolled';
-      }).length;
-
-      $('statStudents').textContent = String(studentCount);
-      $('statClasses').textContent = String(classSet.size);
-      $('statActive').textContent = String(activeCount);
     }
 
-    function matchesFilters(s) {
-      if (state.classId !== 'all' && s.class_id !== state.classId) return false;
-      if (state.status !== 'all') {
-        const status = (s.status || '').toLowerCase();
-        const isActive = status === 'active' || status === 'enrolled';
-        if (state.status === 'active' && !isActive) return false;
-        if (state.status === 'inactive' && isActive) return false;
-      }
-      if (state.search) {
-        const term = state.search.toLowerCase();
-        const haystack = `${s.full_name || ''} ${s.admission_no || ''}`.toLowerCase();
-        if (!haystack.includes(term)) return false;
-      }
-      return true;
-    }
+    function renderList() {
+      renderTabs();
+      const rows = allStudents.filter(matches);
+      $('resultCount').innerHTML = `<b>${rows.length}</b> of ${allStudents.length}`;
+      $('tableMeta').textContent = `${rows.length} record${rows.length === 1 ? '' : 's'}`;
 
-    function renderTable() {
-      const filtered = allStudents.filter(matchesFilters);
-      $('resultCount').innerHTML = `<strong>${filtered.length}</strong> of ${allStudents.length}`;
-      $('tableMeta').textContent = `${filtered.length} record${filtered.length === 1 ? '' : 's'}`;
-
-      const tbody = $('studentsTableBody');
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr><td colspan="6" class="empty-state">
-            <i class="fa-solid fa-user-graduate"></i>
-            ${allStudents.length === 0
-              ? 'No students are assigned to your classes yet.'
-              : 'No students match your search or filters.'}
-          </td></tr>
-        `;
+      if (rows.length === 0) {
+        $('studentList').innerHTML = `<div class="empty"><i class="fa-solid fa-user-graduate"></i>${allStudents.length === 0
+          ? 'No students are assigned to your classes yet.'
+          : 'No students match your search or filters.'}</div>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map(s => {
-        const status = (s.status || '').toLowerCase();
-        const isActive = status === 'active' || status === 'enrolled';
-        const badgeCls = isActive ? 'badge-active' : 'badge-inactive';
-        const badgeText = isActive ? 'Active' : (s.status || 'Inactive');
-
+      $('studentList').innerHTML = rows.map((s, i) => {
+        const active = isActive(s);
         return `
-          <tr>
-            <td>
-              <div class="student-cell">
-                <div class="avatar">${esc(initials(s.full_name))}</div>
-                <div class="student-info">
-                  <span class="student-name">${esc(s.full_name || '—')}</span>
-                </div>
+          <div class="cols stu" role="button" tabindex="0" data-id="${esc(s.id)}" style="--i:${Math.min(i, 12)}">
+            <div class="stu-id">
+              <div class="avatar">${esc(initials(s.full_name))}</div>
+              <div style="min-width:0">
+                <div class="stu-name">${hl(s.full_name || '—')}</div>
+                <div class="stu-adm">${hl(s.admission_no || '—')}</div>
               </div>
-            </td>
-            <td><span class="student-adm">${esc(s.admission_no || '—')}</span></td>
-            <td>${esc(s.class_code || s.class || '—')}</td>
-            <td>${esc(s.gender || '—')}</td>
-            <td><span class="status-badge ${badgeCls}">${esc(badgeText)}</span></td>
-            <td style="text-align:right;">
-              <button class="view-btn" type="button" data-open-student="${esc(s.id)}">
-                View Profile <i class="fa-solid fa-arrow-right"></i>
-              </button>
-            </td>
-          </tr>
-        `;
+            </div>
+            <span class="stu-col hide-sm">${esc(s.class_code || s.class || '—')}</span>
+            <span class="stu-col hide-sm">${esc(s.gender || '—')}</span>
+            <span class="badge ${active ? 't-reviewed' : 't-none'}" style="justify-self:start">${active ? 'Active' : esc(s.status || 'Inactive')}</span>
+            <i class="fa-solid fa-chevron-right stu-go"></i>
+          </div>`;
       }).join('');
     }
 
-    $('studentsTableBody').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-open-student]');
-      if (btn) openStudentProfile(btn.dataset.openStudent);
-    });
-
-    // Filters
-    $('searchInput').addEventListener('input', (e) => {
-      state.search = e.target.value.trim();
-      renderTable();
+    // FILTERS
+    $('statusTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.tab');
+      if (!tab) return;
+      state.status = tab.dataset.status;
+      document.querySelectorAll('#statusTabs .tab').forEach(t => t.classList.toggle('active', t === tab));
+      renderList();
     });
     $('filterClass').addEventListener('change', (e) => {
       state.classId = e.target.value;
-      renderTable();
+      renderList();
     });
-    $('filterStatus').addEventListener('change', (e) => {
-      state.status = e.target.value;
-      renderTable();
+    let searchTimer;
+    $('searchInput').addEventListener('input', (e) => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.search = e.target.value;
+        renderList();
+      }, 150);
     });
 
-    // ---------- STUDENT PROFILE DRAWER ----------
-    const drawer = $('studentDrawer');
+    // PROFILE DRAWER
     const drawerOverlay = $('drawerOverlay');
-    const drawerClose = $('drawerClose');
     const drawerBody = $('drawerBody');
+    let tab = 'overview';
 
-    function openDrawer() {
-      drawer.classList.add('open');
+        const item = (l, v) => `<div><div class="dl">${l}</div><div class="dv">${v}</div></div>`;
+    const sec = (i, html) => `<section class="d-sec" style="--i:${i}">${html}</section>`;
+    const statusTone = (st) => st === 'Present' ? 't-reviewed' : st === 'Absent' ? 't-overdue' : 't-pending';
+
+    async function openProfile(id) {
+      const s = allStudents.find(x => sameId(x.id, id));
+      if (!s) return;
+      const req = ++profileReq;
+      current = { base: s };
+      tab = 'overview';
+
+      $('drawerAvatar').textContent = initials(s.full_name);
+      $('drawerTitle').textContent = s.full_name || '—';
+      $('drawerSub').textContent = `${s.admission_no || ''}${s.class_code || s.class ? ', ' + (s.class_code || s.class) : ''}`;
+      document.querySelectorAll('#drawerTabs .tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'overview'));
+      drawerBody.innerHTML = [90, 150, 120].map(h => `<div class="sk" style="height:${h}px;margin-bottom:1rem"></div>`).join('');
+      drawerBody.scrollTop = 0;
       drawerOverlay.classList.add('open');
-      drawer.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+
+      const [profile, attendance, academics, assignments] = await Promise.all([
+        api(`/api/staff/students/${s.id}`).catch(() => null),
+        api(`/api/staff/students/${s.id}/attendance`).catch(() => null),
+        api(`/api/staff/students/${s.id}/academics`).catch(() => null),
+        api(`/api/staff/students/${s.id}/assignments`).catch(() => null),
+      ]);
+      if (req !== profileReq || !drawerOverlay.classList.contains('open')) return;
+
+      current = { base: s, profile: profile || s, attendance, academics, assignments };
+      renderTab();
     }
+
     function closeDrawer() {
-      drawer.classList.remove('open');
+      profileReq++;
       drawerOverlay.classList.remove('open');
-      drawer.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
     }
-    drawerClose.addEventListener('click', closeDrawer);
-    drawerOverlay.addEventListener('click', closeDrawer);
 
-    document.querySelectorAll('#drawerTabs .tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#drawerTabs .tab-btn').forEach(b => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-        renderProfileTab(btn.dataset.tab);
-      });
-    });
-
-    async function openStudentProfile(studentId) {
-      const student = allStudents.find(s => String(s.id) === String(studentId));
-      if (!student) return;
-
-      const token = ++profileRequestToken;
-      currentStudent = { ...student };
-
-      $('drawerAvatar').textContent = initials(student.full_name);
-      $('drawerName').textContent = student.full_name || '—';
-      $('drawerMeta').textContent = `${student.admission_no || ''}, ${student.class_code || student.class || ''}`;
-      const status = (student.status || '').toLowerCase();
-      const isActive = status === 'active' || status === 'enrolled';
-      $('drawerStatus').textContent = isActive ? 'Active' : (student.status || 'Inactive');
-
-      document.querySelectorAll('#drawerTabs .tab-btn').forEach((b, idx) => {
-        const active = idx === 0;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-
-      openDrawer();
-      drawerBody.innerHTML = `<div class="empty-tab"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading student profile…</div>`;
-
-      try {
-        const [profile, attendance, academics, assignments] = await Promise.all([
-          api(`/api/staff/students/${studentId}`).catch(() => null),
-          api(`/api/staff/students/${studentId}/attendance`).catch(() => null),
-          api(`/api/staff/students/${studentId}/academics`).catch(() => null),
-          api(`/api/staff/students/${studentId}/assignments`).catch(() => null),
-        ]);
-
-        if (token !== profileRequestToken) return;
-
-        currentStudent.profile = profile || student;
-        currentStudent.attendance = attendance;
-        currentStudent.academics = academics;
-        currentStudent.assignments = assignments;
-
-        renderProfileTab('overview');
-      } catch (err) {
-        if (token !== profileRequestToken) return;
-        console.error('Profile load failed:', err);
-        drawerBody.innerHTML = `<div class="empty-tab">Unable to load this student's profile. Please try again.</div>`;
-      }
-    }
-
-    function renderProfileTab(tab) {
-      const s = currentStudent;
-      if (!s) return;
-      const p = s.profile || s;
+    function renderTab() {
+      if (!current || !current.profile) return;
+      const p = current.profile;
+      let html = '';
 
       if (tab === 'overview') {
-        drawerBody.innerHTML = `
-          <div class="section-title">Student Information</div>
-          <div class="info-grid">
-            <div class="info-item"><span class="info-label">Full Name</span><span class="info-value">${esc(p.full_name || '—')}</span></div>
-            <div class="info-item"><span class="info-label">Admission No.</span><span class="info-value">${esc(p.admission_no || '—')}</span></div>
-            <div class="info-item"><span class="info-label">Date of Birth</span><span class="info-value">${formatDate(p.dob)}</span></div>
-            <div class="info-item"><span class="info-label">Gender</span><span class="info-value">${esc(p.gender || '—')}</span></div>
-            <div class="info-item"><span class="info-label">Class &amp; Arm</span><span class="info-value">${esc(p.class_code || p.class || '—')}</span></div>
-            <div class="info-item"><span class="info-label">Level</span><span class="info-value">${esc(p.level || '—')}</span></div>
-            <div class="info-item"><span class="info-label">Admission Date</span><span class="info-value">${formatDate(p.admission_date || p.created_at)}</span></div>
-            <div class="info-item"><span class="info-label">Enrollment Status</span><span class="info-value">${esc(p.status || '—')}</span></div>
-          </div>
-
-          <div class="section-title">Class Information</div>
-          <div class="info-grid">
-            <div class="info-item"><span class="info-label">Class Teacher</span><span class="info-value">${esc(p.class_teacher || '—')}</span></div>
-            <div class="info-item"><span class="info-label">Academic Session</span><span class="info-value">${esc(p.session || '2026/2027')}</span></div>
-          </div>
-        `;
-      } else if (tab === 'attendance') {
-        const att = s.attendance?.summary || {};
-        const records = Array.isArray(s.attendance?.records) ? s.attendance.records : [];
-
-        drawerBody.innerHTML = `
-          <div class="metrics-row">
-            <div class="metric"><span class="metric-label">Present</span><span class="metric-value">${att.present ?? 0}</span></div>
-            <div class="metric"><span class="metric-label">Absent</span><span class="metric-value">${att.absent ?? 0}</span></div>
-            <div class="metric"><span class="metric-label">Late</span><span class="metric-value">${att.late ?? 0}</span></div>
-            <div class="metric"><span class="metric-label">Rate</span><span class="metric-value">${att.rate ?? 0}%</span></div>
-          </div>
-          <div class="section-title">Recent Attendance Records</div>
-          ${records.length === 0 ? `<div class="empty-tab">No attendance records yet.</div>` : `
-            <table class="mini-table">
-              <thead><tr><th>Date</th><th>Arrival</th><th>Status</th></tr></thead>
-              <tbody>
-                ${records.slice(0, 10).map(r => `
-                  <tr>
-                    <td>${formatDate(r.date)}</td>
-                    <td>${esc(r.arrival_time || '—')}</td>
-                    <td><span class="chip ${r.status === 'Present' ? 'done' : r.status === 'Absent' ? 'overdue' : 'pending'}">${esc(r.status || '—')}</span></td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          `}
-        `;
-      } else if (tab === 'academic') {
-        const grouped = Array.isArray(s.academics?.grouped) ? s.academics.grouped : [];
-        if (grouped.length === 0) {
-          drawerBody.innerHTML = `<div class="empty-tab">No published academic records yet.</div>`;
-          return;
-        }
-        const latest = grouped[0];
-        drawerBody.innerHTML = `
-          <div class="info-grid">
-            <div class="info-item"><span class="info-label">Session</span><span class="info-value">${esc(latest.session || '—')}</span></div>
-            <div class="info-item"><span class="info-label">Term</span><span class="info-value">${esc(latest.term || '—')}</span></div>
-            <div class="info-item"><span class="info-label">Overall Average</span><span class="info-value">${latest.average ?? 0}%</span></div>
-            <div class="info-item"><span class="info-label">Subjects</span><span class="info-value">${latest.subjectCount ?? 0}</span></div>
-          </div>
-          <div class="section-title">Subject Performance</div>
-          <table class="mini-table">
-            <thead><tr><th>Subject</th><th>CA</th><th>Exam</th><th>Total</th><th>Grade</th></tr></thead>
-            <tbody>
-              ${(latest.subjects || []).map(sub => `
-                <tr>
-                  <td>${esc(sub.subjectName)}</td>
-                  <td>${sub.ca ?? '—'}</td>
-                  <td>${sub.exam ?? '—'}</td>
-                  <td>${sub.total ?? '—'}</td>
-                  <td><strong>${esc(sub.grade || '—')}</strong></td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        `;
-      } else if (tab === 'assignments') {
-        const list = Array.isArray(s.assignments) ? s.assignments : [];
-        drawerBody.innerHTML = `
-          <div class="section-title">Assignments</div>
-          ${list.length === 0 ? `<div class="empty-tab">No assignments on file.</div>` : `
-            <table class="mini-table">
-              <thead><tr><th>Title</th><th>Due Date</th><th>Status</th></tr></thead>
-              <tbody>
-                ${list.map(a => `
-                  <tr>
-                    <td>${esc(a.title || '—')}</td>
-                    <td>${formatDate(a.due_date)}</td>
-                    <td><span class="chip ${a.status === 'Submitted' || a.status === 'Reviewed' ? 'done' : a.status === 'Overdue' ? 'overdue' : 'pending'}">${esc(a.status || 'Pending')}</span></td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          `}
-        `;
-      } else if (tab === 'behaviour') {
-        drawerBody.innerHTML = `
-          <div class="section-title">Behaviour &amp; Conduct</div>
-          <div class="empty-tab">No behaviour records available for this term.</div>
-          <div class="section-title">Observation Notes</div>
-          <div class="empty-tab">No observation notes recorded.</div>
-        `;
-      } else if (tab === 'remarks') {
-        drawerBody.innerHTML = `
-          <div class="section-title">Teacher Remarks</div>
-          <div class="empty-tab">No remarks recorded for this term yet.</div>
-          <div class="section-title">Form Teacher Remarks</div>
-          <div class="empty-tab">Awaiting form teacher's overall remarks.</div>
-        `;
+        const active = isActive(p);
+        html = sec(0, `<h4>Student information</h4><div class="dgrid">
+            ${item('Full name', esc(p.full_name || '—'))}
+            ${item('Admission no.', esc(p.admission_no || '—'))}
+            ${item('Date of birth', esc(formatDate(p.dob)))}
+            ${item('Gender', esc(p.gender || '—'))}
+            ${item('Class and arm', esc(p.class_code || p.class || '—'))}
+            ${item('Level', esc(p.level || '—'))}
+            ${item('Admission date', esc(formatDate(p.admission_date || p.created_at)))}
+            ${item('Enrolment status', `<span class="badge ${active ? 't-reviewed' : 't-none'}">${esc(p.status || '—')}</span>`)}
+          </div>`)
+          + sec(1, `<h4>Class information</h4><div class="dgrid">
+            ${item('Class teacher', esc(p.class_teacher || '—'))}
+            ${item('Academic session', esc(p.session || schoolSession || '—'))}
+          </div>`);
       }
+
+      else if (tab === 'attendance') {
+        const att = { present: 0, absent: 0, late: 0, rate: 0, ...(current.attendance?.summary || {}) };
+        const recs = Array.isArray(current.attendance?.records) ? current.attendance.records : [];
+        html = sec(0, `<div class="tiles">
+            <div class="tile"><small>Present</small><b>${att.present}</b></div>
+            <div class="tile"><small>Absent</small><b>${att.absent}</b></div>
+            <div class="tile"><small>Late</small><b>${att.late}</b></div>
+            <div class="tile"><small>Rate</small><b>${att.rate}%</b></div>
+          </div><div class="prog"><span data-w="${Math.min(100, Number(att.rate) || 0)}"></span></div>`)
+          + sec(1, `<h4>Recent attendance</h4>${recs.length === 0 ? '<div class="mini-empty">No attendance records yet.</div>'
+            : recs.slice(0, 10).map(r => `<div class="hrow"><div>${esc(formatDate(r.date))}<small>${r.arrival_time ? 'Arrived ' + esc(r.arrival_time) : ''}</small></div><span></span><span class="badge ${statusTone(r.status)}">${esc(r.status || '—')}</span></div>`).join('')}`);
+      }
+
+      else if (tab === 'academic') {
+        const grouped = Array.isArray(current.academics?.grouped) ? current.academics.grouped : [];
+        if (grouped.length === 0) {
+          html = sec(0, '<div class="mini-empty">No published academic records yet.</div>');
+        } else {
+          const l = grouped[0];
+          html = sec(0, `<div class="dgrid">
+              ${item('Session', esc(l.session || '—'))}
+              ${item('Term', esc(l.term || '—'))}
+              ${item('Overall average', `${l.average ?? 0}%`)}
+              ${item('Subjects', l.subjectCount ?? 0)}
+            </div>`)
+            + sec(1, `<h4>Subject performance</h4><div class="srow h"><span>Subject</span><span>CA</span><span>Exam</span><span>Total</span><span>Grade</span></div>`
+              + (l.subjects || []).map(x => `<div class="srow"><span>${esc(x.subjectName)}</span><span>${x.ca ?? '—'}</span><span>${x.exam ?? '—'}</span><span>${x.total ?? '—'}</span><b>${esc(x.grade || '—')}</b></div>`).join(''));
+        }
+      }
+
+      else if (tab === 'assignments') {
+        const list = Array.isArray(current.assignments) ? current.assignments : [];
+        html = sec(0, `<h4>Assignments</h4>${list.length === 0 ? '<div class="mini-empty">No assignments on file.</div>'
+          : list.map(a => {
+              const tone = a.status === 'Submitted' || a.status === 'Reviewed' ? 't-reviewed' : a.status === 'Overdue' ? 't-overdue' : 't-pending';
+              return `<div class="hrow"><div>${esc(a.title || '—')}<small>Due ${esc(formatDate(a.due_date))}</small></div><span></span><span class="badge ${tone}">${esc(a.status || 'Pending')}</span></div>`;
+            }).join('')}`);
+      }
+
+      else if (tab === 'behaviour') {
+        html = sec(0, '<h4>Behaviour and conduct</h4><div class="mini-empty">No behaviour records for this term.</div>')
+          + sec(1, '<h4>Observation notes</h4><div class="mini-empty">No observation notes recorded.</div>');
+      }
+
+      else if (tab === 'remarks') {
+        html = sec(0, '<h4>Teacher remarks</h4><div class="mini-empty">No remarks recorded for this term yet.</div>')
+          + sec(1, '<h4>Form teacher remarks</h4><div class="mini-empty">Waiting for the form teacher\'s overall remarks.</div>');
+      }
+
+      drawerBody.innerHTML = html;
+      drawerBody.scrollTop = 0;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        drawerBody.querySelectorAll('.prog span').forEach(el => { el.style.width = el.dataset.w + '%'; });
+      }));
     }
+
+    $('drawerTabs').addEventListener('click', (e) => {
+      const t = e.target.closest('.tab');
+      if (!t) return;
+      tab = t.dataset.tab;
+      document.querySelectorAll('#drawerTabs .tab').forEach(x => x.classList.toggle('active', x === t));
+      renderTab();
+    });
+    $('drawerClose').addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', (e) => {
+      if (e.target === drawerOverlay) closeDrawer();
+    });
+
+    const openRow = (e) => {
+      const row = e.target.closest('.stu');
+      if (row) openProfile(row.dataset.id);
+    };
+    $('studentList').addEventListener('click', openRow);
+    $('studentList').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openRow(e);
+      }
+    });
 
     // SIGN-OUT
     const signOutModal = $('signOutModal');
@@ -1977,19 +2273,20 @@
 
       sessionStorage.removeItem('saintAcademy_staff_token');
       sessionStorage.removeItem('saintAcademy_staff_refresh');
-      window.location.replace('/staff/st-login');
+      window.location.replace('/staff/login');
     });
 
     // ESCAPE closes the top-most layer first
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (signOutModal.classList.contains('open')) closeSignOutModal();
-      else if (drawer.classList.contains('open')) closeDrawer();
+      else if (drawerOverlay.classList.contains('open')) closeDrawer();
       else if (sidebar.classList.contains('open')) closeSidebar();
     });
 
     // INIT
     loadStudents();
+
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) loadStudents();
     });
