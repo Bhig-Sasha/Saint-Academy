@@ -1151,281 +1151,312 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script type="module">
-    // CONFIG
-    const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
-    const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
-    const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+<script type="module">
+  // CONFIG
+  const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+  const STORAGE_KEY = 'saintAcademy_staff_rememberedId';
+  const DASHBOARD_PATH = '/staff/dashboard';
 
-    const STORAGE_KEY = 'saintAcademy_staff_rememberedId';
-    const DASHBOARD_PATH = '/staff/dashboard';
+  // DOM REFS
+  const $ = (id) => document.getElementById(id);
 
-    // DOM REFS
-    const $ = (id) => document.getElementById(id);
+  const loginForm = $('loginForm');
+  const loginId = $('loginId');
+  const password = $('password');
+  const rememberMe = $('rememberMe');
+  const signInBtn = $('signInBtn');
+  const loginError = $('loginError');
+  const card = $('formCard');
 
-    const loginForm = $('loginForm');
-    const loginId = $('loginId');
-    const password = $('password');
-    const rememberMe = $('rememberMe');
-    const signInBtn = $('signInBtn');
-    const loginError = $('loginError');
-    const card = $('formCard');
+  // HELPERS
+  const looksLikeEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  const looksLikeStaffId = (v) => /^[A-Za-z0-9\-_/]{3,}$/.test(v);
 
-    // HELPERS
-    const looksLikeEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-    const looksLikeStaffId = (v) => /^[A-Za-z0-9\-_/]{3,}$/.test(v);
+  function showMsg(el, text, isSuccess = false) {
+    el.querySelector('span').textContent = text;
+    el.classList.add('show');
+    el.classList.toggle('success', isSuccess);
+    el.querySelector('i').className = isSuccess
+      ? 'fa-solid fa-circle-check'
+      : 'fa-solid fa-circle-exclamation';
+  }
 
-    function showMsg(el, text, isSuccess = false) {
-      el.querySelector('span').textContent = text;
-      el.classList.add('show');
-      el.classList.toggle('success', isSuccess);
-      el.querySelector('i').className = isSuccess ? 'fa-solid fa-circle-check' : 'fa-solid fa-circle-exclamation';
+  function clearMsg(el) {
+    el.classList.remove('show', 'success');
+  }
+
+  function shake() {
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+  }
+
+  function setLoading(btn, on, label) {
+    btn.disabled = on;
+    btn.querySelector('span').textContent = on ? label.busy : label.idle;
+    const icon = btn.querySelector('i');
+    if (icon) {
+      icon.className = on
+        ? 'fa-solid fa-circle-notch fa-spin'
+        : 'fa-solid fa-arrow-right';
     }
+  }
 
-    function clearMsg(el) {
-      el.classList.remove('show', 'success');
-    }
+  const SIGN_IN_LABEL = {
+    idle: 'Sign in to Staff Portal',
+    busy: 'Signing in…'
+  };
 
-    function shake() {
-      card.classList.remove('shake');
-      void card.offsetWidth;
-      card.classList.add('shake');
-    }
+  let toastTimer;
+  function toast(msg) {
+    const t = $('toast');
+    t.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+    t.append(msg);
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
 
-    function setLoading(btn, on, label) {
-      btn.disabled = on;
-      btn.querySelector('span').textContent = on ? label.busy : label.idle;
-      const icon = btn.querySelector('i');
-      if (icon) icon.className = on ? 'fa-solid fa-circle-notch fa-spin' : 'fa-solid fa-arrow-right';
-    }
+  // DIALOGS
+  const modals = {
+    forgotModal: $('forgotModal'),
+    contactModal: $('contactModal')
+  };
+  let lastFocus = null;
 
-    const SIGN_IN_LABEL = { idle: 'Sign in to Staff Portal', busy: 'Signing in…' };
+  function openModal(id) {
+    lastFocus = document.activeElement;
+    modals[id].classList.add('open');
+    const first = modals[id].querySelector('input, .x');
+    if (first) setTimeout(() => first.focus(), 60);
+  }
 
-    let toastTimer;
-    function toast(msg) {
-      const t = $('toast');
-      t.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
-      t.append(msg);
-      t.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
-    }
+  function closeModal(id) {
+    modals[id].classList.remove('open');
+    if (lastFocus) lastFocus.focus();
+  }
 
-    // The Supabase client is loaded once, only when it is needed
-    let supabasePromise;
-    function getSupabase() {
-      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return Promise.resolve(null);
-      supabasePromise ??= import('https://esm.sh/@supabase/supabase-js@2')
-        .then(m => m.createClient(SUPABASE_URL, SUPABASE_ANON_KEY));
-      return supabasePromise;
-    }
+  document.querySelectorAll('[data-close]').forEach((btn) => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.close));
+  });
 
-    // A staff ID is turned into the account's email by the server
-    async function resolveEmail(idValue) {
-      if (looksLikeEmail(idValue)) return idValue;
-      try {
-        const res = await fetch(`${API_BASE_URL}/api/staff/resolve`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ staff_id: idValue }),
-        });
-        if (res.ok) {
-          const data = await res.json();
-          return data.email || null;
-        }
-      } catch (_) { /* treated as "not found" */ }
-      return null;
-    }
-
-    // DIALOGS
-    const modals = { forgotModal: $('forgotModal'), contactModal: $('contactModal') };
-    let lastFocus = null;
-
-    function openModal(id) {
-      lastFocus = document.activeElement;
-      modals[id].classList.add('open');
-      const first = modals[id].querySelector('input, .x');
-      if (first) setTimeout(() => first.focus(), 60);
-    }
-
-    function closeModal(id) {
-      modals[id].classList.remove('open');
-      if (lastFocus) lastFocus.focus();
-    }
-
-    document.querySelectorAll('[data-close]').forEach(btn => {
-      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+  Object.entries(modals).forEach(([id, m]) => {
+    m.addEventListener('click', (e) => {
+      if (e.target === m) closeModal(id);
     });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
     Object.entries(modals).forEach(([id, m]) => {
-      m.addEventListener('click', (e) => {
-        if (e.target === m) closeModal(id);
-      });
+      if (m.classList.contains('open')) closeModal(id);
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
-      Object.entries(modals).forEach(([id, m]) => {
-        if (m.classList.contains('open')) closeModal(id);
-      });
-    });
+  });
 
-    // SCHOOL CONTACT DETAILS
-    async function loadSchoolIdentity() {
-      if (!API_BASE_URL) return;
-      try {
-        const res = await fetch(`${API_BASE_URL}/api/school`);
-        if (!res.ok) return;
-        const s = await res.json();
-        if (s.phone) {
-          $('contactPhone').textContent = s.phone;
-          $('contactPhone').href = `tel:${String(s.phone).replace(/[^\d+]/g, '')}`;
-        }
-        if (s.email) {
-          $('contactEmail').textContent = s.email;
-          $('contactEmail').href = `mailto:${s.email}`;
-        }
-      } catch (_) { /* keep the defaults */ }
-    }
-
-    $('contactAdminBtn').addEventListener('click', () => openModal('contactModal'));
-    $('brandHelp').addEventListener('click', () => openModal('contactModal'));
-
-    modals.contactModal.addEventListener('click', async (e) => {
-      const btn = e.target.closest('.copy');
-      if (!btn) return;
-      const value = $(btn.dataset.copy).textContent;
-      try {
-        await navigator.clipboard.writeText(value);
-        toast(`Copied ${value}`);
-      } catch (_) {
-        toast('Copy is not available here. Please copy it by hand.');
-      }
-    });
-
-    // PASSWORD FIELD
-    $('togglePassword').addEventListener('click', () => {
-      const hidden = password.type === 'password';
-      password.type = hidden ? 'text' : 'password';
-      $('togglePassword').innerHTML = `<i class="fa-solid ${hidden ? 'fa-eye-slash' : 'fa-eye'}"></i>`;
-      $('togglePassword').setAttribute('aria-label', hidden ? 'Hide password' : 'Show password');
-    });
-
-    const showCaps = (e) => {
-      if (typeof e.getModifierState === 'function') {
-        $('capsHint').classList.toggle('show', e.getModifierState('CapsLock'));
-      }
-    };
-    password.addEventListener('keydown', showCaps);
-    password.addEventListener('keyup', showCaps);
-    password.addEventListener('blur', () => $('capsHint').classList.remove('show'));
-
-    // REMEMBER STAFF ID (the identifier only, never the password)
+  // SCHOOL CONTACT DETAILS
+  async function loadSchoolIdentity() {
+    if (!API_BASE_URL) return;
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        loginId.value = saved;
-        rememberMe.checked = true;
-        password.focus();
+      const res = await fetch(`${API_BASE_URL}/api/school`);
+      if (!res.ok) return;
+      const s = await res.json();
+      if (s.phone) {
+        $('contactPhone').textContent = s.phone;
+        $('contactPhone').href = `tel:${String(s.phone).replace(/[^\d+]/g, '')}`;
       }
+      if (s.email) {
+        $('contactEmail').textContent = s.email;
+        $('contactEmail').href = `mailto:${s.email}`;
+      }
+    } catch (_) {
+      /* keep defaults */
+    }
+  }
+
+  $('contactAdminBtn').addEventListener('click', () => openModal('contactModal'));
+  $('brandHelp').addEventListener('click', () => openModal('contactModal'));
+
+  modals.contactModal.addEventListener('click', async (e) => {
+    const btn = e.target.closest('.copy');
+    if (!btn) return;
+    const value = $(btn.dataset.copy).textContent;
+    try {
+      await navigator.clipboard.writeText(value);
+      toast(`Copied ${value}`);
+    } catch (_) {
+      toast('Copy is not available here. Please copy it by hand.');
+    }
+  });
+
+  // PASSWORD FIELD
+  $('togglePassword').addEventListener('click', () => {
+    const hidden = password.type === 'password';
+    password.type = hidden ? 'text' : 'password';
+    $('togglePassword').innerHTML = `<i class="fa-solid ${
+      hidden ? 'fa-eye-slash' : 'fa-eye'
+    }"></i>`;
+    $('togglePassword').setAttribute(
+      'aria-label',
+      hidden ? 'Hide password' : 'Show password'
+    );
+  });
+
+  const showCaps = (e) => {
+    if (typeof e.getModifierState === 'function') {
+      $('capsHint').classList.toggle('show', e.getModifierState('CapsLock'));
+    }
+  };
+  password.addEventListener('keydown', showCaps);
+  password.addEventListener('keyup', showCaps);
+  password.addEventListener('blur', () =>
+    $('capsHint').classList.remove('show')
+  );
+
+  // REMEMBER STAFF ID (identifier only)
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      loginId.value = saved;
+      rememberMe.checked = true;
+      password.focus();
+    }
+  } catch (_) {}
+
+  // ============================================================
+  // SIGN IN — uses your custom /api/auth/staff/login endpoint
+  // ============================================================
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearMsg(loginError);
+
+    const idValue = loginId.value.trim();
+    const passValue = password.value;
+
+    const fail = (text, field) => {
+      showMsg(loginError, text);
+      shake();
+      if (field) field.focus();
+    };
+
+    if (!idValue)
+      return fail('Please enter your Staff ID or email address.', loginId);
+    if (!passValue) return fail('Please enter your password.', password);
+    if (!looksLikeEmail(idValue) && !looksLikeStaffId(idValue))
+      return fail('Please enter a valid Staff ID or email address.', loginId);
+
+    // Remember Staff ID only
+    try {
+      if (rememberMe.checked) localStorage.setItem(STORAGE_KEY, idValue);
+      else localStorage.removeItem(STORAGE_KEY);
     } catch (_) {}
 
-    // SIGN IN
-    loginForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      clearMsg(loginError);
+    setLoading(signInBtn, true, SIGN_IN_LABEL);
 
-      const idValue = loginId.value.trim();
-      const passValue = password.value;
-      const fail = (text, field) => {
-        showMsg(loginError, text);
-        shake();
-        if (field) field.focus();
-      };
+    const wrong = looksLikeEmail(idValue)
+      ? 'Incorrect email or password. Please try again.'
+      : 'Incorrect Staff ID or password. Please try again.';
 
-      if (!idValue) return fail('Please enter your Staff ID or email address.', loginId);
-      if (!passValue) return fail('Please enter your password.', password);
-      if (!looksLikeEmail(idValue) && !looksLikeStaffId(idValue)) return fail('Please enter a valid Staff ID or email address.', loginId);
-
-      try {
-        if (rememberMe.checked) localStorage.setItem(STORAGE_KEY, idValue);
-        else localStorage.removeItem(STORAGE_KEY);
-      } catch (_) {}
-
-      setLoading(signInBtn, true, SIGN_IN_LABEL);
-      const wrong = looksLikeEmail(idValue)
-        ? 'Incorrect email or password. Please try again.'
-        : 'Incorrect Staff ID or password. Please try again.';
-
-      try {
-        const supabase = await getSupabase();
-        if (!supabase) {
-          setLoading(signInBtn, false, SIGN_IN_LABEL);
-          return fail('Sign-in is not set up yet. Please contact the school administration.');
-        }
-
-        const email = await resolveEmail(idValue);
-        if (!email) {
-          setLoading(signInBtn, false, SIGN_IN_LABEL);
-          return fail(wrong);
-        }
-
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password: passValue });
-        if (error || !data?.session) {
-          setLoading(signInBtn, false, SIGN_IN_LABEL);
-          return fail(wrong);
-        }
-
-        sessionStorage.setItem('saintAcademy_staff_token', data.session.access_token);
-        sessionStorage.setItem('saintAcademy_staff_refresh', data.session.refresh_token);
-
-        signInBtn.querySelector('span').textContent = 'Welcome back';
-        signInBtn.querySelector('i').className = 'fa-solid fa-check';
-        window.location.href = DASHBOARD_PATH;
-      } catch (err) {
-        console.error('Sign-in error:', err);
+    try {
+      if (!API_BASE_URL) {
         setLoading(signInBtn, false, SIGN_IN_LABEL);
-        fail('We could not sign you in right now. Please try again.');
+        return fail(
+          'Sign-in is not configured. Please contact the school administration.'
+        );
       }
-    });
 
-    // FORGOT PASSWORD
-    $('forgotPasswordBtn').addEventListener('click', () => {
-      clearMsg($('forgotError'));
-      $('forgotId').value = loginId.value.trim();
-      openModal('forgotModal');
-    });
+      const res = await fetch(`${API_BASE_URL}/api/auth/staff/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          identifier: idValue,
+          password: passValue
+        })
+      });
 
-    $('forgotId').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') $('sendResetBtn').click();
-    });
+      const data = await res.json().catch(() => ({}));
 
-    const RESET_LABEL = { idle: 'Send reset instructions', busy: 'Sending…' };
+      if (!res.ok) {
+        setLoading(signInBtn, false, SIGN_IN_LABEL);
+        // Prefer the server’s message when available
+        return fail(data.error || wrong);
+      }
 
-    $('sendResetBtn').addEventListener('click', async () => {
-      const errEl = $('forgotError');
-      clearMsg(errEl);
-      const idValue = $('forgotId').value.trim();
+      if (!data.access_token) {
+        setLoading(signInBtn, false, SIGN_IN_LABEL);
+        return fail('Login succeeded but no token was returned. Please try again.');
+      }
 
-      if (!idValue) return showMsg(errEl, 'Please enter your registered Staff ID or email address.');
-      if (!looksLikeEmail(idValue) && !looksLikeStaffId(idValue)) return showMsg(errEl, 'Please enter a valid Staff ID or email address.');
+      // Store the custom portal token
+      sessionStorage.setItem('saintAcademy_staff_token', data.access_token);
+      // Optional: keep the staff profile if you need it immediately
+      if (data.staff) {
+        sessionStorage.setItem(
+          'saintAcademy_staff_profile',
+          JSON.stringify(data.staff)
+        );
+      }
 
-      setLoading($('sendResetBtn'), true, RESET_LABEL);
-      $('sendResetBtn').querySelector('i')?.remove();
+      signInBtn.querySelector('span').textContent = 'Welcome back';
+      signInBtn.querySelector('i').className = 'fa-solid fa-check';
 
-      // Ask Supabase to email reset instructions when the account exists.
-      // The reply is always the same, so nobody can use this to find out which accounts exist.
-      try {
-        const supabase = await getSupabase();
-        const email = supabase ? await resolveEmail(idValue) : null;
-        if (supabase && email) await supabase.auth.resetPasswordForEmail(email);
-      } catch (_) { /* same reply either way */ }
+      window.location.href = DASHBOARD_PATH;
+    } catch (err) {
+      console.error('Sign-in error:', err);
+      setLoading(signInBtn, false, SIGN_IN_LABEL);
+      fail('We could not sign you in right now. Please try again.');
+    }
+  });
 
-      setLoading($('sendResetBtn'), false, RESET_LABEL);
-      closeModal('forgotModal');
-      showMsg(loginError, 'If those details match an account, reset instructions have been sent to its registered email.', true);
-    });
+  // ============================================================
+  // FORGOT PASSWORD (placeholder – your server has no reset endpoint yet)
+  // ============================================================
+  $('forgotPasswordBtn').addEventListener('click', () => {
+    clearMsg($('forgotError'));
+    $('forgotId').value = loginId.value.trim();
+    openModal('forgotModal');
+  });
 
-    // INIT
-    loadSchoolIdentity();
-  </script>
+  $('forgotId').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') $('sendResetBtn').click();
+  });
+
+  const RESET_LABEL = {
+    idle: 'Send reset instructions',
+    busy: 'Sending…'
+  };
+
+  $('sendResetBtn').addEventListener('click', async () => {
+    const errEl = $('forgotError');
+    clearMsg(errEl);
+    const idValue = $('forgotId').value.trim();
+
+    if (!idValue)
+      return showMsg(
+        errEl,
+        'Please enter your registered Staff ID or email address.'
+      );
+    if (!looksLikeEmail(idValue) && !looksLikeStaffId(idValue))
+      return showMsg(errEl, 'Please enter a valid Staff ID or email address.');
+
+    setLoading($('sendResetBtn'), true, RESET_LABEL);
+    $('sendResetBtn').querySelector('i')?.remove();
+
+    // Your current server does not expose a password-reset endpoint.
+    // For now we just show a generic success message and ask them
+    // to contact the administrator.
+    await new Promise((r) => setTimeout(r, 800)); // small UX delay
+
+    setLoading($('sendResetBtn'), false, RESET_LABEL);
+    closeModal('forgotModal');
+    showMsg(
+      loginError,
+      'Password reset is currently handled by the school administrator. Please contact them for help.',
+      true
+    );
+  });
+
+  // INIT
+  loadSchoolIdentity();
+</script>
 </body>
 </html>
