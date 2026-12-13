@@ -4,16 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saint Academy · Assessment &amp; Results</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
   <style>
     /* ============================================================
-       MIDNIGHT BLUE & SKY — Design System (identical to dashboard)
-       ============================================================ */
+       MIDNIGHT BLUE & SKY — Design System
+       ========================================================= */
+
     :root {
       --navy: #142B4A;
       --navy-deep: #0B1B31;
@@ -42,8 +41,16 @@
       --ease: cubic-bezier(.22,1,.36,1);
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { height: 100%; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
     body {
       background: var(--bg);
       color: var(--text);
@@ -54,550 +61,1472 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
-    button, input, select, textarea { font-family: inherit; }
-    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-    html { scrollbar-width: thin; scrollbar-color: #B7C6DA var(--bg); }
-    ::-webkit-scrollbar { width: 10px; height: 8px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: #B7C6DA; border-radius: 99px; border: 2px solid var(--bg); }
 
-    /* SIDEBAR (identical) */
-    .overlay {
-      position: fixed; inset: 0; background: rgba(11,27,49,.55);
-      backdrop-filter: blur(3px); opacity: 0; visibility: hidden;
-      transition: .3s; z-index: 998;
+    button {
+      font-family: inherit;
     }
-    .overlay.active { opacity: 1; visibility: visible; }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: #B7C6DA var(--bg);
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #B7C6DA;
+      border-radius: 99px;
+      border: 2px solid var(--bg);
+    }
+
+    /* ============================================================
+       SIDEBAR
+       ========================================================= */
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11,27,49,.55);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+      z-index: 998;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
 
     .sidebar {
       width: var(--sidebar);
       background: linear-gradient(180deg,var(--navy),var(--navy-deep));
       color: #fff;
-      display: flex; flex-direction: column;
+      display: flex;
+      flex-direction: column;
       padding: 1.5rem .85rem;
-      position: fixed; top: 0; left: 0; bottom: 0;
-      overflow-y: auto; overflow-x: hidden;
-      overscroll-behavior: contain; z-index: 999;
-      transition: transform .4s var(--ease), width .3s var(--ease);
-      scrollbar-width: thin; scrollbar-color: transparent transparent;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      z-index: 999;
+      transition: transform .4s var(--ease);
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
     }
-    .sidebar:hover { scrollbar-color: rgba(255,255,255,.18) transparent; }
-    .sidebar::-webkit-scrollbar { width: 6px; }
-    .sidebar::-webkit-scrollbar-track { background: transparent; }
-    .sidebar::-webkit-scrollbar-thumb { background: transparent; border: 0; border-radius: 99px; transition: background .3s; }
-    .sidebar:hover::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); }
+
+    .sidebar:hover {
+      scrollbar-color: rgba(255,255,255,.18) transparent;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: transparent;
+      border: 0;
+      border-radius: 99px;
+      transition: background .3s;
+    }
+
+    .sidebar:hover::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,.18);
+    }
 
     .brand {
-      display: flex; align-items: center; gap: .75rem;
-      padding: .25rem .65rem 1.4rem; margin-bottom: .5rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .25rem .65rem 1.4rem;
+      margin-bottom: .5rem;
       border-bottom: 1px solid rgba(255,255,255,.08);
     }
+
     .brand-mark {
-      width: 38px; height: 38px; border-radius: 11px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: linear-gradient(135deg,var(--blue),var(--cyan));
-      display: grid; place-items: center; font-size: 1rem;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
       box-shadow: 0 6px 16px rgba(53,185,197,.35);
     }
-    .brand-text { flex: 1; min-width: 0; }
-    .school-name { font-weight: 800; font-size: 1.02rem; }
-    .portal-label { font-size: .72rem; color: #7EB8E8; font-weight: 500; }
-    .sidebar-close {
-      display: none; background: rgba(255,255,255,.07); border: 0;
-      color: #C9D6E6; width: 32px; height: 32px; border-radius: 8px; cursor: pointer;
+
+    .brand-text {
+      flex: 1;
+      min-width: 0;
     }
-    .nav-title { font-size: .72rem; font-weight: 600; color: #7A8CA6; padding: 1rem .75rem .45rem; }
-    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+
+    .school-name {
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+
+    .portal-label {
+      font-size: .72rem;
+      color: #7EB8E8;
+      font-weight: 500;
+    }
+
+    .sidebar-close {
+      display: none;
+      background: rgba(255,255,255,.07);
+      border: 0;
+      color: #C9D6E6;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .nav-title {
+      font-size: .72rem;
+      font-weight: 600;
+      color: #7A8CA6;
+      padding: 1rem .75rem .45rem;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
     .nav-item {
-      display: flex; text-decoration: none; align-items: center; gap: .8rem;
-      padding: .65rem .75rem; border-radius: 10px; font-size: .88rem;
-      font-weight: 500; color: #B9C8DC; cursor: pointer; position: relative;
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      padding: .65rem .75rem;
+      border-radius: 10px;
+      font-size: .88rem;
+      font-weight: 500;
+      color: #B9C8DC;
+      cursor: pointer;
+      position: relative;
       transition: background .25s, color .25s, transform .25s var(--ease);
     }
-    .nav-item:hover { background: rgba(255,255,255,.06); color: #fff; transform: translateX(3px); }
+
+    .nav-item:hover {
+      background: rgba(255,255,255,.06);
+      color: #fff;
+      transform: translateX(3px);
+    }
+
     .nav-item.active {
       background: linear-gradient(90deg,rgba(53,185,197,.22),rgba(53,185,197,.04));
       color: #fff;
     }
+
     .nav-item.active::before {
-      content: ""; position: absolute; left: -.85rem;
-      top: 20%; bottom: 20%; width: 3px; border-radius: 0 3px 3px 0;
+      content: "";
+      position: absolute;
+      left: -.85rem;
+      top: 20%;
+      bottom: 20%;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
       background: var(--cyan);
     }
-    .nav-icon { width: 20px; text-align: center; font-size: .9rem; }
-    .nav-item.active .nav-icon { color: var(--cyan); }
-    .account { margin-top: auto; }
 
-    /* HEADER BAR (identical) */
-    .page {
-      flex: 1; display: flex; flex-direction: column;
-      min-width: 0; margin-left: var(--sidebar);
-      transition: margin-left .3s var(--ease);
+    .nav-icon {
+      width: 20px;
+      text-align: center;
+      font-size: .9rem;
     }
+
+    .nav-item.active .nav-icon {
+      color: var(--cyan);
+    }
+
+    .account {
+      margin-top: auto;
+    }
+
+    /* ============================================================
+       HEADER BAR
+       ========================================================= */
+
+    .page {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      margin-left: var(--sidebar);
+    }
+
     .topbar {
-      position: sticky; top: 0; z-index: 900;
-      display: flex; align-items: center; gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
       padding: .8rem 2.25rem;
       background: rgba(255,255,255,.82);
       backdrop-filter: blur(14px) saturate(1.4);
       border-bottom: 1px solid var(--border);
     }
-    .topbar-left { display: flex; align-items: center; gap: .85rem; flex: 1; min-width: 0; }
-    .hamburger {
-      display: none; width: 38px; height: 38px; border-radius: 10px;
-      border: 1px solid var(--border); background: #fff;
-      color: var(--navy); cursor: pointer;
-    }
-    .topbar-titles { display: flex; flex-direction: column; min-width: 0; }
-    .topbar-title {
-      font-weight: 700; color: var(--navy); font-size: .98rem;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .topbar-subtitle { font-size: .75rem; color: var(--muted); }
-    .topbar-right { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
-    .session {
-      display: inline-flex; align-items: center; gap: .45rem;
-      font-size: .78rem; font-weight: 600; color: var(--navy);
-      background: var(--cyan-bg); border: 1px solid var(--cyan-border);
-      border-radius: 99px; padding: .32rem .8rem;
-    }
-    .session::before {
-      content: ""; width: 7px; height: 7px; border-radius: 50%;
-      background: var(--cyan); animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(53,185,197,.6); }
-      70% { box-shadow: 0 0 0 7px rgba(53,185,197,0); }
-      100% { box-shadow: 0 0 0 0 rgba(53,185,197,0); }
-    }
-    .signout {
-      width: 38px; height: 38px; border-radius: 10px;
-      border: 1px solid var(--border); background: #fff;
-      color: var(--navy); cursor: pointer; transition: .25s;
-    }
-    .signout:hover {
-      background: var(--danger-bg); border-color: var(--danger-border);
-      color: var(--danger); transform: rotate(-8deg);
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      flex: 1;
+      min-width: 0;
     }
 
-    .mode-select {
-      padding: .35rem .65rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
+    .hamburger {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
       background: #fff;
       color: var(--navy);
-      font-size: .78rem;
-      font-weight: 600;
       cursor: pointer;
     }
 
-    /* MAIN */
-    .main {
-      padding: 1.75rem 2.25rem 2rem;
-      max-width: 1320px; width: 100%; margin: 0 auto;
+    .topbar-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
 
-    /* ANIMATIONS */
+    .topbar-title {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: .98rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-subtitle {
+      font-size: .75rem;
+      color: var(--muted);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+    }
+
+    .session {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--cyan-bg);
+      border: 1px solid var(--cyan-border);
+      border-radius: 99px;
+      padding: .32rem .8rem;
+    }
+
+    .session::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(53,185,197,.6);
+      }
+      70% {
+        box-shadow: 0 0 0 7px rgba(53,185,197,0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(53,185,197,0);
+      }
+    }
+
+    .signout {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .signout:hover {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+      transform: rotate(-8deg);
+    }
+
+    /* ============================================================
+       MAIN
+       ========================================================= */
+
+    .main {
+      padding: 1.75rem 2.25rem 2rem;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
     @keyframes slideIn {
-      from { opacity: 0; transform: translateX(-14px); }
-      to { opacity: 1; transform: none; }
+      from {
+        opacity: 0;
+        transform: translateX(-14px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
+
     @keyframes rise {
-      from { opacity: 0; transform: translateY(16px) scale(.98); }
-      to { opacity: 1; transform: none; }
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(.98);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
-    @keyframes slideRow {
-      from { opacity: 0; transform: translateX(-18px); }
-      to { opacity: 1; transform: none; }
+
+    .reveal {
+      opacity: 0;
     }
-    .reveal { opacity: 0; }
+
     .loaded .reveal {
       animation: rise .7s var(--ease) both;
       animation-delay: calc(var(--i,0)*90ms);
     }
 
-    /* PAGE HEADER */
-    .welcome {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem;
-    }
-    .welcome h1 {
-      font-size: clamp(1.35rem,2.4vw,1.7rem); font-weight: 800;
-      color: var(--navy); letter-spacing: -.02em;
-      animation: slideIn .6s var(--ease) both;
-    }
-    .welcome p {
-      font-size: .9rem; color: var(--muted);
-      animation: slideIn .6s var(--ease) .08s both;
-    }
-    .pill-active {
-      display: inline-flex; align-items: center; gap: .45rem;
-      font-size: .78rem; font-weight: 600; padding: .35rem .85rem;
-      border-radius: 99px; background: var(--cyan-bg);
-      color: var(--ok); border: 1px solid var(--cyan-border);
-    }
-    .pill-active::before {
-      content: ""; width: 7px; height: 7px; border-radius: 50%;
-      background: var(--cyan); animation: pulse 2s infinite;
+    /* ============================================================
+       STATS
+       ========================================================= */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 1.1rem;
+      margin-bottom: 1.25rem;
     }
 
-    /* STATS */
-    .stats {
-      display: grid; grid-template-columns: repeat(4,1fr);
-      gap: 1.1rem; margin-bottom: 1.25rem;
-    }
     .stat {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 1.1rem 1.25rem;
-      display: flex; gap: 1rem; align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
       transition: transform .35s var(--ease), box-shadow .35s var(--ease);
     }
-    .stat:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -16px rgba(20,43,74,.3); }
+
+    .stat:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px -16px rgba(20,43,74,.3);
+    }
+
     .stat-icon {
-      width: 46px; height: 46px; border-radius: 13px;
-      display: grid; place-items: center; font-size: 1.05rem;
-      flex-shrink: 0; transition: transform .4s var(--ease);
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      transition: transform .4s var(--ease);
     }
-    .stat:hover .stat-icon { transform: rotate(-8deg) scale(1.1); }
-    .stat-body { flex: 1; min-width: 0; }
-    .stat-label { font-size: .82rem; color: var(--muted); font-weight: 500; }
+
+    .stat:hover .stat-icon {
+      transform: rotate(-8deg) scale(1.1);
+    }
+
+    .stat-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-size: .82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
     .stat-value {
-      font-size: 1.8rem; font-weight: 700; color: var(--navy);
-      line-height: 1.2; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      font-variant-numeric: tabular-nums;
     }
-    .stat-sub { font-size: .76rem; color: var(--muted); }
-    .t-pending { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
-    .t-submitted { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
-    .t-overdue { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
-    .t-reviewed { background: var(--cyan-bg); color: var(--ok); border-color: var(--cyan-border); }
 
-    /* PANEL */
-    .panel {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; overflow: hidden;
+    .stat-sub {
+      font-size: .76rem;
+      color: var(--muted);
     }
-    .panel-header {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: .75rem; padding: 1.1rem 1.35rem;
-      border-bottom: 1px solid #EDF0F4; flex-wrap: wrap;
-    }
-    .panel-title {
-      font-weight: 700; color: var(--navy); font-size: 1rem;
-      display: flex; align-items: center; gap: .55rem;
-    }
-    .panel-title i { color: var(--cyan); }
-    .panel-meta { font-size: .76rem; color: var(--muted); font-weight: 500; }
 
-    /* TABS */
-    .tabs {
-      display: flex; gap: .25rem; padding: .65rem 1.35rem;
-      border-bottom: 1px solid #EDF0F4; flex-wrap: wrap;
-      background: #FAFBFC;
+    .meter {
+      height: 5px;
+      background: #EAF0F7;
+      border-radius: 9px;
+      margin-top: .4rem;
+      overflow: hidden;
     }
-    .tab-btn {
-      font-size: .82rem; font-weight: 600; padding: .45rem .95rem;
-      border-radius: 8px; border: 1px solid transparent;
-      background: transparent; color: var(--muted); cursor: pointer;
-      transition: background .2s, color .2s, border-color .2s;
-      display: inline-flex; align-items: center; gap: .4rem;
+
+    .meter span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 9px;
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
+      transition: width 1.4s var(--ease) .5s;
     }
-    .tab-btn:hover { background: #fff; color: var(--navy); }
-    .tab-btn.active {
-      background: var(--cyan-bg); color: var(--ok);
+
+    .t-pending {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: var(--warn-border);
+    }
+
+    .t-submitted {
+      background: var(--info-bg);
+      color: var(--info);
+      border-color: var(--info-border);
+    }
+
+    .t-overdue {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .t-reviewed {
+      background: var(--cyan-bg);
+      color: var(--ok);
       border-color: var(--cyan-border);
     }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; animation: rise .4s var(--ease) both; }
 
-    /* FORMS */
-    .form-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
-      gap: .9rem; padding: 1.35rem;
+    .t-total {
+      background: #E8EEF7;
+      color: var(--navy);
     }
-    .form-grid-4 {
-      display: grid; grid-template-columns: repeat(4, minmax(0,1fr));
-      gap: .9rem; padding: 1.35rem;
+
+    /* ============================================================
+       PAGE HEADER
+       ========================================================= */
+
+    .crumbs {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-bottom: .4rem;
+      animation: slideIn .6s var(--ease) both;
     }
-    .form-grid-5 {
-      display: grid; grid-template-columns: repeat(5, minmax(0,1fr));
-      gap: .8rem; padding: 1.35rem;
+
+    .crumbs i {
+      font-size: .6rem;
+      margin: 0 .45rem;
+      color: #A0B8D4;
     }
-    .form-group { display: flex; flex-direction: column; gap: .35rem; }
-    .form-group.full { grid-column: 1 / -1; }
-    .form-label {
-      font-size: .72rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: .06em; color: var(--muted);
+
+    .page-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -.02em;
+      animation: slideIn .6s var(--ease) .05s both;
     }
-    .form-input, .form-select, .form-textarea {
-      font-family: inherit; font-size: .86rem; color: var(--text);
-      background: #fff; border: 1px solid var(--border-strong);
-      border-radius: 10px; padding: .6rem .85rem; width: 100%;
+
+    .page-subhead {
+      font-size: .92rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin: .2rem 0 1.5rem;
+      animation: slideIn .6s var(--ease) .1s both;
+    }
+
+    .select {
+      font-family: inherit;
+      font-size: .85rem;
+      color: var(--text);
+      background: #fff url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%3E%3Cpath%20fill%3D%22%23718096%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E") no-repeat right .7rem center;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: .55rem 2rem .55rem .8rem;
+      appearance: none;
+      cursor: pointer;
+      min-width: 150px;
       transition: border-color .2s, box-shadow .2s;
     }
-    .form-textarea { min-height: 70px; resize: vertical; line-height: 1.55; }
-    .form-select {
-      cursor: pointer; appearance: none;
-      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%236B7C93%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E");
-      background-repeat: no-repeat; background-position: right .65rem center;
-      background-size: 9px; padding-right: 2rem;
-    }
-    .form-input:focus, .form-select:focus, .form-textarea:focus {
-      outline: none; border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(53,185,197,.14);
+
+    .select:hover {
+      border-color: var(--blue);
     }
 
-    /* BUTTONS */
-    .btn {
-      font-size: .82rem; font-weight: 600; padding: .55rem 1.05rem;
-      border-radius: 10px; cursor: pointer; border: 1px solid transparent;
-      transition: background .2s, border-color .2s, color .2s, transform .2s;
-      display: inline-flex; align-items: center; justify-content: center;
-      gap: .45rem; white-space: nowrap;
+    .select:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(52,120,200,.15);
     }
-    .btn i { font-size: .78rem; }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-primary:hover { background: var(--blue-hover); }
-    .btn-secondary { background: #fff; color: var(--navy); border-color: var(--border-strong); }
-    .btn-secondary:hover { background: var(--bg); border-color: var(--cyan); color: var(--ok); }
-    .btn-success { background: var(--cyan); color: #fff; }
-    .btn-success:hover { background: #2A9CA7; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-danger:hover { background: #9A2F2F; }
-    .btn-sm { font-size: .76rem; padding: .38rem .75rem; }
 
-    /* TABLES */
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+    .muted-i {
+      font-size: .84rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .note {
+      font-size: .78rem;
+      color: #5A6C84;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: .8rem 1rem;
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       RESULTS PANELS, FORMS & TABLES
+       ========================================================= */
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .head .select {
+      min-width: 200px;
+      margin-top: .2rem;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      padding: 1.1rem 1.35rem;
+      border-bottom: 1px solid #EDF0F4;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+    }
+
+    .panel-title i {
+      color: var(--cyan);
+    }
+
+    .panel-meta {
+      font-size: .8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .ptabs {
+      display: flex;
+      gap: .3rem;
+      padding: .7rem 1.2rem;
+      border-bottom: 1px solid #EDF0F4;
+      background: #FAFBFC;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .ptab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 600;
+      padding: .5rem .95rem;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      transition: background .25s, color .25s, border-color .25s, transform .2s var(--ease);
+    }
+
+    .ptab:hover {
+      background: #fff;
+      color: var(--navy);
+    }
+
+    .ptab:active {
+      transform: scale(.96);
+    }
+
+    .ptab.on {
+      background: var(--cyan-bg);
+      color: var(--ok);
+      border-color: var(--cyan-border);
+    }
+
+    .tp {
+      display: none;
+    }
+
+    .tp.on {
+      display: block;
+      animation: rise .45s var(--ease) both;
+    }
+
+    .fgrid {
+      display: grid;
+      grid-template-columns: repeat(var(--cols,3),minmax(0,1fr));
+      gap: .9rem;
+      padding: 1.25rem 1.35rem;
+    }
+
+    .fg {
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+    }
+
+    .fg.full {
+      grid-column: 1/-1;
+    }
+
+    .fg label {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .field {
+      width: 100%;
+      font-family: inherit;
+      font-size: .9rem;
+      color: var(--text);
+      background-color: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: .6rem .8rem;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .field:hover {
+      border-color: var(--blue);
+    }
+
+    .field:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(52,120,200,.15);
+    }
+
+    textarea.field {
+      min-height: 78px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .btn i {
+      font-size: .8rem;
+      margin-right: .4rem;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      box-shadow: 0 10px 20px -10px rgba(52,120,200,.8);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active, .btn-secondary:active {
+      transform: scale(.97);
+    }
+
+    .btn-sm {
+      font-size: .8rem;
+      padding: .45rem .9rem;
+    }
+
+    .btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .bar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      flex-wrap: wrap;
+      padding: 0 1.35rem .8rem;
+    }
+
+    .bar-row b {
+      color: var(--navy);
+      font-size: .95rem;
+    }
+
+    .tw {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .86rem;
+    }
+
     th {
-      background: #FAFBFC; color: var(--muted);
-      font-size: .7rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: .06em;
-      text-align: left; padding: .72rem .9rem;
-      border-bottom: 1px solid var(--border); white-space: nowrap;
+      background: #FAFBFC;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 600;
+      text-align: left;
+      padding: .72rem 1rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
     }
-    td {
-      padding: .72rem .9rem; border-bottom: 1px solid #EDF0F4;
-      color: var(--text); vertical-align: middle;
-    }
-    tbody tr:hover { background: #FAFBFC; }
-    tr:last-child td { border-bottom: none; }
-    td strong { color: var(--navy); font-weight: 700; }
 
-    .score-input {
-      width: 88px; padding: .42rem .55rem;
-      border-radius: 8px; border: 1px solid var(--border-strong);
-      font-size: .85rem; font-weight: 600; color: var(--navy);
-      background: #fff; text-align: right;
-      transition: border-color .2s, background .2s;
+    td {
+      padding: .7rem 1rem;
+      border-bottom: 1px solid #EDF0F4;
+      color: var(--text);
+      vertical-align: middle;
     }
-    .score-input.invalid { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
-    .score-input.missing { border-color: var(--warn-border); background: var(--warn-bg); color: var(--warn); }
-    .score-input:disabled { background: #F1F5F9; color: var(--muted); cursor: not-allowed; }
-    .score-input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(53,185,197,.14); }
+
+    tbody tr {
+      transition: background .25s;
+    }
+
+    tbody tr:hover {
+      background: #F7FAFD;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td b {
+      color: var(--navy);
+    }
+
+    .score {
+      width: 92px;
+      padding: .45rem .6rem;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #fff;
+      text-align: right;
+      transition: border-color .2s, background .2s, box-shadow .2s;
+    }
+
+    .score.rate {
+      width: 160px;
+      text-align: left;
+    }
+
+    .score.missing {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+    }
+
+    .score.invalid {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .score:disabled {
+      background: #F1F5F9;
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    .score:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(52,120,200,.15);
+    }
 
     .badge {
-      display: inline-flex; align-items: center; gap: .3rem;
-      padding: .24rem .6rem; border-radius: 99px;
-      font-size: .72rem; font-weight: 700;
-      border: 1px solid transparent; white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      padding: .22rem .65rem;
+      border-radius: 99px;
+      font-size: .74rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
     }
-    .badge-draft { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
-    .badge-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
-    .badge-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
-    .badge-ok { background: var(--cyan-bg); color: var(--ok); border-color: var(--cyan-border); }
 
-    .callout-note {
+    .t-none {
+      background: var(--bg);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .callout {
       margin: 1rem 1.35rem;
-      padding: .75rem .95rem; border-radius: 10px;
-      background: #F8FAFC; border: 1px solid var(--border);
-      font-size: .78rem; color: var(--muted); line-height: 1.55;
-    }
-    .callout-note strong { color: var(--navy); }
-
-    /* METRICS */
-    .metrics-row {
-      display: grid; grid-template-columns: repeat(4, minmax(0,1fr));
-      gap: .85rem; padding: 1.35rem 1.35rem 0;
-    }
-    .mini-metric {
-      background: #F8FAFC; border: 1px solid var(--border);
-      border-radius: 10px; padding: .85rem 1rem;
-    }
-    .mini-metric-label {
-      font-size: .7rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
-    }
-    .mini-metric-val {
-      font-size: 1.35rem; font-weight: 800; color: var(--navy); margin-top: .2rem;
+      padding: .8rem 1rem;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      font-size: .82rem;
+      color: var(--muted);
+      line-height: 1.55;
     }
 
-    .grade-bars {
-      display: grid; grid-template-columns: repeat(6, minmax(0,1fr));
-      gap: .75rem; align-items: end; height: 170px;
-      padding: 1rem .75rem .5rem;
-      margin: 1.35rem;
-      background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px;
+    .callout b {
+      color: var(--navy);
     }
-    .grade-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: .35rem; }
-    .grade-count { font-size: .74rem; font-weight: 700; color: var(--navy); }
-    .grade-bar-track { width: 100%; max-width: 44px; height: 92px; display: flex; align-items: flex-end; justify-content: center; }
-    .grade-bar-fill {
-      width: 100%; border-radius: 6px 6px 2px 2px;
-      background: linear-gradient(180deg,var(--cyan),var(--blue));
-      min-height: 6px; transition: height .25s var(--ease);
-    }
-    .grade-label { font-size: .78rem; font-weight: 800; color: var(--navy); }
 
-    .workflow-steps {
-      display: grid; grid-template-columns: repeat(6, minmax(0,1fr));
-      gap: .6rem; padding: 1.35rem;
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: .85rem;
+      padding: 1.25rem 1.35rem 0;
     }
-    .wf-step {
-      background: #F8FAFC; border: 1px solid var(--border);
-      border-radius: 10px; padding: .75rem;
-    }
-    .wf-num { font-size: .66rem; font-weight: 800; color: var(--blue); text-transform: uppercase; }
-    .wf-name { font-size: .8rem; font-weight: 700; color: var(--navy); margin: .1rem 0 .2rem; }
-    .wf-desc { font-size: .72rem; color: var(--muted); line-height: 1.35; }
 
-    .audit-item {
-      padding: .7rem .85rem; border-radius: 10px;
-      background: #F8FAFC; border: 1px solid var(--border);
-      font-size: .8rem; color: var(--text);
-      margin-bottom: .5rem; animation: slideRow .5s var(--ease) both;
-      animation-delay: calc(var(--i,0)*50ms);
+    .mm {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: .85rem 1rem;
     }
-    .audit-item:last-child { margin-bottom: 0; }
 
-    .two-col {
-      display: grid; grid-template-columns: 1.15fr .85fr;
-      gap: 1.25rem; align-items: start;
-      padding: 1.35rem;
+    .mm small {
+      display: block;
+      font-size: .78rem;
+      color: var(--muted);
     }
-    .two-col > div { min-width: 0; }
 
-    /* FEEDBACK */
-    .feedback-banner {
-      display: none; align-items: center; justify-content: space-between;
-      gap: .75rem; padding: .75rem 1rem; border-radius: 10px;
-      font-size: .82rem; font-weight: 600; margin-bottom: 1.15rem;
-      background: var(--info-bg); color: var(--info);
-      border: 1px solid var(--info-border);
+    .mm b {
+      font-size: 1.4rem;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
     }
-    .feedback-banner.show { display: flex; }
-    .feedback-banner.success { background: var(--cyan-bg); color: var(--ok); border-color: var(--cyan-border); }
-    .feedback-banner.error { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
 
-    /* EMPTY */
-    .empty {
-      padding: 2.5rem 1.5rem; text-align: center; color: var(--muted); font-size: .9rem;
+    .sub {
+      padding: 1rem 1.35rem .3rem;
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--navy);
     }
-    .empty i {
-      display: block; font-size: 1.8rem; color: #B7C6DA;
-      margin-bottom: .6rem; animation: float 3s ease-in-out infinite;
-    }
-    @keyframes float { 50% { transform: translateY(-6px); } }
 
-    /* SKELETON */
-    .sk {
-      background: linear-gradient(90deg,#E5ECF5,#F6F9FD,#E5ECF5);
-      background-size: 200% 100%; animation: shimmer 1.3s infinite;
+    .gbars {
+      display: grid;
+      grid-template-columns: repeat(6,minmax(0,1fr));
+      gap: .75rem;
+      align-items: end;
+      height: 190px;
+      padding: 1rem .75rem .6rem;
+      margin: .6rem 1.35rem 1.25rem;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
       border-radius: 14px;
     }
-    @keyframes shimmer { to { background-position: -200% 0; } }
-    .sk-bar { height: 60px; margin-bottom: 1.25rem; }
-    .sk-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.1rem; margin-bottom: 1.25rem; }
-    .sk-stats .sk { height: 88px; }
-    .sk-panel { height: 400px; }
-    .page-content { display: none; }
-    .loaded .page-content { display: block; }
-    .loaded .page-skeleton { display: none; }
 
-    /* FOOTER */
+    .gcol {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: .35rem;
+      height: 100%;
+    }
+
+    .gcol small {
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .gtrack {
+      width: 100%;
+      max-width: 46px;
+      height: 100px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .gfill {
+      width: 100%;
+      height: 0;
+      min-height: 6px;
+      border-radius: 7px 7px 3px 3px;
+      background: linear-gradient(180deg,var(--cyan),var(--blue));
+      transition: height 1s var(--ease) .2s;
+    }
+
+    .gcol b {
+      font-size: .84rem;
+      color: var(--navy);
+    }
+
+    .wf {
+      display: grid;
+      grid-template-columns: repeat(6,minmax(0,1fr));
+      gap: .6rem;
+      padding: 1.25rem 1.35rem;
+    }
+
+    .wf div {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: .75rem;
+      transition: transform .3s var(--ease), border-color .2s;
+    }
+
+    .wf div:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan-border);
+    }
+
+    .wf small {
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .wf b {
+      display: block;
+      font-size: .84rem;
+      color: var(--navy);
+      margin: .1rem 0 .2rem;
+    }
+
+    .wf span {
+      font-size: .76rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 1.25rem;
+      padding: 1.25rem 1.35rem;
+      align-items: start;
+    }
+
+    .two > div {
+      min-width: 0;
+    }
+
+    .aud {
+      padding: .75rem .9rem;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      font-size: .84rem;
+      margin-bottom: .5rem;
+      animation: slideRow .5s var(--ease) both;
+      animation-delay: calc(var(--i,0)*50ms);
+    }
+
+    @keyframes slideRow {
+      from {
+        opacity: 0;
+        transform: translateX(-18px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .aud small {
+      display: block;
+      color: var(--muted);
+      font-size: .76rem;
+    }
+
+    .fb {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      padding: .75rem 1rem;
+      border-radius: 12px;
+      font-size: .86rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      background: var(--info-bg);
+      color: var(--info);
+      border: 1px solid var(--info-border);
+    }
+
+    .fb.show {
+      display: flex;
+      animation: rise .4s var(--ease) both;
+    }
+
+    .fb.success {
+      background: var(--cyan-bg);
+      color: var(--ok);
+      border-color: var(--cyan-border);
+    }
+
+    .fb.error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .empty {
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .empty i {
+      display: block;
+      font-size: 1.8rem;
+      color: #B7C6DA;
+      margin-bottom: .6rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .so-icon.ok {
+      background: var(--cyan-bg);
+      color: var(--ok);
+    }
+
+    .collapse-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.07);
+      color: #C9D6E6;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: .8rem;
+      flex-shrink: 0;
+      transition: background .2s, transform .2s;
+    }
+
+    .collapse-btn:hover {
+      background: rgba(255,255,255,.14);
+      color: #fff;
+    }
+
+    .collapse-btn i {
+      transition: transform .4s var(--ease);
+    }
+
+    .collapsed .collapse-btn i {
+      transform: rotate(180deg);
+    }
+
+    body.collapsed {
+      --sidebar: 78px;
+    }
+
+    .sidebar {
+      transition: width .3s var(--ease), transform .4s var(--ease);
+    }
+
+    .page {
+      transition: margin-left .3s var(--ease);
+    }
+
+    .collapsed .sidebar {
+      padding-left: .5rem;
+      padding-right: .5rem;
+    }
+
+    .collapsed .brand {
+      flex-direction: column;
+      gap: .7rem;
+      padding: .25rem 0 1.1rem;
+    }
+
+    .collapsed .brand-text, .collapsed .nav-label, .collapsed .nav-title {
+      display: none;
+    }
+
+    .collapsed .nav-item {
+      justify-content: center;
+      padding: .75rem 0;
+    }
+
+    .collapsed .nav-item::before {
+      left: -.5rem;
+    }
+
+    /* ============================================================
+       SKELETON
+       ========================================================= */
+
+    .sk {
+      background: linear-gradient(90deg,#E5ECF5,#F6F9FD,#E5ECF5);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite;
+      border-radius: 14px;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: -200% 0;
+      }
+    }
+
+    .sk-stats {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .sk-stats .sk {
+      height: 88px;
+    }
+
+    .sk-bar {
+      height: 60px;
+      margin-bottom: 1.25rem;
+    }
+
+    .sk-list {
+      height: 380px;
+    }
+
+    .page-content {
+      display: none;
+    }
+
+    .loaded .page-content {
+      display: block;
+    }
+
+    .loaded .page-skeleton {
+      display: none;
+    }
+
+    /* ============================================================
+       FOOTER
+       ========================================================= */
+
     .footer {
-      margin-top: 1.75rem; padding-top: 1.1rem;
-      border-top: 1px solid var(--border); font-size: .78rem; color: var(--muted);
+      margin-top: 1.75rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+      font-size: .78rem;
+      color: var(--muted);
     }
 
-    /* TOAST */
+    /* ============================================================
+       TOAST
+       ========================================================= */
+
     .toast {
-      position: fixed; left: 50%; bottom: 1.5rem;
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
       transform: translate(-50%,30px);
-      background: var(--navy); color: #fff; font-size: .86rem;
-      font-weight: 500; padding: .7rem 1.2rem; border-radius: 12px;
+      background: var(--navy);
+      color: #fff;
+      font-size: .86rem;
+      font-weight: 500;
+      padding: .7rem 1.2rem;
+      border-radius: 12px;
       box-shadow: 0 14px 34px rgba(11,27,49,.35);
-      opacity: 0; pointer-events: none; transition: .4s var(--ease);
-      z-index: 3000; display: flex; gap: .6rem; align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: .4s var(--ease);
+      z-index: 3000;
+      display: flex;
+      gap: .6rem;
+      align-items: center;
     }
-    .toast.show { opacity: 1; transform: translate(-50%,0); }
 
-    /* SIGN-OUT MODAL */
-    .so-overlay {
-      position: fixed; inset: 0; background: rgba(11,27,49,.55);
-      backdrop-filter: blur(4px); display: flex; align-items: center;
-      justify-content: center; padding: 1.25rem;
-      opacity: 0; visibility: hidden; transition: .25s; z-index: 2000;
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%,0);
     }
-    .so-overlay.open { opacity: 1; visibility: visible; }
+
+    /* ============================================================
+       SIGN-OUT MODAL
+       ========================================================= */
+
+    .so-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11,27,49,.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: .25s;
+      z-index: 2000;
+    }
+
+    .so-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
     .so-modal {
-      background: #fff; border-radius: 18px; max-width: 410px; width: 100%;
-      padding: 1.6rem; transform: translateY(14px) scale(.96);
+      background: #fff;
+      border-radius: 18px;
+      max-width: 410px;
+      width: 100%;
+      padding: 1.6rem;
+      transform: translateY(14px) scale(.96);
       transition: transform .4s var(--ease);
       box-shadow: 0 30px 60px rgba(11,27,49,.35);
     }
-    .so-overlay.open .so-modal { transform: none; }
-    .so-icon {
-      width: 46px; height: 46px; border-radius: 13px;
-      background: var(--danger-bg); color: var(--danger);
-      display: grid; place-items: center; margin-bottom: .9rem;
-    }
-    .so-title { font-weight: 700; font-size: 1.1rem; color: var(--navy); }
-    .so-text { font-size: .88rem; color: var(--muted); margin: .35rem 0 1.4rem; }
-    .so-actions { display: flex; justify-content: flex-end; gap: .6rem; }
 
-    /* RESPONSIVE */
+    .so-overlay.open .so-modal {
+      transform: none;
+    }
+
+    .so-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      display: grid;
+      place-items: center;
+      margin-bottom: .9rem;
+    }
+
+    .so-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--navy);
+    }
+
+    .so-text {
+      font-size: .88rem;
+      color: var(--muted);
+      margin: .35rem 0 1.4rem;
+    }
+
+    .so-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: .6rem;
+    }
+
+    .btn {
+      font-size: .86rem;
+      font-weight: 600;
+      padding: .62rem 1.15rem;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: .2s;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--navy);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: #9A2F2F;
+    }
+
     @media (max-width: 1100px) {
-      .topbar { padding: .8rem 1.5rem; }
-      .main { padding: 1.5rem; }
-      .stats, .sk-stats { grid-template-columns: 1fr 1fr; }
-      .form-grid, .form-grid-4, .form-grid-5, .metrics-row, .workflow-steps { grid-template-columns: 1fr 1fr; }
-      .two-col { grid-template-columns: 1fr; }
+      .topbar {
+        padding: .8rem 1.5rem;
+      }
+      .main {
+        padding: 1.5rem;
+      }
+      .stats, .sk-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+      .fgrid {
+        --cols: 2 !important;
+      }
+      .metrics, .wf {
+        grid-template-columns: 1fr 1fr;
+      }
+      .two {
+        grid-template-columns: 1fr;
+      }
     }
+
     @media (max-width: 820px) {
-      body { flex-direction: column; }
-      .page { margin-left: 0; }
-      .hamburger { display: inline-grid; place-items: center; }
-      .sidebar { transform: translateX(-100%); max-width: 85vw; box-shadow: 8px 0 30px rgba(11,27,49,.3); }
-      .sidebar.open { transform: none; }
-      .sidebar-close { display: grid; place-items: center; }
-      .topbar { padding: .7rem 1rem; }
-      .session { display: none; }
-      .main { padding: 1.1rem 1rem 1.5rem; }
+      body {
+        flex-direction: column;
+      }
+      .page {
+        margin-left: 0;
+      }
+      .hamburger {
+        display: inline-grid;
+        place-items: center;
+      }
+      .sidebar {
+        transform: translateX(-100%);
+        max-width: 85vw;
+        box-shadow: 8px 0 30px rgba(11,27,49,.3);
+      }
+      .sidebar.open {
+        transform: none;
+      }
+      .sidebar-close {
+        display: grid;
+        place-items: center;
+      }
+      .topbar {
+        padding: .7rem 1rem;
+      }
+      .session {
+        display: none;
+      }
+      .main {
+        padding: 1.1rem 1rem 1.5rem;
+      }
+      .selects {
+        margin-left: 0;
+        width: 100%;
+      }
+      .select {
+        flex: 1;
+        min-width: 0;
+      }
     }
+
+    @media (max-width: 820px) {
+      .collapse-btn {
+        display: none;
+      }
+    }
+
     @media (max-width: 640px) {
-      .stats, .sk-stats { gap: .75rem; }
-      .stat { padding: .9rem; }
-      .stat-icon { display: none; }
-      .form-grid, .form-grid-4, .form-grid-5, .metrics-row { grid-template-columns: 1fr; }
-      .workflow-steps { grid-template-columns: 1fr; }
-      .grade-bars { height: auto; align-items: stretch; }
-      .grade-col { flex-direction: row; justify-content: space-between; }
-      .grade-bar-track { height: 14px; max-width: 140px; align-items: center; }
-      .grade-bar-fill { height: 100% !important; border-radius: 4px; }
+      .stats, .sk-stats {
+        gap: .75rem;
+      }
+      .stat {
+        padding: .9rem;
+      }
+      .stat-icon {
+        display: none;
+      }
+      .fgrid {
+        --cols: 1 !important;
+      }
+      .metrics, .wf {
+        grid-template-columns: 1fr;
+      }
+      .gbars {
+        height: auto;
+        align-items: stretch;
+      }
+      .gcol {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+      .gtrack {
+        height: 14px;
+        max-width: 160px;
+        align-items: center;
+      }
+      .gfill {
+        height: 100% !important;
+        min-height: 0;
+      }
     }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        animation: none !important; transition-duration: .001ms !important;
+        animation: none !important;
+        transition-duration: .001ms !important;
         transition-delay: 0s !important;
       }
-      .reveal { opacity: 1; }
+      .reveal {
+        opacity: 1;
+      }
     }
   </style>
 </head>
-
 <body>
   <div class="overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
-  <!-- SIDEBAR (identical) -->
+  <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar" aria-label="Staff navigation">
     <div class="brand">
       <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
@@ -610,51 +1539,51 @@
     </div>
     <div class="nav-title">Workspace</div>
     <nav class="nav-list" aria-label="Main menu">
-      <a class="nav-item" href="../staff/st-home.html" title="Dashboard">
+      <a class="nav-item" href="/staff/dashboard" data-route="dashboard" title="Dashboard">
         <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
         <span class="nav-label">Dashboard</span>
       </a>
-      <a class="nav-item" href="../staff/st-classes.html" title="My Classes">
+      <a class="nav-item" href="/staff/classes" data-route="classes" title="My Classes">
         <span class="nav-icon"><i class="fa-solid fa-chalkboard"></i></span>
         <span class="nav-label">My Classes</span>
       </a>
-      <a class="nav-item" href="../staff/st-subjects.html" title="My Subjects">
+      <a class="nav-item" href="/staff/subjects" data-route="subjects" title="My Subjects">
         <span class="nav-icon"><i class="fa-solid fa-book"></i></span>
         <span class="nav-label">My Subjects</span>
       </a>
-      <a class="nav-item" href="../staff/st-student.html" title="Students">
+      <a class="nav-item" href="/staff/students" data-route="students" title="Students">
         <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
         <span class="nav-label">Students</span>
       </a>
-      <a class="nav-item" href="../staff/st-attendance.html" title="Attendance">
+      <a class="nav-item" href="/staff/attendance" data-route="attendance" title="Attendance">
         <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
         <span class="nav-label">Attendance</span>
       </a>
-      <a class="nav-item" href="../staff/st-assignment.html" title="Assignments">
+      <a class="nav-item" href="/staff/assignments" data-route="assignments" title="Assignments">
         <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
         <span class="nav-label">Assignments</span>
       </a>
-      <a class="nav-item active" href="../staff/st-assessment.html" aria-current="page" title="Assessment & Results">
+      <a class="nav-item" href="/staff/lesson-notes" data-route="notes" title="Lesson Notes">
+        <span class="nav-icon"><i class="fa-solid fa-pen-to-square"></i></span>
+        <span class="nav-label">Lesson Notes</span>
+      </a>
+      <a class="nav-item active" href="/staff/results" data-route="results" aria-current="page" title="Assessment & Results">
         <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
         <span class="nav-label">Assessment &amp; Results</span>
       </a>
-      <a class="nav-item" href="../staff/st-timetable.html" title="Timetable & Calendar">
+      <a class="nav-item" href="/staff/timetable" data-route="timetable" title="Timetable & Calendar">
         <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
         <span class="nav-label">Timetable &amp; Calendar</span>
       </a>
-      <a class="nav-item" href="../staff/st-announcements.html" title="Announcements">
+      <a class="nav-item" href="/staff/announcements" data-route="announcements" title="Announcements">
         <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
         <span class="nav-label">Announcements</span>
-      </a>
-      <a class="nav-item" href="../staff/st-messages.html" title="Messages">
-        <span class="nav-icon"><i class="fa-solid fa-comment-dots"></i></span>
-        <span class="nav-label">Messages</span>
       </a>
     </nav>
     <div class="account">
       <div class="nav-title">Account</div>
       <nav class="nav-list" aria-label="Account">
-        <a class="nav-item" href="../staff/st-profile.html" title="My Profile">
+        <a class="nav-item" href="/staff/profile" data-route="profile" title="My Profile">
           <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span>
           <span class="nav-label">My Profile</span>
         </a>
@@ -674,11 +1603,6 @@
       </div>
       <div class="topbar-right">
         <span class="session" id="sessionBadge">Session —</span>
-        <select class="mode-select" id="levelSwitcher" aria-label="Switch teaching level">
-          <option value="Secondary" selected>Secondary grading</option>
-          <option value="Primary">Primary grading</option>
-          <option value="Nursery">Nursery developmental</option>
-        </select>
         <button class="signout" id="topbarSignOut" aria-label="Sign out" title="Sign out"><i class="fa-solid fa-right-from-bracket"></i></button>
       </div>
     </header>
@@ -688,384 +1612,207 @@
       <div class="page-skeleton">
         <div class="sk sk-bar"></div>
         <div class="sk-stats"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
-        <div class="sk sk-panel"></div>
+        <div class="sk sk-list"></div>
       </div>
 
       <!-- CONTENT -->
       <div class="page-content">
-        <section class="welcome">
+        <div class="head">
           <div>
-            <h1 id="welcomeName">Assessment &amp; Results</h1>
-            <p id="welcomeMeta">Enter scores, analyse performance and submit results for approval.</p>
+            <div class="crumbs">Staff portal <i class="fa-solid fa-chevron-right"></i> Academics</div>
+            <h1 class="page-title">Assessment &amp; results</h1>
+            <p class="page-subhead">Enter scores, review performance and submit results for approval.</p>
           </div>
-          <span class="pill-active" id="levelPill">Secondary</span>
-        </section>
-
-        <div class="feedback-banner" id="feedbackBanner" role="status" aria-live="polite">
-          <span id="feedbackText"></span>
-          <button class="btn btn-secondary btn-sm" id="feedbackDismiss" type="button">Dismiss</button>
+          <select class="select field" id="levelSwitcher" aria-label="Teaching level">
+            <option value="Secondary" selected>Secondary grading</option>
+            <option value="Primary">Primary grading</option>
+            <option value="Nursery">Nursery developmental</option>
+          </select>
         </div>
 
-        <!-- STATS -->
+        <div class="fb show" id="demoBanner" role="status"><span><i class="fa-solid fa-circle-info"></i> Scores, assessments and submissions are kept in this browser session only. They are not saved to the school server yet.</span></div>
+        <div class="fb" id="feedbackBanner" role="status" aria-live="polite"><span id="feedbackText"></span><button class="btn btn-secondary btn-sm" id="feedbackDismiss" type="button">Dismiss</button></div>
+
         <section class="stats">
-          <div class="stat reveal" style="--i:1">
+          <div class="stat reveal" style="--i:0">
             <div class="stat-icon t-submitted"><i class="fa-solid fa-list-check"></i></div>
-            <div class="stat-body"><div class="stat-label">Active assessments</div><div class="stat-value" id="kpiAssessments">00</div><div class="stat-sub">Across your classes</div></div>
+            <div class="stat-body"><div class="stat-label">Assessments</div><div class="stat-value" id="kpiAssessments">00</div><div class="stat-sub">Created by you</div></div>
+          </div>
+          <div class="stat reveal" style="--i:1">
+            <div class="stat-icon t-pending"><i class="fa-solid fa-hourglass-half"></i></div>
+            <div class="stat-body"><div class="stat-label">Scores outstanding</div><div class="stat-value" id="kpiPending">00</div><div class="stat-sub">In the open score sheet</div></div>
           </div>
           <div class="stat reveal" style="--i:2">
-            <div class="stat-icon t-pending"><i class="fa-solid fa-hourglass-half"></i></div>
-            <div class="stat-body"><div class="stat-label">Pending results</div><div class="stat-value" id="kpiPending">00</div><div class="stat-sub">Drafts &amp; missing marks</div></div>
+            <div class="stat-icon t-reviewed"><i class="fa-solid fa-paper-plane"></i></div>
+            <div class="stat-body"><div class="stat-label">Submitted batches</div><div class="stat-value" id="kpiSubmitted">00</div><div class="stat-sub">Sent for approval</div></div>
           </div>
           <div class="stat reveal" style="--i:3">
-            <div class="stat-icon t-reviewed"><i class="fa-solid fa-paper-plane"></i></div>
-            <div class="stat-body"><div class="stat-label">Submitted results</div><div class="stat-value" id="kpiSubmitted">00</div><div class="stat-sub">Sent for approval</div></div>
-          </div>
-          <div class="stat reveal" style="--i:4">
             <div class="stat-icon t-overdue"><i class="fa-solid fa-users"></i></div>
-            <div class="stat-body"><div class="stat-label">Assigned students</div><div class="stat-value" id="kpiStudents">000</div><div class="stat-sub">Scoped to your classes</div></div>
+            <div class="stat-body"><div class="stat-label">Students</div><div class="stat-value" id="kpiStudents">0</div><div class="stat-sub">In the open score sheet</div></div>
           </div>
         </section>
 
-        <!-- MAIN PANEL WITH TABS -->
-        <section class="panel reveal" style="--i:5">
+        <section class="panel reveal" style="--i:4">
           <div class="panel-header">
-            <span class="panel-title"><i class="fa-solid fa-graduation-cap"></i>Assessment &amp; Results</span>
+            <span class="panel-title"><i class="fa-solid fa-graduation-cap"></i>Assessment &amp; results</span>
             <span class="panel-meta" id="activeLevelPill">Secondary grading mode</span>
           </div>
-          <div class="tabs" role="tablist">
-            <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true"><i class="fa-solid fa-chart-pie"></i> Overview</button>
-            <button class="tab-btn" data-tab="assessments" role="tab" aria-selected="false"><i class="fa-solid fa-list-check"></i> Assessments</button>
-            <button class="tab-btn" data-tab="scores" role="tab" aria-selected="false"><i class="fa-solid fa-keyboard"></i> Enter Scores</button>
-            <button class="tab-btn" data-tab="analysis" role="tab" aria-selected="false"><i class="fa-solid fa-magnifying-glass-chart"></i> Analysis</button>
-            <button class="tab-btn" data-tab="submitted" role="tab" aria-selected="false"><i class="fa-solid fa-paper-plane"></i> Submitted</button>
+          <div class="ptabs" id="mainTabs" role="tablist">
+            <button class="ptab on" data-tab="overview" role="tab"><i class="fa-solid fa-chart-pie"></i>Overview</button>
+            <button class="ptab" data-tab="assessments" role="tab"><i class="fa-solid fa-list-check"></i>Assessments</button>
+            <button class="ptab" data-tab="scores" role="tab"><i class="fa-solid fa-keyboard"></i>Enter scores</button>
+            <button class="ptab" data-tab="analysis" role="tab"><i class="fa-solid fa-magnifying-glass-chart"></i>Analysis</button>
+            <button class="ptab" data-tab="submitted" role="tab"><i class="fa-solid fa-paper-plane"></i>Submitted</button>
           </div>
 
-          <!-- TAB: OVERVIEW -->
-          <div class="tab-panel active" id="tab-overview">
-            <div class="form-grid-4">
-              <div class="form-group">
-                <label class="form-label" for="ovSession">Academic session</label>
-                <select class="form-select" id="ovSession">
-                  <option value="2026/2027" selected>2026/2027</option>
-                  <option value="2025/2026">2025/2026</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="ovTerm">Term</label>
-                <select class="form-select" id="ovTerm">
-                  <option value="First Term" selected>First Term</option>
-                  <option value="Second Term">Second Term</option>
-                  <option value="Third Term">Third Term</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="ovClass">Class</label>
-                <select class="form-select" id="ovClass"></select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="ovSubject">Subject</label>
-                <select class="form-select" id="ovSubject"></select>
-              </div>
+          <!-- OVERVIEW -->
+          <div class="tp on" id="tab-overview">
+            <div class="fgrid" style="--cols:4">
+              <div class="fg"><label for="ovSession">Academic session</label><select class="select field" id="ovSession"></select></div>
+              <div class="fg"><label for="ovTerm">Term</label><select class="select field" id="ovTerm"><option>First Term</option><option>Second Term</option><option>Third Term</option></select></div>
+              <div class="fg"><label for="ovClass">Class</label><select class="select field" id="ovClass"></select></div>
+              <div class="fg"><label for="ovSubject">Subject</label><select class="select field" id="ovSubject"></select></div>
             </div>
+            <div class="bar-row">
+              <div><b>Result preview</b><div class="panel-meta" id="previewMetaLabel">—</div></div>
+              <button class="btn btn-primary btn-sm" type="button" data-jump-tab="scores"><i class="fa-solid fa-pen-to-square"></i>Open full score sheet</button>
+            </div>
+            <div class="tw"><table><thead id="previewHead"></thead><tbody id="previewTableBody"></tbody></table></div>
+            <div class="callout"><b>Note:</b> Score limits, CA weightings and grading bands are set by Management. Nursery pupils use developmental ratings instead of exam totals.</div>
 
-            <div style="padding: 0 1.35rem .35rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem;">
+            <div class="two">
               <div>
-                <strong style="color:var(--navy); font-size:.92rem;">Result preview</strong>
-                <div class="panel-meta" id="previewMetaLabel">Mathematics · JSS 2A · First Term</div>
-              </div>
-              <button class="btn btn-primary btn-sm" type="button" data-jump-tab="scores"><i class="fa-solid fa-pen-to-square"></i> Open full score sheet</button>
-            </div>
-
-            <div class="table-wrap" style="padding: 0 0 .5rem;">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Student</th>
-                    <th>CA</th>
-                    <th>Exam</th>
-                    <th>Total</th>
-                    <th>Grade</th>
-                  </tr>
-                </thead>
-                <tbody id="previewTableBody"></tbody>
-              </table>
-            </div>
-
-            <div class="callout-note">
-              <strong>Note:</strong> Score limits, CA weightings and grading bands are controlled by Management. Nursery pupils use developmental milestones rather than percentage exam totals.
-            </div>
-
-            <div class="two-col">
-              <div>
-                <div style="font-size:.86rem; font-weight:700; color:var(--navy); margin-bottom:.75rem;" id="gradingCardTitle">Assessment &amp; Grading Scale</div>
-
+                <div class="sub" style="padding-left:0" id="gradingCardTitle">Assessment and grading scale</div>
                 <div id="secondaryGradingView">
-                  <div class="table-wrap" style="margin-bottom:.85rem;">
-                    <table>
-                      <thead><tr><th>Component</th><th>Maximum</th></tr></thead>
-                      <tbody>
-                        <tr><td>CA 1</td><td>10</td></tr>
-                        <tr><td>CA 2</td><td>10</td></tr>
-                        <tr><td>Assignment</td><td>10</td></tr>
-                        <tr><td>Examination</td><td>70</td></tr>
-                        <tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <div class="table-wrap">
-                    <table>
-                      <thead><tr><th>Score</th><th>Grade</th><th>Remark</th></tr></thead>
-                      <tbody>
-                        <tr><td>70–100</td><td><strong>A</strong></td><td>Excellent</td></tr>
-                        <tr><td>60–69</td><td><strong>B</strong></td><td>Very Good</td></tr>
-                        <tr><td>50–59</td><td><strong>C</strong></td><td>Good</td></tr>
-                        <tr><td>45–49</td><td><strong>D</strong></td><td>Fair</td></tr>
-                        <tr><td>40–44</td><td><strong>E</strong></td><td>Pass</td></tr>
-                        <tr><td>0–39</td><td><strong>F</strong></td><td>Fail</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
+                  <div class="tw" style="margin-bottom:.85rem"><table><thead><tr><th>Component</th><th>Maximum</th></tr></thead><tbody>
+                    <tr><td>CA 1</td><td>10</td></tr><tr><td>CA 2</td><td>10</td></tr><tr><td>Assignment</td><td>10</td></tr><tr><td>Examination</td><td>70</td></tr><tr><td><b>Total</b></td><td><b>100</b></td></tr>
+                  </tbody></table></div>
+                  <div class="tw"><table><thead><tr><th>Score</th><th>Grade</th><th>Remark</th></tr></thead><tbody>
+                    <tr><td>70–100</td><td><b>A</b></td><td>Excellent</td></tr><tr><td>60–69</td><td><b>B</b></td><td>Very good</td></tr><tr><td>50–59</td><td><b>C</b></td><td>Good</td></tr><tr><td>45–49</td><td><b>D</b></td><td>Fair</td></tr><tr><td>40–44</td><td><b>E</b></td><td>Pass</td></tr><tr><td>0–39</td><td><b>F</b></td><td>Fail</td></tr>
+                  </tbody></table></div>
                 </div>
-
-                <div id="nurseryGradingView" style="display:none;">
-                  <div class="table-wrap">
-                    <table>
-                      <thead><tr><th>Rating</th><th>Meaning</th></tr></thead>
-                      <tbody>
-                        <tr><td><strong>EM</strong></td><td>Emerging — Beginning with guidance</td></tr>
-                        <tr><td><strong>DV</strong></td><td>Developing — Steady progress</td></tr>
-                        <tr><td><strong>PR</strong></td><td>Proficient — Consistent, independent</td></tr>
-                        <tr><td><strong>EX</strong></td><td>Exceeding — Advanced mastery</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
+                <div id="nurseryGradingView" style="display:none">
+                  <div class="tw"><table><thead><tr><th>Rating</th><th>Meaning</th></tr></thead><tbody>
+                    <tr><td><b>EM</b></td><td>Emerging: beginning with guidance</td></tr><tr><td><b>DV</b></td><td>Developing: steady progress</td></tr><tr><td><b>PR</b></td><td>Proficient: consistent and independent</td></tr><tr><td><b>EX</b></td><td>Exceeding: advanced mastery</td></tr>
+                  </tbody></table></div>
                 </div>
               </div>
-
               <div>
-                <div style="font-size:.86rem; font-weight:700; color:var(--navy); margin-bottom:.75rem;">Report card contributions</div>
+                <div class="sub" style="padding-left:0">Report card contributions</div>
                 <form id="remarkForm">
-                  <div class="form-group" style="margin-bottom:.7rem;">
-                    <label class="form-label" for="remarkStudent">Student</label>
-                    <select class="form-select" id="remarkStudent"></select>
-                  </div>
-                  <div class="form-group" style="margin-bottom:.7rem;">
-                    <label class="form-label" for="remarkCategory">Contribution focus</label>
-                    <select class="form-select" id="remarkCategory">
-                      <option value="Subject Remark & Strengths">Subject Remark &amp; Strengths</option>
-                      <option value="Improvement Recommendation">Improvement Recommendation</option>
-                      <option value="Form Teacher Conduct & Attendance">Form Teacher Conduct &amp; Attendance</option>
-                      <option value="Nursery / Primary Developmental Note">Nursery / Primary Developmental Note</option>
+                  <div class="fg" style="margin-bottom:.7rem"><label for="remarkStudent">Student</label><select class="select field" id="remarkStudent"></select></div>
+                  <div class="fg" style="margin-bottom:.7rem"><label for="remarkCategory">Contribution focus</label>
+                    <select class="select field" id="remarkCategory">
+                      <option>Subject remark and strengths</option><option>Improvement recommendation</option><option>Form teacher conduct and attendance</option><option>Nursery or primary developmental note</option>
                     </select>
                   </div>
-                  <div class="form-group" style="margin-bottom:.85rem;">
-                    <label class="form-label" for="remarkText">Term / progress comment</label>
-                    <textarea class="form-textarea" id="remarkText" placeholder="Enter constructive academic or developmental observation..."></textarea>
-                  </div>
-                  <button class="btn btn-primary" type="submit"><i class="fa-solid fa-bookmark"></i> Save report card note</button>
+                  <div class="fg" style="margin-bottom:.85rem"><label for="remarkText">Term or progress comment</label><textarea class="field" id="remarkText" placeholder="Write a constructive academic or developmental observation"></textarea></div>
+                  <button class="btn btn-primary" type="submit"><i class="fa-solid fa-bookmark"></i>Save report card note</button>
                 </form>
-                <div id="savedRemarksList" style="margin-top:1rem;"></div>
+                <div id="savedRemarksList" style="margin-top:1rem"></div>
               </div>
             </div>
           </div>
 
-          <!-- TAB: ASSESSMENTS -->
-          <div class="tab-panel" id="tab-assessments">
+          <!-- ASSESSMENTS -->
+          <div class="tp" id="tab-assessments">
             <form id="createAssessmentForm">
-              <div class="form-grid">
-                <div class="form-group">
-                  <label class="form-label" for="asgTitle">Assessment title</label>
-                  <input class="form-input" type="text" id="asgTitle" placeholder="e.g. Linear Equations Test" required>
+              <div class="fgrid">
+                <div class="fg"><label for="asgTitle">Assessment title</label><input class="field" type="text" id="asgTitle" placeholder="e.g. Linear equations test" required></div>
+                <div class="fg"><label for="asgClass">Class</label><select class="select field" id="asgClass"></select></div>
+                <div class="fg"><label for="asgSubject">Subject</label><select class="select field" id="asgSubject"></select></div>
+                <div class="fg"><label for="asgType">Assessment type</label>
+                  <select class="select field" id="asgType"><option>Classwork</option><option>Homework</option><option>Quiz</option><option selected>Test</option><option>Practical</option><option>Project</option><option>Midterm Examination</option><option>Terminal Examination</option></select>
                 </div>
-                <div class="form-group">
-                  <label class="form-label" for="asgClass">Class</label>
-                  <select class="form-select" id="asgClass"></select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="asgSubject">Subject</label>
-                  <select class="form-select" id="asgSubject"></select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="asgType">Assessment type</label>
-                  <select class="form-select" id="asgType">
-                    <option>Classwork</option>
-                    <option>Homework</option>
-                    <option>Quiz</option>
-                    <option selected>Test</option>
-                    <option>Practical</option>
-                    <option>Project</option>
-                    <option>Midterm Examination</option>
-                    <option>Terminal Examination</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="asgMaxScore">Maximum score</label>
-                  <input class="form-input" type="number" id="asgMaxScore" min="1" max="200" value="10" required>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="asgDate">Assessment date</label>
-                  <input class="form-input" type="date" id="asgDate" value="2026-12-09" required>
-                </div>
-                <div class="form-group full">
-                  <label class="form-label" for="asgInstructions">Instructions (optional)</label>
-                  <textarea class="form-textarea" id="asgInstructions" placeholder="Optional guidelines, topics covered, or submission notes..."></textarea>
-                </div>
-                <div class="form-group full" style="align-items:flex-end;">
-                  <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> Create assessment</button>
-                </div>
+                <div class="fg"><label for="asgMaxScore">Maximum score</label><input class="field" type="number" id="asgMaxScore" min="1" max="200" value="10" required></div>
+                <div class="fg"><label for="asgDate">Assessment date</label><input class="field" type="date" id="asgDate" required></div>
+                <div class="fg full"><label for="asgInstructions">Instructions (optional)</label><textarea class="field" id="asgInstructions" placeholder="Topics covered, guidelines or submission notes"></textarea></div>
+                <div class="fg full" style="align-items:flex-end"><button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i>Create assessment</button></div>
               </div>
             </form>
-
-            <div class="panel-header" style="border-top:1px solid #EDF0F4;">
-              <span class="panel-title"><i class="fa-solid fa-list-check"></i>Assigned assessments</span>
-              <span class="panel-meta" id="assessmentsMeta">—</span>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Title</th><th>Class</th><th>Subject</th><th>Type</th><th>Max</th><th>Date</th><th>Action</th>
-                  </tr>
-                </thead>
-                <tbody id="assessmentsTableBody"></tbody>
-              </table>
-            </div>
+            <div class="panel-header" style="border-top:1px solid #EDF0F4"><span class="panel-title"><i class="fa-solid fa-list-check"></i>Assigned assessments</span><span class="panel-meta" id="assessmentsMeta">—</span></div>
+            <div class="tw"><table><thead><tr><th>Title</th><th>Class</th><th>Subject</th><th>Type</th><th>Max</th><th>Date</th><th>Action</th></tr></thead><tbody id="assessmentsTableBody"></tbody></table></div>
           </div>
 
-          <!-- TAB: SCORES -->
-          <div class="tab-panel" id="tab-scores">
-            <div class="form-grid-5">
-              <div class="form-group">
-                <label class="form-label" for="scSession">Session</label>
-                <select class="form-select" id="scSession">
-                  <option value="2026/2027" selected>2026/2027</option>
-                  <option value="2025/2026">2025/2026</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="scTerm">Term</label>
-                <select class="form-select" id="scTerm">
-                  <option value="First Term" selected>First Term</option>
-                  <option value="Second Term">Second Term</option>
-                  <option value="Third Term">Third Term</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="scClass">Class</label>
-                <select class="form-select" id="scClass"></select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="scSubject">Subject</label>
-                <select class="form-select" id="scSubject"></select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="scComponent">Component</label>
-                <select class="form-select" id="scComponent"></select>
+          <!-- ENTER SCORES -->
+          <div class="tp" id="tab-scores">
+            <div class="fgrid" style="--cols:5">
+              <div class="fg"><label for="scSession">Session</label><select class="select field" id="scSession"></select></div>
+              <div class="fg"><label for="scTerm">Term</label><select class="select field" id="scTerm"><option>First Term</option><option>Second Term</option><option>Third Term</option></select></div>
+              <div class="fg"><label for="scClass">Class</label><select class="select field" id="scClass"></select></div>
+              <div class="fg"><label for="scSubject">Subject</label><select class="select field" id="scSubject"></select></div>
+              <div class="fg"><label for="scComponent">Component</label><select class="select field" id="scComponent"></select></div>
+            </div>
+            <div class="bar-row">
+              <div><b id="scoreSheetHeading">—</b> <span class="badge t-submitted" id="scoreSheetStatusBadge" style="margin-left:.4rem">Draft</span></div>
+              <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+                <button class="btn btn-secondary btn-sm" type="button" id="fillSampleBtn" hidden><i class="fa-solid fa-wand-magic-sparkles"></i>Fill sample marks</button>
+                <button class="btn btn-secondary btn-sm" type="button" id="saveDraftBtn"><i class="fa-solid fa-floppy-disk"></i>Save draft</button>
+                <button class="btn btn-primary btn-sm" type="button" id="submitScoresBtn"><i class="fa-solid fa-paper-plane"></i>Submit for approval</button>
               </div>
             </div>
-
-            <div style="padding: 0 1.35rem .75rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.75rem;">
-              <div>
-                <strong style="color:var(--navy);" id="scoreSheetHeading">Mathematics · JSS 2A</strong>
-                <span class="badge badge-draft" id="scoreSheetStatusBadge" style="margin-left:.4rem;">Draft</span>
-              </div>
-              <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
-                <button class="btn btn-secondary btn-sm" type="button" id="importSampleCsvBtn"><i class="fa-solid fa-file-import"></i> Load sample</button>
-                <button class="btn btn-secondary btn-sm" type="button" id="saveDraftBtn"><i class="fa-solid fa-floppy-disk"></i> Save draft</button>
-                <button class="btn btn-primary btn-sm" type="button" id="submitScoresBtn"><i class="fa-solid fa-paper-plane"></i> Submit for approval</button>
-              </div>
-            </div>
-
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Student</th>
-                    <th>Class</th>
-                    <th id="scoreMaxHeader">Score (/10)</th>
-                    <th>State</th>
-                  </tr>
-                </thead>
-                <tbody id="scoreEntryBody"></tbody>
-              </table>
-            </div>
-
-            <div class="callout-note">
-              <strong>Rules:</strong> Scores cannot exceed the configured maximum mark. Blank inputs remain <strong>Missing</strong>. Once submitted for approval, editing is locked unless returned by Management.
-            </div>
-            <div style="padding: 0 1.35rem 1.35rem; font-size:.82rem; color:var(--muted); font-weight:600;" id="scoreSummaryMeta">—</div>
+            <div class="tw"><table><thead><tr><th>Student</th><th>Admission no.</th><th id="scoreMaxHeader">Score</th><th>State</th></tr></thead><tbody id="scoreEntryBody"></tbody></table></div>
+            <div class="callout"><b>Rules:</b> A score cannot be higher than the maximum mark. Blank scores stay <b>Missing</b>. After you submit, the sheet is locked unless Management returns it.</div>
+            <div style="padding:0 1.35rem 1.25rem;font-size:.84rem;color:var(--muted);font-weight:600" id="scoreSummaryMeta">—</div>
           </div>
 
-          <!-- TAB: ANALYSIS -->
-          <div class="tab-panel" id="tab-analysis">
-            <div class="form-grid-4" style="padding-bottom:.5rem;">
-              <div class="form-group">
-                <label class="form-label" for="anClass">Class</label>
-                <select class="form-select" id="anClass"></select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="anSubject">Subject</label>
-                <select class="form-select" id="anSubject"></select>
-              </div>
+          <!-- ANALYSIS -->
+          <div class="tp" id="tab-analysis">
+            <div class="fgrid" style="--cols:4;padding-bottom:.4rem">
+              <div class="fg"><label for="anClass">Class</label><select class="select field" id="anClass"></select></div>
+              <div class="fg"><label for="anSubject">Subject</label><select class="select field" id="anSubject"></select></div>
             </div>
-
-            <div class="metrics-row">
-              <div class="mini-metric"><div class="mini-metric-label">Class average</div><div class="mini-metric-val" id="anAvg">—</div></div>
-              <div class="mini-metric"><div class="mini-metric-label">Highest / Lowest</div><div class="mini-metric-val" id="anHighLow">—</div></div>
-              <div class="mini-metric"><div class="mini-metric-label">Pass rate</div><div class="mini-metric-val" id="anPassRate">—</div></div>
-              <div class="mini-metric"><div class="mini-metric-label">Assessed / Missing</div><div class="mini-metric-val" id="anAssessedMissing">—</div></div>
+            <div class="metrics">
+              <div class="mm"><small>Class average</small><b id="anAvg">—</b></div>
+              <div class="mm"><small>Highest / lowest</small><b id="anHighLow">—</b></div>
+              <div class="mm"><small>Pass rate</small><b id="anPassRate">—</b></div>
+              <div class="mm"><small>Complete / incomplete</small><b id="anAssessedMissing">—</b></div>
             </div>
-
-            <div style="padding: 0 1.35rem; font-size:.82rem; font-weight:700; color:var(--navy);">Grade distribution</div>
-            <div class="grade-bars" id="gradeDistributionChart"></div>
-
-            <div class="panel-header" style="border-top:1px solid #EDF0F4; margin-top:1rem;">
-              <span class="panel-title"><i class="fa-solid fa-users"></i>Student performance</span>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>Student</th><th>CA</th><th>Exam</th><th>Total</th><th>Grade</th><th>Remark</th></tr>
-                </thead>
-                <tbody id="analysisTableBody"></tbody>
-              </table>
-            </div>
+            <div class="sub">Grade distribution</div>
+            <div class="gbars" id="gradeDistributionChart"></div>
+            <div class="panel-header" style="border-top:1px solid #EDF0F4"><span class="panel-title"><i class="fa-solid fa-users"></i>Student performance</span></div>
+            <div class="tw"><table><thead><tr><th>Student</th><th>CA</th><th>Exam</th><th>Total</th><th>Grade</th><th>Remark</th></tr></thead><tbody id="analysisTableBody"></tbody></table></div>
           </div>
 
-          <!-- TAB: SUBMITTED -->
-          <div class="tab-panel" id="tab-submitted">
-            <div class="workflow-steps">
-              <div class="wf-step"><div class="wf-num">Stage 1</div><div class="wf-name">Draft</div><div class="wf-desc">Scores being entered.</div></div>
-              <div class="wf-step"><div class="wf-num">Stage 2</div><div class="wf-name">Submitted</div><div class="wf-desc">Sent to reviewer.</div></div>
-              <div class="wf-step"><div class="wf-num">Stage 3</div><div class="wf-name">Under Review</div><div class="wf-desc">Checked by exam lead.</div></div>
-              <div class="wf-step"><div class="wf-num">Stage 4</div><div class="wf-name">Returned</div><div class="wf-desc">Feedback for edits.</div></div>
-              <div class="wf-step"><div class="wf-num">Stage 5</div><div class="wf-name">Approved</div><div class="wf-desc">Passed approval.</div></div>
-              <div class="wf-step"><div class="wf-num">Stage 6</div><div class="wf-name">Published</div><div class="wf-desc">Visible in parent portal.</div></div>
+          <!-- SUBMITTED -->
+          <div class="tp" id="tab-submitted">
+            <div class="wf">
+              <div><small>Stage 1</small><b>Draft</b><span>Scores being entered.</span></div>
+              <div><small>Stage 2</small><b>Submitted</b><span>Sent to the reviewer.</span></div>
+              <div><small>Stage 3</small><b>Under review</b><span>Checked by the exam lead.</span></div>
+              <div><small>Stage 4</small><b>Returned</b><span>Feedback for edits.</span></div>
+              <div><small>Stage 5</small><b>Approved</b><span>Passed approval.</span></div>
+              <div><small>Stage 6</small><b>Published</b><span>Visible in the parent portal.</span></div>
             </div>
-
-            <div class="two-col">
+            <div class="two">
               <div>
-                <div class="panel-header" style="padding:0 0 .65rem;">
-                  <span class="panel-title"><i class="fa-solid fa-folder-open"></i>Submitted batches</span>
-                </div>
-                <div class="table-wrap">
-                  <table>
-                    <thead><tr><th>Batch</th><th>Scope</th><th>Submitted</th><th>Status</th></tr></thead>
-                    <tbody id="submittedTableBody"></tbody>
-                  </table>
-                </div>
+                <div class="sub" style="padding-left:0">Submitted batches</div>
+                <div class="tw"><table><thead><tr><th>Batch</th><th>Scope</th><th>Submitted</th><th>Status</th></tr></thead><tbody id="submittedTableBody"></tbody></table></div>
               </div>
               <div>
-                <div style="font-size:.86rem; font-weight:700; color:var(--navy); margin-bottom:.65rem;">Audit trail</div>
+                <div class="sub" style="padding-left:0">Audit trail</div>
                 <div id="auditTrailList"></div>
               </div>
             </div>
           </div>
         </section>
-
-        <footer class="footer">© 2026 Saint Academy, Staff Portal</footer>
       </div>
+
+      <footer class="footer">© 2026 Saint Academy, Staff Portal</footer>
     </main>
+  </div>
+
+  <!-- SUBMIT CONFIRMATION -->
+  <div class="so-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="so-modal">
+      <div class="so-icon ok"><i class="fa-solid fa-paper-plane"></i></div>
+      <div class="so-title" id="confirmTitle">Submit these results?</div>
+      <div class="so-text" id="confirmText">After you submit, the sheet is locked.</div>
+      <div class="so-actions">
+        <button class="btn btn-secondary" id="confirmCancel">Go back</button>
+        <button class="btn btn-primary" id="confirmOk">Submit results</button>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status"></div>
@@ -1084,13 +1831,17 @@
   </div>
 
   <script type="module">
+    // CONFIG
     const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
     const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 
     const ACCESS_TOKEN = sessionStorage.getItem('saintAcademy_staff_token');
-    if (!ACCESS_TOKEN) window.location.replace('/staff/st-login');
+    if (!ACCESS_TOKEN) {
+      window.location.replace('/staff/login');
+    }
 
+    // HELPERS
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -1098,10 +1849,14 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pad = (v) => String(v).padStart(2, '0');
 
+    // Animated counter (counts from the previous value)
     function countUp(el, to, dur = 1000) {
       const from = Number(el.dataset.v || 0);
       el.dataset.v = to;
-      if (reduced || from === to) { el.textContent = pad(to); return; }
+      if (reduced || from === to) {
+        el.textContent = pad(to);
+        return;
+      }
       const t0 = performance.now();
       const tick = (now) => {
         const p = Math.min((now - t0) / dur, 1);
@@ -1120,41 +1875,39 @@
       toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
     }
 
-    function showFeedback(msg, type = 'info') {
-      const b = $('feedbackBanner');
-      b.classList.remove('success', 'error');
-      if (type === 'success') b.classList.add('success');
-      if (type === 'error') b.classList.add('error');
-      $('feedbackText').textContent = msg;
-      b.classList.add('show');
-    }
-    $('feedbackDismiss').addEventListener('click', () => $('feedbackBanner').classList.remove('show'));
-
-    // SIDEBAR
+    // SIDEBAR TOGGLE
     const sidebar = $('sidebar');
     const overlay = $('sidebarOverlay');
     const hamburgerBtn = $('hamburgerBtn');
-    const isMobile = () => window.matchMedia('(max-width: 820px)').matches;
 
     function openSidebar() {
-      sidebar.classList.add('open'); overlay.classList.add('active');
+      sidebar.classList.add('open');
+      overlay.classList.add('active');
       hamburgerBtn.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
     }
+
     function closeSidebar() {
-      sidebar.classList.remove('open'); overlay.classList.remove('active');
+      sidebar.classList.remove('open');
+      overlay.classList.remove('active');
       hamburgerBtn.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
     }
+
     hamburgerBtn.addEventListener('click', () => {
-      if (sidebar.classList.contains('open')) closeSidebar(); else openSidebar();
+      if (sidebar.classList.contains('open')) closeSidebar();
+      else openSidebar();
     });
     $('sidebarClose').addEventListener('click', closeSidebar);
     overlay.addEventListener('click', closeSidebar);
     sidebar.querySelectorAll('.nav-item').forEach(item => {
-      item.addEventListener('click', () => { if (isMobile()) closeSidebar(); });
+      item.addEventListener('click', () => {
+        if (matchMedia('(max-width: 820px)').matches) closeSidebar();
+      });
     });
-    window.addEventListener('resize', () => { if (!isMobile()) closeSidebar(); });
+    window.addEventListener('resize', () => {
+      if (innerWidth > 820) closeSidebar();
+    });
 
     // AUTHENTICATED FETCH
     async function api(path, options = {}) {
@@ -1167,540 +1920,583 @@
           ...(options.headers || {}),
         },
       });
+
       if (res.status === 401) {
         sessionStorage.removeItem('saintAcademy_staff_token');
         sessionStorage.removeItem('saintAcademy_staff_refresh');
-        window.location.replace('/staff/st-login');
+        window.location.replace('/staff/login');
         throw new Error('Session expired');
       }
+
       if (!res.ok) {
         let msg = `Request failed (${res.status})`;
-        try { const j = await res.json(); if (j && j.error) msg = j.error; } catch (_) {}
+        try {
+          const j = await res.json();
+          if (j && j.error) msg = j.error;
+        } catch (_) {}
         throw new Error(msg);
       }
+
       return res.json();
     }
 
-    // ============================================================
-    // STATE
-    // ============================================================
-    const state = {
-      level: 'Secondary',
-      classes: ['JSS 2A', 'JSS 1A', 'JSS 3B', 'SS 1 Science'],
-      subjects: ['Mathematics', 'Further Mathematics', 'General Studies'],
-      assessments: [
-        { id: 'a1', title: 'CA 1 — Algebra & Indices', classCode: 'JSS 2A', subject: 'Mathematics', type: 'Test', maxScore: 10, date: '2026-10-14', instructions: 'Continuous assessment component 1.' },
-        { id: 'a2', title: 'First Term Examination', classCode: 'JSS 2A', subject: 'Mathematics', type: 'Terminal Examination', maxScore: 70, date: '2026-12-04', instructions: 'Paper I & II combined.' },
-        { id: 'a3', title: 'Geometry & Angles Quiz', classCode: 'JSS 1A', subject: 'Mathematics', type: 'Quiz', maxScore: 10, date: '2026-10-22', instructions: 'Short classroom quiz.' },
-      ],
-      students: [
-        { id: 's1', name: 'Daniel Okoro', classCode: 'JSS 2A', ca: 25, exam: 58, score10: 9, nurseryRating: 'PR' },
-        { id: 's2', name: 'Sarah Williams', classCode: 'JSS 2A', ca: 22, exam: 54, score10: 8, nurseryRating: 'PR' },
-        { id: 's3', name: 'Michael James', classCode: 'JSS 2A', ca: 18, exam: 46, score10: 6, nurseryRating: 'DV' },
-        { id: 's4', name: 'Esther Brown', classCode: 'JSS 2A', ca: null, exam: null, score10: null, nurseryRating: 'EM' },
-      ],
-      scoreStatus: 'Draft',
-      submittedBatches: [
-        { batch: 'RES-2026-019', scope: 'JSS 1A · Mathematics', submitted: '04 Dec 2026', status: 'Published' },
-        { batch: 'RES-2026-021', scope: 'JSS 3B · Mathematics', submitted: '07 Dec 2026', status: 'Under Review' },
-        { batch: 'RES-2026-024', scope: 'SS 1 Science · Mathematics', submitted: '08 Dec 2026', status: 'Returned for Correction' },
-      ],
-      auditLog: [
-        { time: '08 Dec 2026, 14:20', actor: 'Exam Officer', detail: 'Returned RES-2026-024 (SS 1 Science · Mathematics) for CA verification.' },
-        { time: '07 Dec 2026, 09:45', actor: 'Sasha Efosa Troger', detail: 'Submitted RES-2026-021 (JSS 3B · Mathematics) for review.' },
-        { time: '04 Dec 2026, 16:10', actor: 'Principal / Management', detail: 'Published RES-2026-019 (JSS 1A · Mathematics) to Parent Portal.' },
-      ],
-      remarks: [
-        { student: 'Daniel Okoro', focus: 'Subject Remark & Strengths', text: 'Strong analytical reasoning and consistent accuracy in problem solving.' },
-      ],
+    // ROUTES: set each page's address here. Leave one empty to show "not available yet".
+    const ROUTES = {
+      dashboard: '/staff/dashboard',
+      classes: '/staff/classes',
+      subjects: '/staff/subjects',
+      students: '/staff/students',
+      attendance: '/staff/attendance',
+      assignments: '/staff/assignments',
+      notes: '/staff/lesson-notes',
+      results: '/staff/results',
+      timetable: '/staff/timetable',
+      announcements: '/staff/announcements',
+      messages: '/staff/messages',
+      profile: '/staff/profile',
     };
 
+    // Sidebar links take their addresses from ROUTES, so they only need changing there
+    document.querySelectorAll('a[data-route]').forEach(a => {
+      if (ROUTES[a.dataset.route]) a.href = ROUTES[a.dataset.route];
+    });
+
+
+    function go(key) {
+      const path = ROUTES[key];
+      if (!path) return toast("That page isn't available yet.");
+      if (key === 'results') return;
+      location.href = path;
+    }
+
+    // Find a route from free text, for example a responsibility's link label
+    function routeKeyFor(text) {
+      const t = String(text || '').toLowerCase();
+      return Object.keys(ROUTES).find(k => t.includes(k.replace(/s$/, ''))) || '';
+    }
+
+    // NAVIGATION: sidebar links and any element with data-go
+    sidebar.addEventListener('click', (e) => {
+      const item = e.target.closest('.nav-item[data-route]');
+      if (item) go(item.dataset.route);
+    });
+    sidebar.addEventListener('keydown', (e) => {
+      const item = e.target.closest('.nav-item[data-route]');
+      if (item && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        go(item.dataset.route);
+      }
+    });
+    $('main').addEventListener('click', (e) => {
+      const el = e.target.closest('[data-go]');
+      if (el) go(el.dataset.go);
+    });
+
+    // COLLAPSIBLE SIDEBAR (desktop). The choice is remembered on this device.
+    const COLLAPSE_KEY = 'saintAcademy_staff_sidebar';
+    const isMobile = () => matchMedia('(max-width: 820px)').matches;
+
+    function setCollapsed(on) {
+      document.body.classList.toggle('collapsed', on);
+      const label = on ? 'Expand sidebar' : 'Collapse sidebar';
+      $('collapseBtn').setAttribute('aria-label', label);
+      $('collapseBtn').title = label;
+      try { localStorage.setItem(COLLAPSE_KEY, on ? '1' : '0'); } catch (_) {}
+    }
+
+    $('collapseBtn').addEventListener('click', () => setCollapsed(!document.body.classList.contains('collapsed')));
+    try {
+      if (localStorage.getItem(COLLAPSE_KEY) === '1' && !isMobile()) document.body.classList.add('collapsed');
+    } catch (_) {}
+    window.addEventListener('resize', () => {
+      if (isMobile()) document.body.classList.remove('collapsed');
+    });
+
+    // HELPERS
+    const COMPONENTS = {
+      ca1: { label: 'CA 1', max: 10 },
+      ca2: { label: 'CA 2', max: 10 },
+      asg: { label: 'Assignment', max: 10 },
+      exam: { label: 'Examination', max: 70 },
+    };
+    const NURSERY_COMPONENTS = { obs: 'Developmental observation', motor: 'Motor and communication skills' };
+    const RATINGS = { EM: 'Emerging', DV: 'Developing', PR: 'Proficient', EX: 'Exceeding' };
+    const LOCKED = ['Submitted', 'Under Review', 'Approved', 'Published'];
+
+    const state = {
+      level: 'Secondary', school: '', classes: [], subjects: [], roster: {}, usingSample: false,
+      assessments: [], scores: {}, status: {}, batches: [], audit: [], remarks: [],
+    };
+
+    // Work in progress is kept for this browser session so a refresh doesn't lose it
+    const STORE = 'saintAcademy_staff_results_session';
+    const SAVED = ['scores', 'status', 'assessments', 'batches', 'audit', 'remarks'];
+    function persist() {
+      try { sessionStorage.setItem(STORE, JSON.stringify(Object.fromEntries(SAVED.map(k => [k, state[k]])))); } catch (_) {}
+    }
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(STORE) || 'null');
+      if (saved) SAVED.forEach(k => { if (saved[k] != null) state[k] = saved[k]; });
+    } catch (_) {}
+
+    const isNum = (v) => v !== null && v !== undefined && v !== '' && !Number.isNaN(Number(v));
+    const sheetKey = (cls, subj) => `${cls}|${subj}`;
+    const sheet = (cls, subj) => (state.scores[sheetKey(cls, subj)] ??= {});
+    const rec = (cls, subj, sid) => (sheet(cls, subj)[sid] ??= {});
+    const statusOf = (cls, subj) => state.status[sheetKey(cls, subj)] || 'Draft';
+    const classLabel = (id) => state.classes.find(c => sameId(c.id, id))?.code || id;
+    const sameId = (a, b) => String(a) === String(b);
+    const localIso = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+    function countNum(el, to, dur = 700) {
+      const from = Number(el.dataset.v || 0);
+      el.dataset.v = to;
+      if (reduced || from === to) { el.textContent = to; return; }
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - t0) / dur, 1);
+        el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 4)));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    function showFeedback(msg, type = 'info') {
+      const b = $('feedbackBanner');
+      b.classList.remove('success', 'error');
+      if (type !== 'info') b.classList.add(type);
+      $('feedbackText').textContent = msg;
+      b.classList.add('show');
+    }
+    $('feedbackDismiss').addEventListener('click', () => $('feedbackBanner').classList.remove('show'));
+
     function calcGrade(total) {
-      if (total == null || Number.isNaN(total)) return { grade: '—', remark: 'Incomplete' };
+      if (!isNum(total)) return { grade: '—', remark: 'Incomplete' };
       if (total >= 70) return { grade: 'A', remark: 'Excellent' };
-      if (total >= 60) return { grade: 'B', remark: 'Very Good' };
+      if (total >= 60) return { grade: 'B', remark: 'Very good' };
       if (total >= 50) return { grade: 'C', remark: 'Good' };
       if (total >= 45) return { grade: 'D', remark: 'Fair' };
       if (total >= 40) return { grade: 'E', remark: 'Pass' };
       return { grade: 'F', remark: 'Fail' };
     }
 
-    function statusBadgeClass(status) {
-      const s = (status || '').toLowerCase();
-      if (s === 'published' || s === 'approved') return 'badge-ok';
-      if (s.includes('return') || s.includes('missing')) return 'badge-warn';
-      if (s.includes('review') || s.includes('submitted')) return 'badge-draft';
-      return 'badge-draft';
+    // CA is the three 10-mark parts, and a total needs all four parts
+    function totalsOf(r) {
+      const ca = ['ca1', 'ca2', 'asg'].every(k => isNum(r[k])) ? Number(r.ca1) + Number(r.ca2) + Number(r.asg) : null;
+      const exam = isNum(r.exam) ? Number(r.exam) : null;
+      return { ca, exam, total: ca !== null && exam !== null ? ca + exam : null };
     }
 
-    // ============================================================
-    // POPULATE SELECTS
-    // ============================================================
+    const statusTone = (s) => ({ Draft: 't-submitted', Submitted: 't-submitted', 'Under Review': 't-pending', Returned: 't-pending', Approved: 't-reviewed', Published: 't-reviewed' }[s] || 't-submitted');
+    const stateOpts = (list, sel) => list.map(([v, l]) => `<option value="${esc(v)}" ${sameId(v, sel) ? 'selected' : ''}>${esc(l)}</option>`).join('');
+
+    // ROSTERS: real students when the API has them, otherwise a small sample list
+    async function rosterFor(classId) {
+      if (!classId) return [];
+      if (state.roster[classId]) return state.roster[classId];
+      let list = null;
+      if (!String(classId).startsWith('sample-')) {
+        try {
+          const rows = await api(`/api/staff/classes/${classId}/students`);
+          if (Array.isArray(rows)) list = rows.map(x => ({ id: x.id, name: x.full_name, adm: x.admission_no || '—' }));
+        } catch (_) {}
+      }
+      if (!list) {
+        state.usingSample = true;
+        list = ['Daniel Okoro', 'Sarah Williams', 'Michael James', 'Esther Brown'].map((n, i) => ({ id: `${classId}-s${i + 1}`, name: n, adm: `SA/${String(i + 1).padStart(3, '0')}` }));
+      }
+      return (state.roster[classId] = list);
+    }
+
+    // SELECTS
+    function sessionList() {
+      const y = new Date().getFullYear();
+      const base = state.school || `${y}/${y + 1}`;
+      const a = Number(base.split('/')[0]) || y;
+      return [base, `${a - 1}/${a}`];
+    }
+
+    function fillSelect(id, html) {
+      const el = $(id);
+      const prev = el.value;
+      el.innerHTML = html;
+      if ([...el.options].some(o => o.value === prev)) el.value = prev;
+    }
+
     function populateSelects() {
-      ['ovClass', 'asgClass', 'scClass', 'anClass'].forEach(id => {
-        const el = $(id);
-        const prev = el.value;
-        el.innerHTML = state.classes.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
-        if (prev && state.classes.includes(prev)) el.value = prev;
-      });
-      ['ovSubject', 'asgSubject', 'scSubject', 'anSubject'].forEach(id => {
-        const el = $(id);
-        const prev = el.value;
-        el.innerHTML = state.subjects.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-        if (prev && state.subjects.includes(prev)) el.value = prev;
-      });
+      const classOpts = state.classes.map(c => `<option value="${esc(c.id)}">${esc(c.code)}${c.name && c.name !== c.code ? ', ' + esc(c.name) : ''}</option>`).join('');
+      const subjOpts = state.subjects.map(sb => `<option value="${esc(sb)}">${esc(sb)}</option>`).join('');
+      ['ovClass', 'asgClass', 'scClass', 'anClass'].forEach(id => fillSelect(id, classOpts));
+      ['ovSubject', 'asgSubject', 'scSubject', 'anSubject'].forEach(id => fillSelect(id, subjOpts));
+      ['ovSession', 'scSession'].forEach(id => fillSelect(id, sessionList().map(x => `<option>${x}</option>`).join('')));
 
-      const compEl = $('scComponent');
-      if (state.level === 'Nursery') {
-        compEl.innerHTML = `
-          <option value="Developmental Observation|10">Developmental Observation (EM / DV / PR / EX)</option>
-          <option value="Motor & Communication|10">Motor &amp; Communication Skills</option>
-        `;
-      } else {
-        compEl.innerHTML = `
-          <option value="CA 1 — 10 marks|10">CA 1 — 10 marks</option>
-          <option value="CA 2 — 10 marks|10">CA 2 — 10 marks</option>
-          <option value="Assignment — 10 marks|10">Assignment — 10 marks</option>
-          <option value="Examination — 70 marks|70">Examination — 70 marks</option>
-        `;
-      }
-
-      $('remarkStudent').innerHTML = state.students.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
+      const comps = state.level === 'Nursery'
+        ? Object.entries(NURSERY_COMPONENTS).map(([k, l]) => [k, l])
+        : Object.entries(COMPONENTS).map(([k, c]) => [k, `${c.label}, ${c.max} marks`]);
+      fillSelect('scComponent', comps.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join(''));
     }
 
-    // ============================================================
-    // RENDER: OVERVIEW
-    // ============================================================
-    function renderOverview() {
-      const sess = $('ovSession').value;
-      const term = $('ovTerm').value;
-      const cls = $('ovClass').value;
-      const subj = $('ovSubject').value;
-      $('previewMetaLabel').textContent = `${subj} · ${cls} · ${term} (${sess})`;
+    // OVERVIEW
+    async function renderOverview() {
+      const cls = $('ovClass').value, subj = $('ovSubject').value;
+      $('previewMetaLabel').textContent = `${subj || '—'}, ${classLabel(cls) || '—'}, ${$('ovTerm').value} (${$('ovSession').value})`;
+      const nursery = state.level === 'Nursery';
+      const list = await rosterFor(cls);
 
-      const tbody = $('previewTableBody');
-      if (state.level === 'Nursery') {
-        tbody.innerHTML = state.students.slice(0, 3).map(s => `
-          <tr>
-            <td><strong>${esc(s.name)}</strong></td>
-            <td colspan="2"><span class="badge badge-ok">${esc(s.nurseryRating)}</span></td>
-            <td>Developmental</td>
-            <td><span class="badge badge-draft">Observed</span></td>
-          </tr>
-        `).join('');
-      } else {
-        tbody.innerHTML = state.students.slice(0, 3).map(s => {
-          const hasBoth = s.ca != null && s.exam != null;
-          const total = hasBoth ? Number(s.ca) + Number(s.exam) : null;
-          const g = calcGrade(total);
-          return `
-            <tr>
-              <td><strong>${esc(s.name)}</strong></td>
-              <td>${s.ca ?? '—'}</td>
-              <td>${s.exam ?? '—'}</td>
-              <td><strong>${total ?? '—'}</strong></td>
-              <td><span class="badge badge-draft">${esc(g.grade)}</span></td>
-            </tr>
-          `;
-        }).join('');
-      }
+      $('previewHead').innerHTML = nursery
+        ? '<tr><th>Student</th><th>Observation</th><th>Motor and communication</th></tr>'
+        : '<tr><th>Student</th><th>CA</th><th>Exam</th><th>Total</th><th>Grade</th></tr>';
 
-      const isNursery = state.level === 'Nursery';
-      $('gradingCardTitle').textContent = isNursery
-        ? 'Nursery Developmental Assessment Scale'
-        : `${state.level} Assessment & Grading Scale`;
-      $('secondaryGradingView').style.display = isNursery ? 'none' : 'block';
-      $('nurseryGradingView').style.display = isNursery ? 'block' : 'none';
+      $('previewTableBody').innerHTML = list.length === 0
+        ? `<tr><td colspan="5"><div class="empty"><i class="fa-solid fa-users"></i>No students in this class.</div></td></tr>`
+        : list.slice(0, 5).map(st => {
+            const r = rec(cls, subj, st.id);
+            if (nursery) return `<tr><td><b>${esc(st.name)}</b></td><td>${r.obs ? `<span class="badge t-reviewed">${r.obs}</span>` : '—'}</td><td>${r.motor ? `<span class="badge t-reviewed">${r.motor}</span>` : '—'}</td></tr>`;
+            const t = totalsOf(r);
+            return `<tr><td><b>${esc(st.name)}</b></td><td>${t.ca ?? '—'}</td><td>${t.exam ?? '—'}</td><td><b>${t.total ?? '—'}</b></td><td><span class="badge t-submitted">${calcGrade(t.total).grade}</span></td></tr>`;
+          }).join('');
 
-      $('savedRemarksList').innerHTML = state.remarks.map(r => `
-        <div class="audit-item">
-          <strong>${esc(r.student)}</strong> · <span style="color:var(--blue); font-weight:600;">${esc(r.focus)}</span>
-          <div style="margin-top:.2rem; color:var(--text);">${esc(r.text)}</div>
-        </div>
-      `).join('');
+      $('gradingCardTitle').textContent = nursery ? 'Nursery developmental scale' : `${state.level} assessment and grading scale`;
+      $('secondaryGradingView').style.display = nursery ? 'none' : 'block';
+      $('nurseryGradingView').style.display = nursery ? 'block' : 'none';
+
+      fillSelect('remarkStudent', list.map(st => `<option value="${esc(st.name)}">${esc(st.name)}</option>`).join(''));
+      $('savedRemarksList').innerHTML = state.remarks.map((x, i) => `
+        <div class="aud" style="--i:${i}"><b>${esc(x.student)}</b><small>${esc(x.focus)}</small>${esc(x.text)}</div>`).join('');
     }
 
-    // ============================================================
-    // RENDER: ASSESSMENTS
-    // ============================================================
+    // ASSESSMENTS
     function renderAssessments() {
       $('assessmentsMeta').textContent = `${state.assessments.length} assessment${state.assessments.length === 1 ? '' : 's'}`;
-      $('assessmentsTableBody').innerHTML = state.assessments.map(a => `
-        <tr>
-          <td><strong>${esc(a.title)}</strong></td>
-          <td>${esc(a.classCode)}</td>
-          <td>${esc(a.subject)}</td>
-          <td><span class="badge badge-draft">${esc(a.type)}</span></td>
-          <td>${esc(a.maxScore)}</td>
-          <td>${esc(a.date)}</td>
-          <td>
-            <button class="btn btn-secondary btn-sm" type="button"
-              data-open-score-class="${esc(a.classCode)}"
-              data-open-score-subject="${esc(a.subject)}"
-              data-open-score-max="${esc(a.maxScore)}">
-              Enter scores
-            </button>
-          </td>
-        </tr>
-      `).join('');
+      $('assessmentsTableBody').innerHTML = state.assessments.length === 0
+        ? `<tr><td colspan="7"><div class="empty"><i class="fa-regular fa-clipboard"></i>No assessments yet. Create one above.</div></td></tr>`
+        : state.assessments.map((a, i) => `
+          <tr>
+            <td><b>${esc(a.title)}</b></td>
+            <td>${esc(classLabel(a.classId || a.classCode))}</td>
+            <td>${esc(a.subject)}</td>
+            <td><span class="badge t-submitted">${esc(a.type)}</span></td>
+            <td>${esc(a.maxScore)}</td>
+            <td>${esc(a.date)}</td>
+            <td><button class="btn btn-secondary btn-sm" type="button" data-score="${i}">Enter scores</button></td>
+          </tr>`).join('');
     }
 
     $('assessmentsTableBody').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-open-score-class]');
+      const btn = e.target.closest('[data-score]');
       if (!btn) return;
-      $('scClass').value = btn.dataset.openScoreClass;
-      $('scSubject').value = btn.dataset.openScoreSubject;
-      activateTab('scores');
-      renderScoreSheet(Number(btn.dataset.openScoreMax || 10));
+      const a = state.assessments[Number(btn.dataset.score)];
+      $('scClass').value = a.classId || a.classCode;
+      $('scSubject').value = a.subject;
+      $('scComponent').value = /exam/i.test(a.type) && state.level !== 'Nursery' ? 'exam' : (state.level === 'Nursery' ? 'obs' : 'ca1');
+      showTab('scores');
+      renderScores();
     });
 
-    // ============================================================
-    // RENDER: SCORE ENTRY
-    // ============================================================
-    function getCurrentMaxScore() {
-      const v = $('scComponent').value || 'CA 1 — 10 marks|10';
-      return Number(v.split('|')[1] || 10);
-    }
-
-    function renderScoreSheet(overrideMax) {
-      const cls = $('scClass').value;
-      const subj = $('scSubject').value;
-      const maxScore = overrideMax || getCurrentMaxScore();
-      const isLocked = ['Submitted', 'Approved', 'Published'].includes(state.scoreStatus);
-
-      $('scoreSheetHeading').textContent = `${subj} · ${cls}`;
-      $('scoreSheetStatusBadge').textContent = state.scoreStatus;
-      $('scoreSheetStatusBadge').className = `badge ${statusBadgeClass(state.scoreStatus)}`;
-      $('scoreMaxHeader').textContent = state.level === 'Nursery' ? 'Developmental Rating' : `Score (/${maxScore})`;
-
-      let missingCount = 0;
-
-      $('scoreEntryBody').innerHTML = state.students.map((st, idx) => {
-        if (state.level === 'Nursery') {
-          const val = st.nurseryRating || '';
-          if (!val) missingCount += 1;
-          return `
-            <tr>
-              <td><strong>${esc(st.name)}</strong></td>
-              <td>${esc(cls)}</td>
-              <td>
-                <select class="score-input" style="width:140px; text-align:left;" data-idx="${idx}" ${isLocked ? 'disabled' : ''}>
-                  <option value="">— Missing —</option>
-                  <option value="EM" ${val === 'EM' ? 'selected' : ''}>EM (Emerging)</option>
-                  <option value="DV" ${val === 'DV' ? 'selected' : ''}>DV (Developing)</option>
-                  <option value="PR" ${val === 'PR' ? 'selected' : ''}>PR (Proficient)</option>
-                  <option value="EX" ${val === 'EX' ? 'selected' : ''}>EX (Exceeding)</option>
-                </select>
-              </td>
-              <td><span class="badge ${val ? 'badge-ok' : 'badge-warn'}">${val ? 'Recorded' : 'Missing'}</span></td>
-            </tr>
-          `;
-        }
-
-        const rawVal = maxScore === 70 ? st.exam : st.score10;
-        const isMissing = rawVal === null || rawVal === undefined || rawVal === '';
-        if (isMissing) missingCount += 1;
-        const overMax = !isMissing && Number(rawVal) > maxScore;
-
-        return `
-          <tr>
-            <td><strong>${esc(st.name)}</strong></td>
-            <td>${esc(cls)}</td>
-            <td>
-              <input
-                type="number"
-                min="0"
-                max="${maxScore}"
-                step="0.5"
-                class="score-input ${overMax ? 'invalid' : isMissing ? 'missing' : ''}"
-                value="${isMissing ? '' : esc(rawVal)}"
-                placeholder="—"
-                data-idx="${idx}"
-                data-max="${maxScore}"
-                ${isLocked ? 'disabled' : ''}
-              >
-            </td>
-            <td>
-              <span class="badge ${overMax ? 'badge-danger' : isMissing ? 'badge-warn' : 'badge-ok'}">
-                ${overMax ? `Exceeds /${maxScore}` : isMissing ? 'Missing' : 'Saved'}
-              </span>
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      $('scoreSummaryMeta').textContent = `${state.students.length} students · ${missingCount} score${missingCount === 1 ? '' : 's'} outstanding`;
-      $('kpiPending').textContent = pad(missingCount + 3);
-
-      document.querySelectorAll('#scoreEntryBody .score-input').forEach(inp => {
-        inp.addEventListener('change', (e) => {
-          const idx = Number(e.target.dataset.idx);
-          const student = state.students[idx];
-          if (!student) return;
-
-          if (state.level === 'Nursery') {
-            student.nurseryRating = e.target.value || null;
-            renderScoreSheet(maxScore);
-            return;
-          }
-
-          const max = Number(e.target.dataset.max || maxScore);
-          const trimmed = e.target.value.trim();
-          if (trimmed === '') {
-            if (max === 70) student.exam = null;
-            else student.score10 = null;
-            renderScoreSheet(max);
-            renderAnalysis();
-            return;
-          }
-
-          const num = Number(trimmed);
-          if (Number.isNaN(num) || num < 0 || num > max) {
-            showFeedback(`Score for ${student.name} must be between 0 and ${max}.`, 'error');
-            renderScoreSheet(max);
-            return;
-          }
-
-          if (max === 70) student.exam = num;
-          else student.score10 = num;
-          renderScoreSheet(max);
-          renderAnalysis();
-        });
-      });
-    }
-
-    // ============================================================
-    // RENDER: ANALYSIS
-    // ============================================================
-    function renderAnalysis() {
-      const cls = $('anClass').value;
-      const subj = $('anSubject').value;
-      const scoredStudents = state.students.filter(s => s.ca != null && s.exam != null);
-      const totals = scoredStudents.map(s => Number(s.ca) + Number(s.exam));
-      const missingCount = state.students.length - scoredStudents.length;
-
-      const avg = totals.length ? (totals.reduce((a, b) => a + b, 0) / totals.length).toFixed(1) : '0.0';
-      const highest = totals.length ? Math.max(...totals) : 0;
-      const lowest = totals.length ? Math.min(...totals) : 0;
-      const passed = totals.filter(t => t >= 40).length;
-      const passRate = totals.length ? ((passed / totals.length) * 100).toFixed(1) : '0.0';
-
-      $('anAvg').textContent = `${avg}%`;
-      $('anHighLow').textContent = `${highest} / ${lowest}`;
-      $('anPassRate').textContent = `${passRate}%`;
-      $('anAssessedMissing').textContent = `${scoredStudents.length} / ${missingCount}`;
-
-      const bands = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 };
-      totals.forEach(t => {
-        const { grade } = calcGrade(t);
-        if (bands[grade] !== undefined) bands[grade] += 1;
-      });
-      const maxBand = Math.max(1, ...Object.values(bands));
-      $('gradeDistributionChart').innerHTML = Object.entries(bands).map(([g, count]) => {
-        const pct = Math.max(8, Math.round((count / maxBand) * 100));
-        return `
-          <div class="grade-col">
-            <span class="grade-count">${count}</span>
-            <div class="grade-bar-track"><div class="grade-bar-fill" style="height:${pct}%;"></div></div>
-            <span class="grade-label">${esc(g)}</span>
-          </div>
-        `;
-      }).join('');
-
-      $('analysisTableBody').innerHTML = state.students.map(s => {
-        const hasTotal = s.ca != null && s.exam != null;
-        const total = hasTotal ? Number(s.ca) + Number(s.exam) : null;
-        const info = calcGrade(total);
-        return `
-          <tr>
-            <td><strong>${esc(s.name)}</strong></td>
-            <td>${s.ca ?? '<span class="badge badge-warn">Missing</span>'}</td>
-            <td>${s.exam ?? '<span class="badge badge-warn">Missing</span>'}</td>
-            <td><strong>${total ?? '—'}</strong></td>
-            <td><span class="badge badge-draft">${esc(info.grade)}</span></td>
-            <td>${esc(info.remark)}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    // ============================================================
-    // RENDER: SUBMITTED
-    // ============================================================
-    function renderSubmitted() {
-      $('submittedTableBody').innerHTML = state.submittedBatches.map(b => `
-        <tr>
-          <td><strong>${esc(b.batch)}</strong></td>
-          <td>${esc(b.scope)}</td>
-          <td>${esc(b.submitted)}</td>
-          <td><span class="badge ${statusBadgeClass(b.status)}">${esc(b.status)}</span></td>
-        </tr>
-      `).join('');
-
-      $('auditTrailList').innerHTML = state.auditLog.map((item, i) => `
-        <div class="audit-item" style="--i:${i}">
-          <div style="font-size:.7rem; color:var(--muted); font-weight:600;">${esc(item.time)} · ${esc(item.actor)}</div>
-          <div style="margin-top:.2rem; color:var(--navy);">${esc(item.detail)}</div>
-        </div>
-      `).join('');
-    }
-
-    // ============================================================
-    // TABS
-    // ============================================================
-    function activateTab(tabId) {
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        const active = btn.dataset.tab === tabId;
-        btn.classList.toggle('active', active);
-        btn.setAttribute('aria-selected', String(active));
-      });
-      document.querySelectorAll('.tab-panel').forEach(p => {
-        p.classList.toggle('active', p.id === `tab-${tabId}`);
-      });
-    }
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
-    });
-    document.querySelectorAll('[data-jump-tab]').forEach(btn => {
-      btn.addEventListener('click', () => activateTab(btn.dataset.jumpTab));
-    });
-
-    // ============================================================
-    // LEVEL SWITCHER
-    // ============================================================
-    $('levelSwitcher').addEventListener('change', (e) => {
-      state.level = e.target.value;
-      $('levelPill').textContent = state.level;
-      $('activeLevelPill').textContent = `${state.level} grading mode`;
-      populateSelects();
-      renderOverview();
-      renderScoreSheet();
-      renderAnalysis();
-    });
-
-    // ============================================================
-    // FORM SUBMISSIONS
-    // ============================================================
     $('createAssessmentForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const title = $('asgTitle').value.trim();
-      if (!title) { showFeedback('Please enter an assessment title.', 'error'); return; }
+      if (!title) return showFeedback('Please enter an assessment title.', 'error');
       state.assessments.unshift({
-        id: `a-${Date.now()}`,
-        title,
-        classCode: $('asgClass').value,
-        subject: $('asgSubject').value,
-        type: $('asgType').value,
-        maxScore: Number($('asgMaxScore').value || 10),
-        date: $('asgDate').value || '2026-12-09',
-        instructions: $('asgInstructions').value.trim(),
+        id: `a-${Date.now()}`, title, classId: $('asgClass').value, subject: $('asgSubject').value,
+        type: $('asgType').value, maxScore: Number($('asgMaxScore').value || 10),
+        date: $('asgDate').value || localIso(), instructions: $('asgInstructions').value.trim(),
       });
-      $('kpiAssessments').textContent = pad(state.assessments.length + 5);
+      persist();
       $('asgTitle').value = '';
       $('asgInstructions').value = '';
       renderAssessments();
+      renderStats();
       showFeedback(`Created assessment "${title}".`, 'success');
-      toast('Assessment created.');
     });
+
+    // SCORE SHEET
+    const compKey = () => $('scComponent').value;
+    const compMax = () => COMPONENTS[compKey()]?.max || 10;
+
+    function outstandingFor(list, cls, subj) {
+      const keys = state.level === 'Nursery' ? Object.keys(NURSERY_COMPONENTS) : Object.keys(COMPONENTS);
+      return list.reduce((n, st) => n + keys.filter(k => !isNum(rec(cls, subj, st.id)[k]) && !(rec(cls, subj, st.id)[k])).length, 0);
+    }
+
+    async function renderScores() {
+      const cls = $('scClass').value, subj = $('scSubject').value, key = compKey();
+      const nursery = state.level === 'Nursery';
+      const max = compMax();
+      const list = await rosterFor(cls);
+      const status = statusOf(cls, subj);
+      const locked = LOCKED.includes(status);
+
+      $('scoreSheetHeading').textContent = `${subj || '—'}, ${classLabel(cls) || '—'}`;
+      $('scoreSheetStatusBadge').textContent = status;
+      $('scoreSheetStatusBadge').className = `badge ${statusTone(status)}`;
+      $('scoreMaxHeader').textContent = nursery ? 'Developmental rating' : `Score (out of ${max})`;
+      $('fillSampleBtn').hidden = !state.usingSample || locked;
+      $('saveDraftBtn').disabled = locked || list.length === 0;
+      $('submitScoresBtn').disabled = locked || list.length === 0;
+
+      $('scoreEntryBody').innerHTML = list.length === 0
+        ? `<tr><td colspan="4"><div class="empty"><i class="fa-solid fa-users"></i>There are no students in this class.</div></td></tr>`
+        : list.map(st => {
+            const v = rec(cls, subj, st.id)[key];
+            const input = nursery
+              ? `<select class="score rate ${v ? '' : 'missing'}" data-sid="${esc(st.id)}" ${locked ? 'disabled' : ''}><option value="">Missing</option>${Object.entries(RATINGS).map(([k, l]) => `<option value="${k}" ${v === k ? 'selected' : ''}>${k}, ${l}</option>`).join('')}</select>`
+              : `<input type="number" class="score ${isNum(v) ? '' : 'missing'}" min="0" max="${max}" step="0.5" value="${isNum(v) ? esc(v) : ''}" placeholder="—" data-sid="${esc(st.id)}" ${locked ? 'disabled' : ''}>`;
+            return `<tr data-row="${esc(st.id)}"><td><b>${esc(st.name)}</b></td><td>${esc(st.adm)}</td><td>${input}</td><td>${stateBadge(v)}</td></tr>`;
+          }).join('');
+
+      updateScoreSummary(list, cls, subj);
+    }
+
+    const stateBadge = (v) => (isNum(v) || (typeof v === 'string' && v))
+      ? '<span class="badge t-reviewed">Recorded</span>' : '<span class="badge t-pending">Missing</span>';
+
+    function updateScoreSummary(list, cls, subj) {
+      const out = outstandingFor(list, cls, subj);
+      $('scoreSummaryMeta').textContent = `${list.length} students, ${out} score${out === 1 ? '' : 's'} outstanding across all components`;
+      countNum($('kpiPending'), out);
+      countNum($('kpiStudents'), list.length);
+    }
+
+    // Change one score without redrawing the table (keeps your place while typing)
+    $('scoreEntryBody').addEventListener('change', async (e) => {
+      const el = e.target.closest('[data-sid]');
+      if (!el) return;
+      const cls = $('scClass').value, subj = $('scSubject').value, key = compKey();
+      const list = await rosterFor(cls);
+      const student = list.find(x => sameId(x.id, el.dataset.sid));
+      const r = rec(cls, subj, el.dataset.sid);
+      const row = el.closest('tr');
+
+      if (state.level === 'Nursery') {
+        r[key] = el.value || null;
+        el.classList.toggle('missing', !el.value);
+      } else {
+        const raw = el.value.trim();
+        const max = compMax();
+        if (raw === '') {
+          r[key] = null;
+        } else {
+          const n = Number(raw);
+          if (Number.isNaN(n) || n < 0 || n > max) {
+            el.classList.add('invalid');
+            showFeedback(`The score for ${student?.name || 'this student'} must be between 0 and ${max}.`, 'error');
+            el.value = isNum(r[key]) ? r[key] : '';
+            setTimeout(() => el.classList.remove('invalid'), 1200);
+            return;
+          }
+          r[key] = n;
+        }
+        el.classList.toggle('missing', !isNum(r[key]));
+      }
+      row.lastElementChild.innerHTML = stateBadge(r[key]);
+      persist();
+      updateScoreSummary(list, cls, subj);
+      renderOverview();
+      renderAnalysis();
+    });
+
+    ['scClass', 'scSubject', 'scComponent'].forEach(id => $(id).addEventListener('change', renderScores));
+
+    $('fillSampleBtn').addEventListener('click', async () => {
+      const cls = $('scClass').value, subj = $('scSubject').value;
+      const list = await rosterFor(cls);
+      list.forEach((st, i) => {
+        const r = rec(cls, subj, st.id);
+        const fill = { ca1: 9 - i % 3, ca2: 8 - i % 2, asg: 8 + i % 2, exam: 58 - i * 6 };
+        const keys = state.level === 'Nursery' ? { obs: ['PR', 'DV', 'PR', 'EX'][i % 4], motor: ['DV', 'PR', 'EM', 'PR'][i % 4] } : fill;
+        Object.entries(keys).forEach(([k, v]) => { if (!isNum(r[k]) && !(typeof r[k] === 'string' && r[k])) r[k] = v; });
+      });
+      persist();
+      renderScores();
+      renderOverview();
+      renderAnalysis();
+      showFeedback('Sample marks added to the blank scores.', 'success');
+    });
+
+    $('saveDraftBtn').addEventListener('click', () => {
+      state.status[sheetKey($('scClass').value, $('scSubject').value)] = 'Draft';
+      persist();
+      renderScores();
+      toast('Draft saved in this session');
+    });
+
+    // SUBMIT (with an in-page confirmation)
+    const confirmModal = $('confirmModal');
+    $('submitScoresBtn').addEventListener('click', async () => {
+      const cls = $('scClass').value, subj = $('scSubject').value;
+      const list = await rosterFor(cls);
+      const out = outstandingFor(list, cls, subj);
+      $('confirmText').textContent = out > 0
+        ? `${out} score${out === 1 ? ' is' : 's are'} still missing. After you submit, the sheet is locked.`
+        : 'All scores are in. After you submit, the sheet is locked.';
+      confirmModal.classList.add('open');
+    });
+    $('confirmCancel').addEventListener('click', () => confirmModal.classList.remove('open'));
+    confirmModal.addEventListener('click', (e) => { if (e.target === confirmModal) confirmModal.classList.remove('open'); });
+
+    $('confirmOk').addEventListener('click', () => {
+      const cls = $('scClass').value, subj = $('scSubject').value;
+      const now = new Date();
+      const when = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      state.status[sheetKey(cls, subj)] = 'Submitted';
+      state.batches.unshift({ batch: `RES-${now.getFullYear()}-${String(state.batches.length + 1).padStart(3, '0')}`, scope: `${classLabel(cls)}, ${subj}`, submitted: when, status: 'Submitted' });
+      state.audit.unshift({ time: `${when}, ${now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`, actor: $('topbarStaffName').textContent, detail: `Submitted scores for ${classLabel(cls)}, ${subj} for approval.` });
+      persist();
+      confirmModal.classList.remove('open');
+      renderScores();
+      renderSubmitted();
+      renderStats();
+      showFeedback(`Submitted ${classLabel(cls)}, ${subj} for approval.`, 'success');
+    });
+
+    // ANALYSIS
+    async function renderAnalysis() {
+      const cls = $('anClass').value, subj = $('anSubject').value;
+      const list = await rosterFor(cls);
+      const rows = list.map(st => ({ st, t: totalsOf(rec(cls, subj, st.id)) }));
+      const done = rows.filter(x => x.t.total !== null);
+      const totals = done.map(x => x.t.total);
+
+      $('anAvg').textContent = totals.length ? `${(totals.reduce((a, b) => a + b, 0) / totals.length).toFixed(1)}%` : '—';
+      $('anHighLow').textContent = totals.length ? `${Math.max(...totals)} / ${Math.min(...totals)}` : '—';
+      $('anPassRate').textContent = totals.length ? `${Math.round(totals.filter(t => t >= 40).length / totals.length * 100)}%` : '—';
+      $('anAssessedMissing').textContent = `${done.length} / ${rows.length - done.length}`;
+
+      const bands = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 };
+      totals.forEach(t => { bands[calcGrade(t).grade]++; });
+      const top = Math.max(1, ...Object.values(bands));
+      $('gradeDistributionChart').innerHTML = Object.entries(bands).map(([g, n]) =>
+        `<div class="gcol"><small>${n}</small><div class="gtrack"><div class="gfill" data-h="${Math.max(6, Math.round(n / top * 100))}"></div></div><b>${g}</b></div>`).join('');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.querySelectorAll('#gradeDistributionChart .gfill').forEach(el => { el.style.height = el.dataset.h + '%'; });
+      }));
+
+      $('analysisTableBody').innerHTML = rows.length === 0
+        ? `<tr><td colspan="6"><div class="empty"><i class="fa-solid fa-users"></i>No students in this class.</div></td></tr>`
+        : rows.map(({ st, t }) => {
+            const g = calcGrade(t.total);
+            const miss = '<span class="badge t-pending">Missing</span>';
+            return `<tr><td><b>${esc(st.name)}</b></td><td>${t.ca ?? miss}</td><td>${t.exam ?? miss}</td><td><b>${t.total ?? '—'}</b></td><td><span class="badge t-submitted">${g.grade}</span></td><td>${g.remark}</td></tr>`;
+          }).join('');
+    }
+    ['anClass', 'anSubject'].forEach(id => $(id).addEventListener('change', renderAnalysis));
+
+    // SUBMITTED
+    function renderSubmitted() {
+      $('submittedTableBody').innerHTML = state.batches.length === 0
+        ? `<tr><td colspan="4"><div class="empty"><i class="fa-regular fa-folder-open"></i>Nothing submitted yet.</div></td></tr>`
+        : state.batches.map(b => `<tr><td><b>${esc(b.batch)}</b></td><td>${esc(b.scope)}</td><td>${esc(b.submitted)}</td><td><span class="badge ${statusTone(b.status)}">${esc(b.status)}</span></td></tr>`).join('');
+      $('auditTrailList').innerHTML = state.audit.length === 0
+        ? `<div class="empty"><i class="fa-regular fa-clock"></i>No activity yet.</div>`
+        : state.audit.map((a, i) => `<div class="aud" style="--i:${i}"><small>${esc(a.time)}, ${esc(a.actor)}</small>${esc(a.detail)}</div>`).join('');
+    }
+
+    // STATS
+    function renderStats() {
+      countUp($('kpiAssessments'), state.assessments.length);
+      countUp($('kpiSubmitted'), state.batches.length);
+    }
+
+    // TABS
+    function showTab(name) {
+      document.querySelectorAll('#mainTabs .ptab').forEach(t => t.classList.toggle('on', t.dataset.tab === name));
+      document.querySelectorAll('.tp').forEach(p => p.classList.toggle('on', p.id === `tab-${name}`));
+      if (name === 'scores') renderScores();
+      if (name === 'analysis') renderAnalysis();
+    }
+    $('mainTabs').addEventListener('click', (e) => {
+      const t = e.target.closest('.ptab');
+      if (t) showTab(t.dataset.tab);
+    });
+    document.querySelectorAll('[data-jump-tab]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.jumpTab)));
+
+    // LEVEL, FILTERS, REMARKS
+    $('levelSwitcher').addEventListener('change', (e) => {
+      state.level = e.target.value;
+      $('activeLevelPill').textContent = `${state.level} grading mode`;
+      populateSelects();
+      renderOverview();
+      renderScores();
+      renderAnalysis();
+    });
+    ['ovSession', 'ovTerm', 'ovClass', 'ovSubject'].forEach(id => $(id).addEventListener('change', renderOverview));
 
     $('remarkForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const text = $('remarkText').value.trim();
-      if (!text) { showFeedback('Please enter a remark.', 'error'); return; }
-      state.remarks.unshift({
-        student: $('remarkStudent').value,
-        focus: $('remarkCategory').value,
-        text,
-      });
+      if (!text) return showFeedback('Please write a comment first.', 'error');
+      state.remarks.unshift({ student: $('remarkStudent').value, focus: $('remarkCategory').value, text });
+      persist();
       $('remarkText').value = '';
       renderOverview();
-      showFeedback('Report card contribution saved.', 'success');
+      showFeedback('Report card note saved.', 'success');
     });
 
-    // ============================================================
-    // SCORE ENTRY ACTIONS
-    // ============================================================
-    $('scClass').addEventListener('change', () => renderScoreSheet());
-    $('scSubject').addEventListener('change', () => renderScoreSheet());
-    $('scComponent').addEventListener('change', () => renderScoreSheet());
+    // INIT
+    async function init() {
+      const main = $('main');
+      try {
+        const [staff, school, classes, subjects, assessments] = await Promise.all([
+          api('/api/staff/me').catch(() => null),
+          API_BASE_URL ? fetch(`${API_BASE_URL}/api/school`).then(r => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
+          api('/api/staff/classes').catch(() => []),
+          api('/api/staff/subjects').catch(() => []),
+          api('/api/staff/assessments').catch(() => null),
+        ]);
 
-    $('importSampleCsvBtn').addEventListener('click', () => {
-      if (state.students[3]) {
-        state.students[3].score10 = 7;
-        state.students[3].ca = 20;
-        state.students[3].exam = 51;
+        if (school?.session) {
+          state.school = school.session;
+          $('sessionBadge').textContent = `Session ${school.session}`;
+        }
+        if (staff) $('topbarStaffName').textContent = `${staff.title ? staff.title + ' ' : ''}${staff.full_name || 'Staff Member'}`;
+
+        const seen = new Set();
+        state.classes = (Array.isArray(classes) ? classes : []).filter(c => c.class_id && !seen.has(c.class_id) && seen.add(c.class_id))
+          .map(c => ({ id: c.class_id, code: c.class_code || c.class_name, name: c.class_name }));
+        if (state.classes.length === 0) state.classes = ['JSS 2A', 'JSS 1A', 'JSS 3B'].map((c, i) => ({ id: `sample-${i + 1}`, code: c, name: c }));
+
+        const names = (Array.isArray(subjects) ? subjects : []).map(x => x.name || String(x)).filter(Boolean);
+        state.subjects = names.length ? names : ['Mathematics', 'Further Mathematics', 'General Studies'];
+        if (Array.isArray(assessments) && assessments.length) state.assessments = assessments;
+
+        $('asgDate').value = localIso();
+        populateSelects();
+        await Promise.all([renderOverview(), renderScores(), renderAnalysis()]);
+        renderAssessments();
+        renderSubmitted();
+        renderStats();
+        main.classList.add('loaded');
+      } catch (err) {
+        console.error('Init failed:', err);
+        main.classList.add('loaded');
       }
-      renderScoreSheet();
-      renderAnalysis();
-      showFeedback('Sample scores loaded for missing student.', 'success');
-    });
+    }
 
-    $('saveDraftBtn').addEventListener('click', () => {
-      state.scoreStatus = 'Draft';
-      renderScoreSheet();
-      showFeedback('Score sheet saved as Draft.', 'success');
-    });
-
-    $('submitScoresBtn').addEventListener('click', () => {
-      const max = getCurrentMaxScore();
-      const invalid = state.students.some(s => {
-        const v = max === 70 ? s.exam : s.score10;
-        return v !== null && v !== undefined && Number(v) > max;
-      });
-      if (invalid) {
-        showFeedback('Fix scores exceeding maximum marks before submitting.', 'error');
-        return;
-      }
-      state.scoreStatus = 'Submitted';
-      const cls = $('scClass').value;
-      const subj = $('scSubject').value;
-      state.submittedBatches.unshift({
-        batch: `RES-2026-0${state.submittedBatches.length + 25}`,
-        scope: `${cls} · ${subj}`,
-        submitted: '09 Dec 2026',
-        status: 'Submitted',
-      });
-      state.auditLog.unshift({
-        time: '09 Dec 2026, 09:34',
-        actor: $('staffNameSidebar').textContent || 'Staff Member',
-        detail: `Submitted scores for ${cls} · ${subj} for approval.`,
-      });
-      $('kpiSubmitted').textContent = pad(state.submittedBatches.length + 9);
-      renderScoreSheet();
-      renderSubmitted();
-      showFeedback(`Submitted ${cls} · ${subj} results for approval.`, 'success');
-      toast('Results submitted.');
-    });
-
-    // ============================================================
-    // FILTER LISTENERS
-    // ============================================================
-    ['ovSession', 'ovTerm', 'ovClass', 'ovSubject'].forEach(id => $(id).addEventListener('change', renderOverview));
-    $('anClass').addEventListener('change', renderAnalysis);
-    $('anSubject').addEventListener('change', renderAnalysis);
-
-    // ============================================================
     // SIGN-OUT
-    // ============================================================
     const signOutModal = $('signOutModal');
     const modalConfirm = $('modalConfirm');
+
     function openSignOutModal() {
       signOutModal.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
+
     function closeSignOutModal() {
       signOutModal.classList.remove('open');
       document.body.style.overflow = '';
     }
+
     $('topbarSignOut').addEventListener('click', openSignOutModal);
     $('modalCancel').addEventListener('click', closeSignOutModal);
-    signOutModal.addEventListener('click', (e) => { if (e.target === signOutModal) closeSignOutModal(); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && signOutModal.classList.contains('open')) closeSignOutModal();
+    signOutModal.addEventListener('click', (e) => {
+      if (e.target === signOutModal) closeSignOutModal();
     });
+
     modalConfirm.addEventListener('click', async () => {
       modalConfirm.disabled = true;
       modalConfirm.textContent = 'Signing out…';
+
       try {
         if (SUPABASE_URL && SUPABASE_ANON_KEY) {
           const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
@@ -1708,81 +2504,22 @@
           await supabase.auth.signOut();
         }
       } catch (_) {}
+
       sessionStorage.removeItem('saintAcademy_staff_token');
       sessionStorage.removeItem('saintAcademy_staff_refresh');
-      window.location.replace('/staff/st-login');
+      window.location.replace('/staff/login');
     });
 
-    // ============================================================
-    // INIT
-    // ============================================================
-    async function init() {
-      const main = $('main');
-      main.classList.remove('loaded');
-      try {
-        const [staff, school] = await Promise.all([
-          api('/api/staff/me').catch(() => null),
-          API_BASE_URL ? fetch(`${API_BASE_URL}/api/school`).then(r => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
-        ]);
-        if (school?.session) $('sessionBadge').textContent = `Session ${school.session}`;
-        if (staff) {
-          const name = staff.full_name || 'Staff Member';
-          const title = staff.title || '';
-          $('topbarStaffName').textContent = `${title ? title + ' ' : ''}${name}`;
-          $('welcomeName').textContent = `Assessment & Results, ${name.split(' ')[0] || 'Teacher'}`;
-        }
+    // ESCAPE closes the top-most layer first
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (signOutModal.classList.contains('open')) closeSignOutModal();
+      else if (confirmModal.classList.contains('open')) confirmModal.classList.remove('open');
+      else if (sidebar.classList.contains('open')) closeSidebar();
+    });
 
-        try {
-          const classes = await api('/api/staff/classes');
-          if (Array.isArray(classes) && classes.length) {
-            state.classes = classes.map(c => c.class_code || c.name || String(c)).filter(Boolean);
-          }
-        } catch (_) {}
-
-        try {
-          const subjects = await api('/api/staff/subjects');
-          if (Array.isArray(subjects) && subjects.length) {
-            state.subjects = subjects.map(s => s.name || String(s)).filter(Boolean);
-          }
-        } catch (_) {}
-
-        try {
-          const assessments = await api('/api/staff/assessments');
-          if (Array.isArray(assessments) && assessments.length) state.assessments = assessments;
-        } catch (_) {}
-
-        // Stats
-        countUp($('kpiAssessments'), state.assessments.length);
-        countUp($('kpiPending'), 4);
-        countUp($('kpiSubmitted'), state.submittedBatches.length + 9);
-        countUp($('kpiStudents'), 124);
-
-        populateSelects();
-        renderOverview();
-        renderAssessments();
-        renderScoreSheet();
-        renderAnalysis();
-        renderSubmitted();
-
-        main.classList.add('loaded');
-      } catch (err) {
-        console.error('Init failed:', err);
-        countUp($('kpiAssessments'), state.assessments.length);
-        countUp($('kpiPending'), 4);
-        countUp($('kpiSubmitted'), state.submittedBatches.length + 9);
-        countUp($('kpiStudents'), 124);
-        populateSelects();
-        renderOverview();
-        renderAssessments();
-        renderScoreSheet();
-        renderAnalysis();
-        renderSubmitted();
-        main.classList.add('loaded');
-      }
-    }
-
+    // START
     init();
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) init(); });
   </script>
 </body>
 </html>

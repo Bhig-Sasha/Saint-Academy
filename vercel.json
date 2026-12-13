@@ -32,7 +32,6 @@
     { "source": "/staff/assessment", "destination": "/staff/st-assessment.html" },
     { "source": "/staff/timetable", "destination": "/staff/st-timetable.html" },
     { "source": "/staff/announcements", "destination": "/staff/st-announcements.html" },
-    { "source": "/staff/messages", "destination": "/staff/st-messages.html" },
     { "source": "/staff/profile", "destination": "/staff/st-profile.html" }
   ],
 

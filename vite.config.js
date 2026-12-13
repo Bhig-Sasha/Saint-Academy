@@ -37,7 +37,6 @@ export default defineConfig({
         staffAssessment:     resolve(__dirname, 'public/staff/st-assessment.html'),
         staffTimetable:      resolve(__dirname, 'public/staff/st-timetable.html'),
         staffAnnouncements:  resolve(__dirname, 'public/staff/st-announcements.html'),
-        staffMessages:       resolve(__dirname, 'public/staff/st-messages.html'),
         staffProfile:        resolve(__dirname, 'public/staff/st-profile.html')
       }
     }
