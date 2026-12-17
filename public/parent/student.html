@@ -475,21 +475,6 @@
     .link i { font-size: .72rem; transition: transform .3s var(--ease); }
     .kid:hover .link i { transform: translateX(5px); }
 
-    .info {
-      display: flex; gap: .9rem; align-items: flex-start;
-      margin-top: 1.25rem;
-      padding: 1rem 1.25rem;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--cyan);
-      border-radius: 14px;
-      font-size: .86rem;
-      color: #5A6C84;
-      line-height: 1.6;
-    }
-    .info i { color: var(--cyan); margin-top: .2rem; }
-    .info b { color: var(--navy); }
-
     .empty {
       padding: 2.4rem 1.5rem;
       text-align: center;
@@ -543,50 +528,6 @@
       background: linear-gradient(90deg,var(--blue),var(--cyan));
       transition: width 1.2s var(--ease) .5s;
     }
-
-    .rlinks {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: .6rem;
-    }
-    .rl {
-      display: flex; flex-direction: column; gap: .15rem;
-      padding: .75rem .85rem;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--bg);
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
-      transition: transform .3s var(--ease), border-color .2s, background .2s;
-    }
-    .rl:hover {
-      transform: translateY(-3px);
-      background: #fff;
-      border-color: var(--blue);
-    }
-    .rl i { color: var(--cyan); font-size: .95rem; margin-bottom: .2rem; }
-    .rl b { font-size: .84rem; color: var(--navy); }
-    .rl small { font-size: .74rem; color: var(--muted); }
-
-    .srow {
-      display: grid;
-      grid-template-columns: minmax(0,1fr) 44px 44px 50px 44px;
-      gap: .5rem;
-      align-items: center;
-      padding: .55rem 0;
-      border-bottom: 1px solid #EDF0F4;
-      font-size: .85rem;
-      font-variant-numeric: tabular-nums;
-    }
-    .srow:last-child { border-bottom: 0; }
-    .srow.h {
-      font-size: .74rem;
-      color: var(--muted);
-      font-weight: 600;
-      padding-top: 0;
-    }
-    .srow b { color: var(--navy); }
 
     .hrow {
       display: grid;
@@ -792,7 +733,6 @@
       .stat { padding: .9rem; }
       .stat-icon { display: none; }
       .cards { grid-template-columns: 1fr; padding: 1rem; }
-      .rlinks { grid-template-columns: 1fr 1fr; }
       .dgrid { grid-template-columns: 1fr; }
       .search, .search:focus-within { max-width: 100%; }
     }
@@ -906,8 +846,6 @@
           <div class="sbar"><div class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="searchInput" placeholder="Search by name or admission number" autocomplete="off" aria-label="Search students"></div></div>
           <div class="cards" id="studentCards"></div>
         </section>
-
-        <div class="info reveal" style="--i:4"><i class="fa-solid fa-circle-info"></i><div><b>Account information.</b> Only students linked to your verified parent account appear here. To correct a record or register another child, contact the school administration.</div></div>
       </div>
 
       <footer class="footer">© 2026 Saint Academy</footer>
@@ -921,7 +859,7 @@
           <div class="drawer-title" id="drawerTitle">Student profile</div>
           <div class="drawer-sub" id="drawerSub"></div>
         </div>
-        <button class="drawer-close" id="drawerClose" aria-label="Close assignment details"><i class="fa-solid fa-xmark"></i></button>
+        <button class="drawer-close" id="drawerClose" aria-label="Close profile"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="drawer-body" id="drawerBody"></div>
     </aside>
@@ -972,15 +910,6 @@
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
-    }
-
-    let toastTimer;
-    function toast(msg) {
-      const t = $('toast');
-      t.innerHTML = `<i class="fa-solid fa-circle-check" style="color:#35B9C5"></i>${esc(msg)}`;
-      t.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
     }
 
     const sidebar = $('sidebar');
@@ -1174,20 +1103,12 @@
       drawerOverlay.classList.add('open');
       document.body.style.overflow = 'hidden';
 
-      const [academics, attendance, fees, assignments] = await Promise.all([
-        api(`/api/children/${s.id}/academics`).catch(() => null),
+      const [attendance, fees, assignments] = await Promise.all([
         api(`/api/children/${s.id}/attendance`).catch(() => null),
         api(`/api/children/${s.id}/fees`).catch(() => null),
         api(`/api/children/${s.id}/assignments`).catch(() => null),
       ]);
       if (req !== profileReq || !drawerOverlay.classList.contains('open')) return;
-
-      const latest = (academics?.grouped || [])[0];
-      const subjects = latest?.subjects || [];
-      const subjectRows = subjects.length
-        ? `<div class="srow h"><span>Subject</span><span>CA</span><span>Exam</span><span>Total</span><span>Grade</span></div>` +
-          subjects.map(a => `<div class="srow"><span>${esc(a.subjectName)}</span><span>${a.ca ?? '—'}</span><span>${a.exam ?? '—'}</span><span>${a.total ?? '—'}</span><b>${esc(a.grade || '—')}</b></div>`).join('')
-        : `<div class="muted-i">No published results yet.</div>`;
 
       const att = { present: 0, absent: 0, late: 0, excused: 0, rate: 0, ...(attendance?.summary || {}) };
       const acc = (Array.isArray(fees) && fees[0]) || null;
@@ -1205,14 +1126,6 @@
         : `<div class="muted-i">No assignments on file.</div>`;
 
       const item = (l, v) => `<div><div class="dl">${l}</div><div class="dv">${v}</div></div>`;
-      const links = [
-        ['fa-graduation-cap', 'Academic records', 'Results and report cards', '/parent/records'],
-        ['fa-calendar-check', 'Attendance', 'Daily and term summaries', '/parent/attendance'],
-        ['fa-naira-sign', 'Fees and payments', 'Invoices and receipts', '/parent/fees'],
-        ['fa-book-open', 'Assignments', 'Submissions and status', '/parent/assignment'],
-        ['fa-calendar-days', 'Timetable', 'Class and exam schedule', '/parent/calendar'],
-        ['fa-scale-balanced', 'Disciplinary records', 'Available on request', ''],
-      ].map(l => `<button class="rl" data-href="${l[3]}"><i class="fa-solid ${l[0]}"></i><b>${l[1]}</b><small>${l[2]}</small></button>`).join('');
 
       drawerBody.innerHTML = `
         <section class="d-sec" style="--i:0">
@@ -1229,9 +1142,7 @@
             ${item('Status', `<span class="badge ${isEnrolled(s) ? 't-reviewed' : 't-none'}">${esc(s.status || 'Enrolled')}</span>`)}
           </div>
         </section>
-        <section class="d-sec" style="--i:2"><h4>Student records</h4><div class="rlinks">${links}</div></section>
-        <section class="d-sec" style="--i:3"><h4>Academic summary${latest ? ` — ${esc(latest.session)}, ${esc(latest.term)}` : ''}</h4>${subjectRows}</section>
-        <section class="d-sec" style="--i:4">
+        <section class="d-sec" style="--i:2">
           <h4>Attendance</h4>
           <div class="tiles">
             <div class="tile"><small>Present</small><b>${att.present}</b></div>
@@ -1241,7 +1152,7 @@
           </div>
           <div class="prog"><span data-w="${Math.min(100, Number(att.rate) || 0)}"></span></div>
         </section>
-        <section class="d-sec" style="--i:5">
+        <section class="d-sec" style="--i:3">
           <h4>Fee summary</h4>
           <div class="tiles">
             <div class="tile"><small>Assessed</small><b>${formatNaira(assessed)}</b></div>
@@ -1250,7 +1161,7 @@
           </div>
           <div class="prog"><span data-w="${paidPct}"></span></div>
         </section>
-        <section class="d-sec" style="--i:6"><h4>Recent assignments</h4>${asgRows}</section>`;
+        <section class="d-sec" style="--i:4"><h4>Recent assignments</h4>${asgRows}</section>`;
 
       requestAnimationFrame(() => requestAnimationFrame(() => {
         drawerBody.querySelectorAll('.prog span').forEach(el => { el.style.width = el.dataset.w + '%'; });
@@ -1266,12 +1177,6 @@
     $('drawerClose').addEventListener('click', closeDrawer);
     drawerOverlay.addEventListener('click', (e) => {
       if (e.target === drawerOverlay) closeDrawer();
-    });
-    drawerBody.addEventListener('click', (e) => {
-      const rl = e.target.closest('.rl');
-      if (!rl) return;
-      if (rl.dataset.href) location.href = rl.dataset.href;
-      else toast('Disciplinary records are available on request from the school administration.');
     });
 
     const signOutModal = $('signOutModal');
