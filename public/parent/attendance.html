@@ -14,13 +14,13 @@
       --navy-deep: #0B1B31;
       --blue: #3478C8;
       --blue-hover: #2B66AE;
-      --cyan: #2aa8b4;          /* softened from #35B9C5 */
+      --cyan: #2aa8b4;
       --cyan-bg: #e9f6f7;
       --cyan-border: #c0e2e5;
       --bg: #F2F6FB;
       --card: #fff;
       --text: #18283D;
-      --muted: #5a6b80;         /* slightly warmer muted */
+      --muted: #5a6b80;
       --border: #E4EAF2;
       --border-strong: #CBD5E0;
       --danger: #B33A3A;
@@ -63,7 +63,7 @@
     ::-webkit-scrollbar-thumb { background: #B7C6DA; border-radius: 99px; border: 2px solid var(--bg); }
 
     /* ============================================================
-       SIDEBAR (unchanged — family with the rest of the portal)
+       SIDEBAR
        ============================================================ */
     .overlay {
       position: fixed; inset: 0;
@@ -231,10 +231,7 @@
       margin: 0 auto;
     }
 
-    /* Heading block — tighter, more human */
-    .heading {
-      margin-bottom: 1.1rem;
-    }
+    .heading { margin-bottom: 1.1rem; }
     .crumbs {
       font-size: .78rem;
       color: var(--muted);
@@ -267,7 +264,7 @@
     .updated-line i { font-size: .55rem; color: var(--cyan); }
 
     /* ============================================================
-       FILTERS — one row, subtle
+       FILTERS
        ============================================================ */
     .filters {
       background: #fff;
@@ -308,15 +305,8 @@
     .select:hover { border-color: var(--border-strong); }
     .select:focus { outline: none; border-color: var(--blue); }
 
-    .filters-actions {
-      display: flex;
-      gap: .5rem;
-      align-items: center;
-      margin-left: auto;
-    }
-
     /* ============================================================
-       SUMMARY — asymmetric strip (1 large + 3 small)
+       SUMMARY — one large + three small
        ============================================================ */
     .summary {
       display: grid;
@@ -366,35 +356,14 @@
     .stat-sub { font-size: .72rem; color: var(--muted); }
 
     /* ============================================================
-       LAYOUT — two-column middle, full-width records
+       PANEL
        ============================================================ */
-    .middle {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 1rem;
-      margin-bottom: 1.15rem;
-      align-items: start;
-    }
-    .middle-side {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
     .panel {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
     }
-    .panel.soft {
-      border: none;
-      box-shadow: 0 1px 2px rgba(20,43,74,.05), 0 6px 18px -12px rgba(20,43,74,.14);
-    }
-    .panel.accent {
-      border-left: 3px solid var(--cyan);
-    }
-
     .panel-header {
       display: flex;
       justify-content: space-between;
@@ -501,128 +470,6 @@
     .view-details:hover i { transform: translateX(3px); }
 
     /* ============================================================
-       CALENDAR — softer, slightly irregular
-       ============================================================ */
-    .cal-header {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: .75rem; padding: .9rem 1.2rem;
-      border-bottom: 1px solid #EDF1F6;
-      flex-wrap: wrap;
-    }
-    .cal-title {
-      font-family: 'DM Sans', 'Inter', sans-serif;
-      font-size: .95rem; font-weight: 700;
-      color: var(--navy); letter-spacing: -.01em;
-    }
-    .cal-controls { display: flex; gap: .4rem; align-items: center; }
-    .cal-nav {
-      width: 30px; height: 30px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--muted);
-      cursor: pointer;
-      display: grid; place-items: center;
-      font-size: .72rem;
-      transition: background .2s, color .2s, border-color .2s;
-    }
-    .cal-nav:hover { background: var(--cyan-bg); color: var(--ok); border-color: var(--cyan-border); }
-
-    .cal-body { padding: .95rem 1.2rem 1.15rem; }
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-    }
-    .cal-day-name {
-      font-size: .66rem; font-weight: 700;
-      color: var(--muted);
-      text-align: center;
-      padding: .35rem 0;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-    }
-    .cal-cell {
-      aspect-ratio: 1.05;
-      border-radius: 9px;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      font-size: .8rem; font-weight: 600;
-      color: var(--text);
-      border: 1px solid var(--border);
-      background: #fff;
-      cursor: pointer;
-      transition: transform .15s var(--ease), box-shadow .15s;
-      padding: .1rem;
-    }
-    .cal-cell:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px -4px rgba(20,43,74,.22);
-      z-index: 1;
-    }
-    .cal-cell.other-month { color: #C5CFDB; background: #FAFBFD; cursor: default; }
-    .cal-cell.other-month:hover { transform: none; box-shadow: none; }
-    .cal-cell.today {
-      border-color: var(--cyan);
-      box-shadow: inset 0 0 0 1px var(--cyan);   /* thin ring, not heavy shadow */
-    }
-    .cal-cell.selected { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
-
-    /* Softer calendar colours */
-    .cal-cell.present { background: #ecf7f8; border-color: #cfe8ea; color: #17707a; }
-    .cal-cell.absent  { background: #fcf1f1; border-color: #f0d5d5; color: #a43333; }
-    .cal-cell.late    { background: #fdf7e6; border-color: #f0deb4; color: #8a5a12; }
-    .cal-cell.excused { background: #eef4fb; border-color: #cddced; color: #2b5c8a; }
-    .cal-cell.no-record { background: #FAFBFD; color: #8293A8; }
-
-    .cal-cell .cal-day-num { font-size: .8rem; font-weight: 700; line-height: 1; }
-    .cal-cell .cal-tag {
-      font-size: .5rem; font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      margin-top: 2px;
-      opacity: .85;
-    }
-
-    .cal-legend {
-      display: flex; flex-wrap: wrap;
-      gap: .55rem 1rem;
-      margin-top: .95rem; padding-top: .85rem;
-      border-top: 1px solid #EDF1F6;
-      font-size: .72rem; color: var(--muted);
-    }
-    .lg-item { display: inline-flex; align-items: center; gap: .35rem; }
-    .lg-dot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
-    .lg-dot.present { background: #2aa8b4; }
-    .lg-dot.absent  { background: #b34c4c; }
-    .lg-dot.late    { background: #c99a3a; }
-    .lg-dot.excused { background: #4a86cf; }
-    .lg-dot.none    { background: #CBD5E0; }
-
-    .cal-detail {
-      margin-top: .9rem; padding: .85rem 1rem;
-      border-radius: 11px;
-      background: #FAFBFD;
-      border: 1px solid var(--border);
-    }
-    .cal-detail h4 {
-      font-size: .72rem; font-weight: 700;
-      color: var(--navy);
-      margin-bottom: .45rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-    }
-    .cal-detail-empty { font-size: .8rem; color: var(--muted); font-style: italic; }
-    .cal-detail-row {
-      display: flex; align-items: center; gap: .65rem;
-      padding: .5rem 0;
-      border-bottom: 1px solid #E9EDF3;
-      font-size: .82rem;
-    }
-    .cal-detail-row:last-child { border-bottom: none; }
-    .cal-detail-meta { color: var(--muted); font-size: .74rem; }
-
-    /* ============================================================
        BADGES
        ============================================================ */
     .badge {
@@ -641,240 +488,11 @@
     .badge.none    { background: #FAFBFD; color: var(--muted); border-color: var(--border); }
 
     /* ============================================================
-       ANALYTICS — compact, mixed rhythm
+       EMPTY + SKELETON
        ============================================================ */
-    .analytics-body { padding: 1rem 1.2rem 1.2rem; }
-
-    .trend-chart {
-      background: #FAFBFD;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: .85rem;
-      height: 190px;
-    }
-    .trend-bars {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(22px, 1fr));
-      gap: .4rem;
-      height: 100%;
-      align-items: end;
-    }
-    .trend-col {
-      display: flex; flex-direction: column;
-      align-items: center; gap: .25rem;
-      height: 100%; justify-content: flex-end;
-    }
-    .trend-val {
-      font-size: .64rem; font-weight: 700;
-      color: var(--navy);
-      font-variant-numeric: tabular-nums;
-    }
-    .trend-track {
-      width: 100%; max-width: 26px; height: 118px;
-      display: flex; align-items: flex-end;
-    }
-    .trend-fill {
-      width: 100%;
-      border-radius: 5px 5px 2px 2px;
-      background: linear-gradient(180deg,#4a86cf,#2aa8b4);
-      min-height: 3px;
-      transition: height .9s var(--ease) .2s;
-    }
-    .trend-label {
-      font-size: .62rem; font-weight: 700;
-      color: var(--navy);
-      text-transform: uppercase;
-      letter-spacing: .04em;
-    }
-
-    .mini-card {
-      background: #FAFBFD;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: .8rem .95rem;
-      margin-bottom: .65rem;
-    }
-    .mini-card:last-child { margin-bottom: 0; }
-    .mini-card-label {
-      font-size: .66rem; font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      margin-bottom: .45rem;
-    }
-    .mini-row {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: .65rem;
-      font-size: .82rem;
-      padding: .3rem 0;
-    }
-    .mini-row + .mini-row { border-top: 1px solid #EDF1F6; }
-    .mini-row b { color: var(--navy); font-variant-numeric: tabular-nums; }
-    .mini-row small { color: var(--muted); font-size: .72rem; }
-
-    .compare-list { display: flex; flex-direction: column; gap: .55rem; }
-    .compare-row {
-      display: grid;
-      grid-template-columns: 92px 1fr 38px;
-      gap: .55rem; align-items: center;
-      font-size: .78rem;
-    }
-    .compare-name {
-      font-weight: 600; color: var(--navy);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .compare-bar {
-      height: 6px; background: #EAF0F7;
-      border-radius: 99px; overflow: hidden;
-    }
-    .compare-bar span {
-      display: block; height: 100%; border-radius: 99px;
-      background: linear-gradient(90deg,#3f7fc4,#2aa8b4);
-      width: 0; transition: width 1s var(--ease) .2s;
-    }
-    .compare-pct {
-      font-weight: 700; color: var(--navy);
-      font-variant-numeric: tabular-nums;
-      text-align: right; font-size: .78rem;
-    }
-
-    /* ============================================================
-       RECORDS
-       ============================================================ */
-    .records-toolbar {
-      display: flex; flex-wrap: wrap;
-      gap: .65rem; align-items: center;
-      padding: .85rem 1.2rem;
-      border-bottom: 1px solid #EDF1F6;
-      background: #FAFBFD;
-    }
-    .search-wrap {
-      position: relative; flex: 1;
-      min-width: 200px; max-width: 320px;
-    }
-    .search-wrap i {
-      position: absolute;
-      left: .8rem; top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted); font-size: .76rem;
-    }
-    .search-wrap input {
-      width: 100%;
-      padding: .5rem .8rem .5rem 2.15rem;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: .84rem;
-      color: var(--text);
-      background: #fff;
-      transition: border-color .2s;
-    }
-    .search-wrap input:focus { outline: none; border-color: var(--blue); }
-
-    .status-chips { display: flex; gap: .3rem; flex-wrap: wrap; }
-    .chip {
-      font-size: .72rem; font-weight: 600;
-      padding: .3rem .7rem;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--muted);
-      cursor: pointer;
-      transition: background .2s, color .2s, border-color .2s;
-    }
-    .chip:hover { background: var(--bg); color: var(--navy); }
-    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-
-    .records-table {
-      width: 100%; border-collapse: collapse;
-      font-size: .84rem;
-      min-width: 600px;
-    }
-    .records-table thead th {
-      text-align: left;
-      padding: .7rem 1.2rem;
-      font-size: .68rem; font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      background: #FAFBFD;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    .records-table tbody td {
-      padding: .75rem 1.2rem;
-      border-bottom: 1px solid #EDF1F6;
-      vertical-align: middle;
-    }
-    .records-table tbody tr:last-child td { border-bottom: none; }
-    .records-table tbody tr { transition: background .2s; }
-    .records-table tbody tr:hover { background: #FAFBFD; }
-
-    .rec-date { font-weight: 600; color: var(--navy); font-size: .84rem; font-variant-numeric: tabular-nums; }
-    .rec-day { font-size: .7rem; color: var(--muted); }
-    .rec-remark { color: var(--muted); font-size: .78rem; max-width: 220px; }
-
     .empty { padding: 2.2rem 1.5rem; text-align: center; color: var(--muted); font-size: .88rem; }
-    .empty i {
-      display: block; font-size: 1.6rem; color: #B7C6DA;
-      margin-bottom: .5rem;
-    }
+    .empty i { display: block; font-size: 1.6rem; color: #B7C6DA; margin-bottom: .5rem; }
 
-    .pagination {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 1rem; padding: .75rem 1.2rem;
-      border-top: 1px solid #EDF1F6;
-      font-size: .78rem; color: var(--muted);
-      flex-wrap: wrap;
-    }
-    .page-controls { display: flex; gap: .3rem; align-items: center; }
-    .page-btn {
-      min-width: 30px; height: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--navy);
-      font-size: .78rem; font-weight: 600;
-      cursor: pointer; padding: 0 .5rem;
-      display: inline-grid; place-items: center;
-      transition: background .2s, border-color .2s;
-    }
-    .page-btn:hover:not(:disabled) { background: var(--bg); border-color: var(--blue); color: var(--blue); }
-    .page-btn:disabled { opacity: .45; cursor: not-allowed; }
-    .page-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-
-    /* ============================================================
-       RECENT ACTIVITY — light left accent
-       ============================================================ */
-    .activity-list { display: flex; flex-direction: column; padding: .25rem 0; }
-    .activity-item {
-      display: flex; gap: .8rem;
-      padding: .7rem 1.2rem;
-      border-bottom: 1px solid #EDF1F6;
-      transition: background .2s;
-      position: relative;
-    }
-    .activity-item:last-child { border-bottom: none; }
-    .activity-item:hover { background: #FAFBFD; }
-    .activity-dot {
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      display: grid; place-items: center;
-      font-size: .68rem;
-      flex-shrink: 0;
-      border: 1px solid transparent;
-      margin-top: .15rem;
-    }
-    .activity-dot.present { background: var(--cyan-bg); color: var(--ok); border-color: var(--cyan-border); }
-    .activity-dot.absent  { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
-    .activity-dot.late    { background: var(--late-bg); color: var(--late); border-color: var(--late-border); }
-    .activity-dot.excused { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
-    .activity-main { flex: 1; min-width: 0; }
-    .activity-title { font-weight: 600; font-size: .84rem; color: var(--navy); }
-    .activity-meta { font-size: .72rem; color: var(--muted); }
-
-    /* ============================================================
-       SKELETON — minimal, only on first load
-       ============================================================ */
     .sk {
       background: linear-gradient(90deg,#E9EEF5,#F5F8FC,#E9EEF5);
       background-size: 200% 100%;
@@ -885,7 +503,7 @@
     .sk-summary { display: grid; grid-template-columns: 1.45fr 1fr 1fr 1fr; gap: .9rem; margin-bottom: 1.15rem; }
     .sk-summary .sk { height: 86px; }
     .sk-bar { height: 70px; margin-bottom: 1.1rem; }
-    .sk-panel { height: 280px; margin-bottom: 1.1rem; }
+    .sk-panel { height: 240px; }
 
     .page-content { display: none; }
     .loaded .page-content { display: block; }
@@ -903,7 +521,7 @@
     }
 
     /* ============================================================
-       DRAWER — looser hierarchy
+       DRAWER
        ============================================================ */
     .drawer-overlay {
       position: fixed; inset: 0;
@@ -1040,14 +658,14 @@
     .d-row-date { font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
     .d-row-remark { color: var(--muted); font-size: .74rem; }
 
-    .d-note {
-      font-size: .76rem;
-      color: var(--muted);
-      background: #FAFBFD;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: .75rem .9rem;
-      line-height: 1.55;
+    /* Print action bar inside drawer */
+    .d-actions {
+      display: flex;
+      gap: .55rem;
+      padding-top: .9rem;
+      margin-top: .9rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
     }
 
     /* ============================================================
@@ -1112,7 +730,6 @@
        RESPONSIVE
        ============================================================ */
     @media (max-width: 1180px) {
-      .middle { grid-template-columns: 1fr; }
       .summary { grid-template-columns: 1fr 1fr; }
       .sk-summary { grid-template-columns: 1fr 1fr; }
     }
@@ -1136,8 +753,6 @@
       .main { padding: 1rem 1rem 1.4rem; }
       .filters { flex-direction: column; align-items: stretch; }
       .filter-group { min-width: 0; }
-      .filters-actions { justify-content: flex-end; }
-      .cal-cell { aspect-ratio: 1.15; }
     }
     @media (max-width: 600px) {
       .summary, .sk-summary { grid-template-columns: 1fr 1fr; gap: .65rem; }
@@ -1145,9 +760,6 @@
       .stat.primary { padding: 1rem 1.05rem; }
       .stat.primary .stat-value { font-size: 1.75rem; }
       .d-tiles { grid-template-columns: 1fr 1fr; }
-      .cal-cell .cal-tag { display: none; }
-      .cal-day-name { font-size: .58rem; }
-      .compare-row { grid-template-columns: 78px 1fr 34px; }
       .d-month { grid-template-columns: 84px 1fr 34px; }
       .d-row { grid-template-columns: 82px 1fr auto; }
     }
@@ -1158,14 +770,19 @@
         transition-delay: 0s !important;
       }
     }
+
+    /* Print: show only the currently open student drawer */
     @media print {
       body { background: #fff; }
-      .sidebar, .overlay, .topbar, .filters, .drawer-overlay, .so-overlay,
-      .footer, .drawer-close, .records-toolbar, .pagination, .cal-controls,
-      .view-details, .filters-actions, .hamburger, .signout, .session { display: none !important; }
-      .page { margin-left: 0; }
-      .main { padding: 0; max-width: 100%; }
-      .panel, .stat, .cal-cell { break-inside: avoid; box-shadow: none !important; }
+      body * { visibility: hidden; }
+      .drawer-overlay.open, .drawer-overlay.open * { visibility: visible; }
+      .drawer-overlay.open { position: static; opacity: 1; background: none; }
+      .drawer-overlay.open .drawer {
+        position: static; width: 100%; max-width: 100%;
+        box-shadow: none; transform: none !important;
+      }
+      .drawer-close, .d-actions { display: none !important; }
+      .drawer-body { overflow: visible; }
     }
   </style>
 </head>
@@ -1271,14 +888,8 @@
             <label class="filter-label" for="filterStudent">Student</label>
             <select class="select" id="filterStudent"><option value="all">All children</option></select>
           </div>
-          <div class="filters-actions">
-            <button class="btn btn-secondary" type="button" onclick="window.print()">
-              <i class="fa-solid fa-print"></i> Print
-            </button>
-          </div>
         </section>
 
-        <!-- SUMMARY — one primary + three secondary -->
         <section class="summary">
           <div class="stat primary">
             <div class="stat-label">Attendance rate</div>
@@ -1302,130 +913,26 @@
           </div>
         </section>
 
-        <!-- MIDDLE: calendar (left) + children overview / comparison (right) -->
-        <section class="middle">
-          <div class="panel soft">
-            <div class="cal-header">
-              <span class="cal-title" id="calTitle">December 2026</span>
-              <div class="cal-controls">
-                <button class="cal-nav" id="calPrev" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
-                <button class="cal-nav" id="calNext" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
-              </div>
-            </div>
-            <div class="cal-body">
-              <div class="cal-grid" id="calGrid"></div>
-              <div class="cal-legend">
-                <span class="lg-item"><span class="lg-dot present"></span>Present</span>
-                <span class="lg-item"><span class="lg-dot absent"></span>Absent</span>
-                <span class="lg-item"><span class="lg-dot late"></span>Late</span>
-                <span class="lg-item"><span class="lg-dot excused"></span>Excused</span>
-                <span class="lg-item"><span class="lg-dot none"></span>No record</span>
-              </div>
-              <div class="cal-detail" id="calDetail">
-                <h4>Select a date</h4>
-                <div class="cal-detail-empty">Click a recorded day to view details.</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="middle-side">
-            <div class="panel">
-              <div class="panel-header">
-                <span class="panel-title">Children</span>
-                <span class="panel-meta" id="overviewMeta"></span>
-              </div>
-              <div class="table-wrap">
-                <table class="att-table">
-                  <thead>
-                    <tr>
-                      <th>Student</th>
-                      <th>Rate</th>
-                      <th>Present</th>
-                      <th>Absent</th>
-                      <th>Late</th>
-                      <th></th>
-                    </tr>
-                  </thead>
-                  <tbody id="overviewBody"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="panel accent">
-              <div class="panel-header">
-                <span class="panel-title">By child</span>
-                <span class="panel-meta">Attendance %</span>
-              </div>
-              <div class="analytics-body">
-                <div class="compare-list" id="compareList"></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ANALYTICS: trend + insights -->
         <section class="panel">
           <div class="panel-header">
-            <span class="panel-title">Attendance trends</span>
-            <span class="panel-meta" id="trendMeta">Monthly</span>
-          </div>
-          <div class="analytics-body">
-            <div class="trend-chart">
-              <div class="trend-bars" id="trendBars"></div>
-            </div>
-            <div class="mini-card" style="margin-top:.85rem;">
-              <div class="mini-card-label">Punctuality &amp; absence insights</div>
-              <div id="insightsList"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- RECORDS -->
-        <section class="panel">
-          <div class="panel-header">
-            <span class="panel-title">Daily records</span>
-            <span class="panel-meta" id="recordsMeta">0 records</span>
-          </div>
-          <div class="records-toolbar">
-            <div class="search-wrap">
-              <i class="fa-solid fa-magnifying-glass"></i>
-              <input type="text" id="recordsSearch" placeholder="Search by student, date or remark..." autocomplete="off" aria-label="Search attendance records">
-            </div>
-            <div class="status-chips" id="statusChips">
-              <button class="chip active" data-status="all">All</button>
-              <button class="chip" data-status="present">Present</button>
-              <button class="chip" data-status="absent">Absent</button>
-              <button class="chip" data-status="late">Late</button>
-              <button class="chip" data-status="excused">Excused</button>
-            </div>
+            <span class="panel-title">Children</span>
+            <span class="panel-meta" id="overviewMeta"></span>
           </div>
           <div class="table-wrap">
-            <table class="records-table">
+            <table class="att-table">
               <thead>
                 <tr>
-                  <th>Date</th>
                   <th>Student</th>
-                  <th>Status</th>
-                  <th>Arrival</th>
-                  <th>Remarks</th>
+                  <th>Rate</th>
+                  <th>Present</th>
+                  <th>Absent</th>
+                  <th>Late</th>
+                  <th></th>
                 </tr>
               </thead>
-              <tbody id="recordsBody"></tbody>
+              <tbody id="overviewBody"></tbody>
             </table>
           </div>
-          <div class="pagination">
-            <span id="pageInfo">—</span>
-            <div class="page-controls" id="pageControls"></div>
-          </div>
-        </section>
-
-        <!-- RECENT ACTIVITY -->
-        <section class="panel">
-          <div class="panel-header">
-            <span class="panel-title">Recent updates</span>
-            <span class="panel-meta" id="activityMeta"></span>
-          </div>
-          <div class="activity-list" id="activityList"></div>
         </section>
 
       </div>
@@ -1474,7 +981,6 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pad = (v) => String(v).padStart(2, '0');
     const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
     const initials = (n) => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
     const key = (s) => String(s || '').toLowerCase();
@@ -1486,16 +992,6 @@
       const d = new Date(iso);
       if (isNaN(d)) return iso;
       return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-    };
-    const fmtLongDate = (iso) => {
-      if (!iso) return '—';
-      const d = new Date(iso);
-      if (isNaN(d)) return iso;
-      return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    };
-    const dayName = (iso) => {
-      const d = new Date(iso);
-      return isNaN(d) ? '—' : d.toLocaleDateString('en-GB', { weekday: 'long' });
     };
 
     const animateValue = (el, to, format = (v) => String(v), duration = 900) => {
@@ -1513,7 +1009,6 @@
       requestAnimationFrame(tick);
     };
 
-    // Sidebar
     const sidebar = $('sidebar');
     const overlay = $('sidebarOverlay');
     const hamburgerBtn = $('hamburgerBtn');
@@ -1568,14 +1063,8 @@
       session: '',
       term: 'First Term',
       studentFilter: 'all',
-      recordsSearch: '',
-      recordsStatus: 'all',
-      recordsPage: 1,
-      recordsPerPage: 10,
-      calMonth: new Date().getMonth(),
-      calYear: new Date().getFullYear(),
-      selectedCalDate: null,
       loadedOnce: false,
+      drawerStudent: null,
     };
 
     const isSchoolDay = (iso) => {
@@ -1609,18 +1098,6 @@
       if (state.studentFilter !== 'all' && String(r.studentId) !== String(state.studentFilter)) return false;
       return true;
     });
-
-    const getVisibleRecords = () => {
-      const q = state.recordsSearch.trim().toLowerCase();
-      return getScopedRecords().filter(r => {
-        if (state.recordsStatus !== 'all' && key(r.status) !== state.recordsStatus) return false;
-        if (q) {
-          const hay = `${r.studentName} ${r.date} ${r.remark || ''} ${r.status || ''}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      }).sort((a, b) => new Date(b.date) - new Date(a.date));
-    };
 
     async function loadAttendance() {
       const main = $('main');
@@ -1670,20 +1147,10 @@
           state.session = sessions[0] || `${y}/${y + 1}`;
         }
 
-        if (state.records.length) {
-          const sorted = [...state.records].sort((a, b) => new Date(b.date) - new Date(a.date));
-          const mostRecent = sorted.find(r => r.isSchoolDay && r.status) || sorted[0];
-          if (mostRecent) {
-            const dt = new Date(mostRecent.date);
-            if (!isNaN(dt)) { state.calYear = dt.getFullYear(); state.calMonth = dt.getMonth(); }
-          }
-        }
-
         populateSessionFilter();
         populateStudentFilter();
         renderAll();
 
-        // Lived-in "last updated" line
         const allDates = state.records.map(r => new Date(r.date)).filter(d => !isNaN(d));
         if (allDates.length) {
           const latest = new Date(Math.max(...allDates));
@@ -1776,322 +1243,22 @@
       }));
     }
 
-    function renderCalendar() {
-      const year = state.calYear;
-      const month = state.calMonth;
-      $('calTitle').textContent = `${MONTHS[month]} ${year}`;
-
-      const firstDay = new Date(year, month, 1).getDay();
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-      const prevMonthDays = new Date(year, month, 0).getDate();
-
-      const scoped = getScopedRecords();
-      const byDate = {};
-      for (const r of scoped) {
-        if (!r.isSchoolDay) continue;
-        (byDate[r.date] = byDate[r.date] || []).push(r);
-      }
-
-      const todayStr = new Date().toISOString().slice(0, 10);
-      const cells = [];
-      cells.push(...['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<div class="cal-day-name">${d}</div>`));
-
-      for (let i = firstDay - 1; i >= 0; i--) {
-        cells.push(`<div class="cal-cell other-month">${prevMonthDays - i}</div>`);
-      }
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dateStr = `${year}-${pad(month + 1)}-${pad(d)}`;
-        const recs = byDate[dateStr] || [];
-        const school = isSchoolDay(dateStr);
-
-        let cls = 'no-record';
-        let tag = '';
-        if (!school) {
-          cls = 'no-record';
-        } else if (recs.length) {
-          const priority = ['absent', 'late', 'excused', 'present'];
-          let best = recs[0];
-          for (const p of priority) {
-            const hit = recs.find(r => key(r.status) === p);
-            if (hit) { best = hit; break; }
-          }
-          cls = toneOf(best.status);
-          tag = (best.status || '').slice(0, 3);
-        }
-
-        const isToday = dateStr === todayStr;
-        const isSelected = state.selectedCalDate === dateStr;
-
-        cells.push(`<div class="cal-cell ${cls} ${isToday ? 'today' : ''} ${isSelected ? 'selected' : ''}" data-date="${dateStr}" title="${esc(dateStr)}">
-          <span class="cal-day-num">${d}</span>
-          ${tag ? `<span class="cal-tag">${esc(tag)}</span>` : ''}
-        </div>`);
-      }
-
-      const trailing = (7 - ((firstDay + daysInMonth) % 7)) % 7;
-      for (let i = 1; i <= trailing; i++) {
-        cells.push(`<div class="cal-cell other-month">${i}</div>`);
-      }
-
-      $('calGrid').innerHTML = cells.join('');
-      $('calGrid').querySelectorAll('.cal-cell[data-date]').forEach(cell => {
-        cell.addEventListener('click', () => {
-          state.selectedCalDate = cell.dataset.date;
-          renderCalendar();
-        });
-      });
-
-      renderCalendarDetail();
-    }
-
-    function renderCalendarDetail() {
-      const detail = $('calDetail');
-      if (!state.selectedCalDate) {
-        detail.innerHTML = `<h4>Select a date</h4><div class="cal-detail-empty">Click a recorded day to view details.</div>`;
-        return;
-      }
-      const dateStr = state.selectedCalDate;
-      if (!isSchoolDay(dateStr)) {
-        detail.innerHTML = `<h4>${esc(fmtLongDate(dateStr))}</h4><div class="cal-detail-empty">No school on this day.</div>`;
-        return;
-      }
-      const recs = getScopedRecords().filter(r => r.date === dateStr && r.isSchoolDay);
-      if (!recs.length) {
-        detail.innerHTML = `<h4>${esc(fmtLongDate(dateStr))}</h4><div class="cal-detail-empty">No attendance recorded for this day.</div>`;
-        return;
-      }
-      detail.innerHTML = `<h4>${esc(fmtLongDate(dateStr))}</h4>` + recs.map(r => `
-        <div class="cal-detail-row">
-          <span class="badge ${toneOf(r.status)}">${esc(r.status || '—')}</span>
-          <div style="flex:1; min-width:0;">
-            <div style="font-weight:600; color:var(--navy); font-size:.82rem;">${esc(r.studentName)}</div>
-            <div class="cal-detail-meta">${esc(r.className)}${r.arrival && r.arrival !== '—' ? ' · ' + esc(r.arrival) : ''}${r.remark ? ' · ' + esc(r.remark) : ''}</div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderAnalytics() {
-      const scoped = getScopedRecords();
-
-      // Monthly trend
-      const months = {};
-      for (const r of scoped) {
-        if (!r.isSchoolDay) continue;
-        const d = new Date(r.date);
-        if (isNaN(d)) continue;
-        const k = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
-        if (!months[k]) months[k] = { present: 0, absent: 0, late: 0, excused: 0 };
-        const t = key(r.status);
-        if (months[k][t] !== undefined) months[k][t]++;
-      }
-      const trendData = Object.keys(months).sort().map(k => {
-        const s = months[k];
-        const [y, m] = k.split('-').map(Number);
-        return { label: MONTHS_SHORT[m - 1], rate: computeRate(s) };
-      });
-
-      $('trendMeta').textContent = trendData.length
-        ? `${trendData.length} month${trendData.length === 1 ? '' : 's'} of data`
-        : 'No monthly data';
-
-      if (!trendData.length) {
-        $('trendBars').innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--muted); font-size:.82rem; align-self:center; font-style:italic;">No trend data for this selection.</div>`;
-      } else {
-        $('trendBars').innerHTML = trendData.map(t => `
-          <div class="trend-col" title="${esc(t.label)}: ${t.rate.toFixed(1)}%">
-            <div class="trend-val">${t.rate.toFixed(0)}%</div>
-            <div class="trend-track"><div class="trend-fill" style="height:${t.rate}%"></div></div>
-            <div class="trend-label">${esc(t.label)}</div>
-          </div>
-        `).join('');
-      }
-
-      // By child comparison
-      const comparisons = [];
-      for (const c of state.children) {
-        if (state.studentFilter !== 'all' && String(c.id) !== String(state.studentFilter)) continue;
-        const own = scoped.filter(r => String(r.studentId) === String(c.id));
-        const s = summarize(own);
-        comparisons.push({ name: (c.full_name || '').split(' ')[0], full: c.full_name, rate: s.rate });
-      }
-      comparisons.sort((a, b) => b.rate - a.rate);
-
-      $('compareList').innerHTML = comparisons.length
-        ? comparisons.map(c => `
-          <div class="compare-row">
-            <div class="compare-name" title="${esc(c.full)}">${esc(c.name)}</div>
-            <div class="compare-bar"><span data-w="${c.rate.toFixed(1)}"></span></div>
-            <div class="compare-pct">${c.rate.toFixed(0)}%</div>
-          </div>`).join('')
-        : `<div style="color:var(--muted); font-size:.82rem; font-style:italic;">No data.</div>`;
-
-      // Punctuality + absences
-      const lateRecords = scoped.filter(r => key(r.status) === 'late');
-      const absRecords = scoped.filter(r => key(r.status) === 'absent');
-      const lateByStudent = {};
-      lateRecords.forEach(r => { lateByStudent[r.studentName] = (lateByStudent[r.studentName] || 0) + 1; });
-      const absByStudent = {};
-      absRecords.forEach(r => { absByStudent[r.studentName] = (absByStudent[r.studentName] || 0) + 1; });
-      const absDates = {};
-      absRecords.forEach(r => { absDates[r.date] = (absDates[r.date] || 0) + 1; });
-
-      const topLate = Object.entries(lateByStudent).sort((a, b) => b[1] - a[1])[0];
-      const topAbs = Object.entries(absByStudent).sort((a, b) => b[1] - a[1])[0];
-      const topAbsDate = Object.entries(absDates).sort((a, b) => b[1] - a[1])[0];
-
-      $('insightsList').innerHTML = `
-        <div class="mini-row"><span>Late arrivals</span><b>${lateRecords.length}</b></div>
-        ${topLate ? `<div class="mini-row"><span>Most late</span><b>${esc(topLate[0].split(' ')[0])} (${topLate[1]})</b></div>` : ''}
-        <div class="mini-row"><span>Absences</span><b>${absRecords.length}</b></div>
-        ${topAbs ? `<div class="mini-row"><span>Most absences</span><b>${esc(topAbs[0].split(' ')[0])} (${topAbs[1]})</b></div>` : ''}
-        ${topAbsDate ? `<div class="mini-row"><span>Most missed date</span><b>${esc(fmtDate(topAbsDate[0]))}</b></div>` : ''}
-      `;
-
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        document.querySelectorAll('#compareList .compare-bar span').forEach(el => { el.style.width = el.dataset.w + '%'; });
-      }));
-    }
-
-    function renderRecords() {
-      const visible = getVisibleRecords();
-      const perPage = state.recordsPerPage;
-      const totalPages = Math.max(1, Math.ceil(visible.length / perPage));
-      if (state.recordsPage > totalPages) state.recordsPage = totalPages;
-
-      const start = (state.recordsPage - 1) * perPage;
-      const page = visible.slice(start, start + perPage);
-
-      $('recordsMeta').textContent = `${visible.length} record${visible.length === 1 ? '' : 's'}`;
-
-      if (!visible.length) {
-        $('recordsBody').innerHTML = `<tr><td colspan="5"><div class="empty"><i class="fa-regular fa-calendar"></i>No records match your filters.</div></td></tr>`;
-      } else {
-        $('recordsBody').innerHTML = page.map(r => `
-          <tr>
-            <td>
-              <div class="rec-date">${esc(fmtDate(r.date))}</div>
-              <div class="rec-day">${esc(dayName(r.date))}</div>
-            </td>
-            <td>
-              <div class="student-name" style="font-size:.86rem;">${esc(r.studentName)}</div>
-              <div class="student-class">${esc(r.className)}</div>
-            </td>
-            <td><span class="badge ${toneOf(r.status)}">${esc(r.status || '—')}</span></td>
-            <td>${r.arrival && r.arrival !== '—' ? esc(r.arrival) : '—'}</td>
-            <td class="rec-remark">${esc(r.remark || '—')}</td>
-          </tr>
-        `).join('');
-      }
-
-      const from = visible.length ? start + 1 : 0;
-      const to = Math.min(start + perPage, visible.length);
-      $('pageInfo').textContent = visible.length ? `Showing ${from}–${to} of ${visible.length}` : 'No records';
-
-      const controls = [];
-      controls.push(`<button class="page-btn" data-page="${state.recordsPage - 1}" ${state.recordsPage <= 1 ? 'disabled' : ''} aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>`);
-      for (let i = 1; i <= totalPages; i++) {
-        if (totalPages > 7 && i > 1 && i < totalPages && Math.abs(i - state.recordsPage) > 1) {
-          if (i === 2 || i === totalPages - 1) controls.push(`<span style="color:var(--muted); padding:0 .2rem;">…</span>`);
-          continue;
-        }
-        controls.push(`<button class="page-btn ${i === state.recordsPage ? 'active' : ''}" data-page="${i}">${i}</button>`);
-      }
-      controls.push(`<button class="page-btn" data-page="${state.recordsPage + 1}" ${state.recordsPage >= totalPages ? 'disabled' : ''} aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>`);
-      $('pageControls').innerHTML = controls.join('');
-    }
-
-    function renderActivity() {
-      const recent = [...getScopedRecords()]
-        .filter(r => r.isSchoolDay && r.status && r.status !== '—')
-        .sort((a, b) => new Date(b.date) - new Date(a.date))
-        .slice(0, 6);
-
-      if (!recent.length) {
-        $('activityList').innerHTML = `<div class="empty"><i class="fa-regular fa-calendar"></i>No recent activity.</div>`;
-        $('activityMeta').textContent = '';
-        return;
-      }
-
-      $('activityMeta').textContent = `Latest ${recent.length}`;
-      $('activityList').innerHTML = recent.map(r => `
-        <div class="activity-item">
-          <div class="activity-dot ${toneOf(r.status)}"><i class="fa-solid ${iconOf(r.status)}"></i></div>
-          <div class="activity-main">
-            <div class="activity-title">${esc(r.studentName.split(' ')[0])} · ${esc(r.status)}</div>
-            <div class="activity-meta">${esc(fmtDate(r.date))}${r.arrival && r.arrival !== '—' ? ', ' + esc(r.arrival) : ''}${r.remark ? ' · ' + esc(r.remark) : ''}</div>
-          </div>
-          <span class="badge ${toneOf(r.status)}">${esc(r.status || '—')}</span>
-        </div>
-      `).join('');
-    }
-
     function renderAll() {
       renderSummary();
       renderOverviewTable();
-      renderCalendar();
-      renderAnalytics();
-      renderRecords();
-      renderActivity();
     }
 
     $('filterSession').addEventListener('change', (e) => {
       state.session = e.target.value;
-      state.recordsPage = 1;
-      state.selectedCalDate = null;
       renderAll();
     });
     $('filterTerm').addEventListener('change', (e) => {
       state.term = e.target.value;
-      state.recordsPage = 1;
-      state.selectedCalDate = null;
       renderAll();
     });
     $('filterStudent').addEventListener('change', (e) => {
       state.studentFilter = e.target.value;
-      state.recordsPage = 1;
-      state.selectedCalDate = null;
       renderAll();
-    });
-
-    let searchTimer;
-    $('recordsSearch').addEventListener('input', (e) => {
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => {
-        state.recordsSearch = e.target.value;
-        state.recordsPage = 1;
-        renderRecords();
-      }, 150);
-    });
-    $('statusChips').addEventListener('click', (e) => {
-      const chip = e.target.closest('.chip');
-      if (!chip) return;
-      state.recordsStatus = chip.dataset.status;
-      state.recordsPage = 1;
-      document.querySelectorAll('#statusChips .chip').forEach(c => c.classList.toggle('active', c === chip));
-      renderRecords();
-    });
-    $('pageControls').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-page]');
-      if (!btn || btn.disabled) return;
-      const p = Number(btn.dataset.page);
-      if (!p || p < 1) return;
-      state.recordsPage = p;
-      renderRecords();
-    });
-
-    $('calPrev').addEventListener('click', () => {
-      state.calMonth--;
-      if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
-      state.selectedCalDate = null;
-      renderCalendar();
-    });
-    $('calNext').addEventListener('click', () => {
-      state.calMonth++;
-      if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
-      state.selectedCalDate = null;
-      renderCalendar();
     });
 
     $('overviewBody').addEventListener('click', (e) => {
@@ -2106,6 +1273,8 @@
     function openStudentDrawer(studentId) {
       const child = state.children.find(c => String(c.id) === String(studentId));
       if (!child) return;
+      state.drawerStudent = child;
+
       const own = getScopedRecords().filter(r => String(r.studentId) === String(studentId));
       const s = summarize(own);
       const desc = [...own].sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -2113,6 +1282,7 @@
       $('drawerTitle').textContent = child.full_name || 'Student';
       $('drawerSub').textContent = `${child.class || '—'}${child.admission_no ? ' · ' + child.admission_no : ''}`;
 
+      // Monthly breakdown
       const months = {};
       for (const r of own) {
         if (!r.isSchoolDay) continue;
@@ -2189,12 +1359,15 @@
         ${absRows ? `<section class="d-sec"><h4>Absences</h4><div class="d-list">${absRows}</div></section>` : ''}
         ${lateRows ? `<section class="d-sec"><h4>Late arrivals</h4><div class="d-list">${lateRows}</div></section>` : ''}
 
-        <section class="d-sec">
-          <div class="d-note">
-            Attendance records are managed by the school. Contact the class teacher if something looks wrong.
-          </div>
-        </section>
+        <div class="d-actions">
+          <button class="btn btn-primary" type="button" id="drawerPrintBtn">
+            <i class="fa-solid fa-print"></i> Print this student's attendance
+          </button>
+        </div>
       `;
+
+      // Bind print button — prints just the currently open drawer
+      $('drawerPrintBtn').addEventListener('click', () => window.print());
 
       drawerBody.scrollTop = 0;
       drawerOverlay.classList.add('open');
@@ -2204,6 +1377,7 @@
     function closeDrawer() {
       drawerOverlay.classList.remove('open');
       document.body.style.overflow = '';
+      state.drawerStudent = null;
     }
     $('drawerClose').addEventListener('click', closeDrawer);
     drawerOverlay.addEventListener('click', (e) => {
