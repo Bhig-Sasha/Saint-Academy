@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Saint Academy · Attendance</title>
+  <title>Saint Academy · Attendance &amp; Punctuality</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -33,6 +33,9 @@
       --info-bg: #E8F0FB;
       --info-border: #C3D6E8;
       --ok: #1E7A83;
+      --late: #B07A12;
+      --late-bg: #FDF6E3;
+      --late-border: #F0DEB4;
       --sidebar: 260px;
       --ease: cubic-bezier(.22,1,.36,1);
     }
@@ -51,7 +54,7 @@
       overflow-x: hidden;
     }
 
-    button { font-family: inherit; }
+    button, input, select { font-family: inherit; }
     :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
     html { scrollbar-width: thin; scrollbar-color: #B7C6DA var(--bg); }
@@ -59,6 +62,9 @@
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: #B7C6DA; border-radius: 99px; border: 2px solid var(--bg); }
 
+    /* ============================================================
+       SIDEBAR
+       ========================================================= */
     .overlay {
       position: fixed; inset: 0;
       background: rgba(11,27,49,.55);
@@ -146,6 +152,9 @@
     .nav-item.active .nav-icon { color: var(--cyan); }
     .account { margin-top: auto; }
 
+    /* ============================================================
+       HEADER
+       ========================================================= */
     .page {
       flex: 1;
       display: flex; flex-direction: column;
@@ -213,6 +222,9 @@
       transform: rotate(-8deg);
     }
 
+    /* ============================================================
+       MAIN
+       ============================================================ */
     .main {
       padding: 1.75rem 2.25rem 2rem;
       max-width: 1320px;
@@ -258,10 +270,61 @@
       animation-delay: calc(var(--i,0)*90ms);
     }
 
-    .stats {
+    /* ============================================================
+       ACADEMIC FILTERS
+       ============================================================ */
+    .filters {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.25rem;
+      align-items: flex-end;
+      margin-bottom: 1.25rem;
+    }
+    .filter-group {
+      display: flex; flex-direction: column; gap: .35rem;
+      min-width: 170px;
+      flex: 1;
+    }
+    .filter-label {
+      font-size: .74rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .select {
+      font-family: inherit;
+      font-size: .88rem;
+      color: var(--text);
+      background: #fff url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%3E%3Cpath%20fill%3D%22%23718096%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E") no-repeat right .8rem center;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: .6rem 2.1rem .6rem .85rem;
+      appearance: none;
+      cursor: pointer;
+      width: 100%;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .select:hover { border-color: var(--blue); }
+    .select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(52,120,200,.15); }
+
+    .filters-actions {
+      display: flex;
+      gap: .5rem;
+      align-items: center;
+    }
+
+    /* ============================================================
+       SUMMARY CARDS (4)
+       ============================================================ */
+    .summary {
       display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 1.1rem;
+      grid-template-columns: repeat(4,1fr);
+      gap: 1rem;
       margin-bottom: 1.25rem;
     }
     .stat {
@@ -269,7 +332,9 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 1.1rem 1.25rem;
-      display: flex; gap: 1rem; align-items: center;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
       transition: transform .35s var(--ease), box-shadow .35s var(--ease);
     }
     .stat:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -16px rgba(20,43,74,.3); }
@@ -279,171 +344,643 @@
       display: grid; place-items: center;
       font-size: 1.05rem;
       flex-shrink: 0;
-      transition: transform .4s var(--ease);
     }
-    .stat:hover .stat-icon { transform: rotate(-8deg) scale(1.1); }
     .stat-body { flex: 1; min-width: 0; }
-    .stat-label { font-size: .82rem; color: var(--muted); font-weight: 500; }
+    .stat-label { font-size: .78rem; color: var(--muted); font-weight: 500; }
     .stat-value {
-      font-size: 1.8rem; font-weight: 700;
+      font-size: 1.7rem; font-weight: 700;
       color: var(--navy); line-height: 1.2;
       letter-spacing: -.02em;
       font-variant-numeric: tabular-nums;
     }
-    .stat-sub { font-size: .76rem; color: var(--muted); }
+    .stat-sub { font-size: .74rem; color: var(--muted); }
 
-    .meter {
-      height: 5px;
-      background: #EAF0F7;
-      border-radius: 9px;
-      margin-top: .4rem;
-      overflow: hidden;
-    }
-    .meter span {
-      display: block;
-      height: 100%;
-      width: 0;
-      border-radius: 9px;
-      background: linear-gradient(90deg,var(--blue),var(--cyan));
-      transition: width 1.4s var(--ease) .5s;
-    }
+    .i-green  { background: var(--cyan-bg); color: var(--ok); }
+    .i-blue   { background: var(--info-bg); color: var(--info); }
+    .i-red    { background: var(--danger-bg); color: var(--danger); }
+    .i-amber  { background: var(--late-bg); color: var(--late); }
 
-    .t-pending { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
-    .t-submitted { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
-    .t-overdue { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
-    .t-reviewed { background: var(--cyan-bg); color: var(--ok); border-color: var(--cyan-border); }
-    .t-none { background: var(--bg); color: var(--muted); border-color: var(--border); }
-
-    .toolbar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: .9rem 1.1rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: .9rem 1.25rem;
-      align-items: center;
-      margin-bottom: 1.25rem;
-    }
-    .tabs {
-      display: flex;
-      gap: .25rem;
-      background: var(--bg);
-      padding: .25rem;
-      border-radius: 12px;
-      overflow-x: auto;
-      max-width: 100%;
-      scrollbar-width: none;
-    }
-    .tab {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: .84rem;
-      font-weight: 600;
-      padding: .5rem .9rem;
-      border-radius: 9px;
-      cursor: pointer;
-      white-space: nowrap;
-      display: inline-flex; align-items: center; gap: .45rem;
-      transition: background .3s var(--ease), color .3s, box-shadow .3s, transform .2s;
-    }
-    .tab:hover { color: var(--navy); }
-    .tab:active { transform: scale(.96); }
-    .tab.active {
-      background: #fff;
-      color: var(--navy);
-      box-shadow: 0 2px 8px rgba(20,43,74,.12);
-    }
-
-    .selects {
-      display: flex;
-      gap: .7rem;
-      flex-wrap: wrap;
-      margin-left: auto;
-    }
-    .select {
-      font-family: inherit;
-      font-size: .85rem;
-      color: var(--text);
-      background: #fff url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%3E%3Cpath%20fill%3D%22%23718096%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E") no-repeat right .7rem center;
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: .55rem 2rem .55rem .8rem;
-      appearance: none;
-      cursor: pointer;
-      min-width: 150px;
-      transition: border-color .2s, box-shadow .2s;
-    }
-    .select:hover { border-color: var(--blue); }
-    .select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(52,120,200,.15); }
-
-    /* MAIN LAYOUT: cards on left, sticky aside on right */
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(0,1fr) 360px;
-      gap: 1.25rem;
-      align-items: start;
-    }
-
+    /* ============================================================
+       SECTION PANEL
+       ============================================================ */
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
+      margin-bottom: 1.25rem;
     }
     .panel-header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 1.1rem 1.35rem;
-      border-bottom: 1px solid #EDF0F4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: .75rem;
+      padding: 1.05rem 1.35rem;
+      border-bottom: 1px solid #EDF0F4;
       flex-wrap: wrap;
     }
-    .panel-title { font-weight: 700; color: var(--navy); font-size: 1rem; }
-    .panel-meta { font-size: .8rem; color: var(--muted); font-weight: 500; }
-
-    .aside {
-      position: sticky;
-      top: 5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      max-height: calc(100vh - 6rem);
-      overflow-y: auto;
-      padding-right: .25rem;
-      scrollbar-width: thin;
-      scrollbar-color: #CBD5E0 transparent;
+    .panel-title {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1rem;
+      display: flex; align-items: center; gap: .55rem;
     }
-    .aside::-webkit-scrollbar { width: 6px; }
-    .aside::-webkit-scrollbar-track { background: transparent; }
-    .aside::-webkit-scrollbar-thumb { background: #CBD5E0; border-radius: 99px; }
+    .panel-title i { color: var(--cyan); font-size: .9rem; }
+    .panel-meta {
+      font-size: .78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
 
-    .badge {
+    /* ============================================================
+       CHILDREN ATTENDANCE TABLE
+       ============================================================ */
+    .table-wrap { overflow-x: auto; }
+    .att-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+      min-width: 640px;
+    }
+    .att-table thead th {
+      text-align: left;
+      padding: .8rem 1.35rem;
       font-size: .72rem;
       font-weight: 600;
-      padding: .18rem .65rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      background: #F9FAFC;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .att-table tbody td {
+      padding: .95rem 1.35rem;
+      border-bottom: 1px solid #EDF0F4;
+      vertical-align: middle;
+    }
+    .att-table tbody tr:last-child td { border-bottom: none; }
+    .att-table tbody tr {
+      transition: background .2s var(--ease);
+      cursor: pointer;
+    }
+    .att-table tbody tr:hover { background: #F8FAFD; }
+
+    .student-cell {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      min-width: 0;
+    }
+    .avatar {
+      width: 38px; height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg,var(--blue),var(--cyan));
+      color: #fff;
+      font-weight: 700;
+      font-size: .78rem;
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .student-name { font-weight: 700; color: var(--navy); font-size: .92rem; }
+    .student-class { font-size: .76rem; color: var(--muted); }
+
+    .rate-cell { display: flex; align-items: center; gap: .6rem; min-width: 140px; }
+    .rate-bar {
+      flex: 1;
+      height: 7px;
+      background: #EAF0F7;
+      border-radius: 99px;
+      overflow: hidden;
+      min-width: 70px;
+    }
+    .rate-bar span {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
+      width: 0;
+      transition: width 1.1s var(--ease) .3s;
+    }
+    .rate-num {
+      font-weight: 700;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      font-size: .9rem;
+      min-width: 40px;
+      text-align: right;
+    }
+
+    .num-pill {
+      display: inline-block;
+      min-width: 34px;
+      text-align: center;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: .88rem;
+    }
+    .num-present { color: var(--ok); }
+    .num-absent  { color: var(--danger); }
+    .num-late    { color: var(--late); }
+
+    .view-details {
+      background: none;
+      border: 0;
+      font-family: inherit;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--blue);
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      white-space: nowrap;
+    }
+    .view-details i { font-size: .68rem; transition: transform .3s var(--ease); }
+    .view-details:hover i { transform: translateX(4px); }
+
+    /* ============================================================
+       CALENDAR
+       ============================================================ */
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.35rem;
+      border-bottom: 1px solid #EDF0F4;
+      flex-wrap: wrap;
+    }
+    .cal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .cal-controls {
+      display: flex;
+      gap: .5rem;
+      align-items: center;
+    }
+    .cal-nav {
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      cursor: pointer;
+      display: grid; place-items: center;
+      font-size: .8rem;
+      transition: background .2s, border-color .2s;
+    }
+    .cal-nav:hover { background: var(--cyan-bg); border-color: var(--cyan-border); }
+
+    .cal-body { padding: 1.1rem 1.35rem 1.35rem; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .cal-day-name {
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      padding: .4rem 0;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .cal-cell {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--text);
+      border: 1px solid var(--border);
+      background: #fff;
+      position: relative;
+      cursor: pointer;
+      transition: transform .2s var(--ease), box-shadow .2s;
+      padding: .15rem;
+    }
+    .cal-cell:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px -6px rgba(20,43,74,.25);
+      z-index: 1;
+    }
+    .cal-cell.other-month {
+      color: #C5CFDB;
+      background: #FAFBFC;
+      cursor: default;
+    }
+    .cal-cell.other-month:hover { transform: none; box-shadow: none; }
+    .cal-cell.today { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(53,185,197,.25); }
+    .cal-cell.selected {
+      box-shadow: 0 0 0 2px var(--navy);
+      border-color: var(--navy);
+    }
+    .cal-cell.present { background: var(--cyan-bg); border-color: var(--cyan-border); color: var(--ok); }
+    .cal-cell.absent  { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    .cal-cell.late    { background: var(--late-bg); border-color: var(--late-border); color: var(--late); }
+    .cal-cell.excused { background: var(--info-bg); border-color: var(--info-border); color: var(--info); }
+    .cal-cell.no-record { background: #FAFBFC; color: var(--muted); }
+
+    .cal-cell .cal-day-num {
+      font-size: .82rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .cal-cell .cal-tag {
+      font-size: .56rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-top: 2px;
+      opacity: .9;
+    }
+
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.25rem;
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #EDF0F4;
+      font-size: .76rem;
+      color: var(--muted);
+    }
+    .lg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .lg-dot {
+      width: 10px; height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .lg-dot.present { background: var(--cyan); }
+    .lg-dot.absent  { background: var(--danger); }
+    .lg-dot.late    { background: #C99A3A; }
+    .lg-dot.excused { background: var(--blue); }
+    .lg-dot.none    { background: #CBD5E0; }
+
+    .cal-detail {
+      margin-top: 1.1rem;
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .cal-detail h4 {
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: .5rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .cal-detail-empty {
+      font-size: .84rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .cal-detail-row {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .55rem 0;
+      border-bottom: 1px solid #E5EAF2;
+      font-size: .86rem;
+    }
+    .cal-detail-row:last-child { border-bottom: none; }
+    .cal-detail-row .badge { flex-shrink: 0; }
+    .cal-detail-meta {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    /* ============================================================
+       BADGES
+       ============================================================ */
+    .badge {
+      font-size: .68rem;
+      font-weight: 700;
+      padding: .18rem .6rem;
       border-radius: 99px;
       border: 1px solid transparent;
       white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .badge.present { background: var(--cyan-bg); color: var(--ok); border-color: var(--cyan-border); }
+    .badge.absent  { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .badge.late    { background: var(--late-bg); color: var(--late); border-color: var(--late-border); }
+    .badge.excused { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
+    .badge.none    { background: var(--bg); color: var(--muted); border-color: var(--border); }
+
+    /* ============================================================
+       ANALYTICS
+       ============================================================ */
+    .analytics-body { padding: 1.25rem 1.35rem 1.35rem; }
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
     }
 
-    .dot {
-      width: 9px; height: 9px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      display: inline-block;
-    }
-    .d-present { background: var(--cyan); }
-    .d-absent { background: var(--danger); }
-    .d-late { background: #C99A3A; }
-    .d-excused { background: var(--blue); }
-    .d-none { background: #CBD5E0; }
-
-    .tl-item {
-      display: flex; gap: .9rem;
-      padding: .8rem 1.35rem;
+    .trend-chart {
+      background: #FAFBFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      height: 220px;
       position: relative;
-      transition: background .3s;
+    }
+    .trend-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(24px, 1fr));
+      gap: .4rem;
+      height: 100%;
+      align-items: end;
+      padding-top: 1.25rem;
+    }
+    .trend-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .3rem;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .trend-val {
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .trend-track {
+      width: 100%;
+      max-width: 32px;
+      height: 140px;
+      display: flex;
+      align-items: flex-end;
+    }
+    .trend-fill {
+      width: 100%;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg,var(--cyan),var(--blue));
+      min-height: 4px;
+      transition: height 1s var(--ease) .3s;
+    }
+    .trend-label {
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+
+    .mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+    .mini-card {
+      background: #FAFBFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: .85rem 1rem;
+    }
+    .mini-card-label {
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: .5rem;
+    }
+    .mini-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      font-size: .86rem;
+      padding: .35rem 0;
+    }
+    .mini-row + .mini-row { border-top: 1px solid #EDF0F4; }
+    .mini-row b {
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-row small {
+      color: var(--muted);
+      font-size: .74rem;
+    }
+
+    .compare-list {
+      display: flex;
+      flex-direction: column;
+      gap: .7rem;
+    }
+    .compare-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 44px;
+      gap: .6rem;
+      align-items: center;
+      font-size: .82rem;
+    }
+    .compare-name {
+      font-weight: 600;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .compare-bar {
+      height: 8px;
+      background: #EAF0F7;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .compare-bar span {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
+      width: 0;
+      transition: width 1.1s var(--ease) .3s;
+    }
+    .compare-pct {
+      font-weight: 700;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      font-size: .82rem;
+    }
+
+    /* ============================================================
+       RECORDS TABLE
+       ============================================================ */
+    .records-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      align-items: center;
+      padding: 1rem 1.35rem;
+      border-bottom: 1px solid #EDF0F4;
+      background: #FAFBFC;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+    }
+    .search-wrap i {
+      position: absolute;
+      left: .85rem; top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: .8rem;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: .55rem .85rem .55rem 2.3rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: .88rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .search-wrap input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(52,120,200,.15);
+    }
+    .status-chips {
+      display: flex;
+      gap: .35rem;
+      flex-wrap: wrap;
+    }
+    .chip {
+      font-size: .76rem;
+      font-weight: 600;
+      padding: .35rem .75rem;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .chip:hover { background: var(--bg); color: var(--navy); }
+    .chip.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .records-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .86rem;
+      min-width: 640px;
+    }
+    .records-table thead th {
+      text-align: left;
+      padding: .75rem 1.35rem;
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      background: #F9FAFC;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .records-table tbody td {
+      padding: .8rem 1.35rem;
+      border-bottom: 1px solid #EDF0F4;
+      vertical-align: middle;
+    }
+    .records-table tbody tr:last-child td { border-bottom: none; }
+    .records-table tbody tr { transition: background .2s; }
+    .records-table tbody tr:hover { background: #F8FAFD; }
+
+    .rec-date { font-weight: 600; color: var(--navy); font-size: .86rem; font-variant-numeric: tabular-nums; }
+    .rec-day { font-size: .74rem; color: var(--muted); }
+    .rec-remark { color: var(--muted); font-size: .82rem; max-width: 220px; }
+
+    .empty {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .empty i {
+      display: block;
+      font-size: 1.8rem;
+      color: #B7C6DA;
+      margin-bottom: .6rem;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float { 50% { transform: translateY(-6px); } }
+
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: .85rem 1.35rem;
+      border-top: 1px solid #EDF0F4;
+      font-size: .8rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .page-controls {
+      display: flex;
+      gap: .35rem;
+      align-items: center;
+    }
+    .page-btn {
+      min-width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0 .55rem;
+      transition: background .2s, border-color .2s;
+      display: inline-grid; place-items: center;
+    }
+    .page-btn:hover:not(:disabled) { background: var(--bg); border-color: var(--blue); color: var(--blue); }
+    .page-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .page-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* ============================================================
+       RECENT ACTIVITY
+       ============================================================ */
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .activity-item {
+      display: flex;
+      gap: .9rem;
+      padding: .8rem 1.35rem;
+      border-bottom: 1px solid #EDF0F4;
+      transition: background .2s;
       animation: slideRow .55s var(--ease) both;
       animation-delay: calc(var(--i,0)*60ms);
     }
@@ -451,17 +988,9 @@
       from { opacity: 0; transform: translateX(-18px); }
       to { opacity: 1; transform: none; }
     }
-    .tl-item:hover { background: #F7FAFD; }
-    .tl-item:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      left: calc(1.35rem + 16px);
-      top: calc(.8rem + 36px);
-      bottom: -.8rem;
-      width: 2px;
-      background: #EDF0F4;
-    }
-    .tl-dot {
+    .activity-item:last-child { border-bottom: none; }
+    .activity-item:hover { background: #F7FAFD; }
+    .activity-dot {
       width: 34px; height: 34px;
       border-radius: 50%;
       display: grid; place-items: center;
@@ -469,198 +998,17 @@
       flex-shrink: 0;
       border: 1px solid transparent;
     }
-    .tl-main { flex: 1; min-width: 0; }
-    .tl-name { font-weight: 600; font-size: .88rem; color: var(--navy); }
-    .tl-meta { font-size: .76rem; color: var(--muted); }
+    .activity-dot.present { background: var(--cyan-bg); color: var(--ok); border-color: var(--cyan-border); }
+    .activity-dot.absent  { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .activity-dot.late    { background: var(--late-bg); color: var(--late); border-color: var(--late-border); }
+    .activity-dot.excused { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
+    .activity-main { flex: 1; min-width: 0; }
+    .activity-title { font-weight: 600; font-size: .88rem; color: var(--navy); }
+    .activity-meta { font-size: .76rem; color: var(--muted); }
 
-    .legend {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: .85rem 1rem;
-      padding: 1.1rem 1.35rem 1.25rem;
-    }
-    .lg { display: flex; gap: .6rem; align-items: flex-start; }
-    .lg .dot { margin-top: .35rem; }
-    .lg b { display: block; color: var(--navy); font-size: .84rem; }
-    .lg span { color: var(--muted); font-size: .75rem; line-height: 1.35; display: block; }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
-      gap: 1rem;
-      padding: 1.25rem;
-    }
-
-    .acard {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.15rem;
-      background: #fff;
-      transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .3s;
-      animation: rise .65s var(--ease) both;
-      animation-delay: calc(var(--i,0)*100ms);
-    }
-    .acard:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 32px -18px rgba(20,43,74,.35);
-      border-color: var(--cyan-border);
-    }
-    .acard-head {
-      display: flex; gap: .8rem; align-items: center;
-      margin-bottom: 1rem;
-    }
-    .avatar {
-      width: 42px; height: 42px;
-      border-radius: 50%;
-      display: grid; place-items: center;
-      font-weight: 700; font-size: .85rem; color: #fff;
-      background: linear-gradient(135deg,var(--blue),var(--cyan));
-      flex-shrink: 0;
-      transition: transform .4s var(--ease);
-    }
-    .acard:hover .avatar { transform: scale(1.1) rotate(-6deg); }
-    .who { flex: 1; min-width: 0; }
-    .who b {
-      display: block;
-      font-size: .95rem; color: var(--navy);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .who span { font-size: .78rem; color: var(--muted); }
-
-    .acard-mid { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1rem; }
-    .ring { position: relative; width: 84px; height: 84px; flex-shrink: 0; }
-    .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-    .ring circle { fill: none; stroke-width: 9; stroke-linecap: round; }
-    .ring .tk { stroke: #EAF0F7; }
-    .ring .bar {
-      stroke: url(#ag);
-      stroke-dasharray: 226.2;
-      stroke-dashoffset: 226.2;
-      transition: stroke-dashoffset 1.4s var(--ease) .3s;
-    }
-    .ring-num {
-      position: absolute; inset: 0;
-      display: grid; place-items: center;
-      font-weight: 800; color: var(--navy);
-      font-size: 1.02rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .counts {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: .55rem .9rem;
-      flex: 1;
-    }
-    .c {
-      display: flex; align-items: center; gap: .45rem;
-      font-size: .8rem; color: var(--muted);
-    }
-    .c b {
-      margin-left: auto; color: var(--navy);
-      font-size: 1rem; font-variant-numeric: tabular-nums;
-    }
-
-    .cap { font-size: .76rem; color: var(--muted); margin-bottom: .45rem; }
-
-    .stack {
-      display: flex;
-      height: 8px;
-      border-radius: 9px;
-      overflow: hidden;
-      background: #EAF0F7;
-      gap: 2px;
-      margin-bottom: .95rem;
-    }
-    .stack i {
-      display: block; height: 100%; width: 0;
-      transition: width 1.2s var(--ease) .4s;
-    }
-
-    .strip { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 1.05rem; }
-    .strip i {
-      width: 15px; height: 15px;
-      border-radius: 5px;
-      animation: pop .45s var(--ease) both;
-      animation-delay: calc(.5s + var(--k,0)*40ms);
-      transition: transform .25s var(--ease);
-    }
-    .strip i:hover { transform: scale(1.4); }
-    @keyframes pop {
-      from { opacity: 0; transform: scale(.3); }
-      to { opacity: 1; transform: none; }
-    }
-
-    .link {
-      background: none; border: 0;
-      color: var(--blue);
-      font-weight: 600; font-size: .84rem;
-      cursor: pointer;
-      display: inline-flex; gap: .4rem; align-items: center;
-      padding: 0;
-    }
-    .link i { font-size: .72rem; transition: transform .3s var(--ease); }
-    .link:hover i { transform: translateX(5px); }
-
-    .empty {
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: .9rem;
-      grid-column: 1/-1;
-    }
-    .empty i {
-      display: block; font-size: 1.8rem; color: #B7C6DA;
-      margin-bottom: .6rem; animation: float 3s ease-in-out infinite;
-    }
-    @keyframes float { 50% { transform: translateY(-6px); } }
-
-    .tiles {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-      gap: .6rem;
-    }
-    .tile {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: .7rem .8rem;
-    }
-    .tile small { display: block; font-size: .74rem; color: var(--muted); }
-    .tile b { font-size: 1.25rem; color: var(--navy); font-variant-numeric: tabular-nums; }
-
-    .hscroll { max-height: 290px; overflow-y: auto; padding-right: .3rem; }
-    .hrow {
-      display: grid;
-      grid-template-columns: minmax(0,1fr) auto auto;
-      gap: .8rem;
-      align-items: center;
-      padding: .6rem 0;
-      border-bottom: 1px solid #EDF0F4;
-      font-size: .85rem;
-    }
-    .hrow:last-child { border-bottom: 0; }
-    .hrow small { display: block; color: var(--muted); font-size: .76rem; }
-
-    .mrow { padding: .55rem 0; border-bottom: 1px solid #EDF0F4; font-size: .85rem; }
-    .mrow:last-child { border-bottom: 0; }
-    .mrow div { display: flex; justify-content: space-between; gap: .8rem; }
-    .mrow small { color: var(--muted); }
-    .mbar {
-      height: 6px; background: #EAF0F7;
-      border-radius: 9px; overflow: hidden;
-      margin-top: .4rem;
-    }
-    .mbar span {
-      display: block; height: 100%; width: 0;
-      background: linear-gradient(90deg,var(--blue),var(--cyan));
-      transition: width 1s var(--ease) .5s;
-    }
-
-    .d-actions { display: flex; justify-content: flex-end; }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-primary:hover { background: var(--blue-hover); }
-
+    /* ============================================================
+       SKELETON
+       ============================================================ */
     .sk {
       background: linear-gradient(90deg,#E5ECF5,#F6F9FD,#E5ECF5);
       background-size: 200% 100%;
@@ -668,15 +1016,18 @@
       border-radius: 14px;
     }
     @keyframes shimmer { to { background-position: -200% 0; } }
-    .sk-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.1rem; margin-bottom: 1.25rem; }
-    .sk-stats .sk { height: 88px; }
-    .sk-bar { height: 60px; margin-bottom: 1.25rem; }
-    .sk-list { height: 380px; }
+    .sk-summary { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 1.25rem; }
+    .sk-summary .sk { height: 88px; }
+    .sk-bar { height: 76px; margin-bottom: 1.25rem; }
+    .sk-panel { height: 300px; margin-bottom: 1.25rem; }
 
     .page-content { display: none; }
     .loaded .page-content { display: block; }
     .loaded .page-skeleton { display: none; }
 
+    /* ============================================================
+       FOOTER
+       ============================================================ */
     .footer {
       margin-top: 1.75rem;
       padding-top: 1.1rem;
@@ -685,6 +1036,9 @@
       color: var(--muted);
     }
 
+    /* ============================================================
+       DRAWER
+       ============================================================ */
     .drawer-overlay {
       position: fixed; inset: 0;
       background: rgba(11,27,49,.5);
@@ -698,7 +1052,7 @@
     .drawer {
       position: absolute;
       top: 0; right: 0; bottom: 0;
-      width: min(540px,100%);
+      width: min(580px, 100%);
       background: #fff;
       display: flex; flex-direction: column;
       transform: translateX(100%);
@@ -711,7 +1065,7 @@
       position: relative;
       display: flex; justify-content: space-between;
       gap: 1rem;
-      padding: 1.5rem 1.5rem 1.1rem;
+      padding: 1.5rem 1.5rem 1.15rem;
       border-bottom: 1px solid #EDF0F4;
     }
     .drawer-head::before {
@@ -722,7 +1076,7 @@
       background: linear-gradient(90deg,var(--blue),var(--cyan));
     }
     .drawer-title { font-size: 1.2rem; font-weight: 700; color: var(--navy); line-height: 1.3; }
-    .drawer-sub { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+    .drawer-sub { font-size: .82rem; color: var(--muted); margin-top: .2rem; }
     .drawer-close {
       width: 34px; height: 34px;
       border: 1px solid var(--border);
@@ -740,7 +1094,6 @@
       overflow-y: auto;
       flex: 1;
     }
-
     .d-sec { margin-bottom: 1.4rem; opacity: 0; }
     .drawer-overlay.open .d-sec {
       animation: rise .6s var(--ease) both;
@@ -750,16 +1103,135 @@
       font-size: .82rem;
       font-weight: 700;
       color: var(--navy);
-      margin-bottom: .6rem;
-      padding-bottom: .4rem;
+      margin-bottom: .65rem;
+      padding-bottom: .45rem;
       border-bottom: 1px solid var(--border);
+      text-transform: uppercase;
+      letter-spacing: .04em;
     }
 
-    .dgrid { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem 1.25rem; }
-    .dl { font-size: .74rem; color: var(--muted); }
-    .dv { font-size: .88rem; font-weight: 550; }
-    .muted-i { font-size: .84rem; color: var(--muted); font-style: italic; }
+    .d-hero {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .d-hero .avatar { width: 56px; height: 56px; border-radius: 16px; font-size: 1.05rem; }
+    .d-hero-name { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+    .d-hero-meta { font-size: .82rem; color: var(--muted); }
 
+    .d-tiles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .6rem;
+    }
+    .d-tile {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: .7rem .8rem;
+      text-align: center;
+    }
+    .d-tile small {
+      display: block;
+      font-size: .68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      font-weight: 700;
+      margin-bottom: .2rem;
+    }
+    .d-tile b {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .d-tile.present b { color: var(--ok); }
+    .d-tile.absent  b { color: var(--danger); }
+    .d-tile.late    b { color: var(--late); }
+
+    .d-monthly {
+      display: flex;
+      flex-direction: column;
+      gap: .55rem;
+    }
+    .d-month {
+      display: grid;
+      grid-template-columns: 130px 1fr 44px;
+      gap: .75rem;
+      align-items: center;
+      font-size: .82rem;
+    }
+    .d-month-label { font-weight: 600; color: var(--navy); }
+    .d-month-bar {
+      height: 7px;
+      background: #EAF0F7;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .d-month-bar span {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
+    }
+    .d-month-pct { font-weight: 700; color: var(--navy); text-align: right; font-variant-numeric: tabular-nums; }
+
+    .d-list {
+      display: flex;
+      flex-direction: column;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: .25rem;
+    }
+    .d-row {
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      gap: .65rem;
+      align-items: center;
+      padding: .55rem 0;
+      border-bottom: 1px solid #EDF0F4;
+      font-size: .82rem;
+    }
+    .d-row:last-child { border-bottom: none; }
+    .d-row-date { font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .d-row-remark { color: var(--muted); font-size: .78rem; }
+    .d-note {
+      font-size: .78rem;
+      color: #5A6C84;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: .8rem 1rem;
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      font-family: inherit;
+      font-size: .84rem;
+      font-weight: 600;
+      padding: .55rem 1.05rem;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: .2s;
+      display: inline-flex; align-items: center; gap: .45rem;
+      white-space: nowrap;
+    }
+    .btn i { font-size: .78rem; }
+    .btn-secondary { background: #fff; color: var(--navy); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--bg); border-color: var(--blue); color: var(--blue); }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #9A2F2F; }
+
+    /* ============================================================
+       SIGN-OUT MODAL
+       ============================================================ */
     .so-overlay {
       position: fixed; inset: 0;
       background: rgba(11,27,49,.55);
@@ -794,26 +1266,15 @@
     .so-text { font-size: .88rem; color: var(--muted); margin: .35rem 0 1.4rem; }
     .so-actions { display: flex; justify-content: flex-end; gap: .6rem; }
 
-    .btn {
-      font-size: .86rem; font-weight: 600;
-      padding: .62rem 1.15rem;
-      border-radius: 10px;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: .2s;
-    }
-    .btn-secondary { background: #fff; color: var(--navy); border-color: var(--border); }
-    .btn-secondary:hover { background: var(--bg); }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-danger:hover { background: #9A2F2F; }
-
-    @media (max-width: 1180px) {
-      .layout { grid-template-columns: 1fr; }
-      .aside { position: static; max-height: none; overflow: visible; }
-    }
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
     @media (max-width: 1100px) {
       .topbar { padding: .8rem 1.5rem; }
       .main { padding: 1.5rem; }
+      .summary { grid-template-columns: 1fr 1fr; }
+      .sk-summary { grid-template-columns: 1fr 1fr; }
+      .analytics-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 820px) {
       body { flex-direction: column; }
@@ -829,14 +1290,21 @@
       .topbar { padding: .7rem 1rem; }
       .session { display: none; }
       .main { padding: 1.1rem 1rem 1.5rem; }
-      .selects { margin-left: 0; width: 100%; }
-      .select { flex: 1; min-width: 0; }
+      .filters { flex-direction: column; align-items: stretch; }
+      .filter-group { min-width: 0; }
+      .filters-actions { justify-content: flex-end; }
+      .cal-cell { aspect-ratio: 1.15; }
     }
     @media (max-width: 640px) {
-      .stats, .sk-stats { grid-template-columns: 1fr; }
-      .cards { grid-template-columns: 1fr; padding: 1rem; }
-      .tiles { grid-template-columns: 1fr 1fr; }
-      .legend { grid-template-columns: 1fr; }
+      .summary, .sk-summary { grid-template-columns: 1fr 1fr; gap: .75rem; }
+      .stat { padding: .9rem; }
+      .stat-icon { display: none; }
+      .d-tiles { grid-template-columns: 1fr 1fr; }
+      .cal-cell .cal-tag { display: none; }
+      .cal-day-name { font-size: .62rem; }
+      .compare-row { grid-template-columns: 90px 1fr 40px; }
+      .d-month { grid-template-columns: 90px 1fr 40px; }
+      .d-row { grid-template-columns: 88px 1fr auto; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -846,36 +1314,22 @@
       }
       .reveal, .d-sec { opacity: 1; }
     }
-
     @media print {
       body { background: #fff; }
-      .sidebar, .overlay, .topbar, .toolbar, .drawer-overlay, .so-overlay,
-      .footer, .drawer-close, .d-actions, .link, .hamburger, .signout, .session {
-        display: none !important;
-      }
+      .sidebar, .overlay, .topbar, .filters, .drawer-overlay, .so-overlay,
+      .footer, .drawer-close, .records-toolbar, .pagination, .cal-controls,
+      .view-details, .filters-actions, .hamburger, .signout, .session { display: none !important; }
       .page { margin-left: 0; }
       .main { padding: 0; max-width: 100%; }
-      .layout { grid-template-columns: 1fr; }
-      .aside { position: static; max-height: none; overflow: visible; }
-      .panel, .stat, .acard, .tl-item {
-        break-inside: avoid;
-        box-shadow: none !important;
-      }
-      .drawer-overlay.open {
-        position: static; opacity: 1; visibility: visible; background: none;
-      }
-      .drawer-overlay.open .drawer {
-        position: static; width: 100%; box-shadow: none; transform: none !important;
-      }
-      .drawer-overlay.open .drawer-body { overflow: visible; }
+      .panel, .stat, .cal-cell { break-inside: avoid; box-shadow: none !important; }
       .reveal { opacity: 1 !important; transform: none !important; }
     }
   </style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3478C8"/><stop offset="1" stop-color="#35B9C5"/></linearGradient></defs></svg>
   <div class="overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
+  <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar" aria-label="Parent portal navigation">
     <div class="brand">
       <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
@@ -931,6 +1385,7 @@
     </div>
   </aside>
 
+  <!-- PAGE -->
   <div class="page">
     <header class="topbar">
       <div class="topbar-left">
@@ -943,95 +1398,234 @@
     </header>
 
     <main class="main" id="main">
-      <div class="crumbs">Parent portal <i class="fa-solid fa-chevron-right"></i> Students</div>
-      <h1 class="page-title">Attendance</h1>
-      <p class="page-subhead">Follow attendance, punctuality and absences for all your children.</p>
+      <div class="crumbs">Parent portal <i class="fa-solid fa-chevron-right"></i> Attendance</div>
+      <h1 class="page-title">Attendance &amp; Punctuality</h1>
+      <p class="page-subhead">Monitor attendance records for all your children.</p>
 
+      <!-- SKELETON -->
       <div class="page-skeleton">
-        <div class="sk-stats"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
         <div class="sk sk-bar"></div>
-        <div class="sk sk-list"></div>
+        <div class="sk-summary"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+        <div class="sk sk-panel"></div>
+        <div class="sk sk-panel"></div>
       </div>
 
+      <!-- CONTENT -->
       <div class="page-content">
-        <section class="stats">
-          <div class="stat reveal" style="--i:0">
-            <div class="stat-icon t-reviewed"><i class="fa-solid fa-chart-pie"></i></div>
-            <div class="stat-body"><div class="stat-label">Attendance rate</div><div class="stat-value" id="statRate">0.0%</div><div class="meter"><span id="rateMeter"></span></div></div>
+
+        <!-- ACADEMIC FILTERS -->
+        <section class="filters reveal" style="--i:0">
+          <div class="filter-group">
+            <label class="filter-label" for="filterSession">Academic session</label>
+            <select class="select" id="filterSession"></select>
           </div>
-          <div class="stat reveal" style="--i:1">
-            <div class="stat-icon t-overdue"><i class="fa-solid fa-user-xmark"></i></div>
-            <div class="stat-body"><div class="stat-label">Total absences</div><div class="stat-value" id="statAbsences">00</div><div class="stat-sub">Across all children</div></div>
+          <div class="filter-group">
+            <label class="filter-label" for="filterTerm">Academic term</label>
+            <select class="select" id="filterTerm">
+              <option value="First Term">First Term</option>
+              <option value="Second Term">Second Term</option>
+              <option value="Third Term">Third Term</option>
+            </select>
           </div>
-          <div class="stat reveal" style="--i:2">
-            <div class="stat-icon t-pending"><i class="fa-solid fa-clock"></i></div>
-            <div class="stat-body"><div class="stat-label">Late arrivals</div><div class="stat-value" id="statLate">00</div><div class="stat-sub">Across all children</div></div>
+          <div class="filter-group">
+            <label class="filter-label" for="filterStudent">Student</label>
+            <select class="select" id="filterStudent"><option value="all">All children</option></select>
+          </div>
+          <div class="filters-actions">
+            <button class="btn btn-secondary" type="button" onclick="window.print()">
+              <i class="fa-solid fa-print"></i> Print
+            </button>
           </div>
         </section>
 
-        <section class="toolbar reveal" style="--i:3">
-          <div class="tabs" id="termTabs">
-            <button class="tab active" data-term="First Term">First term</button>
-            <button class="tab" data-term="Second Term">Second term</button>
-            <button class="tab" data-term="Third Term">Third term</button>
-          </div>
-          <div class="selects">
-            <select class="select" id="filterStudent" aria-label="Filter by student"><option value="all">All children</option></select>
-            <select class="select" id="filterSession" aria-label="Academic session"></select>
-          </div>
-        </section>
-
-        <section class="layout">
-          <!-- ATTENDANCE CARDS -->
-          <div class="panel reveal" style="--i:4">
-            <div class="panel-header">
-              <span class="panel-title">Attendance</span>
-              <button class="btn btn-secondary" type="button" onclick="window.print()" style="padding:.45rem .85rem;font-size:.78rem">
-                <i class="fa-solid fa-print"></i> Print
-              </button>
+        <!-- SUMMARY (4) -->
+        <section class="summary reveal" style="--i:1">
+          <div class="stat">
+            <div class="stat-icon i-green"><i class="fa-solid fa-chart-pie"></i></div>
+            <div class="stat-body">
+              <div class="stat-label">Attendance rate</div>
+              <div class="stat-value" id="statRate">—</div>
+              <div class="stat-sub">Overall attendance</div>
             </div>
-            <div class="cards" id="attendanceCards"></div>
           </div>
+          <div class="stat">
+            <div class="stat-icon i-blue"><i class="fa-solid fa-user-check"></i></div>
+            <div class="stat-body">
+              <div class="stat-label">Days present</div>
+              <div class="stat-value" id="statPresent">—</div>
+              <div class="stat-sub">School days attended</div>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon i-red"><i class="fa-solid fa-user-xmark"></i></div>
+            <div class="stat-body">
+              <div class="stat-label">Days absent</div>
+              <div class="stat-value" id="statAbsent">—</div>
+              <div class="stat-sub">Including excused absences</div>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon i-amber"><i class="fa-solid fa-clock"></i></div>
+            <div class="stat-body">
+              <div class="stat-label">Late arrivals</div>
+              <div class="stat-value" id="statLate">—</div>
+              <div class="stat-sub">Recorded late arrivals</div>
+            </div>
+          </div>
+        </section>
 
-          <!-- STICKY ASIDE -->
-          <div class="aside reveal" style="--i:5">
-            <div class="panel">
-              <div class="panel-header">
-                <span class="panel-title">Recent records</span>
-                <span class="panel-meta" id="logMeta">0 records</span>
+        <!-- CHILDREN ATTENDANCE TABLE -->
+        <section class="panel reveal" style="--i:2">
+          <div class="panel-header">
+            <span class="panel-title"><i class="fa-solid fa-users"></i>Children attendance overview</span>
+            <span class="panel-meta" id="overviewMeta"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="att-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Class</th>
+                  <th>Attendance</th>
+                  <th>Present</th>
+                  <th>Absent</th>
+                  <th>Late</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="overviewBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- MONTHLY CALENDAR -->
+        <section class="panel reveal" style="--i:3">
+          <div class="cal-header">
+            <span class="cal-title" id="calTitle">December 2026</span>
+            <div class="cal-controls">
+              <button class="cal-nav" id="calPrev" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="cal-nav" id="calNext" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="cal-body">
+            <div class="cal-grid" id="calGrid"></div>
+            <div class="cal-legend">
+              <span class="lg-item"><span class="lg-dot present"></span>Present</span>
+              <span class="lg-item"><span class="lg-dot absent"></span>Absent</span>
+              <span class="lg-item"><span class="lg-dot late"></span>Late</span>
+              <span class="lg-item"><span class="lg-dot excused"></span>Excused</span>
+              <span class="lg-item"><span class="lg-dot none"></span>No record / non-school day</span>
+            </div>
+            <div class="cal-detail" id="calDetail">
+              <h4>Select a date</h4>
+              <div class="cal-detail-empty">Click any recorded day to view attendance details.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="panel reveal" style="--i:4">
+          <div class="panel-header">
+            <span class="panel-title"><i class="fa-solid fa-chart-line"></i>Attendance analytics</span>
+            <span class="panel-meta">Trends and punctuality</span>
+          </div>
+          <div class="analytics-body">
+            <div class="analytics-grid">
+              <div>
+                <div style="font-size:.78rem; font-weight:700; color:var(--navy); margin-bottom:.5rem; text-transform:uppercase; letter-spacing:.05em;">
+                  Monthly attendance trend
+                </div>
+                <div class="trend-chart">
+                  <div class="trend-bars" id="trendBars"></div>
+                </div>
               </div>
-              <div id="logList"></div>
-            </div>
-            <div class="panel">
-              <div class="panel-header"><span class="panel-title">Status guide</span></div>
-              <div class="legend">
-                <div class="lg"><span class="dot d-present"></span><div><b>Present</b><span>Attended school.</span></div></div>
-                <div class="lg"><span class="dot d-absent"></span><div><b>Absent</b><span>Did not attend.</span></div></div>
-                <div class="lg"><span class="dot d-late"></span><div><b>Late</b><span>Arrived after the permitted time.</span></div></div>
-                <div class="lg"><span class="dot d-excused"></span><div><b>Excused</b><span>Absence approved by the school.</span></div></div>
+              <div class="mini-list">
+                <div class="mini-card">
+                  <div class="mini-card-label">Attendance percentage per child</div>
+                  <div class="compare-list" id="compareList"></div>
+                </div>
+                <div class="mini-card">
+                  <div class="mini-card-label">Punctuality</div>
+                  <div id="punctualityList"></div>
+                </div>
+                <div class="mini-card">
+                  <div class="mini-card-label">Absence insights</div>
+                  <div id="absenceList"></div>
+                </div>
               </div>
             </div>
           </div>
         </section>
+
+        <!-- DETAILED RECORDS -->
+        <section class="panel reveal" style="--i:5">
+          <div class="panel-header">
+            <span class="panel-title"><i class="fa-solid fa-list"></i>Daily attendance records</span>
+            <span class="panel-meta" id="recordsMeta">0 records</span>
+          </div>
+          <div class="records-toolbar">
+            <div class="search-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="recordsSearch" placeholder="Search by student, date or remark..." autocomplete="off" aria-label="Search attendance records">
+            </div>
+            <div class="status-chips" id="statusChips">
+              <button class="chip active" data-status="all">All</button>
+              <button class="chip" data-status="present">Present</button>
+              <button class="chip" data-status="absent">Absent</button>
+              <button class="chip" data-status="late">Late</button>
+              <button class="chip" data-status="excused">Excused</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="records-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Student</th>
+                  <th>Status</th>
+                  <th>Arrival</th>
+                  <th>Remarks</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span id="pageInfo">—</span>
+            <div class="page-controls" id="pageControls"></div>
+          </div>
+        </section>
+
+        <!-- RECENT ACTIVITY -->
+        <section class="panel reveal" style="--i:6">
+          <div class="panel-header">
+            <span class="panel-title"><i class="fa-solid fa-bolt"></i>Recent activity</span>
+            <span class="panel-meta" id="activityMeta">Latest attendance updates</span>
+          </div>
+          <div class="activity-list" id="activityList"></div>
+        </section>
+
       </div>
 
       <footer class="footer">© 2026 Saint Academy</footer>
     </main>
   </div>
 
+  <!-- STUDENT DRAWER -->
   <div class="drawer-overlay" id="drawerOverlay">
     <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
       <div class="drawer-head">
         <div>
-          <div class="drawer-title" id="drawerTitle">Attendance history</div>
+          <div class="drawer-title" id="drawerTitle">Student attendance</div>
           <div class="drawer-sub" id="drawerSub"></div>
         </div>
-        <button class="drawer-close" id="drawerClose" aria-label="Close attendance history"><i class="fa-solid fa-xmark"></i></button>
+        <button class="drawer-close" id="drawerClose" aria-label="Close details"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="drawer-body" id="drawerBody"></div>
     </aside>
   </div>
 
+  <!-- SIGN-OUT MODAL -->
   <div class="so-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
     <div class="so-modal">
       <div class="so-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
@@ -1050,94 +1644,81 @@
     const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 
     const ACCESS_TOKEN = sessionStorage.getItem('saintAcademy_access_token');
-    if (!ACCESS_TOKEN) {
-      window.location.replace('/parent/login');
-    }
+    if (!ACCESS_TOKEN) window.location.replace('/parent/login');
 
+    // ---------- HELPERS ----------
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pad = (v) => String(v).padStart(2, '0');
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
-    function formatDate(iso) {
+    const initials = (n) => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    const key = (s) => String(s || '').toLowerCase();
+    const toneOf = (s) => ({ present: 'present', absent: 'absent', late: 'late', excused: 'excused' }[key(s)] || 'none');
+    const iconOf = (s) => ({ present: 'fa-check', absent: 'fa-xmark', late: 'fa-clock', excused: 'fa-file-circle-check' }[key(s)] || 'fa-minus');
+
+    const fmtDate = (iso) => {
       if (!iso) return '—';
       const d = new Date(iso);
       if (isNaN(d)) return iso;
       return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-    }
-    function dayName(iso) {
+    };
+    const fmtLongDate = (iso) => {
       if (!iso) return '—';
       const d = new Date(iso);
-      if (isNaN(d)) return '—';
-      return d.toLocaleDateString('en-GB', { weekday: 'long' });
-    }
+      if (isNaN(d)) return iso;
+      return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    };
+    const dayName = (iso) => {
+      const d = new Date(iso);
+      return isNaN(d) ? '—' : d.toLocaleDateString('en-GB', { weekday: 'long' });
+    };
 
-    function countUp(el, to, dur = 1000) {
+    const animateValue = (el, to, format = (v) => String(v), duration = 1000) => {
+      to = Number(to) || 0;
+      if (reduced) { el.textContent = format(to); return; }
       const from = Number(el.dataset.v || 0);
       el.dataset.v = to;
-      if (reduced || from === to) {
-        el.textContent = pad(to);
-        return;
-      }
       const t0 = performance.now();
       const tick = (now) => {
-        const p = Math.min((now - t0) / dur, 1);
-        el.textContent = pad(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 4))));
+        const p = Math.min((now - t0) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 4);
+        el.textContent = format(from + (to - from) * eased);
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
-    }
+    };
 
-    function countRate(el, to) {
-      const from = Number(el.dataset.v || 0);
-      el.dataset.v = to;
-      if (reduced || from === to) {
-        el.textContent = to.toFixed(1) + '%';
-        return;
-      }
-      const t0 = performance.now();
-      const tick = (now) => {
-        const p = Math.min((now - t0) / 1100, 1);
-        el.textContent = (from + (to - from) * (1 - Math.pow(1 - p, 4))).toFixed(1) + '%';
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }
-
+    // ---------- SIDEBAR ----------
     const sidebar = $('sidebar');
     const overlay = $('sidebarOverlay');
     const hamburgerBtn = $('hamburgerBtn');
 
     function openSidebar() {
-      sidebar.classList.add('open');
-      overlay.classList.add('active');
+      sidebar.classList.add('open'); overlay.classList.add('active');
       hamburgerBtn.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
     }
     function closeSidebar() {
-      sidebar.classList.remove('open');
-      overlay.classList.remove('active');
+      sidebar.classList.remove('open'); overlay.classList.remove('active');
       hamburgerBtn.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
     }
-
     hamburgerBtn.addEventListener('click', () => {
-      if (sidebar.classList.contains('open')) closeSidebar();
-      else openSidebar();
+      sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
     });
     $('sidebarClose').addEventListener('click', closeSidebar);
     overlay.addEventListener('click', closeSidebar);
     sidebar.querySelectorAll('.nav-item').forEach(item => {
-      item.addEventListener('click', () => {
-        if (matchMedia('(max-width: 820px)').matches) closeSidebar();
-      });
+      item.addEventListener('click', () => { if (matchMedia('(max-width: 820px)').matches) closeSidebar(); });
     });
-    window.addEventListener('resize', () => {
-      if (innerWidth > 820) closeSidebar();
-    });
+    window.addEventListener('resize', () => { if (innerWidth > 820) closeSidebar(); });
 
+    // ---------- AUTHENTICATED FETCH ----------
     async function api(path, options = {}) {
       if (!API_BASE_URL) throw new Error('API base URL not configured');
       const res = await fetch(`${API_BASE_URL}${path}`, {
@@ -1156,300 +1737,729 @@
       }
       if (!res.ok) {
         let msg = `Request failed (${res.status})`;
-        try {
-          const j = await res.json();
-          if (j && j.error) msg = j.error;
-        } catch (_) {}
+        try { const j = await res.json(); if (j && j.error) msg = j.error; } catch (_) {}
         throw new Error(msg);
       }
       return res.json();
     }
 
-    let children = [];
-    let firstLoad = true;
-    const attendanceByStudent = {};
-    const EMPTY = () => ({ present: 0, absent: 0, late: 0, excused: 0, total: 0, rate: 0 });
-    const state = { student: 'all', term: 'First Term' };
+    // ---------- STATE ----------
+    const state = {
+      children: [],
+      records: [],        // flat array { studentId, studentName, className, date, status, arrival, remark, term, session }
+      session: '',
+      term: 'First Term',
+      studentFilter: 'all',
+      recordsSearch: '',
+      recordsStatus: 'all',
+      recordsPage: 1,
+      recordsPerPage: 10,
+      calMonth: new Date().getMonth(),
+      calYear: new Date().getFullYear(),
+      selectedCalDate: null,
+      loading: true,
+      loadedOnce: false,
+    };
 
-    const filterStudent = $('filterStudent');
-    const filterSession = $('filterSession');
+    // ---------- SHARED CALCULATIONS ----------
+    // Non-school days are never counted as absent.
+    const isSchoolDay = (iso) => {
+      const d = new Date(iso);
+      if (isNaN(d)) return false;
+      const day = d.getDay();
+      return day >= 1 && day <= 5; // Mon-Fri
+    };
 
-    const TONE = { present: 'reviewed', absent: 'overdue', late: 'pending', excused: 'submitted' };
-    const ICON = { present: 'fa-check', absent: 'fa-xmark', late: 'fa-clock', excused: 'fa-file-circle-check' };
-    const key = (s) => String(s || '').toLowerCase();
-    const toneOf = (s) => 't-' + (TONE[key(s)] || 'none');
-    const dotOf = (s) => 'd-' + (TONE[key(s)] ? key(s) : 'none');
-    const initials = (n) => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-    const byDate = (a, b) => new Date(a.date) - new Date(b.date);
+    // Consistent attendance rate for a single record set.
+    // Present contributes 1, Late contributes 0.5, Excused contributes 0.8, Absent contributes 0.
+    const computeRate = ({ present = 0, absent = 0, late = 0, excused = 0 }) => {
+      const total = present + absent + late + excused;
+      if (!total) return 0;
+      return ((present + late * 0.5 + excused * 0.8) / total) * 100;
+    };
 
+    const summarize = (rows) => {
+      const s = { present: 0, absent: 0, late: 0, excused: 0, total: 0 };
+      for (const r of rows) {
+        const k = key(r.status);
+        if (k === 'present') s.present++;
+        else if (k === 'absent') s.absent++;
+        else if (k === 'late') s.late++;
+        else if (k === 'excused') s.excused++;
+      }
+      s.total = s.present + s.absent + s.late + s.excused;
+      s.rate = computeRate(s);
+      return s;
+    };
+
+    // Filter records by current session/term/student (does not apply records-search/status)
+    const getScopedRecords = () => {
+      return state.records.filter(r => {
+        if (state.session && r.session && r.session !== state.session) return false;
+        if (state.term && r.term && r.term !== state.term) return false;
+        if (state.studentFilter !== 'all' && String(r.studentId) !== String(state.studentFilter)) return false;
+        return true;
+      });
+    };
+
+    // Filter the visible records table (also applies search + status)
+    const getVisibleRecords = () => {
+      const q = state.recordsSearch.trim().toLowerCase();
+      const status = state.recordsStatus;
+      return getScopedRecords()
+        .filter(r => {
+          if (status !== 'all' && key(r.status) !== status) return false;
+          if (q) {
+            const hay = `${r.studentName} ${r.date} ${r.remark || ''} ${r.status || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => new Date(b.date) - new Date(a.date));
+    };
+
+    // ---------- LOAD ----------
     async function loadAttendance() {
       const main = $('main');
-      if (firstLoad) main.classList.remove('loaded');
+      if (!state.loadedOnce) main.classList.remove('loaded');
+
       try {
         const list = await api('/api/children');
+        state.children = Array.isArray(list) ? list : [];
 
+        // School identity
         fetch(`${API_BASE_URL}/api/school`)
           .then(r => r.json())
           .then(sc => { if (sc?.session) $('sessionBadge').textContent = `Session ${sc.session}`; })
           .catch(() => {});
 
-        children = Array.isArray(list) ? list : [];
-
-        await Promise.all(children.map(async c => {
+        // Pull attendance for each child
+        const childData = await Promise.all(state.children.map(async c => {
           try {
             const payload = await api(`/api/children/${c.id}/attendance`);
-            attendanceByStudent[c.id] = {
-              records: payload?.records || [],
-              summary: { ...EMPTY(), ...(payload?.summary || {}) },
-            };
+            return { child: c, payload: payload || { records: [], summary: {} } };
           } catch (_) {
-            attendanceByStudent[c.id] = { records: [], summary: EMPTY() };
+            return { child: c, payload: { records: [], summary: {} } };
           }
         }));
 
-        populateFilters();
+        // Flatten records with student info. Non-school days are excluded from the counting pipeline (but kept for display).
+        state.records = [];
+        for (const { child, payload } of childData) {
+          const rows = Array.isArray(payload.records) ? payload.records : [];
+          for (const r of rows) {
+            const dt = r.date || '';
+            state.records.push({
+              studentId: child.id,
+              studentName: child.full_name || '—',
+              admissionNo: child.admission_no || '—',
+              className: child.class || '—',
+              date: dt,
+              status: r.status || '—',
+              arrival: r.arrival_time || r.arrival || '—',
+              remark: r.note || r.remark || '',
+              term: r.term || state.term,
+              session: r.session || state.session || '',
+              isSchoolDay: isSchoolDay(dt),
+            });
+          }
+        }
+
+        // Choose default session from records if none selected
+        if (!state.session) {
+          const sessions = [...new Set(state.records.map(r => r.session).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+          const y = new Date().getFullYear();
+          state.session = sessions[0] || `${y}/${y + 1}`;
+        }
+
+        populateSessionFilter();
+        populateStudentFilter();
+        // Default month to the month of the most recent record so the calendar opens on useful data
+        if (state.records.length) {
+          const sorted = [...state.records].sort((a, b) => new Date(b.date) - new Date(a.date));
+          const mostRecent = sorted.find(r => r.isSchoolDay && r.status) || sorted[0];
+          if (mostRecent) {
+            const dt = new Date(mostRecent.date);
+            if (!isNaN(dt)) {
+              state.calYear = dt.getFullYear();
+              state.calMonth = dt.getMonth();
+            }
+          }
+        }
+
         renderAll();
         main.classList.add('loaded');
-        firstLoad = false;
+        state.loadedOnce = true;
+        state.loading = false;
       } catch (err) {
-        $('attendanceCards').innerHTML = `<div class="empty"><i class="fa-regular fa-face-frown"></i>We couldn't load attendance. Refresh the page to try again.</div>`;
-        $('logList').innerHTML = `<div class="empty">We couldn't load records.</div>`;
+        $('overviewBody').innerHTML = `<tr><td colspan="7"><div class="empty"><i class="fa-regular fa-face-frown"></i>We couldn't load attendance. Refresh the page to try again.</div></td></tr>`;
         main.classList.add('loaded');
+        state.loading = false;
       }
     }
 
-    function populateFilters() {
-      filterStudent.innerHTML = '<option value="all">All children</option>' + children.map(c =>
+    function populateSessionFilter() {
+      const sessions = [...new Set(state.records.map(r => r.session).filter(Boolean))];
+      const y = new Date().getFullYear();
+      const defaults = [`${y}/${y + 1}`, `${y - 1}/${y}`];
+      const all = [...new Set([...sessions, ...defaults])].sort((a, b) => b.localeCompare(a));
+      const sel = $('filterSession');
+      sel.innerHTML = all.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+      if (all.includes(state.session)) sel.value = state.session;
+    }
+
+    function populateStudentFilter() {
+      const sel = $('filterStudent');
+      sel.innerHTML = '<option value="all">All children</option>' + state.children.map(c =>
         `<option value="${esc(c.id)}">${esc(c.full_name)}${c.class ? ' — ' + esc(c.class) : ''}</option>`
       ).join('');
-      filterStudent.value = state.student;
-
-      const keep = filterSession.value;
-      const y = new Date().getFullYear();
-      filterSession.innerHTML = [`${y}/${y + 1}`, `${y - 1}/${y}`].map(x => `<option value="${x}">${x}</option>`).join('');
-      if (keep) filterSession.value = keep;
+      sel.value = state.studentFilter;
     }
 
-    const shown = () => state.student === 'all' ? children : children.filter(c => String(c.id) === String(state.student));
+    // ---------- RENDER: SUMMARY ----------
+    function renderSummary() {
+      const scoped = getScopedRecords();
+      const s = summarize(scoped);
 
-    function renderStats() {
-      let present = 0, absent = 0, late = 0, excused = 0, total = 0;
-      Object.values(attendanceByStudent).forEach(d => {
-        const s = d.summary;
-        present += s.present || 0;
-        absent += s.absent || 0;
-        late += s.late || 0;
-        excused += s.excused || 0;
-        total += s.total || 0;
+      animateValue($('statRate'), s.rate, v => v.toFixed(1) + '%', 1100);
+      animateValue($('statPresent'), s.present, v => pad(Math.round(v)), 900);
+      animateValue($('statAbsent'), s.absent + s.excused, v => pad(Math.round(v)), 900);
+      animateValue($('statLate'), s.late, v => pad(Math.round(v)), 900);
+    }
+
+    // ---------- RENDER: CHILDREN OVERVIEW TABLE ----------
+    function renderOverviewTable() {
+      const scoped = getScopedRecords();
+      const rows = [];
+
+      for (const c of state.children) {
+        if (state.studentFilter !== 'all' && String(c.id) !== String(state.studentFilter)) continue;
+        const own = scoped.filter(r => String(r.studentId) === String(c.id));
+        const s = summarize(own);
+        rows.push({ child: c, summary: s });
+      }
+
+      $('overviewMeta').textContent = `${rows.length} student${rows.length === 1 ? '' : 's'}`;
+
+      if (!rows.length) {
+        $('overviewBody').innerHTML = `<tr><td colspan="7"><div class="empty"><i class="fa-regular fa-folder-open"></i>No students match this filter.</div></td></tr>`;
+        return;
+      }
+
+      $('overviewBody').innerHTML = rows.map(({ child, summary }) => `
+        <tr data-student="${esc(child.id)}">
+          <td>
+            <div class="student-cell">
+              <div class="avatar">${esc(initials(child.full_name))}</div>
+              <div>
+                <div class="student-name">${esc(child.full_name)}</div>
+                <div class="student-class">Adm ${esc(child.admission_no || '—')}</div>
+              </div>
+            </div>
+          </td>
+          <td>${esc(child.class || '—')}</td>
+          <td>
+            <div class="rate-cell">
+              <div class="rate-bar"><span data-w="${summary.rate.toFixed(1)}"></span></div>
+              <div class="rate-num">${summary.rate.toFixed(0)}%</div>
+            </div>
+          </td>
+          <td><span class="num-pill num-present">${summary.present}</span></td>
+          <td><span class="num-pill num-absent">${summary.absent + summary.excused}</span></td>
+          <td><span class="num-pill num-late">${summary.late}</span></td>
+          <td style="text-align:right;">
+            <button class="view-details" data-open-student="${esc(child.id)}">
+              View details <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        $('overviewBody').querySelectorAll('.rate-bar span').forEach(el => {
+          el.style.width = el.dataset.w + '%';
+        });
+      }));
+    }
+
+    // ---------- RENDER: CALENDAR ----------
+    function renderCalendar() {
+      const year = state.calYear;
+      const month = state.calMonth;
+      $('calTitle').textContent = `${MONTHS[month]} ${year}`;
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const prevMonthDays = new Date(year, month, 0).getDate();
+
+      const scoped = getScopedRecords();
+      // Map of YYYY-MM-DD -> records[] (scoped to current session/term/student)
+      const byDate = {};
+      for (const r of scoped) {
+        if (!r.isSchoolDay) continue;
+        const k = r.date;
+        (byDate[k] = byDate[k] || []).push(r);
+      }
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const cells = [];
+
+      cells.push(...['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<div class="cal-day-name">${d}</div>`));
+
+      // Leading blanks
+      for (let i = firstDay - 1; i >= 0; i--) {
+        cells.push(`<div class="cal-cell other-month">${prevMonthDays - i}</div>`);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${year}-${pad(month + 1)}-${pad(d)}`;
+        const recs = byDate[dateStr] || [];
+        const school = isSchoolDay(dateStr);
+
+        let cls = 'no-record';
+        let tag = '';
+        if (!school) {
+          cls = 'no-record';
+          tag = 'No school';
+        } else if (recs.length) {
+          // Pick the worst status to display on the cell
+          const priority = ['absent', 'late', 'excused', 'present'];
+          let best = recs[0];
+          for (const p of priority) {
+            const hit = recs.find(r => key(r.status) === p);
+            if (hit) { best = hit; break; }
+          }
+          cls = toneOf(best.status);
+          tag = (best.status || '').slice(0, 3);
+        } else {
+          cls = 'no-record';
+        }
+
+        const isToday = dateStr === todayStr;
+        const isSelected = state.selectedCalDate === dateStr;
+
+        cells.push(`<div class="cal-cell ${cls} ${isToday ? 'today' : ''} ${isSelected ? 'selected' : ''}" data-date="${dateStr}" title="${esc(dateStr)}">
+          <span class="cal-day-num">${d}</span>
+          ${tag ? `<span class="cal-tag">${esc(tag)}</span>` : ''}
+        </div>`);
+      }
+
+      // Trailing blanks
+      const trailing = (7 - ((firstDay + daysInMonth) % 7)) % 7;
+      for (let i = 1; i <= trailing; i++) {
+        cells.push(`<div class="cal-cell other-month">${i}</div>`);
+      }
+
+      $('calGrid').innerHTML = cells.join('');
+
+      $('calGrid').querySelectorAll('.cal-cell[data-date]').forEach(cell => {
+        cell.addEventListener('click', () => {
+          state.selectedCalDate = cell.dataset.date;
+          renderCalendar();
+          renderCalendarDetail();
+        });
       });
-      const rate = total > 0 ? ((present + late * 0.5 + excused * 0.8) / total) * 100 : 0;
 
-      countRate($('statRate'), rate);
-      countUp($('statAbsences'), absent);
-      countUp($('statLate'), late);
+      renderCalendarDetail();
+    }
+
+    function renderCalendarDetail() {
+      const detail = $('calDetail');
+      if (!state.selectedCalDate) {
+        detail.innerHTML = `<h4>Select a date</h4><div class="cal-detail-empty">Click any recorded day to view attendance details.</div>`;
+        return;
+      }
+      const dateStr = state.selectedCalDate;
+      const recs = getScopedRecords().filter(r => r.date === dateStr && r.isSchoolDay);
+
+      if (!isSchoolDay(dateStr)) {
+        detail.innerHTML = `<h4>${esc(fmtLongDate(dateStr))}</h4><div class="cal-detail-empty">No school on this day.</div>`;
+        return;
+      }
+      if (!recs.length) {
+        detail.innerHTML = `<h4>${esc(fmtLongDate(dateStr))}</h4><div class="cal-detail-empty">No attendance recorded for this day.</div>`;
+        return;
+      }
+      detail.innerHTML = `<h4>${esc(fmtLongDate(dateStr))}</h4>` + recs.map(r => `
+        <div class="cal-detail-row">
+          <span class="badge ${toneOf(r.status)}">${esc(r.status || '—')}</span>
+          <div style="flex:1; min-width:0;">
+            <div style="font-weight:600; color:var(--navy); font-size:.86rem;">${esc(r.studentName)}</div>
+            <div class="cal-detail-meta">${esc(r.className)}${r.arrival && r.arrival !== '—' ? ' · Arrived ' + esc(r.arrival) : ''}${r.remark ? ' · ' + esc(r.remark) : ''}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---------- RENDER: ANALYTICS ----------
+    function renderAnalytics() {
+      const scoped = getScopedRecords();
+
+      // Monthly trend (of selected session/term)
+      const months = {};
+      for (const r of scoped) {
+        if (!r.isSchoolDay) continue;
+        const d = new Date(r.date);
+        if (isNaN(d)) continue;
+        const k = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+        if (!months[k]) months[k] = { present: 0, absent: 0, late: 0, excused: 0 };
+        const t = key(r.status);
+        if (t === 'present') months[k].present++;
+        else if (t === 'absent') months[k].absent++;
+        else if (t === 'late') months[k].late++;
+        else if (t === 'excused') months[k].excused++;
+      }
+      const monthKeys = Object.keys(months).sort();
+      const trendData = monthKeys.map(k => {
+        const s = months[k];
+        const rate = computeRate(s);
+        const [y, m] = k.split('-').map(Number);
+        return { label: MONTHS_SHORT[m - 1], rate, s };
+      });
+
+      if (!trendData.length) {
+        $('trendBars').innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--muted); font-size:.86rem; align-self:center; font-style:italic;">No trend data for this session and term.</div>`;
+      } else {
+        const maxRate = 100;
+        $('trendBars').innerHTML = trendData.map(t => `
+          <div class="trend-col" title="${esc(t.label)}: ${t.rate.toFixed(1)}%">
+            <div class="trend-val">${t.rate.toFixed(0)}%</div>
+            <div class="trend-track"><div class="trend-fill" style="height:${(t.rate / maxRate) * 100}%"></div></div>
+            <div class="trend-label">${esc(t.label)}</div>
+          </div>
+        `).join('');
+      }
+
+      // Per-child comparison (scoped)
+      const comparisons = [];
+      for (const c of state.children) {
+        if (state.studentFilter !== 'all' && String(c.id) !== String(state.studentFilter)) continue;
+        const own = scoped.filter(r => String(r.studentId) === String(c.id));
+        const s = summarize(own);
+        comparisons.push({ name: c.full_name.split(' ')[0], full: c.full_name, rate: s.rate, count: s.total });
+      }
+      comparisons.sort((a, b) => b.rate - a.rate);
+
+      $('compareList').innerHTML = comparisons.length
+        ? comparisons.map(c => `
+          <div class="compare-row">
+            <div class="compare-name" title="${esc(c.full)}">${esc(c.name)}</div>
+            <div class="compare-bar"><span data-w="${c.rate.toFixed(1)}"></span></div>
+            <div class="compare-pct">${c.rate.toFixed(0)}%</div>
+          </div>`).join('')
+        : `<div style="color:var(--muted); font-size:.84rem; font-style:italic;">No data.</div>`;
+
+      // Punctuality
+      const lateRecords = scoped.filter(r => key(r.status) === 'late');
+      const lateByStudent = {};
+      lateRecords.forEach(r => { lateByStudent[r.studentName] = (lateByStudent[r.studentName] || 0) + 1; });
+      const lateEntries = Object.entries(lateByStudent).sort((a, b) => b[1] - a[1]);
+      const totalLate = lateRecords.length;
+
+      $('punctualityList').innerHTML = totalLate === 0
+        ? `<div style="color:var(--muted); font-size:.84rem; font-style:italic;">No late arrivals recorded in this period.</div>`
+        : `<div class="mini-row"><span>Total late arrivals</span><b>${totalLate}</b></div>` +
+          lateEntries.slice(0, 4).map(([name, count]) => `
+            <div class="mini-row">
+              <span><small>${esc(name)}</small></span>
+              <b>${count}</b>
+            </div>`).join('');
+
+      // Absence insights
+      const absRecords = scoped.filter(r => key(r.status) === 'absent');
+      const absByStudent = {};
+      absRecords.forEach(r => { absByStudent[r.studentName] = (absByStudent[r.studentName] || 0) + 1; });
+      const absEntries = Object.entries(absByStudent).sort((a, b) => b[1] - a[1]);
+      const absDates = {};
+      absRecords.forEach(r => { absDates[r.date] = (absDates[r.date] || 0) + 1; });
+      const mostFrequentAbs = Object.entries(absDates).sort((a, b) => b[1] - a[1])[0];
+
+      $('absenceList').innerHTML = absRecords.length === 0
+        ? `<div style="color:var(--muted); font-size:.84rem; font-style:italic;">No absences recorded in this period.</div>`
+        : `<div class="mini-row"><span>Total absences</span><b>${absRecords.length}</b></div>` +
+          (absEntries[0] ? `<div class="mini-row"><span>Most affected</span><b>${esc(absEntries[0][0].split(' ')[0])} (${absEntries[0][1]})</b></div>` : '') +
+          (mostFrequentAbs ? `<div class="mini-row"><span>Most frequent date</span><b>${esc(fmtDate(mostFrequentAbs[0]))} (${mostFrequentAbs[1]})</b></div>` : '');
+
       requestAnimationFrame(() => requestAnimationFrame(() => {
-        $('rateMeter').style.width = Math.min(100, rate) + '%';
+        document.querySelectorAll('#compareList .compare-bar span').forEach(el => {
+          el.style.width = el.dataset.w + '%';
+        });
       }));
     }
 
-    function renderCards() {
-      const list = shown();
+    // ---------- RENDER: RECORDS TABLE ----------
+    function renderRecords() {
+      const visible = getVisibleRecords();
+      const perPage = state.recordsPerPage;
+      const totalPages = Math.max(1, Math.ceil(visible.length / perPage));
+      if (state.recordsPage > totalPages) state.recordsPage = totalPages;
 
-      if (list.length === 0) {
-        $('attendanceCards').innerHTML = `<div class="empty"><i class="fa-regular fa-folder-open"></i>No students match this filter.</div>`;
-        return;
+      const start = (state.recordsPage - 1) * perPage;
+      const page = visible.slice(start, start + perPage);
+
+      $('recordsMeta').textContent = `${visible.length} record${visible.length === 1 ? '' : 's'}`;
+
+      if (!visible.length) {
+        $('recordsBody').innerHTML = `<tr><td colspan="5"><div class="empty"><i class="fa-regular fa-calendar"></i>No attendance records match your filters.</div></td></tr>`;
+      } else {
+        $('recordsBody').innerHTML = page.map(r => `
+          <tr>
+            <td>
+              <div class="rec-date">${esc(fmtDate(r.date))}</div>
+              <div class="rec-day">${esc(dayName(r.date))}</div>
+            </td>
+            <td>
+              <div class="student-name" style="font-size:.88rem;">${esc(r.studentName)}</div>
+              <div class="student-class">${esc(r.className)}</div>
+            </td>
+            <td><span class="badge ${toneOf(r.status)}">${esc(r.status || '—')}</span></td>
+            <td>${r.arrival && r.arrival !== '—' ? esc(r.arrival) : '—'}</td>
+            <td class="rec-remark">${esc(r.remark || '—')}</td>
+          </tr>
+        `).join('');
       }
 
-      $('attendanceCards').innerHTML = list.map((c, i) => {
-        const d = attendanceByStudent[c.id] || { records: [], summary: EMPTY() };
-        const s = d.summary;
-        const rate = Math.min(100, Math.max(0, Number(s.rate) || 0));
-        const recs = [...d.records].sort(byDate);
-        const latest = recs.length ? recs[recs.length - 1].status || 'Present' : 'No data';
-        const tot = s.total || (s.present + s.absent + s.late + s.excused) || 0;
-        const seg = (n, cls) => `<i class="${cls}" data-w="${tot ? (n / tot * 100).toFixed(1) : 0}"></i>`;
-        const strip = recs.slice(-14).map((r, k) =>
-          `<i class="${dotOf(r.status)}" style="--k:${k}" title="${esc(formatDate(r.date))}: ${esc(r.status || '—')}"></i>`
-        ).join('');
+      const from = visible.length ? start + 1 : 0;
+      const to = Math.min(start + perPage, visible.length);
+      $('pageInfo').textContent = visible.length ? `Showing ${from}–${to} of ${visible.length}` : 'No records';
 
-        return `
-          <article class="acard" style="--i:${Math.min(i, 8)}">
-            <div class="acard-head">
-              <div class="avatar">${esc(initials(c.full_name))}</div>
-              <div class="who"><b>${esc(c.full_name)}</b><span>${esc(c.class || '—')}</span></div>
-              <span class="badge ${toneOf(latest)}">${esc(latest)}</span>
-            </div>
-            <div class="acard-mid">
-              <div class="ring">
-                <svg viewBox="0 0 84 84"><circle class="tk" cx="42" cy="42" r="36"/><circle class="bar" cx="42" cy="42" r="36" data-off="${(226.2 * (1 - rate / 100)).toFixed(1)}"/></svg>
-                <div class="ring-num">${rate}%</div>
-              </div>
-              <div class="counts">
-                <div class="c"><span class="dot d-present"></span>Present<b>${s.present ?? 0}</b></div>
-                <div class="c"><span class="dot d-absent"></span>Absent<b>${s.absent ?? 0}</b></div>
-                <div class="c"><span class="dot d-late"></span>Late<b>${s.late ?? 0}</b></div>
-                <div class="c"><span class="dot d-excused"></span>Excused<b>${s.excused ?? 0}</b></div>
-              </div>
-            </div>
-            <div class="stack">${seg(s.present, 'd-present')}${seg(s.late, 'd-late')}${seg(s.excused, 'd-excused')}${seg(s.absent, 'd-absent')}</div>
-            <div class="cap">${strip ? 'Last ' + Math.min(14, recs.length) + ' school days' : 'No records yet'}</div>
-            ${strip ? `<div class="strip">${strip}</div>` : ''}
-            <button class="link" data-history="${esc(c.id)}">View attendance history <i class="fa-solid fa-arrow-right"></i></button>
-          </article>`;
-      }).join('');
-
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        document.querySelectorAll('#attendanceCards .bar').forEach(el => { el.style.strokeDashoffset = el.dataset.off; });
-        document.querySelectorAll('#attendanceCards .stack i').forEach(el => { el.style.width = el.dataset.w + '%'; });
-      }));
+      const controls = [];
+      controls.push(`<button class="page-btn" data-page="${state.recordsPage - 1}" ${state.recordsPage <= 1 ? 'disabled' : ''} aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>`);
+      for (let i = 1; i <= totalPages; i++) {
+        if (totalPages > 7 && i > 1 && i < totalPages && Math.abs(i - state.recordsPage) > 1) {
+          if (i === 2 || i === totalPages - 1) controls.push(`<span style="color:var(--muted); padding:0 .25rem;">…</span>`);
+          continue;
+        }
+        controls.push(`<button class="page-btn ${i === state.recordsPage ? 'active' : ''}" data-page="${i}">${i}</button>`);
+      }
+      controls.push(`<button class="page-btn" data-page="${state.recordsPage + 1}" ${state.recordsPage >= totalPages ? 'disabled' : ''} aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>`);
+      $('pageControls').innerHTML = controls.join('');
     }
 
-    function renderLog() {
-      const all = [];
-      shown().forEach(c => (attendanceByStudent[c.id]?.records || []).forEach(r => all.push({ student: c, ...r })));
-      const recent = all.sort((a, b) => byDate(b, a)).slice(0, 7);
+    // ---------- RENDER: RECENT ACTIVITY ----------
+    function renderActivity() {
+      const recent = [...getScopedRecords()]
+        .filter(r => r.isSchoolDay && r.status && r.status !== '—')
+        .sort((a, b) => new Date(b.date) - new Date(a.date))
+        .slice(0, 7);
 
-      $('logMeta').textContent = `${recent.length} record${recent.length === 1 ? '' : 's'}`;
-
-      if (recent.length === 0) {
-        $('logList').innerHTML = `<div class="empty"><i class="fa-regular fa-calendar"></i>No attendance records yet.</div>`;
+      if (!recent.length) {
+        $('activityList').innerHTML = `<div class="empty"><i class="fa-regular fa-calendar"></i>No recent attendance activity.</div>`;
         return;
       }
 
-      $('logList').innerHTML = recent.map((r, i) => `
-        <div class="tl-item" style="--i:${i}">
-          <div class="tl-dot ${toneOf(r.status)}"><i class="fa-solid ${ICON[key(r.status)] || 'fa-minus'}"></i></div>
-          <div class="tl-main">
-            <div class="tl-name">${esc((r.student.full_name || '').split(' ')[0])}</div>
-            <div class="tl-meta">${esc(formatDate(r.date))}${r.arrival_time ? ', arrived ' + esc(r.arrival_time) : ''}</div>
+      $('activityList').innerHTML = recent.map((r, i) => `
+        <div class="activity-item" style="--i:${i}">
+          <div class="activity-dot ${toneOf(r.status)}"><i class="fa-solid ${iconOf(r.status)}"></i></div>
+          <div class="activity-main">
+            <div class="activity-title">${esc(r.studentName.split(' ')[0])} · ${esc(r.status)}</div>
+            <div class="activity-meta">${esc(fmtDate(r.date))}${r.arrival && r.arrival !== '—' ? ', arrived ' + esc(r.arrival) : ''}${r.remark ? ' · ' + esc(r.remark) : ''}</div>
           </div>
           <span class="badge ${toneOf(r.status)}">${esc(r.status || '—')}</span>
-        </div>`).join('');
+        </div>
+      `).join('');
     }
 
+    // ---------- RENDER: ALL ----------
     function renderAll() {
-      renderStats();
-      renderCards();
-      renderLog();
+      renderSummary();
+      renderOverviewTable();
+      renderCalendar();
+      renderAnalytics();
+      renderRecords();
+      renderActivity();
     }
 
-    filterStudent.addEventListener('change', (e) => {
-      state.student = e.target.value;
+    // ---------- EVENTS: FILTERS ----------
+    $('filterSession').addEventListener('change', (e) => {
+      state.session = e.target.value;
+      state.recordsPage = 1;
+      state.selectedCalDate = null;
       renderAll();
     });
-    filterSession.addEventListener('change', renderAll);
-    $('termTabs').addEventListener('click', (e) => {
-      const tab = e.target.closest('.tab');
-      if (!tab) return;
-      state.term = tab.dataset.term;
-      document.querySelectorAll('#termTabs .tab').forEach(t => t.classList.toggle('active', t === tab));
+    $('filterTerm').addEventListener('change', (e) => {
+      state.term = e.target.value;
+      state.recordsPage = 1;
+      state.selectedCalDate = null;
+      renderAll();
+    });
+    $('filterStudent').addEventListener('change', (e) => {
+      state.studentFilter = e.target.value;
+      state.recordsPage = 1;
+      state.selectedCalDate = null;
       renderAll();
     });
 
+    // ---------- EVENTS: RECORDS TOOLBAR ----------
+    let searchTimer;
+    $('recordsSearch').addEventListener('input', (e) => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.recordsSearch = e.target.value;
+        state.recordsPage = 1;
+        renderRecords();
+      }, 150);
+    });
+    $('statusChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      state.recordsStatus = chip.dataset.status;
+      state.recordsPage = 1;
+      document.querySelectorAll('#statusChips .chip').forEach(c => c.classList.toggle('active', c === chip));
+      renderRecords();
+    });
+    $('pageControls').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-page]');
+      if (!btn || btn.disabled) return;
+      const p = Number(btn.dataset.page);
+      if (!p || p < 1) return;
+      state.recordsPage = p;
+      renderRecords();
+    });
+
+    // ---------- EVENTS: CALENDAR NAV ----------
+    $('calPrev').addEventListener('click', () => {
+      state.calMonth--;
+      if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+      state.selectedCalDate = null;
+      renderCalendar();
+    });
+    $('calNext').addEventListener('click', () => {
+      state.calMonth++;
+      if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+      state.selectedCalDate = null;
+      renderCalendar();
+    });
+
+    // ---------- EVENTS: OVERVIEW TABLE -> DRAWER ----------
+    $('overviewBody').addEventListener('click', (e) => {
+      const row = e.target.closest('tr[data-student]');
+      if (!row) return;
+      openStudentDrawer(row.dataset.student);
+    });
+
+    // ---------- DRAWER: STUDENT DETAILS ----------
     const drawerOverlay = $('drawerOverlay');
     const drawerBody = $('drawerBody');
 
-    function openHistory(id) {
-      const st = children.find(c => String(c.id) === String(id));
-      if (!st) return;
-      const d = attendanceByStudent[st.id] || { records: [], summary: EMPTY() };
-      const s = d.summary;
-      const asc = [...d.records].sort(byDate);
-      const desc = [...asc].reverse();
+    function openStudentDrawer(studentId) {
+      const child = state.children.find(c => String(c.id) === String(studentId));
+      if (!child) return;
+      const own = getScopedRecords().filter(r => String(r.studentId) === String(studentId));
+      const s = summarize(own);
+      const desc = [...own].sort((a, b) => new Date(b.date) - new Date(a.date));
 
-      $('drawerTitle').textContent = 'Attendance history';
-      $('drawerSub').textContent = `${st.full_name} — ${st.class || '—'}`;
+      $('drawerTitle').textContent = child.full_name || 'Student attendance';
+      $('drawerSub').textContent = `${child.class || '—'}${child.admission_no ? ' · Adm ' + child.admission_no : ''}`;
 
-      if (asc.length === 0) {
-        drawerBody.innerHTML = `<div class="empty"><i class="fa-regular fa-calendar"></i>No attendance records for this student yet.</div>`;
-      } else {
-        const months = {};
-        asc.forEach(r => {
-          const dt = new Date(r.date);
-          if (isNaN(dt)) return;
-          const k = dt.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
-          months[k] = months[k] || { present: 0, total: 0, absent: 0, late: 0 };
-          months[k].total++;
-          if (key(r.status) === 'present') months[k].present++;
-          if (key(r.status) === 'absent') months[k].absent++;
-          if (key(r.status) === 'late') months[k].late++;
-        });
-        const monthRows = Object.entries(months).map(([m, v]) => {
-          const rate = v.total ? Math.round(v.present / v.total * 100) : 0;
-          return `<div class="mrow"><div><b>${esc(m)}</b><small>${v.present} present, ${v.absent} absent, ${v.late} late — ${rate}%</small></div><div class="mbar"><span data-w="${rate}"></span></div></div>`;
-        }).join('');
-
-        const daily = desc.map(r => `
-          <div class="hrow">
-            <div>${esc(formatDate(r.date))}<small>${esc(dayName(r.date))}</small></div>
-            <span class="tl-meta">${esc(r.arrival_time || '—')}</span>
-            <span class="badge ${toneOf(r.status)}">${esc(r.status || '—')}</span>
-          </div>`).join('');
-
-        const absences = desc.filter(r => key(r.status) === 'absent');
-        const lates = desc.filter(r => key(r.status) === 'late');
-        const absHtml = absences.length
-          ? absences.map(r => `<div class="hrow"><div>${esc(formatDate(r.date))}<small>${esc(r.note || 'No reason recorded')}</small></div><span></span><span class="badge t-overdue">Absent</span></div>`).join('')
-          : `<div class="muted-i">No absences recorded.</div>`;
-        const lateHtml = lates.length
-          ? lates.map(r => `<div class="hrow"><div>${esc(formatDate(r.date))}<small>${esc(r.note || 'Late arrival')}</small></div><span class="tl-meta">${esc(r.arrival_time || '—')}</span><span class="badge t-pending">Late</span></div>`).join('')
-          : `<div class="muted-i">No late arrivals recorded.</div>`;
-
-        drawerBody.innerHTML = `
-          <section class="d-sec" style="--i:0">
-            <div class="tiles">
-              <div class="tile"><small>Present</small><b>${s.present ?? 0}</b></div>
-              <div class="tile"><small>Absent</small><b>${s.absent ?? 0}</b></div>
-              <div class="tile"><small>Late</small><b>${s.late ?? 0}</b></div>
-              <div class="tile"><small>Rate</small><b>${s.rate ?? 0}%</b></div>
-            </div>
-          </section>
-          <section class="d-sec" style="--i:1"><h4>Monthly summary</h4>${monthRows}</section>
-          <section class="d-sec" style="--i:2"><h4>Daily records</h4><div class="hscroll">${daily}</div></section>
-          <section class="d-sec" style="--i:3"><h4>Absence history</h4>${absHtml}</section>
-          <section class="d-sec" style="--i:4"><h4>Late arrivals</h4>${lateHtml}</section>
-          <section class="d-sec d-actions" style="--i:5"><button class="btn btn-primary" onclick="window.print()"><i class="fa-solid fa-print"></i> Print report</button></section>`;
+      // Monthly breakdown
+      const months = {};
+      for (const r of own) {
+        if (!r.isSchoolDay) continue;
+        const d = new Date(r.date);
+        if (isNaN(d)) continue;
+        const k = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+        months[k] = months[k] || { present: 0, absent: 0, late: 0, excused: 0 };
+        const t = key(r.status);
+        if (months[k][t] !== undefined) months[k][t]++;
       }
+      const monthRows = Object.entries(months)
+        .sort(([a], [b]) => b.localeCompare(a))
+        .map(([k, v]) => {
+          const rate = computeRate(v);
+          const [y, m] = k.split('-').map(Number);
+          return `
+            <div class="d-month">
+              <div class="d-month-label">${MONTHS[m - 1]} ${y}</div>
+              <div class="d-month-bar"><span style="width:${rate.toFixed(1)}%"></span></div>
+              <div class="d-month-pct">${rate.toFixed(0)}%</div>
+            </div>`;
+        }).join('') || `<div style="color:var(--muted); font-size:.84rem; font-style:italic;">No monthly data.</div>`;
+
+      const historyRows = desc.slice(0, 25).map(r => `
+        <div class="d-row">
+          <div class="d-row-date">${esc(fmtDate(r.date))}</div>
+          <div class="d-row-remark">${esc(r.remark || (r.arrival && r.arrival !== '—' ? 'Arrived ' + r.arrival : '—'))}</div>
+          <span class="badge ${toneOf(r.status)}">${esc(r.status || '—')}</span>
+        </div>`).join('') || `<div style="color:var(--muted); font-size:.84rem; font-style:italic;">No history recorded.</div>`;
+
+      const absRows = desc.filter(r => key(r.status) === 'absent').slice(0, 8).map(r => `
+        <div class="d-row">
+          <div class="d-row-date">${esc(fmtDate(r.date))}</div>
+          <div class="d-row-remark">${esc(r.remark || 'No reason recorded')}</div>
+          <span class="badge absent">Absent</span>
+        </div>`).join('');
+
+      const lateRows = desc.filter(r => key(r.status) === 'late').slice(0, 8).map(r => `
+        <div class="d-row">
+          <div class="d-row-date">${esc(fmtDate(r.date))}</div>
+          <div class="d-row-remark">${esc(r.arrival && r.arrival !== '—' ? 'Arrived ' + r.arrival : 'Late')}${r.remark ? ' · ' + esc(r.remark) : ''}</div>
+          <span class="badge late">Late</span>
+        </div>`).join('');
+
+      drawerBody.innerHTML = `
+        <section class="d-sec" style="--i:0">
+          <div class="d-hero">
+            <div class="avatar">${esc(initials(child.full_name))}</div>
+            <div>
+              <div class="d-hero-name">${esc(child.full_name)}</div>
+              <div class="d-hero-meta">${esc(child.class || '—')}${child.admission_no ? ' · Adm ' + esc(child.admission_no) : ''}</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="d-sec" style="--i:1">
+          <h4>Overall attendance</h4>
+          <div class="d-tiles">
+            <div class="d-tile"><small>Rate</small><b>${s.rate.toFixed(0)}%</b></div>
+            <div class="d-tile present"><small>Present</small><b>${s.present}</b></div>
+            <div class="d-tile absent"><small>Absent</small><b>${s.absent + s.excused}</b></div>
+            <div class="d-tile late"><small>Late</small><b>${s.late}</b></div>
+          </div>
+        </section>
+
+        <section class="d-sec" style="--i:2">
+          <h4>Monthly breakdown</h4>
+          <div class="d-monthly">${monthRows}</div>
+        </section>
+
+        <section class="d-sec" style="--i:3">
+          <h4>Attendance history</h4>
+          <div class="d-list">${historyRows}</div>
+        </section>
+
+        ${absRows ? `<section class="d-sec" style="--i:4"><h4>Absence history</h4><div class="d-list">${absRows}</div></section>` : ''}
+        ${lateRows ? `<section class="d-sec" style="--i:5"><h4>Late arrivals</h4><div class="d-list">${lateRows}</div></section>` : ''}
+
+        <section class="d-sec" style="--i:6">
+          <div class="d-note">
+            <b>Note:</b> Attendance records are managed by the school. If you believe a record is incorrect, contact the class teacher or school office.
+          </div>
+        </section>
+      `;
 
       drawerBody.scrollTop = 0;
       drawerOverlay.classList.add('open');
       document.body.style.overflow = 'hidden';
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        drawerBody.querySelectorAll('.mbar span').forEach(el => { el.style.width = el.dataset.w + '%'; });
-      }));
     }
 
     function closeDrawer() {
       drawerOverlay.classList.remove('open');
       document.body.style.overflow = '';
     }
-
     $('drawerClose').addEventListener('click', closeDrawer);
     drawerOverlay.addEventListener('click', (e) => {
       if (e.target === drawerOverlay) closeDrawer();
     });
-    $('attendanceCards').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-history]');
-      if (b) openHistory(b.dataset.history);
-    });
 
+    // ---------- SIGN-OUT ----------
     const signOutModal = $('signOutModal');
     const modalConfirm = $('modalConfirm');
-
-    function openSignOutModal() {
-      signOutModal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeSignOutModal() {
-      signOutModal.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
+    function openSignOutModal() { signOutModal.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeSignOutModal() { signOutModal.classList.remove('open'); document.body.style.overflow = ''; }
     $('topbarSignOut').addEventListener('click', openSignOutModal);
     $('modalCancel').addEventListener('click', closeSignOutModal);
-    signOutModal.addEventListener('click', (e) => {
-      if (e.target === signOutModal) closeSignOutModal();
-    });
+    signOutModal.addEventListener('click', (e) => { if (e.target === signOutModal) closeSignOutModal(); });
 
     modalConfirm.addEventListener('click', async () => {
       modalConfirm.disabled = true;
@@ -1473,6 +2483,7 @@
       else if (sidebar.classList.contains('open')) closeSidebar();
     });
 
+    // ---------- INIT ----------
     loadAttendance();
   </script>
 </body>
