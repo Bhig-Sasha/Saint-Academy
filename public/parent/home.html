@@ -9,10 +9,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 <style>
-    /* ============================================================
-       MIDNIGHT BLUE & SKY — Parent Portal
-       ========================================================= */
-
     :root {
       --navy: #142B4A;
       --navy-deep: #0B1B31;
@@ -58,9 +54,6 @@
     ::-webkit-scrollbar-thumb { background: #B7C6DA; border-radius: 99px; border: 2px solid var(--bg); }
     ::-webkit-scrollbar-thumb:hover { background: #8FA5C2; }
 
-    /* ============================================================
-       SIDEBAR
-       ========================================================= */
     .overlay {
       position: fixed; inset: 0;
       background: rgba(11,27,49,.55);
@@ -155,9 +148,6 @@
     .nav-item.active .nav-icon { color: var(--cyan); }
     .account { margin-top: auto; }
 
-    /* ============================================================
-       HEADER
-       ========================================================= */
     .page {
       flex: 1;
       display: flex; flex-direction: column;
@@ -183,15 +173,6 @@
       background: #fff;
       color: var(--navy);
       cursor: pointer;
-    }
-
-    .topbar-title {
-      font-weight: 700;
-      color: var(--navy);
-      font-size: .98rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .topbar-right { display: flex; align-items: center; gap: .7rem; }
@@ -233,9 +214,6 @@
       color: var(--danger);
     }
 
-    /* ============================================================
-       MAIN
-       ========================================================= */
     .main {
       padding: 1.75rem 2.25rem 2rem;
       max-width: 1280px;
@@ -251,9 +229,6 @@
     }
     .loaded .reveal { opacity: 1; transform: none; }
 
-    /* ============================================================
-       HERO
-       ========================================================= */
     .hero {
       position: relative;
       overflow: hidden;
@@ -359,9 +334,6 @@
     }
     .ring-sub { font-size: .75rem; color: #A9CBEA; margin-top: .25rem; }
 
-    /* ============================================================
-       STATS
-       ========================================================= */
     .stats {
       display: grid;
       grid-template-columns: repeat(3,1fr);
@@ -414,9 +386,6 @@
       transition: width 1.4s var(--ease) .5s;
     }
 
-    /* ============================================================
-       PANELS
-       ========================================================= */
     .grid {
       display: grid;
       grid-template-columns: 1.05fr 1fr;
@@ -546,9 +515,6 @@
       font-size: .86rem;
     }
 
-    /* ============================================================
-       SKELETON
-       ========================================================= */
     .sk {
       background: linear-gradient(90deg,#E5ECF5,#F6F9FD,#E5ECF5);
       background-size: 200% 100%;
@@ -575,9 +541,6 @@
     .loaded .page-content { display: block; }
     .loaded .page-skeleton { display: none; }
 
-    /* ============================================================
-       FOOTER
-       ========================================================= */
     .footer {
       margin-top: 1.75rem;
       padding-top: 1.1rem;
@@ -586,9 +549,6 @@
       color: var(--muted);
     }
 
-    /* ============================================================
-       MODAL
-       ========================================================= */
     .modal-overlay {
       position: fixed; inset: 0;
       background: rgba(11,27,49,.55);
@@ -636,9 +596,6 @@
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-danger:hover { background: #9A2F2F; }
 
-    /* ============================================================
-       RESPONSIVE
-       ========================================================= */
     @media (max-width: 1100px) {
       .topbar { padding: .8rem 1.5rem; }
       .main { padding: 1.5rem; }
@@ -737,7 +694,6 @@
   <header class="topbar">
     <div class="topbar-left">
       <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-      <span class="topbar-title">Parent Portal</span>
     </div>
     <div class="topbar-right">
       <span class="session" id="sessionBadge">Session —</span>
@@ -869,7 +825,6 @@
     requestAnimationFrame(step);
   }
 
-  // Sidebar
   const sidebar = $('sidebar');
   const overlay = $('sidebarOverlay');
   const burger = $('hamburgerBtn');
@@ -1036,7 +991,6 @@
     }
   }
 
-  // Sign out
   const modal = $('signOutModal');
   const confirmBtn = $('modalConfirm');
 
