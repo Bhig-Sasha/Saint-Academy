@@ -11,8 +11,7 @@
   <style>
     /* ============================================================
        MIDNIGHT BLUE & SKY — Design System
-       ========================================================= */
-
+       ============================================================ */
     :root {
       --navy: #142B4A;
       --navy-deep: #0B1B31;
@@ -37,15 +36,8 @@
       --ease: cubic-bezier(.22,1,.36,1);
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html, body {
-      height: 100%;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
 
     body {
       background: var(--bg);
@@ -54,21 +46,15 @@
       line-height: 1.5;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    button, input {
-      font-family: inherit;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 2px;
-    }
+    button, input { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
     /* ============================================================
        SPLIT LAYOUT
-       ========================================================= */
-
+       ============================================================ */
     .split {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -77,8 +63,7 @@
 
     /* ============================================================
        LEFT PANEL — BRANDING
-       ========================================================= */
-
+       ============================================================ */
     .brand-panel {
       background: linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
       color: #fff;
@@ -87,8 +72,10 @@
       flex-direction: column;
       position: relative;
       overflow: hidden;
+      isolation: isolate;
     }
 
+    /* Floating gradient orbs */
     .brand-panel::before,
     .brand-panel::after {
       content: "";
@@ -96,22 +83,43 @@
       border-radius: 50%;
       pointer-events: none;
       filter: blur(75px);
+      z-index: 0;
     }
-
     .brand-panel::before {
-      width: 420px;
-      height: 420px;
-      background: radial-gradient(circle, rgba(52,120,200,.35) 0%, rgba(52,120,200,0) 70%);
-      top: -140px;
-      right: -120px;
+      width: 460px; height: 460px;
+      background: radial-gradient(circle, rgba(52,120,200,.42) 0%, rgba(52,120,200,0) 70%);
+      top: -160px; right: -140px;
+      animation: floatOrbA 18s ease-in-out infinite alternate;
+    }
+    .brand-panel::after {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(53,185,197,.28) 0%, rgba(53,185,197,0) 70%);
+      bottom: -220px; left: -160px;
+      animation: floatOrbB 22s ease-in-out infinite alternate;
     }
 
-    .brand-panel::after {
-      width: 460px;
-      height: 460px;
-      background: radial-gradient(circle, rgba(53,185,197,.25) 0%, rgba(53,185,197,0) 70%);
-      bottom: -200px;
-      left: -140px;
+    @keyframes floatOrbA {
+      0%   { transform: translate3d(0,0,0) scale(1); }
+      100% { transform: translate3d(-40px, 40px, 0) scale(1.12); }
+    }
+    @keyframes floatOrbB {
+      0%   { transform: translate3d(0,0,0) scale(1); }
+      100% { transform: translate3d(60px, -30px, 0) scale(1.08); }
+    }
+
+    /* Fine grain overlay for a less "flat" look */
+    .brand-panel .grain {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .07;
+      background-image:
+        radial-gradient(rgba(255,255,255,.35) 1px, transparent 1px),
+        radial-gradient(rgba(255,255,255,.2) 1px, transparent 1px);
+      background-size: 22px 22px, 13px 13px;
+      background-position: 0 0, 11px 11px;
+      mix-blend-mode: overlay;
     }
 
     .brand-content {
@@ -126,37 +134,40 @@
       display: flex;
       align-items: center;
       gap: .85rem;
+      animation: fadeSlideIn .7s var(--ease) both;
     }
 
     .brand-mark {
-      width: 42px;
-      height: 42px;
+      width: 42px; height: 42px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--blue), var(--cyan));
-      display: grid;
-      place-items: center;
+      display: grid; place-items: center;
       font-size: 1.05rem;
       box-shadow: 0 8px 20px rgba(53,185,197,.35);
       flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.35) 50%, transparent 75%);
+      transform: translateX(-100%);
+      animation: shimmer 4.5s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%, 60% { transform: translateX(-100%); }
+      100%    { transform: translateX(100%); }
     }
 
-    .brand-school {
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -.01em;
-    }
-
-    .brand-portal {
-      font-size: .76rem;
-      color: #7EB8E8;
-      font-weight: 500;
-    }
+    .brand-school { font-weight: 800; font-size: 1.15rem; letter-spacing: -.01em; }
+    .brand-portal { font-size: .76rem; color: #7EB8E8; font-weight: 500; }
 
     .brand-pitch {
       margin: auto 0;
       padding: 2.5rem 0;
       max-width: 460px;
-      animation: rise .7s var(--ease) both;
     }
 
     .brand-pitch h1 {
@@ -165,12 +176,13 @@
       line-height: 1.18;
       letter-spacing: -.025em;
       margin-bottom: 1.1rem;
+      animation: fadeSlideIn .8s var(--ease) .08s both;
     }
-
     .brand-pitch p {
       font-size: .98rem;
       color: #C2D3E8;
       line-height: 1.65;
+      animation: fadeSlideIn .8s var(--ease) .16s both;
     }
 
     .brand-features {
@@ -179,26 +191,40 @@
       gap: .85rem;
       margin-top: 1.85rem;
     }
-
     .brand-feature {
       display: flex;
       align-items: center;
       gap: .8rem;
       font-size: .9rem;
       color: #D2E0F2;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: featureIn .55s var(--ease) forwards;
+    }
+    .brand-feature:nth-child(1) { animation-delay: .28s; }
+    .brand-feature:nth-child(2) { animation-delay: .38s; }
+    .brand-feature:nth-child(3) { animation-delay: .48s; }
+    .brand-feature:nth-child(4) { animation-delay: .58s; }
+
+    @keyframes featureIn {
+      to { opacity: 1; transform: none; }
     }
 
     .brand-feature-icon {
-      width: 24px;
-      height: 24px;
+      width: 24px; height: 24px;
       border-radius: 8px;
       background: rgba(53,185,197,.16);
       border: 1px solid rgba(53,185,197,.35);
       color: var(--cyan);
-      display: grid;
-      place-items: center;
+      display: grid; place-items: center;
       font-size: .72rem;
       flex-shrink: 0;
+      transition: transform .3s var(--ease), background .3s, border-color .3s;
+    }
+    .brand-feature:hover .brand-feature-icon {
+      transform: scale(1.15) rotate(-6deg);
+      background: rgba(53,185,197,.28);
+      border-color: rgba(53,185,197,.55);
     }
 
     .brand-footer {
@@ -208,46 +234,57 @@
       border-top: 1px solid rgba(255,255,255,.1);
       font-size: .78rem;
       color: #849EBF;
+      letter-spacing: .01em;
+      animation: fadeSlideIn .9s var(--ease) .65s both;
     }
 
     /* ============================================================
        RIGHT PANEL — SIGN-IN FORM
-       ========================================================= */
-
+       ============================================================ */
     .form-panel {
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 2.5rem 2rem;
       background: var(--bg);
+      position: relative;
+    }
+
+    /* very faint radial accent */
+    .form-panel::before {
+      content: "";
+      position: absolute;
+      width: 520px; height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(52,120,200,.08) 0%, rgba(52,120,200,0) 70%);
+      top: -200px; right: -160px;
+      pointer-events: none;
+      filter: blur(20px);
     }
 
     .form-wrap {
       width: 100%;
       max-width: 420px;
+      position: relative;
+      z-index: 1;
       animation: rise .65s var(--ease) both;
-    }
-
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(14px) scale(.99); }
-      to { opacity: 1; transform: none; }
     }
 
     .form-heading {
       margin-bottom: 1.5rem;
     }
-
     .form-heading h2 {
       font-size: 1.65rem;
       font-weight: 800;
       color: var(--navy);
       letter-spacing: -.02em;
       margin-bottom: .3rem;
+      animation: fadeSlideIn .7s var(--ease) .1s both;
     }
-
     .form-heading p {
       font-size: .9rem;
       color: var(--muted);
+      animation: fadeSlideIn .7s var(--ease) .18s both;
     }
 
     .form-card {
@@ -258,16 +295,27 @@
       border-radius: 16px;
       padding: 1.85rem;
       box-shadow: 0 14px 32px -18px rgba(20,43,74,.25);
+      animation: rise .8s var(--ease) .12s both;
+      transition: box-shadow .35s var(--ease), transform .35s var(--ease);
+    }
+    .form-card:hover {
+      box-shadow: 0 20px 44px -20px rgba(20,43,74,.32);
+      transform: translateY(-2px);
     }
 
+    /* top accent */
     .form-card::before {
       content: "";
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      background: linear-gradient(90deg, var(--blue), var(--cyan), var(--blue));
+      background-size: 200% 100%;
+      animation: accentShift 5s ease-in-out infinite;
+    }
+    @keyframes accentShift {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
     }
 
     .notice {
@@ -278,33 +326,19 @@
       margin-bottom: 1.15rem;
       line-height: 1.45;
       border: 1px solid transparent;
+      animation: noticeIn .35s var(--ease) both;
+    }
+    .notice.show { display: block; }
+    .notice.error   { color: var(--danger); background: var(--danger-bg); border-color: var(--danger-border); }
+    .notice.success { color: var(--ok);     background: var(--cyan-bg);   border-color: var(--cyan-border); }
+    .notice.info    { color: var(--info);   background: var(--info-bg);   border-color: var(--info-border); }
+
+    @keyframes noticeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: none; }
     }
 
-    .notice.show {
-      display: block;
-    }
-
-    .notice.error {
-      color: var(--danger);
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-    }
-
-    .notice.success {
-      color: var(--ok);
-      background: var(--cyan-bg);
-      border-color: var(--cyan-border);
-    }
-
-    .notice.info {
-      color: var(--info);
-      background: var(--info-bg);
-      border-color: var(--info-border);
-    }
-
-    .field {
-      margin-bottom: 1.15rem;
-    }
+    .field { margin-bottom: 1.15rem; }
 
     .field-label {
       display: block;
@@ -312,6 +346,7 @@
       font-weight: 600;
       color: var(--navy);
       margin-bottom: .4rem;
+      transition: color .2s;
     }
 
     .input-wrap {
@@ -329,23 +364,16 @@
       background: #fff;
       border: 1px solid var(--border-strong);
       border-radius: 10px;
-      transition: border-color .2s, box-shadow .2s;
+      transition: border-color .2s, box-shadow .2s, background .2s;
     }
-
-    .input-wrap input::placeholder {
-      color: var(--muted);
-    }
-
-    .input-wrap input:hover {
-      border-color: var(--blue);
-    }
-
+    .input-wrap input::placeholder { color: var(--muted); }
+    .input-wrap input:hover  { border-color: var(--blue); }
     .input-wrap input:focus {
       outline: none;
       border-color: var(--blue);
       box-shadow: 0 0 0 3px rgba(52,120,200,.15);
+      background: #fcfdff;
     }
-
     .input-wrap input:disabled {
       background: var(--bg);
       cursor: not-allowed;
@@ -357,21 +385,20 @@
       right: .5rem;
       background: none;
       border: none;
-      width: 2.1rem;
-      height: 2.1rem;
+      width: 2.1rem; height: 2.1rem;
       border-radius: 8px;
       cursor: pointer;
       color: var(--muted);
-      display: grid;
-      place-items: center;
+      display: grid; place-items: center;
       font-size: .88rem;
-      transition: color .2s, background .2s;
+      transition: color .2s, background .2s, transform .2s var(--ease);
     }
-
     .toggle-eye:hover {
       color: var(--blue);
       background: var(--info-bg);
+      transform: scale(1.06);
     }
+    .toggle-eye:active { transform: scale(.95); }
 
     .field-hint {
       font-size: .74rem;
@@ -397,14 +424,16 @@
       color: var(--text);
       cursor: pointer;
       user-select: none;
+      transition: color .2s;
     }
-
+    .remember-label:hover { color: var(--navy); }
     .remember-label input[type="checkbox"] {
-      width: 15px;
-      height: 15px;
+      width: 15px; height: 15px;
       accent-color: var(--blue);
       cursor: pointer;
+      transition: transform .15s var(--ease);
     }
+    .remember-label input[type="checkbox"]:active { transform: scale(.9); }
 
     .link-btn {
       background: none;
@@ -414,13 +443,23 @@
       color: var(--blue);
       cursor: pointer;
       padding: .15rem 0;
+      position: relative;
       transition: color .2s;
     }
-
-    .link-btn:hover {
-      color: var(--blue-hover);
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .link-btn::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -2px;
+      height: 1.5px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .3s var(--ease);
+    }
+    .link-btn:hover { color: var(--blue-hover); }
+    .link-btn:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
     }
 
     .btn {
@@ -431,7 +470,9 @@
       border-radius: 10px;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: background .2s, border-color .2s, color .2s, transform .15s, box-shadow .2s;
+      transition: background .2s, border-color .2s, color .2s, transform .15s var(--ease), box-shadow .2s;
+      position: relative;
+      overflow: hidden;
     }
 
     .btn-primary {
@@ -439,21 +480,27 @@
       background: var(--navy);
       border-color: var(--navy);
     }
-
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.18) 50%, transparent 70%);
+      transform: translateX(-120%);
+      transition: transform .6s var(--ease);
+    }
     .btn-primary:hover {
       background: var(--navy-deep);
-      box-shadow: 0 8px 18px -8px rgba(20,43,74,.45);
+      box-shadow: 0 10px 22px -10px rgba(20,43,74,.55);
+      transform: translateY(-1px);
     }
-
-    .btn-primary:active {
-      transform: scale(.99);
-    }
-
+    .btn-primary:hover::after { transform: translateX(120%); }
+    .btn-primary:active { transform: scale(.99); }
     .btn-primary:disabled {
       background: #A0B8D4;
       border-color: #A0B8D4;
       cursor: not-allowed;
       box-shadow: none;
+      transform: none;
     }
 
     .divider {
@@ -467,7 +514,6 @@
       text-transform: uppercase;
       letter-spacing: .06em;
     }
-
     .divider::before,
     .divider::after {
       content: "";
@@ -483,37 +529,17 @@
       font-size: .86rem;
       padding: .72rem 1.1rem;
     }
-
     .btn-secondary:hover {
       background: var(--bg);
       border-color: var(--blue);
       color: var(--blue);
+      transform: translateY(-1px);
     }
-
-    .support-note {
-      text-align: center;
-      font-size: .8rem;
-      color: var(--muted);
-      margin-top: 1.35rem;
-      line-height: 1.6;
-    }
-
-    .support-note .link-btn {
-      font-size: .8rem;
-    }
-
-    .footer-note {
-      text-align: center;
-      font-size: .74rem;
-      color: var(--muted);
-      margin-top: 1.65rem;
-      line-height: 1.6;
-    }
+    .btn-secondary:active { transform: scale(.99); }
 
     /* ============================================================
        MODALS
-       ========================================================= */
-
+       ============================================================ */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -525,10 +551,13 @@
       justify-content: center;
       padding: 1.25rem;
       overflow-y: auto;
+      animation: overlayIn .25s var(--ease);
     }
+    .modal-overlay.open { display: flex; }
 
-    .modal-overlay.open {
-      display: flex;
+    @keyframes overlayIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
     }
 
     .modal {
@@ -539,13 +568,13 @@
       width: 100%;
       box-shadow: 0 30px 60px rgba(11,27,49,.35);
       border: 1px solid var(--border);
-      animation: modalIn .25s var(--ease);
+      animation: modalIn .3s var(--ease);
       overflow: hidden;
     }
 
     @keyframes modalIn {
-      from { opacity: 0; transform: translateY(12px) scale(.97); }
-      to { opacity: 1; transform: none; }
+      from { opacity: 0; transform: translateY(14px) scale(.97); }
+      to   { opacity: 1; transform: none; }
     }
 
     .modal-header {
@@ -557,57 +586,36 @@
       gap: 1rem;
       border-bottom: 1px solid #EDF0F4;
     }
-
     .modal-header::before {
       content: "";
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 3px;
       background: linear-gradient(90deg, var(--blue), var(--cyan));
     }
-
-    .modal-header h3 {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .modal-header p {
-      font-size: .8rem;
-      color: var(--muted);
-      margin-top: .2rem;
-      line-height: 1.45;
-    }
+    .modal-header h3 { font-size: 1.08rem; font-weight: 700; color: var(--navy); }
+    .modal-header p { font-size: .8rem; color: var(--muted); margin-top: .2rem; line-height: 1.45; }
 
     .modal-close {
-      width: 34px;
-      height: 34px;
+      width: 34px; height: 34px;
       border: 1px solid var(--border);
       background: #fff;
       border-radius: 10px;
       cursor: pointer;
       color: var(--muted);
-      display: grid;
-      place-items: center;
+      display: grid; place-items: center;
       flex-shrink: 0;
-      transition: transform .3s var(--ease), background .2s, color .2s;
+      transition: transform .35s var(--ease), background .2s, color .2s, border-color .2s;
     }
-
     .modal-close:hover {
       background: var(--bg);
       color: var(--navy);
+      border-color: var(--border-strong);
       transform: rotate(90deg);
     }
 
-    .modal-body {
-      padding: 1.35rem 1.5rem 1.5rem;
-    }
-
-    .modal-body .field:last-of-type {
-      margin-bottom: 0;
-    }
+    .modal-body { padding: 1.35rem 1.5rem 1.5rem; }
+    .modal-body .field:last-of-type { margin-bottom: 0; }
 
     .modal-actions {
       display: flex;
@@ -617,7 +625,6 @@
       padding-top: 1.05rem;
       border-top: 1px solid #EDF0F4;
     }
-
     .modal-actions .btn {
       width: auto;
       padding: .6rem 1.1rem;
@@ -625,15 +632,25 @@
     }
 
     /* ============================================================
-       RESPONSIVE
-       ========================================================= */
+       SHARED KEYFRAMES
+       ============================================================ */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px) scale(.99); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateX(-12px); }
+      to   { opacity: 1; transform: none; }
+    }
 
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
     @media (max-width: 960px) {
       .split { grid-template-columns: 1fr; }
       .brand-panel { display: none; }
       .form-panel { min-height: 100vh; padding: 2rem 1.25rem; }
     }
-
     @media (max-width: 520px) {
       .form-panel { padding: 1.5rem 1rem; }
       .form-heading h2 { font-size: 1.45rem; }
@@ -641,7 +658,6 @@
       .modal-actions { flex-direction: column-reverse; }
       .modal-actions .btn { width: 100%; }
     }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
@@ -655,6 +671,7 @@
   <div class="split">
     <!-- LEFT: Branding -->
     <aside class="brand-panel">
+      <div class="grain" aria-hidden="true"></div>
       <div class="brand-content">
         <div class="brand-top">
           <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
@@ -692,7 +709,7 @@
         </div>
 
         <div class="brand-footer">
-          Secure access for verified parents and guardians only.
+          Parent Portal · Saint Academy
         </div>
       </div>
     </aside>
@@ -757,24 +774,6 @@
               Sign in to Parent Portal
             </button>
           </form>
-
-          <div class="divider">or</div>
-
-          <button type="button" class="btn btn-secondary" id="activateAccountBtn">
-            First time here? Activate parent account
-          </button>
-
-          <div class="support-note">
-            Having trouble signing in?
-            <button type="button" class="link-btn" id="contactOfficeBtn">
-              Contact school administration
-            </button>
-          </div>
-        </div>
-
-        <div class="footer-note" id="footerCopyright">
-          © 2026 Saint Academy. All rights reserved.<br />
-          Parent Portal · School Management System
         </div>
       </div>
     </main>
@@ -809,67 +808,6 @@
     </div>
   </div>
 
-  <!-- MODAL: Activate Account -->
-  <div class="modal-overlay" id="activateModal">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="activateTitle">
-      <div class="modal-header">
-        <div>
-          <h3 id="activateTitle">Activate your parent account</h3>
-          <p>Use the invitation details issued by the school to activate your account.</p>
-        </div>
-        <button class="modal-close" type="button" data-close="activateModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="modal-body">
-        <div class="notice error" id="activateNotice" role="alert"></div>
-        <div class="field">
-          <label class="field-label" for="activateId">Parent ID or email</label>
-          <div class="input-wrap">
-            <input type="text" id="activateId" placeholder="e.g. PAR-2026-0012 or parent@example.com" />
-          </div>
-        </div>
-        <div class="field">
-          <label class="field-label" for="activateCode">Activation code</label>
-          <div class="input-wrap">
-            <input type="text" id="activateCode" placeholder="Enter the code provided by the school" />
-          </div>
-          <div class="field-hint">
-            Don't have a code? Contact the school office — only verified parents can activate an account.
-          </div>
-        </div>
-        <div class="modal-actions">
-          <button class="btn btn-secondary" type="button" data-close="activateModal">Cancel</button>
-          <button class="btn btn-primary" type="button" id="activateProceedBtn">Continue</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: Contact Office -->
-  <div class="modal-overlay" id="contactModal">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
-      <div class="modal-header">
-        <div>
-          <h3 id="contactTitle">Contact school administration</h3>
-          <p>Our office is happy to help with account access.</p>
-        </div>
-        <button class="modal-close" type="button" data-close="contactModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="modal-body">
-        <div class="field">
-          <span class="field-label">Phone</span>
-          <div id="contactPhone" style="font-size:.92rem; font-weight:700; color:var(--navy);">+234 800 000 0000</div>
-        </div>
-        <div class="field">
-          <span class="field-label">Email</span>
-          <div id="contactEmail" style="font-size:.92rem; font-weight:700; color:var(--navy);">info@saintacademy.edu.ng</div>
-        </div>
-        <div class="modal-actions">
-          <button class="btn btn-secondary" type="button" data-close="contactModal">Close</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script type="module">
     // CONFIG
     const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
@@ -890,31 +828,27 @@
     const loginNotice = $('loginNotice');
 
     const forgotPasswordBtn = $('forgotPasswordBtn');
-    const activateAccountBtn = $('activateAccountBtn');
-    const contactOfficeBtn = $('contactOfficeBtn');
 
     const modals = {
       forgotModal: $('forgotModal'),
-      activateModal: $('activateModal'),
-      contactModal: $('contactModal'),
     };
 
     document.querySelectorAll('[data-close]').forEach(btn => {
       btn.addEventListener('click', () => closeModal(btn.dataset.close));
     });
     Object.values(modals).forEach(m => {
+      if (!m) return;
       m.addEventListener('click', (e) => {
         if (e.target === m) m.classList.remove('open');
       });
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') Object.values(modals).forEach(m => m.classList.remove('open'));
+      if (e.key === 'Escape') Object.values(modals).forEach(m => m && m.classList.remove('open'));
     });
 
     function openModal(id) {
       if (modals[id]) modals[id].classList.add('open');
     }
-
     function closeModal(id) {
       if (modals[id]) modals[id].classList.remove('open');
     }
@@ -924,23 +858,19 @@
       el.classList.remove('error', 'success', 'info');
       el.classList.add(tone, 'show');
     }
-
     function clearNotice(el) {
       el.textContent = '';
       el.classList.remove('show', 'error', 'success', 'info');
     }
-
     function looksLikeEmail(v) {
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
     }
-
     function clearParentSession() {
       try {
         sessionStorage.removeItem(ACCESS_TOKEN_KEY);
         sessionStorage.removeItem(PARENT_PROFILE_KEY);
       } catch (_) {}
     }
-
     function setSubmitLoading(isLoading) {
       signInBtn.disabled = isLoading;
       signInBtn.textContent = isLoading ? 'Signing in…' : 'Sign in to Parent Portal';
@@ -955,11 +885,8 @@
         const s = await res.json();
         if (s.name) {
           $('brandSchoolName').textContent = s.name;
-          $('footerCopyright').innerHTML = `© 2026 ${s.name}. All rights reserved.<br />Parent Portal · School Management System`;
           document.title = `${s.name} · Parent Portal Sign In`;
         }
-        if (s.phone) $('contactPhone').textContent = s.phone;
-        if (s.email) $('contactEmail').textContent = s.email;
       } catch (_) {}
     }
 
@@ -982,7 +909,7 @@
       }
     } catch (_) {}
 
-    // SIGN IN DIRECTLY AGAINST /api/auth/parent/login
+    // SIGN IN
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       clearNotice(loginNotice);
@@ -1023,10 +950,7 @@
         const res = await fetch(`${API_BASE_URL}/api/auth/parent/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            email: idValue,
-            password: passValue,
-          }),
+          body: JSON.stringify({ email: idValue, password: passValue }),
         });
 
         const data = await res.json().catch(() => ({}));
@@ -1083,33 +1007,6 @@
         'info'
       );
     });
-
-    // ACTIVATE ACCOUNT
-    activateAccountBtn.addEventListener('click', () => {
-      clearNotice($('activateNotice'));
-      openModal('activateModal');
-    });
-
-    $('activateProceedBtn').addEventListener('click', () => {
-      const errEl = $('activateNotice');
-      clearNotice(errEl);
-      const idVal = $('activateId').value.trim();
-      const codeVal = $('activateCode').value.trim();
-
-      if (!idVal || !codeVal) {
-        showNotice(errEl, 'Please enter both your Parent ID/email and the activation code.', 'error');
-        return;
-      }
-
-      showNotice(
-        errEl,
-        'Activation requires a valid code from the school. If you have one, please contact the school office to complete activation.',
-        'info'
-      );
-    });
-
-    // CONTACT OFFICE
-    contactOfficeBtn.addEventListener('click', () => openModal('contactModal'));
 
     // INIT
     loadSchoolIdentity();
