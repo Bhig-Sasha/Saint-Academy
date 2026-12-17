@@ -378,13 +378,12 @@
     .select:hover { border-color: var(--blue); }
     .select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(52,120,200,.15); }
 
-    /* TOP ROW: Recent records + Status guide */
-    .top-row {
+    /* MAIN LAYOUT: cards on left, sticky aside on right */
+    .layout {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0,1fr) 360px;
       gap: 1.25rem;
-      margin-bottom: 1.25rem;
-      align-items: stretch;
+      align-items: start;
     }
 
     .panel {
@@ -397,9 +396,27 @@
       display: flex; justify-content: space-between; align-items: center;
       padding: 1.1rem 1.35rem;
       border-bottom: 1px solid #EDF0F4;
+      gap: .75rem;
+      flex-wrap: wrap;
     }
     .panel-title { font-weight: 700; color: var(--navy); font-size: 1rem; }
     .panel-meta { font-size: .8rem; color: var(--muted); font-weight: 500; }
+
+    .aside {
+      position: sticky;
+      top: 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      max-height: calc(100vh - 6rem);
+      overflow-y: auto;
+      padding-right: .25rem;
+      scrollbar-width: thin;
+      scrollbar-color: #CBD5E0 transparent;
+    }
+    .aside::-webkit-scrollbar { width: 6px; }
+    .aside::-webkit-scrollbar-track { background: transparent; }
+    .aside::-webkit-scrollbar-thumb { background: #CBD5E0; border-radius: 99px; }
 
     .badge {
       font-size: .72rem;
@@ -790,10 +807,13 @@
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-danger:hover { background: #9A2F2F; }
 
+    @media (max-width: 1180px) {
+      .layout { grid-template-columns: 1fr; }
+      .aside { position: static; max-height: none; overflow: visible; }
+    }
     @media (max-width: 1100px) {
       .topbar { padding: .8rem 1.5rem; }
       .main { padding: 1.5rem; }
-      .top-row { grid-template-columns: 1fr; }
     }
     @media (max-width: 820px) {
       body { flex-direction: column; }
@@ -827,7 +847,6 @@
       .reveal, .d-sec { opacity: 1; }
     }
 
-    /* PRINT */
     @media print {
       body { background: #fff; }
       .sidebar, .overlay, .topbar, .toolbar, .drawer-overlay, .so-overlay,
@@ -836,21 +855,17 @@
       }
       .page { margin-left: 0; }
       .main { padding: 0; max-width: 100%; }
-      .panel, .stat, .acard, .tl-item, .note {
+      .layout { grid-template-columns: 1fr; }
+      .aside { position: static; max-height: none; overflow: visible; }
+      .panel, .stat, .acard, .tl-item {
         break-inside: avoid;
         box-shadow: none !important;
       }
       .drawer-overlay.open {
-        position: static;
-        opacity: 1;
-        visibility: visible;
-        background: none;
+        position: static; opacity: 1; visibility: visible; background: none;
       }
       .drawer-overlay.open .drawer {
-        position: static;
-        width: 100%;
-        box-shadow: none;
-        transform: none !important;
+        position: static; width: 100%; box-shadow: none; transform: none !important;
       }
       .drawer-overlay.open .drawer-body { overflow: visible; }
       .reveal { opacity: 1 !important; transform: none !important; }
@@ -966,35 +981,37 @@
           </div>
         </section>
 
-        <!-- TOP ROW: Recent records + Status guide -->
-        <section class="top-row">
+        <section class="layout">
+          <!-- ATTENDANCE CARDS -->
           <div class="panel reveal" style="--i:4">
             <div class="panel-header">
-              <span class="panel-title">Recent records</span>
-              <span class="panel-meta" id="logMeta">0 records</span>
+              <span class="panel-title">Attendance</span>
+              <button class="btn btn-secondary" type="button" onclick="window.print()" style="padding:.45rem .85rem;font-size:.78rem">
+                <i class="fa-solid fa-print"></i> Print
+              </button>
             </div>
-            <div id="logList"></div>
+            <div class="cards" id="attendanceCards"></div>
           </div>
-          <div class="panel reveal" style="--i:5">
-            <div class="panel-header"><span class="panel-title">Status guide</span></div>
-            <div class="legend">
-              <div class="lg"><span class="dot d-present"></span><div><b>Present</b><span>Attended school.</span></div></div>
-              <div class="lg"><span class="dot d-absent"></span><div><b>Absent</b><span>Did not attend.</span></div></div>
-              <div class="lg"><span class="dot d-late"></span><div><b>Late</b><span>Arrived after the permitted time.</span></div></div>
-              <div class="lg"><span class="dot d-excused"></span><div><b>Excused</b><span>Absence approved by the school.</span></div></div>
-            </div>
-          </div>
-        </section>
 
-        <!-- ATTENDANCE PANEL -->
-        <section class="panel reveal" style="--i:6">
-          <div class="panel-header">
-            <span class="panel-title">Attendance</span>
-            <button class="btn btn-secondary" type="button" onclick="window.print()" style="padding:.45rem .85rem;font-size:.78rem">
-              <i class="fa-solid fa-print"></i> Print
-            </button>
+          <!-- STICKY ASIDE -->
+          <div class="aside reveal" style="--i:5">
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title">Recent records</span>
+                <span class="panel-meta" id="logMeta">0 records</span>
+              </div>
+              <div id="logList"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><span class="panel-title">Status guide</span></div>
+              <div class="legend">
+                <div class="lg"><span class="dot d-present"></span><div><b>Present</b><span>Attended school.</span></div></div>
+                <div class="lg"><span class="dot d-absent"></span><div><b>Absent</b><span>Did not attend.</span></div></div>
+                <div class="lg"><span class="dot d-late"></span><div><b>Late</b><span>Arrived after the permitted time.</span></div></div>
+                <div class="lg"><span class="dot d-excused"></span><div><b>Excused</b><span>Absence approved by the school.</span></div></div>
+              </div>
+            </div>
           </div>
-          <div class="cards" id="attendanceCards"></div>
         </section>
       </div>
 
