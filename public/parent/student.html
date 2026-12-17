@@ -306,21 +306,18 @@
     }
     .panel-header {
       display: flex; justify-content: space-between; align-items: center;
-      gap: .75rem;
+      gap: 1rem;
       padding: 1.1rem 1.35rem;
       border-bottom: 1px solid #EDF0F4;
+      flex-wrap: wrap;
     }
-    .panel-title { font-weight: 700; color: var(--navy); font-size: 1rem; }
-    .panel-meta { font-size: .8rem; color: var(--muted); font-weight: 500; }
+    .panel-title { font-weight: 700; color: var(--navy); font-size: 1rem; white-space: nowrap; }
 
-    .sbar {
-      padding: .9rem 1.35rem;
-      background: var(--bg);
-      border-bottom: 1px solid #EDF0F4;
-    }
     .search {
       position: relative;
       max-width: 360px;
+      flex: 1;
+      min-width: 200px;
       transition: max-width .45s var(--ease);
     }
     .search:focus-within { max-width: 440px; }
@@ -336,15 +333,16 @@
       font-family: inherit;
       font-size: .88rem;
       color: var(--text);
-      padding: .6rem .8rem .6rem 2.3rem;
+      padding: .55rem .8rem .55rem 2.3rem;
       border: 1px solid var(--border-strong);
       border-radius: 10px;
-      background: #fff;
-      transition: border-color .2s, box-shadow .2s;
+      background: var(--bg);
+      transition: border-color .2s, box-shadow .2s, background .2s;
     }
     .search input:focus {
       outline: none;
       border-color: var(--blue);
+      background: #fff;
       box-shadow: 0 0 0 3px rgba(52,120,200,.15);
     }
 
@@ -645,23 +643,6 @@
 
     .muted-i { font-size: .84rem; color: var(--muted); font-style: italic; }
 
-    .toast {
-      position: fixed; left: 50%; bottom: 1.5rem;
-      transform: translate(-50%,30px);
-      background: var(--navy);
-      color: #fff;
-      font-size: .86rem;
-      font-weight: 500;
-      padding: .7rem 1.2rem;
-      border-radius: 12px;
-      box-shadow: 0 14px 34px rgba(11,27,49,.35);
-      opacity: 0; pointer-events: none;
-      transition: .4s var(--ease);
-      z-index: 3000;
-      display: flex; gap: .6rem; align-items: center;
-    }
-    .toast.show { opacity: 1; transform: translate(-50%,0); }
-
     .so-overlay {
       position: fixed; inset: 0;
       background: rgba(11,27,49,.55);
@@ -727,6 +708,8 @@
       .topbar { padding: .7rem 1rem; }
       .session { display: none; }
       .main { padding: 1.1rem 1rem 1.5rem; }
+      .panel-header { padding: .9rem 1.1rem; }
+      .search { max-width: 100%; }
     }
     @media (max-width: 640px) {
       .stats, .sk-stats { grid-template-columns: 1fr 1fr; gap: .75rem; }
@@ -734,7 +717,6 @@
       .stat-icon { display: none; }
       .cards { grid-template-columns: 1fr; padding: 1rem; }
       .dgrid { grid-template-columns: 1fr; }
-      .search, .search:focus-within { max-width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -842,8 +824,13 @@
         </section>
 
         <section class="panel reveal" style="--i:3">
-          <div class="panel-header"><span class="panel-title">Student directory</span><span class="panel-meta" id="filterCount">Showing 0 of 0</span></div>
-          <div class="sbar"><div class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="searchInput" placeholder="Search by name or admission number" autocomplete="off" aria-label="Search students"></div></div>
+          <div class="panel-header">
+            <span class="panel-title">Student directory</span>
+            <div class="search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="searchInput" placeholder="Search by name or admission number" autocomplete="off" aria-label="Search students">
+            </div>
+          </div>
           <div class="cards" id="studentCards"></div>
         </section>
       </div>
@@ -864,8 +851,6 @@
       <div class="drawer-body" id="drawerBody"></div>
     </aside>
   </div>
-
-  <div class="toast" id="toast" role="status"></div>
 
   <div class="so-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
     <div class="so-modal">
@@ -1021,7 +1006,6 @@
         firstLoad = false;
       } catch (err) {
         $('studentCards').innerHTML = `<div class="empty"><i class="fa-regular fa-face-frown"></i>We couldn't load your children's records. Refresh the page to try again.</div>`;
-        $('filterCount').textContent = 'Showing 0 of 0';
         main.classList.add('loaded');
       }
     }
@@ -1038,7 +1022,6 @@
       const rows = children.filter(c =>
         (c.full_name || '').toLowerCase().includes(term) || (c.admission_no || '').toLowerCase().includes(term)
       );
-      $('filterCount').textContent = `Showing ${rows.length} of ${children.length}`;
 
       if (rows.length === 0) {
         $('studentCards').innerHTML = `<div class="empty"><i class="fa-regular fa-folder-open"></i>${children.length ? 'No students match your search.' : 'No children are linked to your account yet. Contact the school office.'}</div>`;
