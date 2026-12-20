@@ -6,13 +6,9 @@
   <title>Saint Academy · Announcements</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
-    /* ============================================================
-       MIDNIGHT BLUE & SKY — Design System
-       ========================================================= */
-
     :root {
       --navy: #142B4A;
       --navy-deep: #0B1B31;
@@ -26,6 +22,7 @@
       --text: #18283D;
       --muted: #6B7C93;
       --border: #E2E8F0;
+      --border-soft: #EDF0F4;
       --border-strong: #CBD5E0;
       --danger: #B33A3A;
       --danger-bg: #FDF2F2;
@@ -41,15 +38,8 @@
       --ease: cubic-bezier(.22,1,.36,1);
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html, body {
-      height: 100%;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
 
     body {
       background: var(--bg);
@@ -57,667 +47,83 @@
       font-family: 'Inter', system-ui, sans-serif;
       line-height: 1.5;
       display: flex;
-      min-height: 100vh;
+      height: 100vh;
+      overflow: hidden;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
-    button {
-      font-family: inherit;
-    }
+    button, input, select { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
-    :focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 2px;
-    }
+    ::-webkit-scrollbar { width: 10px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #B7C6DA; border-radius: 99px; border: 2px solid var(--bg); }
 
-    html {
-      scrollbar-width: thin;
-      scrollbar-color: #B7C6DA var(--bg);
-    }
-
-    ::-webkit-scrollbar {
-      width: 10px;
-      height: 8px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: var(--bg);
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: #B7C6DA;
-      border-radius: 99px;
-      border: 2px solid var(--bg);
-    }
-
-    /* ============================================================
-       SIDEBAR
-       ========================================================= */
-
+    /* Sidebar */
     .overlay {
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background: rgba(11,27,49,.55);
       backdrop-filter: blur(3px);
-      opacity: 0;
-      visibility: hidden;
-      transition: .3s;
-      z-index: 998;
+      opacity: 0; visibility: hidden;
+      transition: .3s; z-index: 998;
     }
-
-    .overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
+    .overlay.active { opacity: 1; visibility: visible; }
 
     .sidebar {
       width: var(--sidebar);
       background: linear-gradient(180deg,var(--navy),var(--navy-deep));
       color: #fff;
-      display: flex;
-      flex-direction: column;
+      display: flex; flex-direction: column;
       padding: 1.5rem .85rem;
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      overflow-y: auto;
-      overflow-x: hidden;
+      position: relative;
+      flex-shrink: 0;
+      height: 100vh;
+      overflow-y: auto; overflow-x: hidden;
       overscroll-behavior: contain;
       z-index: 999;
       transition: transform .4s var(--ease);
-      scrollbar-width: thin;
-      scrollbar-color: transparent transparent;
     }
-
-    .sidebar:hover {
-      scrollbar-color: rgba(255,255,255,.18) transparent;
-    }
-
-    .sidebar::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    .sidebar::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    .sidebar::-webkit-scrollbar-thumb {
-      background: transparent;
-      border: 0;
-      border-radius: 99px;
-      transition: background .3s;
-    }
-
-    .sidebar:hover::-webkit-scrollbar-thumb {
-      background: rgba(255,255,255,.18);
-    }
-
     .brand {
-      display: flex;
-      align-items: center;
-      gap: .75rem;
-      padding: .25rem .65rem 1.4rem;
-      margin-bottom: .5rem;
+      display: flex; align-items: center; gap: .75rem;
+      padding: .25rem .65rem 1.4rem; margin-bottom: .5rem;
       border-bottom: 1px solid rgba(255,255,255,.08);
     }
-
     .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 38px; height: 38px; border-radius: 11px;
       background: linear-gradient(135deg,var(--blue),var(--cyan));
-      display: grid;
-      place-items: center;
-      font-size: 1rem;
+      display: grid; place-items: center; font-size: 1rem;
       box-shadow: 0 6px 16px rgba(53,185,197,.35);
     }
-
-    .brand-text {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .school-name {
-      font-weight: 800;
-      font-size: 1.02rem;
-    }
-
-    .portal-label {
-      font-size: .72rem;
-      color: #7EB8E8;
-      font-weight: 500;
-    }
-
+    .brand-text { flex: 1; min-width: 0; }
+    .school-name { font-weight: 800; font-size: 1.02rem; }
+    .portal-label { font-size: .72rem; color: #7EB8E8; font-weight: 500; }
     .sidebar-close {
-      display: none;
-      background: rgba(255,255,255,.07);
-      border: 0;
-      color: #C9D6E6;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      cursor: pointer;
+      display: none; background: rgba(255,255,255,.07);
+      border: 0; color: #C9D6E6;
+      width: 32px; height: 32px; border-radius: 8px; cursor: pointer;
     }
-
-    .nav-title {
-      font-size: .72rem;
-      font-weight: 600;
-      color: #7A8CA6;
-      padding: 1rem .75rem .45rem;
-    }
-
-    .nav-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
+    .nav-title { font-size: .72rem; font-weight: 600; color: #7A8CA6; padding: 1rem .75rem .45rem; }
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
     .nav-item {
-      display: flex;
-      align-items: center;
-      gap: .8rem;
-      padding: .65rem .75rem;
-      border-radius: 10px;
-      font-size: .88rem;
-      font-weight: 500;
-      color: #B9C8DC;
-      cursor: pointer;
-      position: relative;
-      transition: background .25s, color .25s, transform .25s var(--ease);
+      display: flex; align-items: center; gap: .8rem;
+      padding: .65rem .75rem; border-radius: 10px;
+      font-size: .88rem; font-weight: 500; color: #B9C8DC;
+      cursor: pointer; position: relative;
+      transition: background .25s, color .25s;
     }
-
-    .nav-item:hover {
-      background: rgba(255,255,255,.06);
-      color: #fff;
-      transform: translateX(3px);
-    }
-
+    .nav-item:hover { background: rgba(255,255,255,.06); color: #fff; }
     .nav-item.active {
       background: linear-gradient(90deg,rgba(53,185,197,.22),rgba(53,185,197,.04));
       color: #fff;
     }
-
     .nav-item.active::before {
-      content: "";
-      position: absolute;
-      left: -.85rem;
-      top: 20%;
-      bottom: 20%;
-      width: 3px;
-      border-radius: 0 3px 3px 0;
-      background: var(--cyan);
+      content: ""; position: absolute; left: -.85rem;
+      top: 20%; bottom: 20%; width: 3px;
+      border-radius: 0 3px 3px 0; background: var(--cyan);
     }
-
-    .nav-icon {
-      width: 20px;
-      text-align: center;
-      font-size: .9rem;
-    }
-
-    .nav-item.active .nav-icon {
-      color: var(--cyan);
-    }
-
-    .account {
-      margin-top: auto;
-    }
-
-    /* ============================================================
-       HEADER BAR
-       ========================================================= */
-
-    .page {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      margin-left: var(--sidebar);
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 900;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: .8rem 2.25rem;
-      background: rgba(255,255,255,.82);
-      backdrop-filter: blur(14px) saturate(1.4);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: .85rem;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .hamburger {
-      display: none;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--navy);
-      cursor: pointer;
-    }
-
-    .topbar-titles {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .topbar-title {
-      font-weight: 700;
-      color: var(--navy);
-      font-size: .98rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .topbar-subtitle {
-      font-size: .75rem;
-      color: var(--muted);
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: .7rem;
-    }
-
-    .session {
-      display: inline-flex;
-      align-items: center;
-      gap: .45rem;
-      font-size: .78rem;
-      font-weight: 600;
-      color: var(--navy);
-      background: var(--cyan-bg);
-      border: 1px solid var(--cyan-border);
-      border-radius: 99px;
-      padding: .32rem .8rem;
-    }
-
-    .session::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--cyan);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(53,185,197,.6);
-      }
-      70% {
-        box-shadow: 0 0 0 7px rgba(53,185,197,0);
-      }
-      100% {
-        box-shadow: 0 0 0 0 rgba(53,185,197,0);
-      }
-    }
-
-    .signout {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--navy);
-      cursor: pointer;
-      transition: .25s;
-    }
-
-    .signout:hover {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger);
-      transform: rotate(-8deg);
-    }
-
-    /* ============================================================
-       MAIN & PAGE HEADER
-       ========================================================= */
-
-    .main {
-      padding: 1.75rem 2.25rem 2rem;
-      max-width: 1320px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    .crumbs {
-      font-size: .8rem;
-      color: var(--muted);
-      margin-bottom: .4rem;
-      animation: slideIn .6s var(--ease) both;
-    }
-
-    .crumbs i {
-      font-size: .6rem;
-      margin: 0 .45rem;
-      color: #A0B8D4;
-    }
-
-    .page-title {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -.02em;
-      animation: slideIn .6s var(--ease) .05s both;
-    }
-
-    .page-subhead {
-      font-size: .92rem;
-      color: var(--muted);
-      max-width: 640px;
-      margin: .2rem 0 1.5rem;
-      animation: slideIn .6s var(--ease) .1s both;
-    }
-
-    @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateX(-14px);
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translateY(16px) scale(.98);
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    .reveal {
-      opacity: 0;
-    }
-
-    .loaded .reveal {
-      animation: rise .7s var(--ease) both;
-      animation-delay: calc(var(--i,0)*90ms);
-    }
-
-    /* ============================================================
-       STATS
-       ========================================================= */
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-      gap: 1.1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .stat {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.1rem 1.25rem;
-      display: flex;
-      gap: 1rem;
-      align-items: center;
-      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
-    }
-
-    .stat:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 30px -16px rgba(20,43,74,.3);
-    }
-
-    .stat-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      font-size: 1.05rem;
-      flex-shrink: 0;
-      transition: transform .4s var(--ease);
-    }
-
-    .stat:hover .stat-icon {
-      transform: rotate(-8deg) scale(1.1);
-    }
-
-    .stat-body {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .stat-label {
-      font-size: .82rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .stat-value {
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.2;
-      letter-spacing: -.02em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .stat-sub {
-      font-size: .76rem;
-      color: var(--muted);
-    }
-
-    .meter {
-      height: 5px;
-      background: #EAF0F7;
-      border-radius: 9px;
-      margin-top: .4rem;
-      overflow: hidden;
-    }
-
-    .meter span {
-      display: block;
-      height: 100%;
-      width: 0;
-      border-radius: 9px;
-      background: linear-gradient(90deg,var(--blue),var(--cyan));
-      transition: width 1.4s var(--ease) .5s;
-    }
-
-    .t-pending {
-      background: var(--warn-bg);
-      color: var(--warn);
-      border-color: var(--warn-border);
-    }
-
-    .t-submitted {
-      background: var(--info-bg);
-      color: var(--info);
-      border-color: var(--info-border);
-    }
-
-    .t-overdue {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border-color: var(--danger-border);
-    }
-
-    .t-reviewed {
-      background: var(--cyan-bg);
-      color: var(--ok);
-      border-color: var(--cyan-border);
-    }
-
-    .t-total {
-      background: #E8EEF7;
-      color: var(--navy);
-    }
-
-    /* ============================================================
-       FILTERS
-       ========================================================= */
-
-    .toolbar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: .9rem 1.1rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: .9rem 1.25rem;
-      align-items: center;
-      margin-bottom: 1.25rem;
-    }
-
-    .tabs {
-      display: flex;
-      gap: .25rem;
-      background: var(--bg);
-      padding: .25rem;
-      border-radius: 12px;
-      overflow-x: auto;
-      max-width: 100%;
-      scrollbar-width: none;
-    }
-
-    .tab {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: .84rem;
-      font-weight: 600;
-      padding: .5rem .9rem;
-      border-radius: 9px;
-      cursor: pointer;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: .45rem;
-      transition: background .3s var(--ease), color .3s, box-shadow .3s, transform .2s;
-    }
-
-    .tab:hover {
-      color: var(--navy);
-    }
-
-    .tab:active {
-      transform: scale(.96);
-    }
-
-    .tab.active {
-      background: #fff;
-      color: var(--navy);
-      box-shadow: 0 2px 8px rgba(20,43,74,.12);
-    }
-
-    .tab .n {
-      font-size: .72rem;
-      background: #E3EAF4;
-      color: var(--muted);
-      border-radius: 99px;
-      padding: 0 .45rem;
-      min-width: 20px;
-      text-align: center;
-      transition: .3s;
-    }
-
-    .tab.active .n {
-      background: var(--navy);
-      color: #fff;
-    }
-
-    .selects {
-      display: flex;
-      gap: .7rem;
-      flex-wrap: wrap;
-      margin-left: auto;
-    }
-
-    .select {
-      font-family: inherit;
-      font-size: .85rem;
-      color: var(--text);
-      background: #fff url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%3E%3Cpath%20fill%3D%22%23718096%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E") no-repeat right .7rem center;
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: .55rem 2rem .55rem .8rem;
-      appearance: none;
-      cursor: pointer;
-      min-width: 150px;
-      transition: border-color .2s, box-shadow .2s;
-    }
-
-    .select:hover {
-      border-color: var(--blue);
-    }
-
-    .select:focus {
-      outline: none;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(52,120,200,.15);
-    }
-
-    /* ============================================================
-       ANNOUNCEMENT FEED & PINNED
-       ========================================================= */
-
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(0,1.5fr) minmax(0,1fr);
-      gap: 1.25rem;
-      align-items: start;
-    }
-
-    .aside {
-      position: sticky;
-      top: 5rem;
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-
-    .panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: .75rem;
-      padding: 1.1rem 1.35rem;
-      border-bottom: 1px solid #EDF0F4;
-    }
-
-    .panel-title {
-      font-weight: 700;
-      color: var(--navy);
-      font-size: 1rem;
-    }
-
-    .panel-meta {
-      font-size: .8rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .nav-icon { width: 20px; text-align: center; font-size: .9rem; }
+    .nav-item.active .nav-icon { color: var(--cyan); }
+    .account { margin-top: auto; }
 
     .nav-badge {
       margin-left: auto;
@@ -730,80 +136,177 @@
       min-width: 20px;
       text-align: center;
     }
+    .bump { animation: bump .4s var(--ease); }
+    @keyframes bump { 40% { transform: scale(1.35); } }
 
-    .bump {
-      animation: bump .4s var(--ease);
+    /* Page column */
+    .page {
+      flex: 1; display: flex; flex-direction: column;
+      min-width: 0; height: 100vh; overflow: hidden;
     }
 
-    @keyframes bump {
-      40% {
-        transform: scale(1.35);
-      }
+    /* Topbar */
+    .topbar {
+      flex-shrink: 0;
+      display: flex; align-items: center; gap: 1rem;
+      padding: .8rem 2.25rem;
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(14px) saturate(1.4);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-left { display: flex; align-items: center; gap: .85rem; flex: 1; min-width: 0; }
+    .hamburger {
+      display: none; width: 38px; height: 38px;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: #fff; color: var(--navy); cursor: pointer;
+    }
+    .topbar-right { display: flex; align-items: center; gap: .7rem; }
+    .session {
+      display: inline-flex; align-items: center; gap: .45rem;
+      font-size: .78rem; font-weight: 600; color: var(--navy);
+      background: var(--cyan-bg); border: 1px solid var(--cyan-border);
+      border-radius: 99px; padding: .32rem .8rem;
+    }
+    .session::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan); animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(53,185,197,.6); }
+      70% { box-shadow: 0 0 0 7px rgba(53,185,197,0); }
+      100% { box-shadow: 0 0 0 0 rgba(53,185,197,0); }
+    }
+    .signout {
+      width: 38px; height: 38px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff;
+      color: var(--navy); cursor: pointer; transition: .25s;
+    }
+    .signout:hover { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+
+    /* Scrollable main */
+    .main {
+      flex: 1; overflow-y: auto;
+      padding: 1.75rem 2.25rem 2rem;
+    }
+    .main-inner { max-width: 1320px; width: 100%; margin: 0 auto; }
+
+    .crumbs { font-size: .8rem; color: var(--muted); margin-bottom: .4rem; }
+    .crumbs i { font-size: .6rem; margin: 0 .45rem; color: #A0B8D4; }
+
+    .page-title {
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      font-size: 1.7rem; font-weight: 700; color: var(--navy);
+      letter-spacing: -.025em; line-height: 1.15;
+    }
+    .page-subhead {
+      font-size: .92rem; color: var(--muted);
+      max-width: 560px; margin: .25rem 0 1.25rem;
     }
 
-    .badge {
-      font-size: .72rem;
-      font-weight: 600;
-      padding: .18rem .65rem;
-      border-radius: 99px;
-      border: 1px solid transparent;
-      white-space: nowrap;
-    }
+    .section { margin-bottom: 1.75rem; }
 
-    .t-none {
-      background: var(--bg);
-      color: var(--muted);
-      border-color: var(--border);
-    }
-
-    .cat-academic, .cat-meeting {
-      background: var(--info-bg);
-      color: var(--info);
-      border-color: var(--info-border);
-    }
-
-    .cat-finance {
-      background: var(--warn-bg);
-      color: var(--warn);
-      border-color: var(--warn-border);
-    }
-
-    .cat-events {
-      background: #F2EEFA;
-      color: #5B3F8A;
-      border-color: #D8CCEA;
-    }
-
-    .cat-general {
-      background: var(--bg);
-      color: #5A6C84;
-      border-color: var(--border);
-    }
-
-    .search {
+    /* 01 · Important notice banner */
+    .urgent-banner {
+      display: flex; align-items: center; gap: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #2b1c1c 0%, #4a2424 100%);
+      color: #fff;
+      box-shadow: 0 12px 28px -16px rgba(11,27,49,.55);
+      cursor: pointer;
       position: relative;
-      margin-left: auto;
-      min-width: 240px;
-      transition: min-width .45s var(--ease);
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease);
     }
-
-    .search:focus-within {
-      min-width: 310px;
+    .urgent-banner:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px -18px rgba(11,27,49,.6);
     }
+    .urgent-banner.important {
+      background: linear-gradient(135deg, #3a2a0c 0%, #5c4215 100%);
+    }
+    .ub-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: rgba(255,255,255,.14);
+      display: grid; place-items: center;
+      font-size: 1.3rem; color: #fff;
+      flex-shrink: 0;
+    }
+    .ub-body { flex: 1; min-width: 0; }
+    .ub-label {
+      font-size: .68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .12em;
+      color: #f3c7c7;
+      margin-bottom: .35rem;
+    }
+    .urgent-banner.important .ub-label { color: #f3dfb3; }
+    .ub-title {
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      font-size: 1.15rem; font-weight: 700;
+      color: #fff; line-height: 1.25;
+      margin-bottom: .35rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .ub-snip {
+      font-size: .88rem; color: rgba(255,255,255,.8);
+      line-height: 1.55;
+      display: -webkit-box; -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .ub-meta {
+      font-size: .76rem; color: rgba(255,255,255,.65);
+      margin-top: .5rem;
+    }
+    .ub-cta {
+      flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .65rem 1.1rem;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 10px;
+      font-size: .84rem; font-weight: 600; color: #fff;
+      white-space: nowrap;
+      transition: background .2s;
+    }
+    .urgent-banner:hover .ub-cta { background: rgba(255,255,255,.22); }
 
+    /* 02 · Compact overview */
+    .overview {
+      display: flex; flex-wrap: wrap; gap: 1.5rem;
+      padding: 1rem 1.25rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .ov-item { display: flex; flex-direction: column; gap: .2rem; min-width: 110px; }
+    .ov-label {
+      font-size: .68rem; font-weight: 600; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .08em;
+    }
+    .ov-value {
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--navy); line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .ov-value.unread { color: var(--blue); }
+    .ov-value.important { color: var(--warn); }
+
+    /* 03 · Filters */
+    .filters {
+      display: flex; flex-wrap: wrap; gap: .85rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .search {
+      position: relative; flex: 1 1 260px; min-width: 220px;
+    }
     .search i {
-      position: absolute;
-      left: .85rem;
-      top: 50%;
+      position: absolute; left: .85rem; top: 50%;
       transform: translateY(-50%);
-      color: var(--muted);
-      font-size: .8rem;
+      color: var(--muted); font-size: .8rem;
     }
-
     .search input {
-      width: 100%;
-      font-family: inherit;
-      font-size: .88rem;
+      width: 100%; font-family: inherit; font-size: .88rem;
       color: var(--text);
       padding: .6rem .8rem .6rem 2.3rem;
       border: 1px solid var(--border-strong);
@@ -811,770 +314,466 @@
       background: #fff;
       transition: border-color .2s, box-shadow .2s;
     }
-
     .search input:focus {
-      outline: none;
-      border-color: var(--blue);
+      outline: none; border-color: var(--blue);
       box-shadow: 0 0 0 3px rgba(52,120,200,.15);
     }
 
-    mark {
-      background: #FFF1B8;
-      color: inherit;
-      border-radius: 3px;
-      padding: 0 2px;
+    .tabs {
+      display: inline-flex; gap: .25rem;
+      background: var(--bg); padding: .25rem;
+      border-radius: 12px;
+    }
+    .tab {
+      border: 0; background: transparent;
+      color: var(--muted);
+      font-size: .82rem; font-weight: 600;
+      padding: .45rem .85rem; border-radius: 9px;
+      cursor: pointer; white-space: nowrap;
+      transition: background .2s, color .2s, box-shadow .2s;
+    }
+    .tab:hover { color: var(--navy); }
+    .tab.active {
+      background: #fff; color: var(--navy);
+      box-shadow: 0 2px 8px rgba(20,43,74,.12);
     }
 
-    .link {
-      background: none;
-      border: 0;
-      color: var(--blue);
-      font-family: inherit;
-      font-weight: 600;
-      font-size: .84rem;
-      cursor: pointer;
-      display: inline-flex;
-      gap: .4rem;
-      align-items: center;
-      padding: 0;
+    .mark-all {
+      background: none; border: 0;
+      color: var(--blue); font-weight: 600;
+      font-size: .82rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .4rem .2rem;
+      white-space: nowrap;
     }
+    .mark-all:hover { color: var(--blue-hover); }
+    .mark-all:disabled { opacity: .45; cursor: default; }
 
-    .link i {
-      font-size: .72rem;
-      transition: transform .3s var(--ease);
+    /* 04 · Announcement feed */
+    .feed { display: flex; flex-direction: column; gap: .55rem; }
+    .feed-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: .75rem; margin-bottom: .75rem;
+      flex-wrap: wrap;
     }
-
-    .link:hover i {
-      transform: translateX(5px);
+    .feed-title {
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--navy);
     }
-
-    .link:disabled {
-      opacity: .45;
-      cursor: default;
-    }
+    .feed-meta { font-size: .78rem; color: var(--muted); }
 
     .post {
       display: grid;
-      grid-template-columns: 44px minmax(0,1fr) auto 16px;
-      gap: 1rem;
-      align-items: flex-start;
-      padding: 1rem 1.35rem;
-      border-bottom: 1px solid #EDF0F4;
-      position: relative;
+      grid-template-columns: 46px minmax(0,1fr) auto;
+      gap: 1rem; align-items: center;
+      padding: .95rem 1.15rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
       cursor: pointer;
-      transition: background .3s, padding-left .4s var(--ease);
-      animation: slideRow .55s var(--ease) both;
-      animation-delay: calc(var(--i,0)*55ms);
+      position: relative;
+      transition: transform .2s var(--ease), box-shadow .25s var(--ease), border-color .2s;
     }
-
-    @keyframes slideRow {
-      from {
-        opacity: 0;
-        transform: translateX(-18px);
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
+    .post:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -16px rgba(20,43,74,.28);
+      border-color: var(--cyan-border);
     }
-
-    .post:last-child {
-      border-bottom: 0;
-    }
-
-    .post::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 18%;
-      bottom: 18%;
-      width: 3px;
-      border-radius: 0 3px 3px 0;
-      background: linear-gradient(var(--blue),var(--cyan));
-      transform: scaleY(0);
-      transition: transform .35s var(--ease);
-    }
-
     .post.unread {
+      border-left: 3px solid var(--cyan);
       background: #F7FCFD;
     }
-
-    .post.unread::before, .post:hover::before {
-      transform: scaleY(1);
-    }
-
-    .post:hover {
-      background: #F7FAFD;
-      padding-left: 1.6rem;
-    }
-
     .post-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
+      width: 46px; height: 46px; border-radius: 12px;
+      display: grid; place-items: center;
       border: 1px solid transparent;
-      transition: transform .4s var(--ease);
+      font-size: 1rem;
     }
-
-    .post:hover .post-icon {
-      transform: scale(1.08) rotate(-6deg);
-    }
-
+    .post-body { min-width: 0; }
     .post-title {
-      font-weight: 600;
-      color: var(--navy);
-      font-size: .95rem;
-      display: flex;
-      gap: .5rem;
-      align-items: center;
+      font-weight: 600; color: var(--navy); font-size: .95rem;
+      display: flex; gap: .5rem; align-items: center;
       flex-wrap: wrap;
     }
-
-    .post.unread .post-title {
-      font-weight: 700;
+    .post.unread .post-title { font-weight: 700; }
+    .post-snip {
+      font-size: .84rem; color: var(--muted);
+      margin-top: .2rem;
+      display: -webkit-box; -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical; overflow: hidden;
     }
-
+    .post-meta {
+      display: flex; flex-wrap: wrap; gap: .2rem .9rem;
+      font-size: .76rem; color: var(--muted);
+      margin-top: .4rem;
+    }
+    .post-meta i { margin-right: .3rem; font-size: .7rem; }
+    .post-side {
+      display: flex; flex-direction: column; align-items: flex-end; gap: .35rem;
+      white-space: nowrap;
+    }
+    .post-date {
+      font-size: .76rem; color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
     .udot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+      display: inline-block;
+      width: 8px; height: 8px; border-radius: 50%;
       background: var(--cyan);
       box-shadow: 0 0 0 3px var(--cyan-bg);
       flex-shrink: 0;
-      animation: pulse 2s infinite;
     }
-
-    .post-snip {
-      font-size: .84rem;
-      color: var(--muted);
-      margin-top: .15rem;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .post-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .2rem .9rem;
-      font-size: .76rem;
-      color: var(--muted);
-      margin-top: .4rem;
-    }
-
-    .post-meta i {
-      margin-right: .3rem;
-      font-size: .7rem;
-    }
-
-    .post-side {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: .35rem;
-      font-size: .78rem;
-      color: var(--muted);
+    .read-tag {
+      font-size: .68rem; font-weight: 700;
+      padding: .18rem .55rem; border-radius: 99px;
+      text-transform: uppercase; letter-spacing: .05em;
       white-space: nowrap;
     }
+    .read-tag.unread { background: var(--cyan-bg); color: var(--ok); border: 1px solid var(--cyan-border); }
+    .read-tag.read   { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
 
-    .post-go {
-      font-size: .75rem;
-      color: #A0B0C6;
-      margin-top: .9rem;
-      transition: transform .3s var(--ease), color .3s;
+    .badge {
+      font-size: .68rem; font-weight: 700;
+      padding: .18rem .6rem; border-radius: 99px;
+      border: 1px solid transparent;
+      text-transform: uppercase; letter-spacing: .05em;
+      white-space: nowrap;
     }
+    .cat-academic, .cat-meeting { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
+    .cat-finance  { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .cat-events   { background: #F2EEFA; color: #5B3F8A; border-color: #D8CCEA; }
+    .cat-general  { background: var(--bg); color: #5A6C84; border-color: var(--border); }
 
-    .post:hover .post-go {
-      transform: translateX(4px);
-      color: var(--blue);
-    }
+    .prio-urgent { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .prio-important { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .prio-normal { background: var(--bg); color: var(--muted); border-color: var(--border); }
 
-    .pin {
-      padding: 1rem 1.35rem;
-      border-bottom: 1px solid #EDF0F4;
-      border-left: 4px solid var(--c,var(--blue));
-      cursor: pointer;
-      transition: background .3s, transform .35s var(--ease);
-      animation: slideRow .55s var(--ease) both;
-      animation-delay: calc(var(--i,0)*70ms);
-    }
-
-    .pin:last-child {
-      border-bottom: 0;
-    }
-
-    .pin:hover {
-      background: #F7FAFD;
-      transform: translateX(3px);
-    }
-
-    .pin-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: .6rem;
-      margin-bottom: .35rem;
-    }
-
-    .pin-date {
-      font-size: .76rem;
-      color: var(--muted);
-    }
-
-    .pin-title {
-      font-weight: 700;
-      color: var(--navy);
-      font-size: .92rem;
-      display: flex;
-      gap: .5rem;
-      align-items: center;
-    }
-
-    .pin-snip {
-      font-size: .82rem;
-      color: var(--muted);
-      margin-top: .2rem;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .pin-foot {
-      font-size: .76rem;
-      color: var(--muted);
-      margin-top: .5rem;
-    }
+    mark { background: #FFF1B8; color: inherit; border-radius: 3px; padding: 0 2px; }
 
     .empty {
-      padding: 2.4rem 1.5rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: .9rem;
+      padding: 2.2rem 1.5rem; text-align: center;
+      color: var(--muted); font-size: .88rem;
     }
-
     .empty i {
-      display: block;
-      font-size: 1.8rem;
-      color: #B7C6DA;
-      margin-bottom: .6rem;
-      animation: float 3s ease-in-out infinite;
+      display: block; font-size: 1.6rem; color: #B7C6DA;
+      margin-bottom: .5rem;
     }
 
-    @keyframes float {
-      50% {
-        transform: translateY(-6px);
-      }
+    /* 05 · Pinned */
+    .pinned-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .pinned-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .95rem 1.15rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .pinned-head h3 {
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      font-size: .92rem; font-weight: 700; color: var(--navy);
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .pinned-head h3 i { color: var(--cyan); }
+    .pinned-head .count { font-size: .76rem; color: var(--muted); }
+
+    .pin {
+      display: grid;
+      grid-template-columns: 4px minmax(0,1fr) auto;
+      gap: 0;
+      cursor: pointer;
+      transition: background .2s;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .pin:last-child { border-bottom: 0; }
+    .pin:hover { background: #F7FAFD; }
+    .pin-bar {
+      background: var(--c, var(--blue));
+      width: 4px;
+    }
+    .pin-body { padding: .95rem 1.15rem .95rem 1.15rem; min-width: 0; }
+    .pin-title {
+      font-weight: 600; color: var(--navy); font-size: .92rem;
+      display: flex; align-items: center; gap: .55rem;
+      flex-wrap: wrap;
+    }
+    .pin-snip {
+      font-size: .82rem; color: var(--muted); margin-top: .2rem;
+      display: -webkit-box; -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .pin-meta {
+      font-size: .74rem; color: var(--muted); margin-top: .4rem;
+    }
+    .pin-date {
+      padding: .95rem 1.15rem;
+      font-size: .76rem; color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* ============================================================
-       SKELETON
-       ========================================================= */
+    /* 06 · Archived */
+    .archived {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .arch-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .95rem 1.15rem;
+      cursor: pointer;
+      transition: background .2s;
+      border-bottom: 1px solid transparent;
+    }
+    .arch-head:hover { background: #FAFBFD; }
+    .arch-head h3 {
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      font-size: .92rem; font-weight: 700; color: var(--navy);
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .arch-head h3 i { color: var(--muted); }
+    .arch-toggle {
+      font-size: .82rem; font-weight: 600;
+      color: var(--blue);
+      display: inline-flex; align-items: center; gap: .35rem;
+    }
+    .arch-toggle i { transition: transform .25s var(--ease); }
+    .archived.open .arch-toggle i { transform: rotate(180deg); }
+    .arch-body {
+      display: none;
+      border-top: 1px solid var(--border-soft);
+    }
+    .archived.open .arch-head { border-bottom: 1px solid var(--border-soft); }
+    .archived.open .arch-body { display: block; }
+    .arch-body .post {
+      border: 0; border-radius: 0; border-bottom: 1px solid var(--border-soft);
+      background: #fff;
+      padding: .95rem 1.15rem;
+    }
+    .arch-body .post:last-child { border-bottom: 0; }
+    .arch-body .post:hover { transform: none; box-shadow: none; background: #FAFBFD; border-color: var(--border-soft); }
 
+    /* Skeleton */
     .sk {
       background: linear-gradient(90deg,#E5ECF5,#F6F9FD,#E5ECF5);
       background-size: 200% 100%;
       animation: shimmer 1.3s infinite;
       border-radius: 14px;
     }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    .sk-banner { height: 120px; margin-bottom: 1.25rem; border-radius: 18px; }
+    .sk-overview { height: 80px; margin-bottom: 1.25rem; }
+    .sk-filters { height: 60px; margin-bottom: 1.25rem; }
+    .sk-feed { height: 260px; margin-bottom: 1rem; }
 
-    @keyframes shimmer {
-      to {
-        background-position: -200% 0;
-      }
-    }
+    .page-content { display: none; }
+    .loaded .page-content { display: block; }
+    .loaded .page-skeleton { display: none; }
 
-    .sk-stats {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-      gap: 1.1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .sk-stats .sk {
-      height: 88px;
-    }
-
-    .sk-bar {
-      height: 60px;
-      margin-bottom: 1.25rem;
-    }
-
-    .sk-list {
-      height: 380px;
-    }
-
-    .page-content {
-      display: none;
-    }
-
-    .loaded .page-content {
-      display: block;
-    }
-
-    .loaded .page-skeleton {
-      display: none;
-    }
-
-    /* ============================================================
-       FOOTER
-       ========================================================= */
-
-    .footer {
-      margin-top: 1.75rem;
-      padding-top: 1.1rem;
-      border-top: 1px solid var(--border);
-      font-size: .78rem;
-      color: var(--muted);
-    }
-
-    /* ============================================================
-       ANNOUNCEMENT DRAWER
-       ========================================================= */
-
+    /* Drawer */
     .drawer-overlay {
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background: rgba(11,27,49,.5);
       backdrop-filter: blur(3px);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity .35s, visibility .35s;
+      opacity: 0; visibility: hidden;
+      transition: opacity .3s, visibility .3s;
       z-index: 1500;
     }
-
-    .drawer-overlay.open {
-      opacity: 1;
-      visibility: visible;
-    }
-
+    .drawer-overlay.open { opacity: 1; visibility: visible; }
     .drawer {
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: min(540px,100%);
+      position: absolute; top: 0; right: 0; bottom: 0;
+      width: min(560px, 100%);
       background: #fff;
-      display: flex;
-      flex-direction: column;
+      display: flex; flex-direction: column;
       transform: translateX(100%);
-      transition: transform .5s var(--ease);
+      transition: transform .45s var(--ease);
       box-shadow: -20px 0 60px rgba(11,27,49,.3);
     }
-
-    .drawer-overlay.open .drawer {
-      transform: none;
-    }
-
+    .drawer-overlay.open .drawer { transform: none; }
     .drawer-head {
       position: relative;
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.5rem 1.5rem 1.1rem;
-      border-bottom: 1px solid #EDF0F4;
+      padding: 1.35rem 1.5rem 1.05rem;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex; justify-content: space-between; gap: 1rem;
+      align-items: flex-start;
     }
-
     .drawer-head::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      content: ""; position: absolute; top: 0; left: 0; right: 0;
       height: 3px;
-      background: linear-gradient(90deg,var(--blue),var(--cyan));
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
     }
-
     .drawer-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.3;
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      font-size: 1.15rem; font-weight: 700; color: var(--navy);
+      letter-spacing: -.015em; line-height: 1.25;
     }
-
-    .drawer-sub {
-      font-size: .8rem;
-      color: var(--muted);
-      margin-top: .2rem;
-    }
-
+    .drawer-sub { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
     .drawer-close {
-      width: 34px;
-      height: 34px;
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 10px;
-      cursor: pointer;
-      color: var(--muted);
-      flex-shrink: 0;
-      transition: transform .35s var(--ease), background .2s;
+      width: 34px; height: 34px;
+      border: 1px solid var(--border); background: #fff;
+      border-radius: 10px; cursor: pointer; color: var(--muted);
+      flex-shrink: 0; transition: background .2s, color .2s, transform .35s var(--ease);
     }
-
-    .drawer-close:hover {
-      background: var(--bg);
-      color: var(--navy);
-      transform: rotate(90deg);
-    }
-
+    .drawer-close:hover { background: var(--bg); color: var(--navy); transform: rotate(90deg); }
     .drawer-body {
       padding: 1.25rem 1.5rem 1.75rem;
-      overflow-y: auto;
-      flex: 1;
+      overflow-y: auto; flex: 1;
     }
-
-    .d-sec {
-      margin-bottom: 1.4rem;
-      opacity: 0;
-    }
-
-    .drawer-overlay.open .d-sec {
-      animation: rise .6s var(--ease) both;
-      animation-delay: calc(.15s + var(--i,0)*70ms);
-    }
-
+    .d-sec { margin-bottom: 1.35rem; }
     .d-sec h4 {
-      font-size: .82rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: .6rem;
-      padding-bottom: .4rem;
+      font-size: .74rem; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .08em;
+      margin-bottom: .6rem; padding-bottom: .4rem;
       border-bottom: 1px solid var(--border);
     }
 
     .banner {
-      display: flex;
-      align-items: center;
-      gap: .8rem;
+      display: flex; align-items: center; gap: .8rem;
       padding: .9rem 1rem;
       border-radius: 12px;
       border: 1px solid transparent;
-      font-size: .88rem;
-      font-weight: 600;
+      font-size: .88rem; font-weight: 600;
     }
-
-    .banner i {
-      font-size: 1.1rem;
-    }
-
-    .banner small {
-      display: block;
-      font-weight: 500;
-      opacity: .85;
-    }
+    .banner i { font-size: 1.1rem; }
+    .banner small { display: block; font-weight: 500; opacity: .85; }
+    .banner.urgent { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .banner.important { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .banner.normal { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
 
     .dgrid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: grid; grid-template-columns: 1fr 1fr;
       gap: .85rem 1.25rem;
     }
-
     .dl {
-      font-size: .74rem;
-      color: var(--muted);
+      font-size: .68rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .06em;
+      font-weight: 600;
     }
-
-    .dv {
-      font-size: .88rem;
-      font-weight: 550;
-    }
-
+    .dv { font-size: .88rem; font-weight: 600; margin-top: .1rem; }
     .text {
-      font-size: .88rem;
-      line-height: 1.65;
-      white-space: pre-line;
+      font-size: .88rem; line-height: 1.65;
+      white-space: pre-line; color: var(--text);
     }
-
     .attach {
-      display: flex;
-      align-items: center;
-      gap: .7rem;
+      display: flex; align-items: center; gap: .7rem;
       padding: .65rem .9rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--bg);
-      font-size: .84rem;
-      cursor: pointer;
-      margin-bottom: .5rem;
-      transition: transform .3s var(--ease), background .2s, border-color .2s;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: var(--bg); font-size: .84rem;
+      cursor: pointer; margin-bottom: .5rem;
+      transition: transform .25s var(--ease), background .2s, border-color .2s;
+      text-decoration: none;
+      color: inherit;
     }
-
     .attach:hover {
-      background: #fff;
-      border-color: var(--cyan);
+      background: #fff; border-color: var(--cyan);
       transform: translateX(4px);
     }
-
-    .attach i {
-      color: var(--cyan);
-    }
-
-    .attach b {
-      flex: 1;
-      font-weight: 550;
-    }
-
-    .attach small {
-      color: var(--muted);
-    }
-
-    .muted-i {
-      font-size: .84rem;
-      color: var(--muted);
-      font-style: italic;
-    }
-
+    .attach i { color: var(--cyan); }
+    .attach b { flex: 1; font-weight: 600; }
+    .attach small { color: var(--muted); }
+    .muted-i { font-size: .82rem; color: var(--muted); font-style: italic; }
     .note {
-      font-size: .78rem;
-      color: #5A6C84;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: .8rem 1rem;
-      line-height: 1.55;
+      font-size: .78rem; color: #5A6C84;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: .75rem .95rem; line-height: 1.55;
     }
 
-    /* ============================================================
-       TOAST
-       ========================================================= */
-
+    /* Toast */
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 1.5rem;
-      transform: translate(-50%,30px);
-      background: var(--navy);
-      color: #fff;
-      font-size: .86rem;
-      font-weight: 500;
-      padding: .7rem 1.2rem;
-      border-radius: 12px;
+      position: fixed; left: 50%; bottom: 1.5rem;
+      transform: translate(-50%, 30px);
+      background: var(--navy); color: #fff;
+      font-size: .86rem; font-weight: 500;
+      padding: .7rem 1.2rem; border-radius: 12px;
       box-shadow: 0 14px 34px rgba(11,27,49,.35);
-      opacity: 0;
-      pointer-events: none;
-      transition: .4s var(--ease);
-      z-index: 3000;
-      display: flex;
-      gap: .6rem;
-      align-items: center;
+      opacity: 0; pointer-events: none;
+      transition: .4s var(--ease); z-index: 3000;
+      display: flex; gap: .6rem; align-items: center;
     }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%,0);
-    }
-
-    /* ============================================================
-       SIGN-OUT MODAL
-       ========================================================= */
-
+    /* Sign-out modal */
     .so-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(11,27,49,.55);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-      opacity: 0;
-      visibility: hidden;
-      transition: .25s;
-      z-index: 2000;
+      position: fixed; inset: 0;
+      background: rgba(11,27,49,.55); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.25rem; opacity: 0; visibility: hidden;
+      transition: .25s; z-index: 2000;
     }
-
-    .so-overlay.open {
-      opacity: 1;
-      visibility: visible;
-    }
-
+    .so-overlay.open { opacity: 1; visibility: visible; }
     .so-modal {
-      background: #fff;
-      border-radius: 18px;
-      max-width: 410px;
-      width: 100%;
-      padding: 1.6rem;
+      background: #fff; border-radius: 18px;
+      max-width: 400px; width: 100%; padding: 1.6rem;
       transform: translateY(14px) scale(.96);
       transition: transform .4s var(--ease);
       box-shadow: 0 30px 60px rgba(11,27,49,.35);
     }
-
-    .so-overlay.open .so-modal {
-      transform: none;
-    }
-
+    .so-overlay.open .so-modal { transform: none; }
     .so-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      background: var(--danger-bg);
-      color: var(--danger);
-      display: grid;
-      place-items: center;
-      margin-bottom: .9rem;
+      width: 46px; height: 46px; border-radius: 13px;
+      background: var(--danger-bg); color: var(--danger);
+      display: grid; place-items: center; margin-bottom: .9rem;
     }
-
-    .so-title {
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--navy);
-    }
-
-    .so-text {
-      font-size: .88rem;
-      color: var(--muted);
-      margin: .35rem 0 1.4rem;
-    }
-
-    .so-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: .6rem;
-    }
+    .so-title { font-weight: 700; font-size: 1.1rem; color: var(--navy); }
+    .so-text { font-size: .88rem; color: var(--muted); margin: .35rem 0 1.4rem; }
+    .so-actions { display: flex; justify-content: flex-end; gap: .6rem; }
 
     .btn {
-      font-size: .86rem;
-      font-weight: 600;
-      padding: .62rem 1.15rem;
-      border-radius: 10px;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: .2s;
+      font-family: inherit; font-size: .86rem; font-weight: 600;
+      padding: .62rem 1.15rem; border-radius: 10px;
+      cursor: pointer; border: 1px solid transparent;
+      transition: .2s; display: inline-flex; align-items: center; gap: .45rem;
+      white-space: nowrap;
+    }
+    .btn i { font-size: .78rem; }
+    .btn-secondary { background: #fff; color: var(--navy); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--bg); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #9A2F2F; }
+
+    .footer {
+      margin-top: 1.75rem; padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+      font-size: .78rem; color: var(--muted);
     }
 
-    .btn-secondary {
-      background: #fff;
-      color: var(--navy);
-      border-color: var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg);
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .btn-danger:hover {
-      background: #9A2F2F;
-    }
-
-    /* ============================================================
-       RESPONSIVE
-       ========================================================= */
-
-    @media (max-width: 1180px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-      .aside {
-        position: static;
-        order: -1;
-      }
-    }
-
+    /* Responsive */
     @media (max-width: 1100px) {
-      .topbar {
-        padding: .8rem 1.5rem;
-      }
-      .main {
-        padding: 1.5rem;
-      }
-      .stats, .sk-stats {
-        grid-template-columns: 1fr 1fr;
-      }
+      .topbar { padding: .8rem 1.5rem; }
+      .main { padding: 1.5rem; }
     }
-
     @media (max-width: 820px) {
-      body {
-        flex-direction: column;
-      }
-      .page {
-        margin-left: 0;
-      }
-      .hamburger {
-        display: inline-grid;
-        place-items: center;
-      }
+      body { flex-direction: column; }
+      .page { height: 100vh; }
+      .hamburger { display: inline-grid; place-items: center; }
       .sidebar {
+        position: fixed; top: 0; left: 0; bottom: 0;
         transform: translateX(-100%);
         max-width: 85vw;
         box-shadow: 8px 0 30px rgba(11,27,49,.3);
       }
-      .sidebar.open {
-        transform: none;
-      }
-      .sidebar-close {
-        display: grid;
-        place-items: center;
-      }
-      .topbar {
-        padding: .7rem 1rem;
-      }
-      .session {
-        display: none;
-      }
-      .main {
-        padding: 1.1rem 1rem 1.5rem;
-      }
-      .selects {
-        margin-left: 0;
-        width: 100%;
-      }
-      .select {
-        flex: 1;
-        min-width: 0;
-      }
+      .sidebar.open { transform: none; }
+      .sidebar-close { display: grid; place-items: center; }
+      .topbar { padding: .7rem 1rem; }
+      .session { display: none; }
+      .main { padding: 1.1rem 1rem 1.5rem; }
+      .urgent-banner { flex-direction: column; align-items: flex-start; gap: .9rem; }
+      .ub-cta { width: 100%; justify-content: center; }
     }
-
     @media (max-width: 640px) {
-      .stats, .sk-stats {
-        gap: .75rem;
-      }
-      .stat {
-        padding: .9rem;
-      }
-      .stat-icon {
-        display: none;
-      }
-      .search {
-        width: 100%;
-        min-width: 0;
-        margin-left: 0;
-      }
-      .search:focus-within {
-        min-width: 0;
-      }
-      .post {
-        grid-template-columns: 44px minmax(0,1fr) 16px;
-      }
-      .post-side {
-        grid-column: 2;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .post-go {
-        grid-row: 1;
-        grid-column: 3;
-      }
-      .dgrid {
-        grid-template-columns: 1fr;
-      }
+      .post { grid-template-columns: 40px minmax(0,1fr); padding: .8rem .9rem; gap: .75rem; }
+      .post-icon { width: 40px; height: 40px; border-radius: 10px; font-size: .9rem; }
+      .post-side { grid-column: 2; flex-direction: row; align-items: center; justify-content: space-between; }
+      .dgrid { grid-template-columns: 1fr; }
     }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
         transition-duration: .001ms !important;
         transition-delay: 0s !important;
-      }
-      .reveal, .d-sec {
-        opacity: 1;
       }
     }
   </style>
@@ -1582,7 +781,6 @@
 <body>
   <div class="overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
-  <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar" aria-label="Parent portal navigation">
     <div class="brand">
       <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
@@ -1595,36 +793,28 @@
     <div class="nav-title">Menu</div>
     <ul class="nav-list">
       <li class="nav-item" onclick="location.href='/parent/home'">
-        <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
-        Dashboard
+        <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span> Dashboard
       </li>
       <li class="nav-item" onclick="location.href='/parent/student'">
-        <span class="nav-icon"><i class="fa-solid fa-children"></i></span>
-        My Children
+        <span class="nav-icon"><i class="fa-solid fa-children"></i></span> My Children
       </li>
       <li class="nav-item" onclick="location.href='/parent/records'">
-        <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
-        Academic Records
+        <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span> Academic Records
       </li>
       <li class="nav-item" onclick="location.href='/parent/attendance'">
-        <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
-        Attendance
+        <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span> Attendance
       </li>
       <li class="nav-item" onclick="location.href='/parent/fees'">
-        <span class="nav-icon"><i class="fa-solid fa-naira-sign"></i></span>
-        Fees &amp; Payments
+        <span class="nav-icon"><i class="fa-solid fa-naira-sign"></i></span> Fees &amp; Payments
       </li>
       <li class="nav-item" onclick="location.href='/parent/assignment'">
-        <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
-        Assignments
+        <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span> Assignments
       </li>
       <li class="nav-item" onclick="location.href='/parent/calendar'">
-        <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
-        Timetable &amp; Calendar
+        <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span> Timetable &amp; Calendar
       </li>
       <li class="nav-item active">
-        <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
-        Announcements
+        <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span> Announcements
         <span class="nav-badge" id="sidebarUnreadBadge">0</span>
       </li>
     </ul>
@@ -1632,22 +822,16 @@
       <div class="nav-title">Account</div>
       <ul class="nav-list">
         <li class="nav-item" onclick="location.href='/parent/profile'">
-          <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span>
-          My Account
+          <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span> My Account
         </li>
       </ul>
     </div>
   </aside>
 
-  <!-- PAGE COLUMN -->
   <div class="page">
     <header class="topbar">
       <div class="topbar-left">
         <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-        <div class="topbar-titles">
-          <span class="topbar-title" id="topbarParentName">Parent</span>
-          <span class="topbar-subtitle">Saint Academy Parent Portal</span>
-        </div>
       </div>
       <div class="topbar-right">
         <span class="session" id="sessionBadge">Session —</span>
@@ -1656,69 +840,102 @@
     </header>
 
     <main class="main" id="main">
-      <div class="crumbs">Parent portal <i class="fa-solid fa-chevron-right"></i> School communication</div>
-      <h1 class="page-title">Announcements</h1>
-      <p class="page-subhead">Official school notices and important updates for your family.</p>
+      <div class="main-inner">
+        <div class="crumbs">Parent portal <i class="fa-solid fa-chevron-right"></i> School communication</div>
+        <h1 class="page-title">School Communications</h1>
+        <p class="page-subhead">Stay informed about important updates from Saint Academy.</p>
 
-      <!-- SKELETON -->
-      <div class="page-skeleton">
-        <div class="sk-stats"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
-        <div class="sk sk-bar"></div>
-        <div class="sk sk-list"></div>
-      </div>
+        <div class="page-skeleton" style="margin-top:1.25rem">
+          <div class="sk sk-banner"></div>
+          <div class="sk sk-overview"></div>
+          <div class="sk sk-filters"></div>
+          <div class="sk sk-feed"></div>
+        </div>
 
-      <!-- CONTENT -->
-      <div class="page-content">
-        <section class="stats">
-          <div class="stat reveal" style="--i:0">
-            <div class="stat-icon t-total"><i class="fa-solid fa-bullhorn"></i></div>
-            <div class="stat-body"><div class="stat-label">Total announcements</div><div class="stat-value" id="statTotal">00</div><div class="stat-sub">Published to your account</div></div>
-          </div>
-          <div class="stat reveal" style="--i:1">
-            <div class="stat-icon t-submitted"><i class="fa-solid fa-envelope"></i></div>
-            <div class="stat-body"><div class="stat-label">Unread</div><div class="stat-value" id="statUnread">00</div><div class="stat-sub">Not opened yet</div></div>
-          </div>
-          <div class="stat reveal" style="--i:2">
-            <div class="stat-icon t-overdue"><i class="fa-solid fa-triangle-exclamation"></i></div>
-            <div class="stat-body"><div class="stat-label">Urgent notices</div><div class="stat-value" id="statUrgent">00</div><div class="stat-sub">Priority messages</div></div>
-          </div>
-          <div class="stat reveal" style="--i:3">
-            <div class="stat-icon t-pending"><i class="fa-solid fa-thumbtack"></i></div>
-            <div class="stat-body"><div class="stat-label">Pinned</div><div class="stat-value" id="statPinned">00</div><div class="stat-sub">Highlighted notices</div></div>
-          </div>
-        </section>
+        <div class="page-content">
 
-        <section class="toolbar reveal" style="--i:4">
-          <div class="tabs" id="catTabs">
-            <button class="tab active" data-cat="all">All</button>
-            <button class="tab" data-cat="Academic">Academic</button>
-            <button class="tab" data-cat="Finance">Finance</button>
-            <button class="tab" data-cat="Events">Events</button>
-            <button class="tab" data-cat="General">General</button>
-          </div>
-          <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="searchInput" placeholder="Search announcements" autocomplete="off" aria-label="Search announcements"></div>
-        </section>
+          <!-- 01 · Important notice banner -->
+          <section class="section" style="margin-top:1.25rem">
+            <div id="urgentBanner" style="display:none"></div>
+          </section>
 
-        <section class="layout">
-          <div class="panel reveal" style="--i:5">
-            <div class="panel-header">
-              <div><span class="panel-title">All announcements</span> <span class="panel-meta" id="announceMeta">0 records</span></div>
-              <button class="link" id="markAll"><i class="fa-solid fa-check-double"></i> Mark all as read</button>
+          <!-- 02 · Compact overview -->
+          <section class="section">
+            <div class="overview">
+              <div class="ov-item">
+                <span class="ov-label">Total notices</span>
+                <span class="ov-value" id="statTotal">0</span>
+              </div>
+              <div class="ov-item">
+                <span class="ov-label">Unread</span>
+                <span class="ov-value unread" id="statUnread">0</span>
+              </div>
+              <div class="ov-item">
+                <span class="ov-label">Important</span>
+                <span class="ov-value important" id="statImportant">0</span>
+              </div>
             </div>
-            <div id="announceList"></div>
-          </div>
-          <aside class="panel aside reveal" style="--i:6">
-            <div class="panel-header"><span class="panel-title"><i class="fa-solid fa-thumbtack" style="color:var(--cyan);margin-right:.4rem"></i>Important</span><span class="panel-meta" id="pinnedMeta">0 notices</span></div>
-            <div id="pinnedList"></div>
-          </aside>
-        </section>
-      </div>
+          </section>
 
-      <footer class="footer">© 2026 Saint Academy</footer>
+          <!-- 03 · Filters -->
+          <section class="section">
+            <div class="filters">
+              <div class="search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search school notices…" autocomplete="off" aria-label="Search announcements">
+              </div>
+              <div class="tabs" id="catTabs">
+                <button class="tab active" data-cat="all">All notices</button>
+                <button class="tab" data-cat="Academic">Academic</button>
+                <button class="tab" data-cat="Finance">Finance</button>
+                <button class="tab" data-cat="Events">Events</button>
+                <button class="tab" data-cat="General">General</button>
+              </div>
+              <button class="mark-all" id="markAll"><i class="fa-solid fa-check-double"></i> Mark all as read</button>
+            </div>
+          </section>
+
+          <!-- 04 · Main feed -->
+          <section class="section">
+            <div class="feed-head">
+              <span class="feed-title">Recent announcements</span>
+              <span class="feed-meta" id="feedMeta">0 notices</span>
+            </div>
+            <div class="feed" id="feedList"></div>
+          </section>
+
+          <!-- 05 · Pinned -->
+          <section class="section" id="pinnedSection" style="display:none">
+            <div class="pinned-section">
+              <div class="pinned-head">
+                <h3><i class="fa-solid fa-thumbtack"></i> Pinned notices</h3>
+                <span class="count" id="pinnedCount"></span>
+              </div>
+              <div id="pinnedList"></div>
+            </div>
+          </section>
+
+          <!-- 06 · Archived / older -->
+          <section class="section" id="archivedSection" style="display:none">
+            <div class="archived" id="archivedBox">
+              <div class="arch-head" id="archToggle">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Older announcements</h3>
+                <span class="arch-toggle">
+                  <span id="archToggleText">Show</span>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </span>
+              </div>
+              <div class="arch-body" id="archList"></div>
+            </div>
+          </section>
+
+        </div>
+
+        <footer class="footer">© 2026 Saint Academy</footer>
+      </div>
     </main>
   </div>
 
-  <!-- ASSIGNMENT DRAWER -->
   <div class="drawer-overlay" id="drawerOverlay">
     <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
       <div class="drawer-head">
@@ -1726,7 +943,7 @@
           <div class="drawer-title" id="drawerTitle">Announcement</div>
           <div class="drawer-sub" id="drawerSub"></div>
         </div>
-        <button class="drawer-close" id="drawerClose" aria-label="Close assignment details"><i class="fa-solid fa-xmark"></i></button>
+        <button class="drawer-close" id="drawerClose" aria-label="Close announcement"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="drawer-body" id="drawerBody"></div>
     </aside>
@@ -1734,7 +951,6 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <!-- SIGN-OUT MODAL -->
   <div class="so-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
     <div class="so-modal">
       <div class="so-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
@@ -1748,40 +964,18 @@
   </div>
 
   <script type="module">
-    // CONFIG
     const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
     const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
-
     const ACCESS_TOKEN = sessionStorage.getItem('saintAcademy_access_token');
-    if (!ACCESS_TOKEN) {
-      window.location.replace('/parent/login');
-    }
+    if (!ACCESS_TOKEN) window.location.replace('/parent/login');
 
-    // HELPERS
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pad = (v) => String(v).padStart(2, '0');
-
-    // Animated counter (counts from the previous value)
-    function countUp(el, to, dur = 1000) {
-      const from = Number(el.dataset.v || 0);
-      el.dataset.v = to;
-      if (reduced || from === to) {
-        el.textContent = pad(to);
-        return;
-      }
-      const t0 = performance.now();
-      const tick = (now) => {
-        const p = Math.min((now - t0) / dur, 1);
-        el.textContent = pad(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 4))));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }
 
     let toastTimer;
     function toast(msg) {
@@ -1792,41 +986,31 @@
       toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
     }
 
-    // SIDEBAR TOGGLE
+    /* Sidebar */
     const sidebar = $('sidebar');
     const overlay = $('sidebarOverlay');
     const hamburgerBtn = $('hamburgerBtn');
-
     function openSidebar() {
-      sidebar.classList.add('open');
-      overlay.classList.add('active');
+      sidebar.classList.add('open'); overlay.classList.add('active');
       hamburgerBtn.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
     }
-
     function closeSidebar() {
-      sidebar.classList.remove('open');
-      overlay.classList.remove('active');
+      sidebar.classList.remove('open'); overlay.classList.remove('active');
       hamburgerBtn.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
     }
-
     hamburgerBtn.addEventListener('click', () => {
-      if (sidebar.classList.contains('open')) closeSidebar();
-      else openSidebar();
+      sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
     });
     $('sidebarClose').addEventListener('click', closeSidebar);
     overlay.addEventListener('click', closeSidebar);
     sidebar.querySelectorAll('.nav-item').forEach(item => {
-      item.addEventListener('click', () => {
-        if (matchMedia('(max-width: 820px)').matches) closeSidebar();
-      });
+      item.addEventListener('click', () => { if (matchMedia('(max-width: 820px)').matches) closeSidebar(); });
     });
-    window.addEventListener('resize', () => {
-      if (innerWidth > 820) closeSidebar();
-    });
+    window.addEventListener('resize', () => { if (innerWidth > 820) closeSidebar(); });
 
-    // AUTHENTICATED FETCH
+    /* API */
     async function api(path, options = {}) {
       if (!API_BASE_URL) throw new Error('API base URL not configured');
       const res = await fetch(`${API_BASE_URL}${path}`, {
@@ -1837,57 +1021,43 @@
           ...(options.headers || {}),
         },
       });
-
       if (res.status === 401) {
         sessionStorage.removeItem('saintAcademy_access_token');
         sessionStorage.removeItem('saintAcademy_refresh_token');
         window.location.replace('/parent/login');
         throw new Error('Session expired');
       }
-
       if (!res.ok) {
         let msg = `Request failed (${res.status})`;
-        try {
-          const j = await res.json();
-          if (j && j.error) msg = j.error;
-        } catch (_) {}
+        try { const j = await res.json(); if (j && j.error) msg = j.error; } catch (_) {}
         throw new Error(msg);
       }
-
       return res.json();
     }
 
-    // STATE
+    /* State */
     let announcements = [];
     let firstLoad = true;
     const state = { category: 'all', search: '' };
 
-    // Read state is remembered on this device
     const READ_KEY = 'saintAcademy_read_announcements';
     const readIds = new Set();
-    try {
-      JSON.parse(localStorage.getItem(READ_KEY) || '[]').forEach(id => readIds.add(String(id)));
-    } catch (_) {}
-    function saveRead() {
-      try {
-        localStorage.setItem(READ_KEY, JSON.stringify([...readIds]));
-      } catch (_) {}
-    }
+    try { JSON.parse(localStorage.getItem(READ_KEY) || '[]').forEach(id => readIds.add(String(id))); } catch (_) {}
+    function saveRead() { try { localStorage.setItem(READ_KEY, JSON.stringify([...readIds])); } catch (_) {} }
     const isUnread = (a) => !readIds.has(String(a.id));
 
-    function formatDate(iso) {
+    const formatDate = (iso) => {
       if (!iso) return '—';
       const d = new Date(iso);
       if (isNaN(d)) return iso;
       return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-    }
-
-    function formatDateTime(iso) {
+    };
+    const formatDateTime = (iso) => {
       if (!iso) return '—';
       const d = new Date(iso);
       if (isNaN(d)) return iso;
       return `${formatDate(iso)}, ${d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
-    }
+    };
 
     const CAT_ICON = { academic: 'fa-graduation-cap', finance: 'fa-naira-sign', events: 'fa-calendar-day', meeting: 'fa-users' };
     const catKey = (c) => String(c || '').toLowerCase();
@@ -1895,13 +1065,12 @@
     const catIcon = (c) => CAT_ICON[catKey(c)] || 'fa-bullhorn';
     const prio = (p) => {
       const k = String(p || '').toLowerCase();
-      if (k === 'urgent') return { label: 'Urgent', tone: 't-overdue', color: '#B33A3A', icon: 'fa-triangle-exclamation' };
-      if (k === 'important') return { label: 'Important', tone: 't-pending', color: '#C99A3A', icon: 'fa-circle-info' };
-      return { label: 'Normal', tone: 't-none', color: '#3478C8', icon: 'fa-bullhorn' };
+      if (k === 'urgent') return { label: 'Urgent', cls: 'urgent', tone: 'prio-urgent', icon: 'fa-triangle-exclamation' };
+      if (k === 'important') return { label: 'Important', cls: 'important', tone: 'prio-important', icon: 'fa-circle-info' };
+      return { label: 'Notice', cls: 'normal', tone: 'prio-normal', icon: 'fa-bullhorn' };
     };
     const firstLine = (a) => String(a.message || '').split('\n')[0];
 
-    // Escape text and wrap search matches in <mark>
     function hl(text) {
       const t = state.search.trim();
       if (!t) return esc(text);
@@ -1909,21 +1078,12 @@
       return String(text ?? '').split(re).map((p, i) => i % 2 ? `<mark>${esc(p)}</mark>` : esc(p)).join('');
     }
 
-    // LOAD
+    /* Load */
     async function loadAnnouncements() {
       const main = $('main');
       if (firstLoad) main.classList.remove('loaded');
-
       try {
-        const [summary, list] = await Promise.all([
-          api('/api/summary').catch(() => null),
-          api('/api/announcements'),
-        ]);
-
-        if (summary?.parent) {
-          const t = summary.parent.title || '';
-          $('topbarParentName').textContent = `${t ? t + ' ' : ''}${summary.parent.full_name || 'Parent'}`.trim();
-        }
+        const list = await api('/api/announcements');
 
         fetch(`${API_BASE_URL}/api/school`)
           .then(r => r.json())
@@ -1941,19 +1101,68 @@
         firstLoad = false;
       } catch (err) {
         console.error('Announcements load failed:', err);
-        $('announceList').innerHTML = `<div class="empty"><i class="fa-regular fa-face-frown"></i>We couldn't load announcements. Refresh the page to try again.</div>`;
-        $('pinnedList').innerHTML = `<div class="empty">We couldn't load notices.</div>`;
+        $('feedList').innerHTML = `<div class="empty"><i class="fa-regular fa-face-frown"></i>We couldn't load announcements. Refresh the page to try again.</div>`;
         main.classList.add('loaded');
       }
     }
 
-    // STATS + SIDEBAR BADGE
-    function renderStats() {
+    /* 01 · Important notice banner */
+    function renderUrgentBanner() {
+      /* Pick the highest priority announcement that is not pinned-only:
+         urgent first, then important, else fall back to latest pinned. */
+      const pick = () => {
+        const urgent = announcements.find(a => String(a.priority || '').toLowerCase() === 'urgent');
+        if (urgent) return { a: urgent, p: prio('urgent') };
+        const important = announcements.find(a => String(a.priority || '').toLowerCase() === 'important');
+        if (important) return { a: important, p: prio('important') };
+        const pinned = announcements.find(a => a.pinned);
+        if (pinned) return { a: pinned, p: prio(pinned.priority) };
+        return null;
+      };
+      const hit = pick();
+      const wrap = $('urgentBanner');
+
+      if (!hit) {
+        wrap.style.display = 'none';
+        wrap.innerHTML = '';
+        return;
+      }
+
+      const { a, p } = hit;
+      const icon = p.cls === 'urgent' ? 'fa-triangle-exclamation' : 'fa-circle-info';
+      const label = p.cls === 'urgent' ? 'Urgent notice' : p.cls === 'important' ? 'Important notice' : 'Latest notice';
+
+      wrap.style.display = '';
+      wrap.innerHTML = `
+        <div class="urgent-banner ${p.cls === 'important' ? 'important' : ''}" role="button" tabindex="0" data-open-id="${esc(a.id)}">
+          <div class="ub-icon"><i class="fa-solid ${icon}"></i></div>
+          <div class="ub-body">
+            <div class="ub-label">${label}</div>
+            <div class="ub-title">${esc(a.title)}</div>
+            <div class="ub-snip">${esc(firstLine(a))}</div>
+            <div class="ub-meta">Posted by ${esc(a.sender || 'School')}${a.audience_label ? ' · ' + esc(a.audience_label) : ''} · ${esc(formatDate(a.published_at))}</div>
+          </div>
+          <span class="ub-cta">Read full notice <i class="fa-solid fa-arrow-right"></i></span>
+        </div>`;
+
+      const el = wrap.querySelector('.urgent-banner');
+      el.addEventListener('click', () => openAnnouncement(el.dataset.openId));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAnnouncement(el.dataset.openId); }
+      });
+    }
+
+    /* 02 · Compact overview */
+    function renderOverview() {
+      const total = announcements.length;
       const unread = announcements.filter(isUnread).length;
-      countUp($('statTotal'), announcements.length);
-      countUp($('statUnread'), unread);
-      countUp($('statUrgent'), announcements.filter(a => String(a.priority || '').toLowerCase() === 'urgent').length);
-      countUp($('statPinned'), announcements.filter(a => a.pinned).length);
+      const important = announcements.filter(a =>
+        ['urgent', 'important'].includes(String(a.priority || '').toLowerCase())
+      ).length;
+
+      $('statTotal').textContent = total;
+      $('statUnread').textContent = unread;
+      $('statImportant').textContent = important;
 
       const badge = $('sidebarUnreadBadge');
       if (badge) {
@@ -1969,29 +1178,7 @@
       $('markAll').disabled = unread === 0;
     }
 
-    // PINNED
-    function renderPinned() {
-      const pinned = announcements.filter(a => a.pinned);
-      $('pinnedMeta').textContent = `${pinned.length} notice${pinned.length === 1 ? '' : 's'}`;
-
-      if (pinned.length === 0) {
-        $('pinnedList').innerHTML = `<div class="empty"><i class="fa-solid fa-thumbtack"></i>Nothing is pinned right now.</div>`;
-        return;
-      }
-
-      $('pinnedList').innerHTML = pinned.map((a, i) => {
-        const p = prio(a.priority);
-        return `
-          <div class="pin" role="button" tabindex="0" data-id="${esc(a.id)}" style="--c:${p.color};--i:${i}">
-            <div class="pin-top"><span class="badge ${p.tone}">${p.label}</span><span class="pin-date">${esc(formatDate(a.published_at))}</span></div>
-            <div class="pin-title">${isUnread(a) ? '<span class="udot"></span>' : ''}${esc(a.title)}</div>
-            <div class="pin-snip">${esc(firstLine(a))}</div>
-            <div class="pin-foot">Posted by ${esc(a.sender || 'School')}</div>
-          </div>`;
-      }).join('');
-    }
-
-    // FEED
+    /* 04 · Feed (excludes pinned from the main feed, they appear separately) */
     function filtered() {
       const term = state.search.trim().toLowerCase();
       return announcements.filter(a => {
@@ -2001,42 +1188,101 @@
       });
     }
 
+    function feedRowHtml(a, opts = {}) {
+      const p = prio(a.priority);
+      const unread = isUnread(a);
+      const compact = opts.compact;
+      return `
+        <div class="post ${unread ? 'unread' : ''}" role="button" tabindex="0" data-id="${esc(a.id)}">
+          <div class="post-icon ${catCls(a.category)}"><i class="fa-solid ${catIcon(a.category)}"></i></div>
+          <div class="post-body">
+            <div class="post-title">
+              ${unread ? '<span class="udot"></span>' : ''}
+              ${hl(a.title)}
+              ${p.cls !== 'normal' ? `<span class="badge ${p.tone}">${p.label}</span>` : ''}
+            </div>
+            <div class="post-snip">${hl(firstLine(a))}</div>
+            <div class="post-meta">
+              <span><i class="fa-solid fa-user"></i>${hl(a.sender || 'School')}</span>
+              <span><i class="fa-solid fa-book"></i>${esc(a.category || 'General')}</span>
+              ${a.audience_label ? `<span><i class="fa-solid fa-users"></i>${esc(a.audience_label)}</span>` : ''}
+            </div>
+          </div>
+          <div class="post-side">
+            <span class="post-date">${esc(formatDate(a.published_at))}</span>
+            <span class="read-tag ${unread ? 'unread' : 'read'}">${unread ? 'Unread' : 'Read'}</span>
+          </div>
+        </div>`;
+    }
+
     function renderFeed() {
       const rows = filtered();
-      $('announceMeta').textContent = `${rows.length} record${rows.length === 1 ? '' : 's'}`;
+      $('feedMeta').textContent = `${rows.length} notice${rows.length === 1 ? '' : 's'}`;
 
       if (rows.length === 0) {
-        $('announceList').innerHTML = `<div class="empty"><i class="fa-regular fa-folder-open"></i>No announcements match your search or filter.</div>`;
+        $('feedList').innerHTML = `<div class="empty"><i class="fa-regular fa-folder-open"></i>No announcements match your search or filter.</div>`;
         return;
       }
+      $('feedList').innerHTML = rows.map(a => feedRowHtml(a)).join('');
+    }
 
-      $('announceList').innerHTML = rows.map((a, i) => {
+    /* 05 · Pinned */
+    function renderPinned() {
+      const pinned = announcements.filter(a => a.pinned);
+      const section = $('pinnedSection');
+      if (pinned.length === 0) {
+        section.style.display = 'none';
+        return;
+      }
+      section.style.display = '';
+      $('pinnedCount').textContent = `${pinned.length} notice${pinned.length === 1 ? '' : 's'}`;
+
+      $('pinnedList').innerHTML = pinned.map(a => {
         const p = prio(a.priority);
         const unread = isUnread(a);
         return `
-          <div class="post ${unread ? 'unread' : ''}" role="button" tabindex="0" data-id="${esc(a.id)}" style="--i:${Math.min(i, 12)}">
-            <div class="post-icon ${catCls(a.category)}"><i class="fa-solid ${catIcon(a.category)}"></i></div>
-            <div>
-              <div class="post-title">${unread ? '<span class="udot"></span>' : ''}${hl(a.title)}${p.label !== 'Normal' ? `<span class="badge ${p.tone}">${p.label}</span>` : ''}</div>
-              <div class="post-snip">${hl(firstLine(a))}</div>
-              <div class="post-meta">
-                <span><i class="fa-solid fa-user"></i>${hl(a.sender || 'School')}</span>
-                <span><i class="fa-solid fa-users"></i>${esc(a.audience_label || 'All parents')}</span>
+          <div class="pin" role="button" tabindex="0" data-id="${esc(a.id)}">
+            <div class="pin-bar" style="--c:${p.cls === 'urgent' ? 'var(--danger)' : p.cls === 'important' ? 'var(--warn)' : 'var(--blue)'};"></div>
+            <div class="pin-body">
+              <div class="pin-title">
+                ${unread ? '<span class="udot"></span>' : ''}
+                ${esc(a.title)}
+                ${p.cls !== 'normal' ? `<span class="badge ${p.tone}">${p.label}</span>` : ''}
               </div>
+              <div class="pin-snip">${esc(firstLine(a))}</div>
+              <div class="pin-meta">Posted by ${esc(a.sender || 'School')}${a.audience_label ? ' · ' + esc(a.audience_label) : ''}</div>
             </div>
-            <div class="post-side"><span>${esc(formatDate(a.published_at))}</span><span class="badge ${catCls(a.category)}">${esc(a.category || 'General')}</span></div>
-            <i class="fa-solid fa-chevron-right post-go"></i>
+            <div class="pin-date">${esc(formatDate(a.published_at))}</div>
           </div>`;
       }).join('');
     }
 
-    function renderAll() {
-      renderStats();
-      renderPinned();
-      renderFeed();
+    /* 06 · Older / archived — announcements without pin and beyond the latest N feed
+       is a lightweight heuristic here. We simply list non-pinned, non-urgent notices
+       so "Older announcements" feels like an archive of everything that isn't prominent. */
+    function renderArchived() {
+      const arch = announcements
+        .filter(a => !a.pinned && !['urgent', 'important'].includes(String(a.priority || '').toLowerCase()))
+        .sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0));
+      const section = $('archivedSection');
+      if (arch.length === 0) {
+        section.style.display = 'none';
+        return;
+      }
+      section.style.display = '';
+      $('archList').innerHTML = arch.map(a => feedRowHtml(a, { compact: true })).join('');
+      $('archToggleText').textContent = `Show (${arch.length})`;
     }
 
-    // FILTERS + SEARCH
+    function renderAll() {
+      renderUrgentBanner();
+      renderOverview();
+      renderFeed();
+      renderPinned();
+      renderArchived();
+    }
+
+    /* Filters + search */
     $('catTabs').addEventListener('click', (e) => {
       const tab = e.target.closest('.tab');
       if (!tab) return;
@@ -2054,7 +1300,7 @@
       }, 150);
     });
 
-    // READ STATE (updates the page in place, no re-animation)
+    /* Read state */
     function markRead(id) {
       readIds.add(String(id));
       saveRead();
@@ -2062,19 +1308,26 @@
         el.classList.remove('unread');
         el.querySelector('.udot')?.remove();
       });
-      renderStats();
+      renderOverview();
     }
 
     $('markAll').addEventListener('click', () => {
       announcements.forEach(a => readIds.add(String(a.id)));
       saveRead();
-      document.querySelectorAll('.post.unread').forEach(el => el.classList.remove('unread'));
+      document.querySelectorAll('.post.unread, .pin.unread').forEach(el => el.classList.remove('unread'));
       document.querySelectorAll('.udot').forEach(el => el.remove());
-      renderStats();
+      renderAll();
       toast('All announcements marked as read');
     });
 
-    // DRAWER
+    /* Archived toggle */
+    $('archToggle').addEventListener('click', () => {
+      const box = $('archivedBox');
+      box.classList.toggle('open');
+      $('archToggleText').textContent = box.classList.contains('open') ? 'Hide' : ($('archToggleText').textContent.replace(/\s*\(.*?\)/, '').replace('Hide', 'Show'));
+    });
+
+    /* Drawer */
     const drawerOverlay = $('drawerOverlay');
     const drawerBody = $('drawerBody');
 
@@ -2086,29 +1339,38 @@
       const p = prio(a.priority);
       const atts = Array.isArray(a.attachments) ? a.attachments : [];
       const attHtml = atts.map(att => {
-        const name = typeof att === 'string' ? att : att.name;
-        const size = typeof att === 'object' ? att.size : '';
-        return `<div class="attach" data-name="${esc(name)}"><i class="fa-solid fa-paperclip"></i><b>${esc(name)}</b><small>${esc(size || '')}</small></div>`;
+        const name = typeof att === 'string' ? att : att.name || 'Attachment';
+        const size = typeof att === 'object' ? att.size || '' : '';
+        const url = typeof att === 'object' ? (att.url || att.href || '') : '';
+        const clickable = !!url;
+        const inner = `<i class="fa-solid fa-paperclip"></i><b>${esc(name)}</b><small>${esc(size)}</small>`;
+        return clickable
+          ? `<a class="attach" href="${esc(url)}" target="_blank" rel="noopener">${inner}<i class="fa-solid fa-download" style="margin-left:.4rem"></i></a>`
+          : `<div class="attach" data-name="${esc(name)}">${inner}</div>`;
       }).join('');
+
       const item = (l, v) => `<div><div class="dl">${l}</div><div class="dv">${v}</div></div>`;
 
       $('drawerTitle').textContent = a.title || 'Announcement';
       $('drawerSub').textContent = `${a.category || 'General'} — ${formatDate(a.published_at)}`;
 
       drawerBody.innerHTML = `
-        <section class="d-sec" style="--i:0">
-          <div class="banner ${p.label === 'Normal' ? 't-submitted' : p.tone}"><i class="fa-solid ${p.icon}"></i><div>${p.label === 'Normal' ? 'School notice' : p.label + ' notice'}<small>${esc(formatDateTime(a.published_at))}</small></div></div>
+        <section class="d-sec">
+          <div class="banner ${p.cls}">
+            <i class="fa-solid ${p.icon}"></i>
+            <div>${p.cls === 'normal' ? 'School notice' : p.label + ' notice'}<small>${esc(formatDateTime(a.published_at))}</small></div>
+          </div>
         </section>
-        <section class="d-sec" style="--i:1">
+        <section class="d-sec">
           <div class="dgrid">
             ${item('From', esc(a.sender || 'School'))}
             ${item('Audience', esc(a.audience_label || 'All parents'))}
             ${item('Category', `<span class="badge ${catCls(a.category)}">${esc(a.category || 'General')}</span>`)}
-            ${a.pinned ? item('Status', '<span class="badge t-pending">Pinned</span>') : ''}
+            ${a.pinned ? item('Status', '<span class="badge prio-important">Pinned</span>') : ''}
           </div>
         </section>
-        <section class="d-sec" style="--i:2"><h4>Message</h4><div class="text">${esc(a.message || '')}</div></section>
-        ${atts.length ? `<section class="d-sec" style="--i:3"><h4>Attachments</h4>${attHtml}</section>` : ''}`;
+        <section class="d-sec"><h4>Message</h4><div class="text">${esc(a.message || '')}</div></section>
+        ${atts.length ? `<section class="d-sec"><h4>Attachments</h4>${attHtml}</section>` : ''}`;
 
       drawerBody.scrollTop = 0;
       drawerOverlay.classList.add('open');
@@ -2119,14 +1381,12 @@
       drawerOverlay.classList.remove('open');
       document.body.style.overflow = '';
     }
-
     $('drawerClose').addEventListener('click', closeDrawer);
-    drawerOverlay.addEventListener('click', (e) => {
-      if (e.target === drawerOverlay) closeDrawer();
-    });
+    drawerOverlay.addEventListener('click', (e) => { if (e.target === drawerOverlay) closeDrawer(); });
+
     drawerBody.addEventListener('click', (e) => {
-      const att = e.target.closest('.attach');
-      if (att) toast(`Downloading ${att.dataset.name}…`);
+      const att = e.target.closest('.attach:not(a)');
+      if (att) toast('Attachment links are not available for this notice.');
     });
 
     function bindOpen(container, selector) {
@@ -2136,39 +1396,25 @@
       });
       container.addEventListener('keydown', (e) => {
         const el = e.target.closest(selector);
-        if (el && (e.key === 'Enter' || e.key === ' ')) {
-          e.preventDefault();
-          openAnnouncement(el.dataset.id);
-        }
+        if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openAnnouncement(el.dataset.id); }
       });
     }
-    bindOpen($('announceList'), '.post');
+    bindOpen($('feedList'), '.post');
     bindOpen($('pinnedList'), '.pin');
+    bindOpen($('archList'), '.post');
 
-    // SIGN-OUT
+    /* Sign out */
     const signOutModal = $('signOutModal');
     const modalConfirm = $('modalConfirm');
-
-    function openSignOutModal() {
-      signOutModal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeSignOutModal() {
-      signOutModal.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
+    function openSignOutModal() { signOutModal.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeSignOutModal() { signOutModal.classList.remove('open'); document.body.style.overflow = ''; }
     $('topbarSignOut').addEventListener('click', openSignOutModal);
     $('modalCancel').addEventListener('click', closeSignOutModal);
-    signOutModal.addEventListener('click', (e) => {
-      if (e.target === signOutModal) closeSignOutModal();
-    });
+    signOutModal.addEventListener('click', (e) => { if (e.target === signOutModal) closeSignOutModal(); });
 
     modalConfirm.addEventListener('click', async () => {
       modalConfirm.disabled = true;
       modalConfirm.textContent = 'Signing out…';
-
       try {
         if (SUPABASE_URL && SUPABASE_ANON_KEY) {
           const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
@@ -2176,13 +1422,11 @@
           await supabase.auth.signOut();
         }
       } catch (_) {}
-
       sessionStorage.removeItem('saintAcademy_access_token');
       sessionStorage.removeItem('saintAcademy_refresh_token');
       window.location.replace('/parent/login');
     });
 
-    // ESCAPE closes the top-most layer first
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (signOutModal.classList.contains('open')) closeSignOutModal();
@@ -2190,12 +1434,8 @@
       else if (sidebar.classList.contains('open')) closeSidebar();
     });
 
-    // INIT
     loadAnnouncements();
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) loadAnnouncements();
-    });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) loadAnnouncements(); });
   </script>
 </body>
 </html>
