@@ -349,18 +349,71 @@
     .mark-all:hover { color: var(--blue-hover); }
     .mark-all:disabled { opacity: .45; cursor: default; }
 
-    /* 04 · Announcement feed */
-    .feed { display: flex; flex-direction: column; gap: .55rem; }
-    .feed-head {
+    /* Section headers */
+    .section-head {
       display: flex; justify-content: space-between; align-items: baseline;
-      gap: .75rem; margin-bottom: .75rem;
+      gap: .75rem; margin-bottom: .85rem;
       flex-wrap: wrap;
     }
-    .feed-title {
+    .section-title {
       font-family: 'DM Sans', 'Inter', sans-serif;
       font-size: 1.05rem; font-weight: 700; color: var(--navy);
+      letter-spacing: -.01em;
     }
-    .feed-meta { font-size: .78rem; color: var(--muted); }
+    .section-meta { font-size: .78rem; color: var(--muted); }
+
+    /* 04 · Pinned notices (moved up, right after filters) */
+    .pinned-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .pinned-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .95rem 1.15rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .pinned-head h3 {
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      font-size: .92rem; font-weight: 700; color: var(--navy);
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .pinned-head h3 i { color: var(--cyan); }
+    .pinned-head .count { font-size: .76rem; color: var(--muted); }
+
+    .pin {
+      display: grid;
+      grid-template-columns: 4px minmax(0,1fr) auto;
+      gap: 0;
+      cursor: pointer;
+      transition: background .2s;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .pin:last-child { border-bottom: 0; }
+    .pin:hover { background: #F7FAFD; }
+    .pin-bar { background: var(--c, var(--blue)); width: 4px; }
+    .pin-body { padding: .95rem 1.15rem; min-width: 0; }
+    .pin-title {
+      font-weight: 600; color: var(--navy); font-size: .92rem;
+      display: flex; align-items: center; gap: .55rem;
+      flex-wrap: wrap;
+    }
+    .pin-snip {
+      font-size: .82rem; color: var(--muted); margin-top: .2rem;
+      display: -webkit-box; -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .pin-meta { font-size: .74rem; color: var(--muted); margin-top: .4rem; }
+    .pin-date {
+      padding: .95rem 1.15rem;
+      font-size: .76rem; color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 05 · Announcements (main feed) */
+    .feed { display: flex; flex-direction: column; gap: .55rem; }
 
     .post {
       display: grid;
@@ -379,10 +432,7 @@
       box-shadow: 0 12px 24px -16px rgba(20,43,74,.28);
       border-color: var(--cyan-border);
     }
-    .post.unread {
-      border-left: 3px solid var(--cyan);
-      background: #F7FCFD;
-    }
+    .post.unread { border-left: 3px solid var(--cyan); background: #F7FCFD; }
     .post-icon {
       width: 46px; height: 46px; border-radius: 12px;
       display: grid; place-items: center;
@@ -459,62 +509,7 @@
       margin-bottom: .5rem;
     }
 
-    /* 05 · Pinned */
-    .pinned-section {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-    .pinned-head {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: .95rem 1.15rem;
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .pinned-head h3 {
-      font-family: 'DM Sans', 'Inter', sans-serif;
-      font-size: .92rem; font-weight: 700; color: var(--navy);
-      display: flex; align-items: center; gap: .5rem;
-    }
-    .pinned-head h3 i { color: var(--cyan); }
-    .pinned-head .count { font-size: .76rem; color: var(--muted); }
-
-    .pin {
-      display: grid;
-      grid-template-columns: 4px minmax(0,1fr) auto;
-      gap: 0;
-      cursor: pointer;
-      transition: background .2s;
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .pin:last-child { border-bottom: 0; }
-    .pin:hover { background: #F7FAFD; }
-    .pin-bar {
-      background: var(--c, var(--blue));
-      width: 4px;
-    }
-    .pin-body { padding: .95rem 1.15rem .95rem 1.15rem; min-width: 0; }
-    .pin-title {
-      font-weight: 600; color: var(--navy); font-size: .92rem;
-      display: flex; align-items: center; gap: .55rem;
-      flex-wrap: wrap;
-    }
-    .pin-snip {
-      font-size: .82rem; color: var(--muted); margin-top: .2rem;
-      display: -webkit-box; -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .pin-meta {
-      font-size: .74rem; color: var(--muted); margin-top: .4rem;
-    }
-    .pin-date {
-      padding: .95rem 1.15rem;
-      font-size: .76rem; color: var(--muted);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* 06 · Archived */
+    /* 06 · Recent announcements (archive) */
     .archived {
       background: #fff;
       border: 1px solid var(--border);
@@ -675,11 +670,6 @@
     .attach b { flex: 1; font-weight: 600; }
     .attach small { color: var(--muted); }
     .muted-i { font-size: .82rem; color: var(--muted); font-style: italic; }
-    .note {
-      font-size: .78rem; color: #5A6C84;
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 10px; padding: .75rem .95rem; line-height: 1.55;
-    }
 
     /* Toast */
     .toast {
@@ -895,16 +885,7 @@
             </div>
           </section>
 
-          <!-- 04 · Main feed -->
-          <section class="section">
-            <div class="feed-head">
-              <span class="feed-title">Recent announcements</span>
-              <span class="feed-meta" id="feedMeta">0 notices</span>
-            </div>
-            <div class="feed" id="feedList"></div>
-          </section>
-
-          <!-- 05 · Pinned -->
+          <!-- 04 · Pinned notices (right after filters) -->
           <section class="section" id="pinnedSection" style="display:none">
             <div class="pinned-section">
               <div class="pinned-head">
@@ -915,11 +896,20 @@
             </div>
           </section>
 
-          <!-- 06 · Archived / older -->
+          <!-- 05 · Announcements (main feed — unread + urgent + important + pinned) -->
+          <section class="section">
+            <div class="section-head">
+              <span class="section-title">Announcements</span>
+              <span class="section-meta" id="feedMeta">0 notices</span>
+            </div>
+            <div class="feed" id="feedList"></div>
+          </section>
+
+          <!-- 06 · Recent announcements (archive of read + normal priority notices) -->
           <section class="section" id="archivedSection" style="display:none">
             <div class="archived" id="archivedBox">
               <div class="arch-head" id="archToggle">
-                <h3><i class="fa-solid fa-clock-rotate-left"></i> Older announcements</h3>
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent announcements</h3>
                 <span class="arch-toggle">
                   <span id="archToggleText">Show</span>
                   <i class="fa-solid fa-chevron-down"></i>
@@ -975,7 +965,6 @@
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const pad = (v) => String(v).padStart(2, '0');
 
     let toastTimer;
     function toast(msg) {
@@ -1070,6 +1059,10 @@
       return { label: 'Notice', cls: 'normal', tone: 'prio-normal', icon: 'fa-bullhorn' };
     };
     const firstLine = (a) => String(a.message || '').split('\n')[0];
+    const isProminent = (a) => {
+      const p = String(a.priority || '').toLowerCase();
+      return p === 'urgent' || p === 'important';
+    };
 
     function hl(text) {
       const t = state.search.trim();
@@ -1106,17 +1099,13 @@
       }
     }
 
-    /* 01 · Important notice banner */
+    /* 01 · Urgent banner */
     function renderUrgentBanner() {
-      /* Pick the highest priority announcement that is not pinned-only:
-         urgent first, then important, else fall back to latest pinned. */
       const pick = () => {
         const urgent = announcements.find(a => String(a.priority || '').toLowerCase() === 'urgent');
         if (urgent) return { a: urgent, p: prio('urgent') };
         const important = announcements.find(a => String(a.priority || '').toLowerCase() === 'important');
         if (important) return { a: important, p: prio('important') };
-        const pinned = announcements.find(a => a.pinned);
-        if (pinned) return { a: pinned, p: prio(pinned.priority) };
         return null;
       };
       const hit = pick();
@@ -1130,7 +1119,7 @@
 
       const { a, p } = hit;
       const icon = p.cls === 'urgent' ? 'fa-triangle-exclamation' : 'fa-circle-info';
-      const label = p.cls === 'urgent' ? 'Urgent notice' : p.cls === 'important' ? 'Important notice' : 'Latest notice';
+      const label = p.cls === 'urgent' ? 'Urgent notice' : 'Important notice';
 
       wrap.style.display = '';
       wrap.innerHTML = `
@@ -1152,13 +1141,11 @@
       });
     }
 
-    /* 02 · Compact overview */
+    /* 02 · Overview */
     function renderOverview() {
       const total = announcements.length;
       const unread = announcements.filter(isUnread).length;
-      const important = announcements.filter(a =>
-        ['urgent', 'important'].includes(String(a.priority || '').toLowerCase())
-      ).length;
+      const important = announcements.filter(a => isProminent(a)).length;
 
       $('statTotal').textContent = total;
       $('statUnread').textContent = unread;
@@ -1178,20 +1165,20 @@
       $('markAll').disabled = unread === 0;
     }
 
-    /* 04 · Feed (excludes pinned from the main feed, they appear separately) */
-    function filtered() {
+    /* Filter helper (respects search + category) */
+    function filtered(list) {
       const term = state.search.trim().toLowerCase();
-      return announcements.filter(a => {
+      return list.filter(a => {
         if (state.category !== 'all' && a.category !== state.category) return false;
         if (!term) return true;
         return `${a.title || ''} ${a.message || ''} ${a.sender || ''} ${a.category || ''}`.toLowerCase().includes(term);
       });
     }
 
-    function feedRowHtml(a, opts = {}) {
+    /* Row renderer shared by feed and archive */
+    function postHtml(a) {
       const p = prio(a.priority);
       const unread = isUnread(a);
-      const compact = opts.compact;
       return `
         <div class="post ${unread ? 'unread' : ''}" role="button" tabindex="0" data-id="${esc(a.id)}">
           <div class="post-icon ${catCls(a.category)}"><i class="fa-solid ${catIcon(a.category)}"></i></div>
@@ -1215,20 +1202,26 @@
         </div>`;
     }
 
+    /* 05 · Announcements — only notices that are unread OR prominent (urgent/important).
+       Pinned notices are shown separately above, so exclude them here to avoid duplication. */
+    function feedVisible() {
+      return filtered(announcements.filter(a => !a.pinned && (isUnread(a) || isProminent(a))));
+    }
+
     function renderFeed() {
-      const rows = filtered();
+      const rows = feedVisible();
       $('feedMeta').textContent = `${rows.length} notice${rows.length === 1 ? '' : 's'}`;
 
       if (rows.length === 0) {
-        $('feedList').innerHTML = `<div class="empty"><i class="fa-regular fa-folder-open"></i>No announcements match your search or filter.</div>`;
+        $('feedList').innerHTML = `<div class="empty"><i class="fa-regular fa-folder-open"></i>No announcements need your attention right now.</div>`;
         return;
       }
-      $('feedList').innerHTML = rows.map(a => feedRowHtml(a)).join('');
+      $('feedList').innerHTML = rows.map(postHtml).join('');
     }
 
-    /* 05 · Pinned */
+    /* 04 · Pinned (shown directly after filters) */
     function renderPinned() {
-      const pinned = announcements.filter(a => a.pinned);
+      const pinned = filtered(announcements.filter(a => a.pinned));
       const section = $('pinnedSection');
       if (pinned.length === 0) {
         section.style.display = 'none';
@@ -1257,28 +1250,31 @@
       }).join('');
     }
 
-    /* 06 · Older / archived — announcements without pin and beyond the latest N feed
-       is a lightweight heuristic here. We simply list non-pinned, non-urgent notices
-       so "Older announcements" feels like an archive of everything that isn't prominent. */
+    /* 06 · Recent announcements (archive) — read + non-prominent + non-pinned */
     function renderArchived() {
-      const arch = announcements
-        .filter(a => !a.pinned && !['urgent', 'important'].includes(String(a.priority || '').toLowerCase()))
-        .sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0));
+      const arch = filtered(announcements.filter(a =>
+        !a.pinned && !isProminent(a) && !isUnread(a)
+      )).sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0));
+
       const section = $('archivedSection');
       if (arch.length === 0) {
         section.style.display = 'none';
         return;
       }
       section.style.display = '';
-      $('archList').innerHTML = arch.map(a => feedRowHtml(a, { compact: true })).join('');
-      $('archToggleText').textContent = `Show (${arch.length})`;
+      $('archList').innerHTML = arch.map(postHtml).join('');
+      if (!$('archivedBox').classList.contains('open')) {
+        $('archToggleText').textContent = `Show (${arch.length})`;
+      } else {
+        $('archToggleText').textContent = 'Hide';
+      }
     }
 
     function renderAll() {
       renderUrgentBanner();
       renderOverview();
-      renderFeed();
       renderPinned();
+      renderFeed();
       renderArchived();
     }
 
@@ -1288,7 +1284,9 @@
       if (!tab) return;
       state.category = tab.dataset.cat;
       document.querySelectorAll('#catTabs .tab').forEach(t => t.classList.toggle('active', t === tab));
+      renderPinned();
       renderFeed();
+      renderArchived();
     });
 
     let searchTimer;
@@ -1296,35 +1294,47 @@
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
         state.search = e.target.value;
+        renderPinned();
         renderFeed();
+        renderArchived();
       }, 150);
     });
 
-    /* Read state */
-    function markRead(id) {
+    /* Read state — when a notice is read, re-run the classification
+       so it moves out of the feed and into the archive (if not prominent/pinned). */
+    function markRead(id, rerender = true) {
       readIds.add(String(id));
       saveRead();
-      document.querySelectorAll(`[data-id="${CSS.escape(String(id))}"]`).forEach(el => {
-        el.classList.remove('unread');
-        el.querySelector('.udot')?.remove();
-      });
-      renderOverview();
+      if (rerender) {
+        renderOverview();
+        renderFeed();
+        renderArchived();
+      } else {
+        document.querySelectorAll(`[data-id="${CSS.escape(String(id))}"]`).forEach(el => {
+          el.classList.remove('unread');
+          el.querySelector('.udot')?.remove();
+        });
+        renderOverview();
+      }
     }
 
     $('markAll').addEventListener('click', () => {
       announcements.forEach(a => readIds.add(String(a.id)));
       saveRead();
-      document.querySelectorAll('.post.unread, .pin.unread').forEach(el => el.classList.remove('unread'));
-      document.querySelectorAll('.udot').forEach(el => el.remove());
-      renderAll();
+      renderOverview();
+      renderPinned();
+      renderFeed();
+      renderArchived();
       toast('All announcements marked as read');
     });
 
-    /* Archived toggle */
+    /* Archive toggle */
     $('archToggle').addEventListener('click', () => {
       const box = $('archivedBox');
       box.classList.toggle('open');
-      $('archToggleText').textContent = box.classList.contains('open') ? 'Hide' : ($('archToggleText').textContent.replace(/\s*\(.*?\)/, '').replace('Hide', 'Show'));
+      $('archToggleText').textContent = box.classList.contains('open')
+        ? 'Hide'
+        : `Show (${$('archList').querySelectorAll('.post').length})`;
     });
 
     /* Drawer */
