@@ -378,7 +378,7 @@
     .drawer-overlay.open { opacity: 1; visibility: visible; }
     .drawer {
       position: absolute; top: 0; right: 0; bottom: 0;
-      width: min(760px, 100%);
+      width: min(780px, 100%);
       background: #fff;
       display: flex; flex-direction: column;
       transform: translateX(100%);
@@ -683,90 +683,163 @@
       .d-sec { opacity: 1; }
     }
 
-    /* ── PRINT: clean spreadsheet layout ────────────────────── */
-    @page { size: A4 landscape; margin: 12mm 10mm; }
+    /* ── PRINT: full-colour detailed report, no top gap ─────── */
+    @page { size: A4 landscape; margin: 0; }
     @media print {
-      body { background: #fff; }
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
       body * { visibility: hidden; }
       .drawer-overlay.open, .drawer-overlay.open * { visibility: visible; }
-      .drawer-overlay.open { position: static; opacity: 1; background: none; }
+      .drawer-overlay.open {
+        position: static !important;
+        inset: auto !important;
+        opacity: 1 !important;
+        background: none !important;
+        backdrop-filter: none !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
       .drawer-overlay.open .drawer {
-        position: static; width: 100%; max-width: 100%;
-        box-shadow: none; transform: none !important;
-        display: block; overflow: visible;
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        box-shadow: none !important;
+        transform: none !important;
+        display: block !important;
+        background: #fff !important;
       }
       .drawer-head, .drawer-close, .d-actions { display: none !important; }
-      .drawer-body { overflow: visible; padding: 0; }
+      .drawer-body {
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
 
+      /* Report sheet: no outer chrome, full-bleed inside page */
       .report-sheet {
-        border: none; border-radius: 0;
-        padding: 0; background: #fff;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 10mm 12mm 12mm !important;
+        background: #fff !important;
+        box-shadow: none !important;
       }
+      .d-sec {
+        opacity: 1 !important;
+        animation: none !important;
+        margin-bottom: 14px !important;
+        page-break-inside: avoid;
+      }
+
+      /* Header */
       .sheet-head {
-        border-bottom: 2px solid #000;
-        padding-bottom: 8px; margin-bottom: 12px;
+        border-bottom: 3px solid var(--navy) !important;
+        padding-bottom: 10px !important;
+        margin-bottom: 14px !important;
       }
-      .sheet-school-name { font-size: 14pt; }
-      .sheet-school-meta { font-size: 9pt; color: #333; }
-      .sheet-badge { border: 1px solid #000; color: #000; background: #fff; }
+      .sheet-school-name { color: var(--navy) !important; font-size: 15pt !important; }
+      .sheet-school-meta { color: #444 !important; font-size: 9pt !important; }
+      .sheet-badge {
+        background: var(--cyan-bg) !important;
+        color: var(--ok) !important;
+        border: 1px solid var(--cyan-border) !important;
+        font-size: 8pt !important;
+        padding: 3px 10px !important;
+      }
 
+      /* Bio */
       .sheet-bio {
-        border-bottom: 1px solid #000;
-        padding-bottom: 8px; margin-bottom: 12px;
+        border-bottom: 1px solid var(--border) !important;
+        padding-bottom: 10px !important;
+        margin-bottom: 14px !important;
       }
-      .dl { color: #333; }
-      .dv { color: #000; }
+      .sheet-bio .avatar {
+        background: linear-gradient(135deg,#4a86cf,#2aa8b4) !important;
+        color: #fff !important;
+      }
+      .dl { color: var(--muted) !important; }
+      .dv { color: var(--text) !important; }
 
-      .tiles { gap: 4px; margin-bottom: 10px; }
+      /* Summary tiles */
+      .tiles { gap: 6px !important; margin-bottom: 12px !important; }
       .tile {
-        background: #fff; border: 1px solid #000;
-        padding: 5px 6px;
+        background: #FAFBFD !important;
+        border: 1px solid var(--border) !important;
+        padding: 7px 8px !important;
       }
-      .tile small { color: #333; }
-      .tile b { color: #000; }
+      .tile small { color: var(--muted) !important; }
+      .tile b { color: var(--navy) !important; }
+      .tile.present b { color: var(--ok) !important; }
+      .tile.absent  b { color: var(--danger) !important; }
+      .tile.late    b { color: var(--late) !important; }
 
-      .monthly { gap: 3px; }
-      .month-row { grid-template-columns: 110px 1fr 40px; font-size: 9pt; }
-      .month-bar { background: #E5E5E5; }
-      .month-bar span { background: #000; }
+      /* Monthly bars */
+      .month-row { grid-template-columns: 120px 1fr 42px !important; font-size: 9pt !important; }
+      .month-label { color: var(--navy) !important; }
+      .month-bar { background: #EAF0F7 !important; }
+      .month-bar span { background: linear-gradient(90deg,#3f7fc4,#2aa8b4) !important; }
+      .month-pct { color: var(--navy) !important; }
 
-      .sheet-table {
-        font-size: 9pt; border: 1px solid #000;
-        page-break-inside: auto;
-      }
+      /* Attendance register — spreadsheet look with colour */
+      .sheet-table { font-size: 9pt !important; border-collapse: collapse !important; }
       .sheet-table thead { display: table-header-group; }
       .sheet-table tr { page-break-inside: avoid; }
       .sheet-table th {
-        background: #F0F0F0; border: 1px solid #000;
-        color: #000; padding: 4px 5px;
+        background: var(--navy) !important;
+        color: #fff !important;
+        border: 1px solid var(--navy) !important;
+        padding: 5px 6px !important;
       }
       .sheet-table td {
-        border: 1px solid #000; padding: 4px 5px;
-        color: #000;
+        border: 1px solid var(--border-strong) !important;
+        padding: 5px 6px !important;
+        color: var(--text) !important;
+      }
+      .sheet-table tbody tr:nth-child(even) td {
+        background: #FAFBFD !important;
       }
       .sheet-table tfoot td {
-        background: #F0F0F0; border: 1px solid #000;
-        font-weight: 700; color: #000;
+        background: var(--cyan-bg) !important;
+        border: 1px solid var(--cyan-border) !important;
+        color: var(--navy) !important;
+        font-weight: 700 !important;
       }
-      .sheet-table .status-dot { border: 1px solid #000; }
-      .sheet-table .status-dot.present,
-      .sheet-table .status-dot.absent,
-      .sheet-table .status-dot.late,
-      .sheet-table .status-dot.excused { background: #000; }
-      .sheet-table .status-dot.none { background: #fff; }
+      .sheet-table .status-dot.present { background: var(--ok) !important; }
+      .sheet-table .status-dot.absent  { background: var(--danger) !important; }
+      .sheet-table .status-dot.late    { background: var(--late) !important; }
+      .sheet-table .status-dot.excused { background: var(--info) !important; }
+      .sheet-table .status-dot.none    { background: #B7C6DA !important; }
 
-      .remarks-block { grid-template-columns: 1fr 1fr; gap: 8px; }
+      /* Remarks + note */
+      .remarks-block { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
       .remark-box {
-        background: #fff; border: 1px solid #000;
-        padding: 6px 8px;
+        background: #FAFBFD !important;
+        border: 1px solid var(--border) !important;
+        padding: 7px 9px !important;
       }
-      .remark-box-text { color: #000; }
-      .note { background: #fff; border: 1px solid #000; color: #000; }
-      .signature-row { border-top: 1px solid #000; }
-      .signature-line { border-bottom: 1px solid #000; }
-      .signature-label { color: #000; }
+      .remark-box-text { color: var(--text) !important; }
+      .note {
+        background: var(--bg) !important;
+        border: 1px solid var(--border) !important;
+        color: #333 !important;
+        padding: 8px 10px !important;
+      }
 
-      .d-sec { opacity: 1 !important; animation: none !important; }
+      /* Signatures */
+      .signature-row {
+        border-top: 1px solid var(--border) !important;
+        margin-top: 14px !important;
+        padding-top: 10px !important;
+      }
+      .signature-line { border-bottom: 1px solid #333 !important; }
+      .signature-label { color: #444 !important; }
     }
   </style>
 </head>
@@ -918,7 +991,7 @@
     <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
       <div class="drawer-head">
         <div>
-          <div class="drawer-title" id="drawerTitle">Student attendance report</div>
+          <div class="drawer-title" id="drawerTitle">Attendance report sheet</div>
           <div class="drawer-sub" id="drawerSub"></div>
         </div>
         <button class="drawer-close" id="drawerClose" aria-label="Close details"><i class="fa-solid fa-xmark"></i></button>
@@ -993,7 +1066,7 @@
       requestAnimationFrame(tick);
     };
 
-    /* ── Sidebar ────────────────────────────────────────────── */
+    /* Sidebar */
     const sidebar = $('sidebar');
     const overlay = $('sidebarOverlay');
     const hamburgerBtn = $('hamburgerBtn');
@@ -1018,7 +1091,7 @@
     });
     window.addEventListener('resize', () => { if (innerWidth > 820) closeSidebar(); });
 
-    /* ── API helper ─────────────────────────────────────────── */
+    /* API */
     async function api(path, options = {}) {
       if (!API_BASE_URL) throw new Error('API base URL not configured');
       const res = await fetch(`${API_BASE_URL}${path}`, {
@@ -1043,7 +1116,7 @@
       return res.json();
     }
 
-    /* ── State ──────────────────────────────────────────────── */
+    /* State */
     const state = {
       children: [],
       records: [],
@@ -1085,7 +1158,7 @@
       return true;
     });
 
-    /* ── Load ───────────────────────────────────────────────── */
+    /* Load */
     async function loadAttendance() {
       const main = $('main');
       if (!state.loadedOnce) main.classList.remove('loaded');
@@ -1247,7 +1320,7 @@
       openStudentReport(row.dataset.student);
     });
 
-    /* ── Detailed Report Drawer (spreadsheet style) ─────────── */
+    /* Detailed Report Drawer */
     const drawerOverlay = $('drawerOverlay');
     const drawerBody = $('drawerBody');
 
@@ -1285,7 +1358,7 @@
             </div>`;
         }).join('') || `<div style="color:var(--muted); font-size:.82rem; font-style:italic;">No monthly data.</div>`;
 
-      // Full attendance table (spreadsheet)
+      // Full attendance register
       const tableRows = own.map(r => {
         const tone = toneOf(r.status);
         return `
@@ -1429,7 +1502,7 @@
       if (e.target === drawerOverlay) closeDrawer();
     });
 
-    /* ── Sign out ───────────────────────────────────────────── */
+    /* Sign out */
     const signOutModal = $('signOutModal');
     const modalConfirm = $('modalConfirm');
     function openSignOutModal() { signOutModal.classList.add('open'); document.body.style.overflow = 'hidden'; }
