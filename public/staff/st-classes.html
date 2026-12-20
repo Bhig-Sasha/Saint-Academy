@@ -499,7 +499,7 @@
       font-size: .78rem; color: var(--muted);
     }
 
-    /* ── Class Workspace Drawer ──────────────────────────── */
+    /* Class Workspace Drawer */
     .drawer-overlay {
       position: fixed; inset: 0;
       background: rgba(11,27,49,.5);
@@ -509,7 +509,6 @@
       z-index: 1500;
     }
     .drawer-overlay.open { opacity: 1; visibility: visible; }
-
     .drawer {
       position: absolute; top: 0; right: 0; bottom: 0;
       width: min(720px, 100%);
@@ -520,7 +519,6 @@
       box-shadow: -20px 0 60px rgba(11,27,49,.3);
     }
     .drawer-overlay.open .drawer { transform: none; }
-
     .drawer-head {
       position: relative;
       padding: 1.35rem 1.5rem 1.05rem;
@@ -580,7 +578,6 @@
       border-bottom: 1px solid var(--border);
     }
 
-    /* Hero */
     .d-hero {
       display: flex; align-items: center; gap: 1rem;
       padding: 1rem 1.1rem;
@@ -638,19 +635,14 @@
     }
     .d-value { font-size: .88rem; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
 
-    /* Roster rows */
-    .roster {
-      display: flex; flex-direction: column; gap: .55rem;
-    }
+    .roster { display: flex; flex-direction: column; gap: .55rem; }
     .roster-row {
       display: flex; align-items: center; gap: .85rem;
       padding: .8rem .95rem;
       border: 1px solid var(--border);
       border-radius: 12px;
       background: #fff;
-      transition: background .2s, border-color .2s;
     }
-    .roster-row:hover { background: var(--bg); border-color: var(--border-strong); }
     .roster-avatar {
       width: 38px; height: 38px; border-radius: 11px;
       display: grid; place-items: center;
@@ -678,7 +670,6 @@
       margin-bottom: .5rem;
     }
 
-    /* Attendance */
     .att-row {
       display: flex; align-items: center; gap: .85rem;
       padding: .8rem .95rem;
@@ -696,7 +687,6 @@
       font-family: inherit; font-size: .72rem; font-weight: 700;
       padding: .35rem .7rem; border-radius: 99px;
       cursor: pointer;
-      transition: background .15s, border-color .15s, color .15s;
     }
     .att-pill:hover { border-color: var(--blue); color: var(--blue); }
     .att-pill.on.present { background: var(--cyan-bg); color: var(--ok); border-color: var(--cyan-border); }
@@ -722,7 +712,6 @@
     .btn-secondary { background: #fff; color: var(--navy); border-color: var(--border-strong); }
     .btn-secondary:hover { background: var(--bg); }
 
-    /* Toast */
     .toast {
       position: fixed; left: 50%; bottom: 1.5rem;
       transform: translate(-50%, 30px);
@@ -736,7 +725,6 @@
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    /* Sign-out modal */
     .so-overlay {
       position: fixed; inset: 0;
       background: rgba(11,27,49,.55); backdrop-filter: blur(4px);
@@ -762,7 +750,6 @@
     .so-text { font-size: .88rem; color: var(--muted); margin: .35rem 0 1.4rem; }
     .so-actions { display: flex; justify-content: flex-end; gap: .6rem; }
 
-    /* Responsive */
     @media (max-width: 1100px) {
       .topbar { padding: .8rem 1.5rem; }
       .main { padding: 1.5rem; }
@@ -963,7 +950,6 @@
     </main>
   </div>
 
-  <!-- Class Workspace Drawer -->
   <div class="drawer-overlay" id="drawerOverlay">
     <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
       <div class="drawer-head">
@@ -1092,7 +1078,51 @@
     let allStudents = [];
     let firstLoad = true;
     const state = { filter: 'all', search: '', level: 'all' };
-    const drawerState = { classId: null, tab: 'overview', students: [], loadedStudentsFor: null };
+    const drawerState = { classId: null, tab: 'overview', students: [] };
+
+    /* ── Merge assignments of the same class into a single card ──────────
+       The API returns one row per (class, assignment_type). A teacher may
+       have both a form_teacher row and a subject_teacher row for the same
+       class. We keep ONE class object and record all roles.
+       Priority: form_teacher > class_teacher > subject_teacher.         */
+    function mergeClassRows(rows) {
+      const byId = new Map();
+      for (const r of rows || []) {
+        const cid = idOf(r);
+        const roles = [];
+        if (r.is_form_class || r.assignment_type === 'form_teacher') roles.push('form');
+        if (r.assignment_type === 'class_teacher') roles.push('cteach');
+        if (!roles.length) roles.push('subject');
+
+        if (!byId.has(cid)) {
+          byId.set(cid, {
+            ...r,
+            roles: new Set(roles),
+            subjects: r.subject ? [r.subject] : [],
+          });
+        } else {
+          const existing = byId.get(cid);
+          roles.forEach(x => existing.roles.add(x));
+          if (r.subject && !existing.subjects.includes(r.subject)) existing.subjects.push(r.subject);
+        }
+      }
+      const out = [];
+      for (const c of byId.values()) {
+        const rs = c.roles;
+        // Primary role for display
+        if (rs.has('form')) c.primaryType = 'form';
+        else if (rs.has('cteach')) c.primaryType = 'cteach';
+        else c.primaryType = 'subject';
+        c.is_form_class = rs.has('form');
+        c.assignment_type = c.primaryType === 'form' ? 'form_teacher' : (c.primaryType === 'cteach' ? 'class_teacher' : 'subject_teacher');
+        // Keep every subject joined for meta
+        c.subject = c.subjects.filter(Boolean).join(', ') || null;
+        c.rolesArr = [...rs];
+        delete c.roles;
+        out.push(c);
+      }
+      return out;
+    }
 
     function countUp(el, to, dur = 900) {
       const from = Number(el.dataset.v || 0);
@@ -1115,13 +1145,13 @@
     }
 
     /* Type / classification helpers */
-    const typeOf = (c) => c.is_form_class ? 'form' : (c.assignment_type === 'class_teacher' ? 'cteach' : 'subject');
+    const typeOf = (c) => c.primaryType || (c.is_form_class ? 'form' : (c.assignment_type === 'class_teacher' ? 'cteach' : 'subject'));
     const TYPE_LABEL = { form: 'Form teacher', cteach: 'Class teacher', subject: 'Subject teacher' };
     const monogram = (c) => String(c.class_code || c.class_name || '?').replace(/[^A-Za-z0-9]/g, '').slice(0, 3).toUpperCase();
     const idOf = (c) => c.class_id || c.id;
     const initials = (n) => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 
-    /* Class name aliases: some students store "JSS 2B" (name), some stored "JSS2B" (code). Match both. */
+    /* Match student class by either code or name */
     function matchesClass(student, c) {
       if (!student || !c) return false;
       const sClass = String(student.class || '').trim().toLowerCase();
@@ -1135,12 +1165,12 @@
       return allStudents.filter(s => matchesClass(s, c)).length;
     }
 
-    /* Load classes and students */
+    /* Load */
     async function loadClasses() {
       const main = $('main');
       if (firstLoad) main.classList.remove('loaded');
       try {
-        const [staff, school, classes, students] = await Promise.all([
+        const [staff, school, rawClasses, students] = await Promise.all([
           api('/api/staff/me').catch(() => null),
           fetch(`${API_BASE_URL}/api/school`).then(r => r.json()).catch(() => null),
           api('/api/staff/classes').catch(() => []),
@@ -1155,14 +1185,13 @@
           $('topbarStaffName').textContent = `${staff.title ? staff.title + ' ' : ''}${staff.full_name || 'Staff Member'}`;
         }
 
-        allClasses = Array.isArray(classes) ? classes : [];
         allStudents = Array.isArray(students) ? students : [];
 
-        /* Backfill student_count on each class using the students list */
-        allClasses.forEach(c => {
-          const n = countStudentsIn(c);
-          if (!c.student_count || c.student_count !== n) c.student_count = n;
-        });
+        /* Merge duplicate class rows (one card per class_id, multiple roles tracked) */
+        allClasses = mergeClassRows(Array.isArray(rawClasses) ? rawClasses : []);
+
+        /* Backfill student_count per class */
+        allClasses.forEach(c => { c.student_count = countStudentsIn(c); });
 
         populateLevelFilter();
         renderStats();
@@ -1185,8 +1214,8 @@
     }
 
     function renderStats() {
-      const formCount = allClasses.filter(c => typeOf(c) === 'form').length;
-      const subjectCount = allClasses.filter(c => typeOf(c) === 'subject').length;
+      const formCount = allClasses.filter(c => c.rolesArr?.includes('form')).length;
+      const subjectCount = allClasses.filter(c => !c.rolesArr?.includes('form') && !c.rolesArr?.includes('cteach')).length;
       const totalStudents = allClasses.reduce((s, c) => s + countStudentsIn(c), 0);
       countUp($('statClasses'), allClasses.length);
       countUp($('statStudents'), totalStudents);
@@ -1194,14 +1223,20 @@
       countUp($('statSubject'), subjectCount);
 
       const counts = { all: allClasses.length, form: 0, cteach: 0, subject: 0 };
-      allClasses.forEach(c => counts[typeOf(c)]++);
+      allClasses.forEach(c => {
+        const t = typeOf(c);
+        if (counts[t] !== undefined) counts[t]++;
+      });
       document.querySelectorAll('#filterTabs .tab').forEach(tab => {
         tab.querySelector('.n').textContent = counts[tab.dataset.filter] ?? 0;
       });
     }
 
     function matches(c) {
-      if (state.filter !== 'all' && typeOf(c) !== state.filter) return false;
+      if (state.filter !== 'all') {
+        const roles = c.rolesArr || [typeOf(c)];
+        if (!roles.includes(state.filter)) return false;
+      }
       if (state.level !== 'all' && c.level !== state.level) return false;
       const term = state.search.trim().toLowerCase();
       if (!term) return true;
@@ -1323,12 +1358,13 @@
     function renderDrawerOverview(c, students) {
       const t = typeOf(c);
       const studentCount = students.length;
-      const html = `
+      const roles = (c.rolesArr || [t]).map(r => TYPE_LABEL[r]).join(' · ');
+      drawerBody.innerHTML = `
         <section class="d-sec">
           <div class="d-hero">
             <div class="d-hero-mono">${esc(monogram(c))}</div>
             <div class="d-hero-body">
-              <div class="d-hero-kicker">${TYPE_LABEL[t]}</div>
+              <div class="d-hero-kicker">${roles}</div>
               <div class="d-hero-title">${esc(c.class_name || '—')}</div>
               <div class="d-hero-meta">Class code: ${esc(c.class_code || '—')}</div>
             </div>
@@ -1337,47 +1373,22 @@
 
         <section class="d-sec">
           <div class="d-stats">
-            <div class="d-stat">
-              <small>Students</small>
-              <b>${studentCount}</b>
-            </div>
-            <div class="d-stat">
-              <small>Level</small>
-              <b style="font-size:1rem">${esc(c.level || '—')}</b>
-            </div>
+            <div class="d-stat"><small>Students</small><b>${studentCount}</b></div>
+            <div class="d-stat"><small>Level</small><b style="font-size:1rem">${esc(c.level || '—')}</b></div>
           </div>
         </section>
 
         <section class="d-sec" style="margin-bottom:0">
           <h4>Class information</h4>
           <div class="d-info">
-            <div class="d-info-item">
-              <span class="d-label">Class</span>
-              <span class="d-value">${esc(c.class_name || '—')}</span>
-            </div>
-            <div class="d-info-item">
-              <span class="d-label">Class code</span>
-              <span class="d-value">${esc(c.class_code || '—')}</span>
-            </div>
-            <div class="d-info-item">
-              <span class="d-label">Level</span>
-              <span class="d-value">${esc(c.level || '—')}</span>
-            </div>
-            <div class="d-info-item">
-              <span class="d-label">Section</span>
-              <span class="d-value">${esc(c.arm || '—')}</span>
-            </div>
-            <div class="d-info-item full">
-              <span class="d-label">Responsibility</span>
-              <span class="d-value">${TYPE_LABEL[t]}</span>
-            </div>
-            ${c.subject ? `<div class="d-info-item full">
-              <span class="d-label">Subject taught</span>
-              <span class="d-value">${esc(c.subject)}</span>
-            </div>` : ''}
+            <div class="d-info-item"><span class="d-label">Class</span><span class="d-value">${esc(c.class_name || '—')}</span></div>
+            <div class="d-info-item"><span class="d-label">Class code</span><span class="d-value">${esc(c.class_code || '—')}</span></div>
+            <div class="d-info-item"><span class="d-label">Level</span><span class="d-value">${esc(c.level || '—')}</span></div>
+            <div class="d-info-item"><span class="d-label">Section</span><span class="d-value">${esc(c.arm || '—')}</span></div>
+            <div class="d-info-item full"><span class="d-label">Responsibility</span><span class="d-value">${roles}</span></div>
+            ${c.subject ? `<div class="d-info-item full"><span class="d-label">Subject taught</span><span class="d-value">${esc(c.subject)}</span></div>` : ''}
           </div>
         </section>`;
-      drawerBody.innerHTML = html;
     }
 
     function renderDrawerStudents(c, students) {
@@ -1411,20 +1422,13 @@
         <section class="d-sec" style="margin-bottom:.5rem">
           <h4>Record attendance</h4>
           <div class="d-info" style="grid-template-columns:1fr 1fr;margin-bottom:.85rem">
-            <div class="d-info-item">
-              <span class="d-label">Class</span>
-              <span class="d-value">${esc(c.class_name || '—')}</span>
-            </div>
-            <div class="d-info-item">
-              <span class="d-label">Date</span>
-              <span class="d-value">${new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</span>
-            </div>
+            <div class="d-info-item"><span class="d-label">Class</span><span class="d-value">${esc(c.class_name || '—')}</span></div>
+            <div class="d-info-item"><span class="d-label">Date</span><span class="d-value">${new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</span></div>
           </div>
         </section>
-
         <section class="d-sec" style="margin-bottom:0">
           <div id="attRows">
-            ${students.map((s, i) => `
+            ${students.map((s) => `
               <div class="att-row" data-student="${esc(s.id)}">
                 <div class="roster-avatar">${esc(initials(s.full_name))}</div>
                 <div class="roster-body">
@@ -1458,7 +1462,9 @@
       });
 
       $('attSaveBtn').addEventListener('click', async () => {
-        const records = Object.entries(marks).map(([student_id, mark]) => ({ student_id, status: mark[0].toUpperCase() + mark.slice(1) }));
+        const records = Object.entries(marks).map(([student_id, mark]) => ({
+          student_id, status: mark[0].toUpperCase() + mark.slice(1),
+        }));
         try {
           await api(`/api/staff/classes/${encodeURIComponent(idOf(c))}/attendance/submit`, {
             method: 'POST',
@@ -1472,50 +1478,40 @@
       });
     }
 
-    function renderDrawerAssignments(c, students) {
+    function renderDrawerAssignments(c) {
       drawerBody.innerHTML = `
         <section class="d-sec" style="margin-bottom:0">
           <h4>Assignments</h4>
           <div class="d-empty">
             <i class="fa-solid fa-book-open"></i>
             Use the <b>Assignments</b> page to create and manage assignments for this class.<br>
-            <a class="link" href="../staff/st-assignment.html" style="margin-top:.75rem">
-              Go to Assignments <i class="fa-solid fa-arrow-right"></i>
-            </a>
+            <a class="link" href="../staff/st-assignment.html" style="margin-top:.75rem">Go to Assignments <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         </section>`;
     }
 
-    function renderDrawerResults(c, students) {
+    function renderDrawerResults(c) {
       drawerBody.innerHTML = `
         <section class="d-sec" style="margin-bottom:0">
           <h4>Results</h4>
           <div class="d-empty">
             <i class="fa-solid fa-graduation-cap"></i>
             Use the <b>Assessment &amp; Results</b> page to record results for this class.<br>
-            <a class="link" href="../staff/st-assessment.html" style="margin-top:.75rem">
-              Go to Assessment &amp; Results <i class="fa-solid fa-arrow-right"></i>
-            </a>
+            <a class="link" href="../staff/st-assessment.html" style="margin-top:.75rem">Go to Assessment &amp; Results <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         </section>`;
     }
 
     $('drawerClose').addEventListener('click', closeDrawer);
-    drawerOverlay.addEventListener('click', (e) => {
-      if (e.target === drawerOverlay) closeDrawer();
-    });
+    drawerOverlay.addEventListener('click', (e) => { if (e.target === drawerOverlay) closeDrawer(); });
 
-    /* Open drawer from card */
     $('classGrid').addEventListener('click', (e) => {
       const card = e.target.closest('.cc');
       if (card) openClassDrawer(card.dataset.id);
     });
     $('classGrid').addEventListener('keydown', (e) => {
       const card = e.target.closest('.cc');
-      if (card && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        openClassDrawer(card.dataset.id);
-      }
+      if (card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openClassDrawer(card.dataset.id); }
     });
 
     /* Sign out */
