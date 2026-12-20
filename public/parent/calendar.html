@@ -184,39 +184,13 @@
       font-size: 1.7rem; font-weight: 700; color: var(--navy);
       letter-spacing: -.025em; line-height: 1.15;
     }
-    .page-subhead {
-      font-size: .92rem; color: var(--muted);
-      max-width: 560px; margin: .25rem 0 1rem;
-    }
 
-    /* Section */
     .section { margin-bottom: 2rem; }
-    .section-head {
-      display: flex; justify-content: space-between; align-items: baseline;
-      gap: .75rem; margin-bottom: .85rem;
-      flex-wrap: wrap;
-    }
-    .section-title {
-      font-family: 'DM Sans', 'Inter', sans-serif;
-      font-size: 1.15rem; font-weight: 700; color: var(--navy);
-      letter-spacing: -.015em;
-    }
-    .section-hint { font-size: .78rem; color: var(--muted); }
 
     .panel {
       background: #fff; border: 1px solid var(--border);
       border-radius: 16px; overflow: hidden;
     }
-    .panel-head {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 1rem 1.25rem;
-      border-bottom: 1px solid var(--border-soft);
-      flex-wrap: wrap; gap: .5rem;
-    }
-    .panel-title {
-      font-size: .92rem; font-weight: 700; color: var(--navy);
-    }
-    .panel-meta { font-size: .78rem; color: var(--muted); font-weight: 500; }
 
     .btn-icon {
       display: inline-flex; align-items: center; gap: .4rem;
@@ -231,7 +205,7 @@
     .btn-icon:hover { background: var(--bg); border-color: var(--border-strong); }
     .btn-icon i { font-size: .72rem; }
 
-    /* 01 · Today card */
+    /* Today card */
     .today-card {
       background: linear-gradient(135deg, #162f50 0%, #1d4372 100%);
       color: #fff;
@@ -275,7 +249,7 @@
       border: 1px solid rgba(255,255,255,.2);
     }
 
-    /* Inline filters inside Today card */
+    /* Filters inside Today card */
     .today-filters {
       display: flex; gap: .6rem; flex-wrap: wrap;
       justify-content: flex-end;
@@ -340,7 +314,7 @@
       white-space: nowrap;
     }
 
-    /* 02 · Weekly timetable */
+    /* Weekly timetable */
     .children {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
@@ -417,7 +391,7 @@
     }
     .tt-empty strong { font-weight: 600; color: var(--text); font-style: normal; }
 
-    /* 03 · Exam schedule */
+    /* Exams */
     .exams {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
@@ -488,7 +462,7 @@
       font-size: .84rem; color: var(--muted); font-style: italic;
     }
 
-    /* 04 · Calendar + upcoming */
+    /* Calendar layout — calendar on the left, selected-day on the right */
     .cal-layout {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -555,57 +529,6 @@
     .legend span { display: inline-flex; align-items: center; gap: .4rem; }
     .legend i { width: 8px; height: 8px; border-radius: 50%; }
 
-    .upcoming-list { display: flex; flex-direction: column; }
-    .up {
-      display: grid;
-      grid-template-columns: 56px minmax(0,1fr) auto;
-      gap: .9rem; align-items: center;
-      padding: .9rem 1.25rem;
-      border-bottom: 1px solid var(--border-soft);
-      cursor: pointer;
-      transition: background .2s;
-    }
-    .up:last-child { border-bottom: 0; }
-    .up:hover { background: #F7FAFD; }
-    .dbadge {
-      width: 56px; text-align: center;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #fff;
-    }
-    .dbadge b {
-      display: block; font-size: .68rem; color: #fff;
-      background: var(--navy);
-      padding: .18rem 0;
-      text-transform: uppercase; letter-spacing: .06em;
-    }
-    .dbadge span {
-      display: block; font-size: 1.15rem; font-weight: 700;
-      color: var(--navy);
-      padding: .2rem 0;
-      font-variant-numeric: tabular-nums;
-    }
-    .up-body { min-width: 0; }
-    .up-title {
-      font-size: .88rem; font-weight: 600; color: var(--navy);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .up-meta {
-      font-size: .74rem; color: var(--muted); margin-top: .1rem;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .up-side { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; }
-    .chip {
-      font-size: .68rem; font-weight: 700;
-      padding: .18rem .55rem; border-radius: 99px;
-      white-space: nowrap;
-    }
-    .chip.urgent { background: var(--danger-bg); color: var(--danger); }
-    .chip.soon { background: var(--warn-bg); color: var(--warn); }
-    .chip.normal { background: var(--info-bg); color: var(--info); }
-    .chip.past { background: var(--bg); color: var(--muted); }
-
     .badge {
       font-size: .66rem; font-weight: 700;
       padding: .18rem .55rem; border-radius: 99px;
@@ -634,7 +557,6 @@
       background: #fff; border: 1px solid var(--border);
       border-radius: 16px;
       padding: 1rem 1.25rem;
-      margin-top: 1rem;
     }
     .sel-head {
       display: flex; justify-content: space-between; align-items: center;
@@ -893,7 +815,6 @@
       .tt-room { grid-column: 2; justify-self: start; }
       .exam-row { grid-template-columns: 70px minmax(0,1fr); }
       .exam-when { grid-column: 2; text-align: left; }
-      .up-side { display: none; }
       .cal-day { min-height: 36px; font-size: .8rem; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -914,7 +835,7 @@
       .main { position: static; overflow: visible; padding: 0 !important; }
       .topbar, .sidebar, .overlay, .today-filters, .child-tools,
       .btn-icon, .cal-btns, .footer, .toast, .so-overlay,
-      .drawer-overlay, .section-hint, .today-card { display: none !important; }
+      .drawer-overlay, .today-card { display: none !important; }
       .page { margin: 0 !important; height: auto !important; overflow: visible !important; }
     }
   </style>
@@ -983,7 +904,6 @@
       <div class="main-inner">
         <div class="crumbs">Parent portal <i class="fa-solid fa-chevron-right"></i> Schedules</div>
         <h1 class="page-title">School Schedule</h1>
-        <p class="page-subhead">Your children's academic schedules and school activities.</p>
 
         <div class="page-skeleton" style="margin-top:1.25rem">
           <div class="sk sk-today"></div>
@@ -993,39 +913,23 @@
 
         <div class="page-content">
 
-          <!-- 01 · Today's schedule (with embedded filters on the right) -->
-          <section class="section">
-            <div class="section-head">
-              <span class="section-title">Today at Saint Academy</span>
-              <span class="section-hint" id="todayHint">Your schedule at a glance</span>
-            </div>
+          <!-- Today card (with embedded session + term filters) -->
+          <section class="section" style="margin-top:1.25rem">
             <div class="today-card" id="todayCard"></div>
           </section>
 
-          <!-- 02 · Weekly timetable -->
+          <!-- Weekly timetable -->
           <section class="section">
-            <div class="section-head">
-              <span class="section-title">Children's weekly timetable</span>
-              <span class="section-hint" id="weeklyHint">All children</span>
-            </div>
             <div class="children" id="childrenGrid"></div>
           </section>
 
-          <!-- 03 · Exam schedules -->
+          <!-- Exam schedules -->
           <section class="section">
-            <div class="section-head">
-              <span class="section-title">Exam schedules</span>
-              <span class="section-hint" id="examHint">Published exams</span>
-            </div>
             <div class="exams" id="examsGrid"></div>
           </section>
 
-          <!-- 04 · Calendar + upcoming -->
+          <!-- Calendar + selected day -->
           <section class="section">
-            <div class="section-head">
-              <span class="section-title">School calendar &amp; upcoming dates</span>
-              <span class="section-hint">Select a date to see events</span>
-            </div>
             <div class="cal-layout">
               <div class="panel">
                 <div class="cal-nav">
@@ -1051,24 +955,15 @@
                 </div>
               </div>
 
-              <div>
-                <div class="panel">
-                  <div class="panel-head">
-                    <span class="panel-title">Upcoming important dates</span>
-                    <span class="panel-meta" id="upcomingMeta">0 events</span>
+              <div class="selected-day">
+                <div class="sel-head">
+                  <div>
+                    <div class="sel-title" id="selTitle">Select a date</div>
+                    <div class="sel-meta" id="selMeta">Pick a day on the calendar to see what's happening.</div>
                   </div>
-                  <div class="upcoming-list" id="upcomingList"></div>
                 </div>
-                <div class="selected-day">
-                  <div class="sel-head">
-                    <div>
-                      <div class="sel-title" id="selTitle">Select a date</div>
-                      <div class="sel-meta" id="selMeta">Pick a day on the calendar to see what's happening.</div>
-                    </div>
-                  </div>
-                  <div class="sel-list" id="selList">
-                    <div class="sel-empty">No date selected yet.</div>
-                  </div>
+                <div class="sel-list" id="selList">
+                  <div class="sel-empty">No date selected yet.</div>
                 </div>
               </div>
             </div>
@@ -1269,7 +1164,6 @@
             });
           });
 
-        /* Seed default session from school session, else most recent event session */
         const sessions = new Set();
         if (schoolSession) sessions.add(schoolSession);
         events.forEach(e => {
@@ -1328,7 +1222,6 @@
 
     function todayStart() { const t = new Date(); t.setHours(0,0,0,0); return t; }
 
-    /* Build the session options dynamically (used by the in-card select) */
     function sessionOptionsHtml() {
       const sessions = new Set();
       if (schoolSession) sessions.add(schoolSession);
@@ -1347,14 +1240,12 @@
         .join('');
     }
 
-    /* 01 · Today — with embedded session + term selects on the right */
+    /* Today — with embedded session + term selects on the right */
     function renderToday() {
       const today = new Date();
       const todayIso = isoOf(today);
       const dayName = today.toLocaleDateString('en-GB', { weekday: 'long' });
       const dayLong = today.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-
-      $('todayHint').textContent = `Your schedule for ${dayName}`;
 
       const todayEvents = events
         .filter(e => e.event_date === todayIso)
@@ -1420,28 +1311,22 @@
           ${items.length ? items.join('') : ''}
         </div>`;
 
-      /* Re-bind the inline filters after the card re-render */
       const fs = $('filterSession');
       const ft = $('filterTerm');
       if (fs) fs.addEventListener('change', (e) => { state.session = e.target.value; renderAll(); });
       if (ft) ft.addEventListener('change', (e) => { state.term = e.target.value; renderToday(); });
     }
 
-    /* 02 · Weekly */
+    /* Weekly */
     function renderWeekly() {
-      $('weeklyHint').textContent = `${children.length} student${children.length === 1 ? '' : 's'}`;
-
       if (children.length === 0) {
         $('childrenGrid').innerHTML = `<div class="empty"><i class="fa-regular fa-folder-open"></i>No children linked to your account.</div>`;
         return;
       }
-
       const todayName = new Date().toLocaleDateString('en-GB', { weekday: 'long' });
-
       $('childrenGrid').innerHTML = children.map(c => {
         const tt = timetables[c.id] || {};
         const hasAny = DAYS.some(d => (tt[d.toLowerCase()] || tt[d.slice(0,3).toLowerCase()] || []).length > 0);
-
         if (!hasAny) {
           return `<article class="child-card">
             <div class="child-head">
@@ -1460,7 +1345,6 @@
             </div>
           </article>`;
         }
-
         const daysHtml = DAYS.map(day => {
           const key = day.toLowerCase();
           const lessons = tt[key] || tt[key.slice(0,3)] || [];
@@ -1479,7 +1363,6 @@
               <div class="tt-lessons">${rowsHtml}</div>
             </div>`;
         }).join('');
-
         return `<article class="child-card">
           <div class="child-head">
             <div class="avatar">${esc(initials(c.full_name))}</div>
@@ -1497,36 +1380,34 @@
       }).join('');
     }
 
-    /* 03 · Exams */
+    /* Exams — hides section entirely when there are no exams */
     function renderExams() {
       const totalExams = Object.values(exams).reduce((s, a) => s + a.length, 0);
-      $('examHint').textContent = totalExams ? `${totalExams} exam${totalExams === 1 ? '' : 's'} across all children` : 'No published exams';
-
-      if (children.length === 0) {
-        $('examsGrid').innerHTML = `<div class="empty"><i class="fa-regular fa-folder-open"></i>No children linked to your account.</div>`;
+      const section = $('examsGrid').closest('section');
+      if (totalExams === 0) {
+        if (section) section.style.display = 'none';
+        $('examsGrid').innerHTML = '';
         return;
       }
-
+      if (section) section.style.display = '';
       $('examsGrid').innerHTML = children.map(c => {
         const list = (exams[c.id] || []).slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-        const rowsHtml = list.length
-          ? list.map(x => {
-              const d = toDate(x.date);
-              return `
-                <div class="exam-row" data-event="${esc(x.eventId || '')}">
-                  <div class="exam-date">
-                    <small>${d.toLocaleDateString('en-GB', { month: 'short' })}</small>
-                    ${pad(d.getDate())}
-                  </div>
-                  <div>
-                    <div class="exam-title">${esc(x.subject)}</div>
-                    <div class="exam-meta">${esc(x.venue || '—')}${x.start ? ' · ' + esc(x.start) + (x.end ? ' – ' + esc(x.end) : '') : ''}</div>
-                  </div>
-                  <div class="exam-when">${esc(formatDate(x.date))}</div>
-                </div>`;
-            }).join('')
-          : `<div class="exam-empty">No published exams for this child yet.</div>`;
-
+        if (!list.length) return '';
+        const rowsHtml = list.map(x => {
+          const d = toDate(x.date);
+          return `
+            <div class="exam-row" data-event="${esc(x.eventId || '')}">
+              <div class="exam-date">
+                <small>${d.toLocaleDateString('en-GB', { month: 'short' })}</small>
+                ${pad(d.getDate())}
+              </div>
+              <div>
+                <div class="exam-title">${esc(x.subject)}</div>
+                <div class="exam-meta">${esc(x.venue || '—')}${x.start ? ' · ' + esc(x.start) + (x.end ? ' – ' + esc(x.end) : '') : ''}</div>
+              </div>
+              <div class="exam-when">${esc(formatDate(x.date))}</div>
+            </div>`;
+        }).join('');
         return `<article class="exam-card">
           <div class="exam-head">
             <div class="exam-who">
@@ -1543,7 +1424,7 @@
       }).join('');
     }
 
-    /* 04 · Calendar + upcoming + selected day */
+    /* Calendar + selected day */
     function visibleEvents() {
       return events.slice().sort((a, b) =>
         (a.event_date + (a.start_time || '')).localeCompare(b.event_date + (b.start_time || ''))
@@ -1632,39 +1513,12 @@
         </div>`).join('');
     }
 
-    function renderUpcoming() {
-      const today = todayStart();
-      const upcoming = visibleEvents().filter(e => toDate(e.event_date) >= today).slice(0, 6);
-      $('upcomingMeta').textContent = `${upcoming.length} event${upcoming.length === 1 ? '' : 's'}`;
-
-      if (upcoming.length === 0) {
-        $('upcomingList').innerHTML = `<div class="empty"><i class="fa-regular fa-bell"></i>No upcoming events.</div>`;
-        return;
-      }
-      $('upcomingList').innerHTML = upcoming.map(e => {
-        const d = toDate(e.event_date);
-        const rel = relDay(e.event_date);
-        return `<div class="up" role="button" tabindex="0" data-id="${esc(e.id)}">
-          <div class="dbadge"><b>${d.toLocaleDateString('en-GB', { month: 'short' })}</b><span>${pad(d.getDate())}</span></div>
-          <div class="up-body">
-            <div class="up-title">${esc(e.title)}</div>
-            <div class="up-meta">${esc(e.category || 'Event')}${e.venue ? ' · ' + esc(e.venue) : ''}${e.start_time ? ' · ' + esc(e.start_time) : ''}</div>
-          </div>
-          <div class="up-side">
-            <span class="chip ${rel.cls}">${rel.text}</span>
-            <span class="${catCls(e.category)}">${esc(e.category || 'Event')}</span>
-          </div>
-        </div>`;
-      }).join('');
-    }
-
     function renderAll() {
       renderToday();
       renderWeekly();
       renderExams();
       renderCalendar();
       renderSelectedDay();
-      renderUpcoming();
     }
 
     /* Weekly timetable download */
@@ -1822,7 +1676,6 @@
         }
       });
     }
-    bindOpen($('upcomingList'), '.up');
     bindOpen($('selList'), '.sel-item');
     $('examsGrid').addEventListener('click', (e) => {
       const row = e.target.closest('.exam-row');
