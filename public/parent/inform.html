@@ -338,19 +338,19 @@
       box-shadow: 0 2px 8px rgba(20,43,74,.12);
     }
 
-    /* Mobile filter dropdown + row */
+    /* Mobile filter dropdown + Mark as read row */
     .filter-mobile-row {
       display: none;
       width: 100%;
-      gap: .55rem;
-      align-items: stretch;
+      gap: .6rem;
+      align-items: center;
     }
-    .cat-select-wrap {
+    .all-select-wrap {
       position: relative;
       flex: 1 1 0;
       min-width: 0;
     }
-    .cat-select {
+    .all-select {
       width: 100%;
       height: 42px;
       appearance: none;
@@ -359,29 +359,24 @@
       border: 1px solid var(--border-strong);
       border-radius: 10px;
       color: var(--navy);
-      font-size: .82rem;
+      font-size: .84rem;
       font-weight: 600;
-      padding: .5rem 2.1rem .5rem .8rem;
+      padding: .5rem 2.2rem .5rem .85rem;
       cursor: pointer;
       transition: border-color .2s, box-shadow .2s;
     }
-    .cat-select.active-cat {
-      border-color: var(--blue);
-      background: var(--info-bg);
-      color: var(--info);
-    }
-    .cat-select:focus {
+    .all-select:focus {
       outline: none;
       border-color: var(--blue);
       box-shadow: 0 0 0 3px rgba(52,120,200,.15);
     }
-    .cat-select-wrap i {
+    .all-select-wrap i {
       position: absolute;
-      right: .75rem;
+      right: .8rem;
       top: 50%;
       transform: translateY(-50%);
       color: var(--muted);
-      font-size: .75rem;
+      font-size: .76rem;
       pointer-events: none;
     }
 
@@ -1018,31 +1013,17 @@
       .filters { align-items: stretch; }
       .search { flex-basis: 100%; min-width: 0; }
 
-      /* Desktop tabs hidden; All notices + Category dropdown + Mark all as read on one row */
+      /* Desktop tabs hidden; All notices dropdown + Mark as read side by side */
       .tabs { display: none; }
       .filters > .mark-all { display: none; }
       .filter-mobile-row {
         display: flex;
         align-items: center;
-        gap: .55rem;
-      }
-      .filter-mobile-row .tab {
-        height: 42px;
-        padding: 0 .9rem;
-        background: var(--bg);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        flex-shrink: 0;
-      }
-      .filter-mobile-row .tab.active {
-        background: #fff;
-        color: var(--navy);
-        border-color: var(--blue);
-        box-shadow: 0 2px 8px rgba(20,43,74,.12);
+        gap: .6rem;
       }
       .filter-mobile-row .mark-all {
         height: 42px;
-        padding: 0 .75rem;
+        padding: 0 .85rem;
         border: 1px solid var(--border);
         border-radius: 10px;
         background: #fff;
@@ -1089,10 +1070,9 @@
       .search { width: 100%; flex: none; }
       .search input { height: 44px; font-size: .84rem; border-radius: 10px; }
 
-      .filter-mobile-row { gap: .45rem; }
-      .filter-mobile-row .tab { padding: 0 .68rem; font-size: .76rem; }
-      .cat-select { font-size: .78rem; padding: .5rem 1.85rem .5rem .65rem; }
-      .filter-mobile-row .mark-all { padding: 0 .6rem; font-size: .74rem; }
+      .filter-mobile-row { gap: .55rem; }
+      .all-select { font-size: .8rem; }
+      .filter-mobile-row .mark-all { padding: 0 .7rem; font-size: .76rem; }
 
       .section-head { align-items: center; margin-bottom: .7rem; }
       .section-title { font-size: .98rem; }
@@ -1185,9 +1165,8 @@
       .overview { padding: .8rem .4rem; gap: .25rem; }
       .ov-label { font-size: .52rem; }
       .ov-value { font-size: 1.12rem; }
-      .filter-mobile-row .tab { padding: 0 .52rem; font-size: .7rem; }
-      .cat-select { font-size: .72rem; padding-left: .5rem; }
-      .filter-mobile-row .mark-all { padding: 0 .48rem; font-size: .68rem; }
+      .all-select { font-size: .74rem; padding-left: .65rem; }
+      .filter-mobile-row .mark-all { padding: 0 .55rem; font-size: .7rem; }
       .post { padding: .7rem; gap: .55rem; }
       .post-title { font-size: .78rem; }
       .post-meta { font-size: .62rem; }
@@ -1325,12 +1304,11 @@
               </div>
               <button class="mark-all" id="markAll"><i class="fa-solid fa-check-double"></i> Mark all as read</button>
 
-              <!-- Mobile row: All notices | Category dropdown | Mark all as read -->
+              <!-- Mobile row: All notices dropdown | Mark as read -->
               <div class="filter-mobile-row">
-                <button class="tab active" type="button" data-cat="all" id="mobileAllTab">All notices</button>
-                <div class="cat-select-wrap">
-                  <select class="cat-select" id="catSelect" aria-label="Filter by category">
-                    <option value="" disabled selected>Category</option>
+                <div class="all-select-wrap">
+                  <select class="all-select" id="allNoticesSelect" aria-label="Filter notices">
+                    <option value="all" selected>All notices</option>
                     <option value="Academic">Academic</option>
                     <option value="Finance">Finance</option>
                     <option value="Events">Events</option>
@@ -1732,18 +1710,7 @@
     function setCategory(cat) {
       state.category = cat || 'all';
       document.querySelectorAll('#catTabs .tab').forEach(t => t.classList.toggle('active', t.dataset.cat === state.category));
-
-      const mobileAll = $('mobileAllTab');
-      const catSelect = $('catSelect');
-      if (state.category === 'all') {
-        mobileAll.classList.add('active');
-        catSelect.selectedIndex = 0;
-        catSelect.classList.remove('active-cat');
-      } else {
-        mobileAll.classList.remove('active');
-        catSelect.value = state.category;
-        catSelect.classList.add('active-cat');
-      }
+      $('allNoticesSelect').value = state.category;
 
       renderPinned();
       renderFeed();
@@ -1756,8 +1723,7 @@
       setCategory(tab.dataset.cat);
     });
 
-    $('mobileAllTab').addEventListener('click', () => setCategory('all'));
-    $('catSelect').addEventListener('change', (e) => setCategory(e.target.value));
+    $('allNoticesSelect').addEventListener('change', (e) => setCategory(e.target.value));
 
     let searchTimer;
     $('searchInput').addEventListener('input', (e) => {
