@@ -66,7 +66,6 @@
       overflow: hidden;
       isolation: isolate;
     }
-    /* Subtle architectural pattern */
     .brand-panel::before {
       content: "";
       position: absolute; inset: 0;
@@ -77,7 +76,6 @@
       pointer-events: none;
       z-index: 0;
     }
-    /* Soft blue accent gradient in the corner */
     .brand-panel::after {
       content: "";
       position: absolute;
@@ -198,7 +196,6 @@
       background: var(--bg);
       position: relative;
     }
-    /* Very soft accent in the background */
     .form-panel::before {
       content: "";
       position: absolute;
@@ -218,12 +215,29 @@
       animation: rise .65s var(--ease) both;
     }
 
-    .form-kicker {
-      font-size: .68rem; font-weight: 700;
-      color: var(--blue);
-      text-transform: uppercase; letter-spacing: .12em;
-      margin-bottom: .5rem;
-      animation: fadeSlideIn .7s var(--ease) .05s both;
+    /* Mobile-only identity (hidden on desktop) */
+    .mobile-brand {
+      display: none;
+      align-items: center; gap: .75rem;
+      margin-bottom: 1.5rem;
+    }
+    .mobile-brand-mark {
+      width: 40px; height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      display: grid; place-items: center;
+      color: #fff;
+      font-size: 1rem;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(53,185,197,.28);
+    }
+    .mobile-brand-text { min-width: 0; }
+    .mobile-brand-school {
+      font-weight: 800; font-size: 1rem; color: var(--navy);
+      line-height: 1.15;
+    }
+    .mobile-brand-portal {
+      font-size: .74rem; color: var(--muted); font-weight: 500;
     }
 
     .form-heading h2 {
@@ -233,14 +247,8 @@
       color: var(--navy);
       letter-spacing: -.025em;
       line-height: 1.15;
-      margin-bottom: .35rem;
-      animation: fadeSlideIn .7s var(--ease) .1s both;
-    }
-    .form-heading p {
-      font-size: .95rem;
-      color: var(--muted);
-      margin-bottom: 1.75rem;
-      animation: fadeSlideIn .7s var(--ease) .18s both;
+      margin-bottom: 1.5rem;
+      animation: fadeSlideIn .7s var(--ease) .05s both;
     }
 
     .form-card {
@@ -256,7 +264,6 @@
     }
     .form-card:hover { box-shadow: 0 20px 44px -20px rgba(20,43,74,.28); }
 
-    /* Top accent */
     .form-card::before {
       content: "";
       position: absolute; top: 0; left: 0; right: 0;
@@ -345,7 +352,7 @@
     .toggle-eye:hover { color: var(--blue); background: var(--info-bg); }
 
     .options-row {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: flex-start;
       gap: .75rem;
       margin: .3rem 0 1.35rem;
       flex-wrap: wrap;
@@ -361,16 +368,6 @@
       accent-color: var(--blue);
       cursor: pointer;
     }
-
-    .link-btn {
-      background: none; border: none;
-      font-size: .84rem; font-weight: 600;
-      color: var(--blue);
-      cursor: pointer;
-      padding: .15rem 0;
-      transition: color .2s;
-    }
-    .link-btn:hover { color: var(--blue-hover); text-decoration: underline; }
 
     .btn {
       width: 100%;
@@ -403,122 +400,6 @@
       transform: none;
     }
 
-    .btn-secondary {
-      color: var(--navy);
-      background: #fff;
-      border-color: var(--border-strong);
-      font-size: .86rem;
-      padding: .72rem 1.1rem;
-    }
-    .btn-secondary:hover {
-      background: var(--bg);
-      border-color: var(--blue);
-      color: var(--blue);
-    }
-
-    /* Security note below the form */
-    .security-note {
-      margin-top: 1.25rem;
-      padding: 1rem 1.1rem;
-      background: #F8FAFD;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      display: flex;
-      align-items: flex-start;
-      gap: .75rem;
-      font-size: .8rem;
-      color: #5A6C84;
-      line-height: 1.55;
-      animation: fadeSlideIn .8s var(--ease) .3s both;
-    }
-    .security-note .sn-icon {
-      width: 30px; height: 30px;
-      border-radius: 8px;
-      background: var(--cyan-bg);
-      color: var(--ok);
-      display: grid; place-items: center;
-      font-size: .78rem;
-      flex-shrink: 0;
-    }
-    .security-note b { color: var(--navy); font-weight: 600; }
-    .security-note a {
-      color: var(--blue); font-weight: 600;
-      text-decoration: none;
-    }
-    .security-note a:hover { text-decoration: underline; }
-
-    /* ── Modals ───────────────────────────────────────────── */
-    .modal-overlay {
-      display: none;
-      position: fixed; inset: 0;
-      background: rgba(11,27,49,.55);
-      backdrop-filter: blur(4px);
-      z-index: 1500;
-      align-items: center; justify-content: center;
-      padding: 1.25rem;
-      overflow-y: auto;
-      animation: overlayIn .25s var(--ease);
-    }
-    .modal-overlay.open { display: flex; }
-    @keyframes overlayIn {
-      from { opacity: 0; } to { opacity: 1; }
-    }
-
-    .modal {
-      position: relative;
-      background: #fff;
-      border-radius: 18px;
-      max-width: 460px;
-      width: 100%;
-      box-shadow: 0 30px 60px rgba(11,27,49,.35);
-      border: 1px solid var(--border);
-      animation: modalIn .3s var(--ease);
-      overflow: hidden;
-    }
-    @keyframes modalIn {
-      from { opacity: 0; transform: translateY(14px) scale(.97); }
-      to   { opacity: 1; transform: none; }
-    }
-    .modal-header {
-      position: relative;
-      display: flex; justify-content: space-between; align-items: flex-start;
-      padding: 1.4rem 1.5rem 1rem;
-      gap: 1rem;
-      border-bottom: 1px solid #EDF0F4;
-    }
-    .modal-header::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--blue), var(--cyan));
-    }
-    .modal-header h3 {
-      font-family: 'DM Sans', 'Inter', sans-serif;
-      font-size: 1.1rem; font-weight: 700; color: var(--navy);
-      display: flex; align-items: center; gap: .55rem;
-    }
-    .modal-header h3 i {
-      width: 30px; height: 30px; border-radius: 8px;
-      background: var(--cyan-bg); color: var(--ok);
-      display: grid; place-items: center; font-size: .82rem;
-    }
-    .modal-header p { font-size: .82rem; color: var(--muted); margin-top: .35rem; line-height: 1.5; }
-    .modal-close {
-      width: 34px; height: 34px;
-      border: 1px solid var(--border); background: #fff;
-      border-radius: 10px; cursor: pointer; color: var(--muted);
-      display: grid; place-items: center;
-      flex-shrink: 0;
-      transition: transform .35s var(--ease), background .2s, color .2s;
-    }
-    .modal-close:hover { background: var(--bg); color: var(--navy); transform: rotate(90deg); }
-    .modal-body { padding: 1.35rem 1.5rem 1.5rem; }
-    .modal-actions {
-      display: flex; justify-content: flex-end; gap: .6rem;
-      margin-top: 1.35rem; padding-top: 1.05rem;
-      border-top: 1px solid #EDF0F4;
-    }
-    .modal-actions .btn { width: auto; padding: .62rem 1.1rem; font-size: .84rem; }
-
     .field-hint {
       font-size: .76rem; color: var(--muted);
       margin-top: .45rem; line-height: 1.5;
@@ -540,13 +421,12 @@
       .brand-panel { display: none; }
       .form-panel { min-height: 100vh; padding: 2rem 1.25rem; }
       .form-panel::before { display: none; }
+      .mobile-brand { display: flex; }
     }
     @media (max-width: 520px) {
       .form-panel { padding: 1.5rem 1rem; }
-      .form-heading h2 { font-size: 1.7rem; }
+      .form-heading h2 { font-size: 1.7rem; margin-bottom: 1.25rem; }
       .form-card { padding: 1.5rem 1.2rem; border-radius: 14px; }
-      .modal-actions { flex-direction: column-reverse; }
-      .modal-actions .btn { width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -559,7 +439,7 @@
 </head>
 <body>
   <div class="split">
-    <!-- LEFT: School identity -->
+    <!-- LEFT: School identity (hidden on mobile) -->
     <aside class="brand-panel">
       <div class="brand-content">
         <div class="brand-top">
@@ -613,10 +493,18 @@
     <!-- RIGHT: Sign-in -->
     <main class="form-panel">
       <div class="form-wrap">
+
+        <!-- Mobile-only branding -->
+        <div class="mobile-brand">
+          <div class="mobile-brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="mobile-brand-text">
+            <div class="mobile-brand-school" id="mobileBrandSchoolName">Saint Academy</div>
+            <div class="mobile-brand-portal">Official school portal · Parent</div>
+          </div>
+        </div>
+
         <div class="form-heading">
-          <div class="form-kicker">Parent Portal</div>
-          <h2>Welcome back.</h2>
-          <p>Sign in to access your child's school information.</p>
+          <h2>Parent Portal</h2>
         </div>
 
         <div class="form-card">
@@ -664,9 +552,6 @@
                 <input type="checkbox" id="rememberMe" />
                 Remember my email
               </label>
-              <button type="button" class="link-btn" id="forgotPasswordBtn">
-                Forgot password?
-              </button>
             </div>
 
             <button type="submit" class="btn btn-primary" id="signInBtn">
@@ -674,47 +559,8 @@
             </button>
           </form>
         </div>
-
-        <div class="security-note">
-          <div class="sn-icon"><i class="fa-solid fa-shield-halved"></i></div>
-          <div>
-            <b>Your account is protected.</b>
-            Sign in using your registered parent credentials.
-            Need assistance? <a href="mailto:info@saintacademy.edu.ng">Contact the school office</a>.
-          </div>
-        </div>
       </div>
     </main>
-  </div>
-
-  <!-- MODAL: Password assistance -->
-  <div class="modal-overlay" id="forgotModal">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
-      <div class="modal-header">
-        <div>
-          <h3 id="forgotTitle"><i class="fa-solid fa-lock"></i> Password assistance</h3>
-          <p>Parent password resets are handled by the school administration. Enter your registered email to view what to do next.</p>
-        </div>
-        <button class="modal-close" type="button" data-close="forgotModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="modal-body">
-        <div class="notice error" id="forgotNotice" role="alert"></div>
-        <div class="field">
-          <label class="field-label" for="forgotId">Registered email address</label>
-          <div class="input-wrap">
-            <i class="fa-regular fa-envelope input-icon" aria-hidden="true"></i>
-            <input type="text" id="forgotId" placeholder="Enter registered email address" />
-          </div>
-          <div class="field-hint">
-            For security reasons, parent account password resets are completed by the school office after verifying your identity. Contact <a href="mailto:info@saintacademy.edu.ng" style="color:var(--blue); font-weight:600; text-decoration:none;">info@saintacademy.edu.ng</a> or visit the school administration.
-          </div>
-        </div>
-        <div class="modal-actions">
-          <button class="btn btn-secondary" type="button" data-close="forgotModal">Cancel</button>
-          <button class="btn btn-primary" type="button" id="sendResetBtn">Request assistance</button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <script type="module">
@@ -735,32 +581,6 @@
     const rememberMe = $('rememberMe');
     const signInBtn = $('signInBtn');
     const loginNotice = $('loginNotice');
-
-    const forgotPasswordBtn = $('forgotPasswordBtn');
-
-    const modals = {
-      forgotModal: $('forgotModal'),
-    };
-
-    document.querySelectorAll('[data-close]').forEach(btn => {
-      btn.addEventListener('click', () => closeModal(btn.dataset.close));
-    });
-    Object.values(modals).forEach(m => {
-      if (!m) return;
-      m.addEventListener('click', (e) => {
-        if (e.target === m) m.classList.remove('open');
-      });
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') Object.values(modals).forEach(m => m && m.classList.remove('open'));
-    });
-
-    function openModal(id) {
-      if (modals[id]) modals[id].classList.add('open');
-    }
-    function closeModal(id) {
-      if (modals[id]) modals[id].classList.remove('open');
-    }
 
     function showNotice(el, msg, tone = 'error') {
       el.textContent = msg;
@@ -794,6 +614,7 @@
         const s = await res.json();
         if (s.name) {
           $('brandSchoolName').textContent = s.name;
+          $('mobileBrandSchoolName').textContent = s.name;
           document.title = `${s.name} · Parent Portal Sign In`;
         }
       } catch (_) {}
@@ -886,35 +707,6 @@
         showNotice(loginNotice, 'Unable to reach the server right now. Please try again.', 'error');
         setSubmitLoading(false);
       }
-    });
-
-    // FORGOT PASSWORD
-    forgotPasswordBtn.addEventListener('click', () => {
-      clearNotice($('forgotNotice'));
-      $('forgotId').value = loginId.value.trim();
-      openModal('forgotModal');
-    });
-
-    $('sendResetBtn').addEventListener('click', () => {
-      const errEl = $('forgotNotice');
-      clearNotice(errEl);
-      const idValue = $('forgotId').value.trim();
-
-      if (!idValue) {
-        showNotice(errEl, 'Please enter your registered email address.', 'error');
-        return;
-      }
-      if (!looksLikeEmail(idValue)) {
-        showNotice(errEl, 'Please enter a valid registered email address.', 'error');
-        return;
-      }
-
-      closeModal('forgotModal');
-      showNotice(
-        loginNotice,
-        'Parent password resets are handled by school administration. Please contact the school office with your registered email.',
-        'info'
-      );
     });
 
     // INIT
