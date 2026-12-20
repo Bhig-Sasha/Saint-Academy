@@ -67,9 +67,7 @@
       backdrop-filter: blur(14px) saturate(1.4);
       border-bottom: 1px solid var(--border);
     }
-    .header-brand {
-      display: flex; align-items: center; gap: .75rem; min-width: 0;
-    }
+    .header-brand { display: flex; align-items: center; gap: .75rem; min-width: 0; }
     .brand-mark {
       width: 38px; height: 38px; border-radius: 11px;
       background: linear-gradient(135deg,var(--blue),var(--cyan));
@@ -92,10 +90,7 @@
       padding: .3rem .75rem;
       margin-left: .25rem;
     }
-    .header-pill::before {
-      content: ""; width: 6px; height: 6px; border-radius: 50%;
-      background: var(--cyan);
-    }
+    .header-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); }
 
     .header-spacer { flex: 1; }
 
@@ -170,21 +165,17 @@
       color: #fff; font-weight: 800; font-size: 1.35rem;
       background: linear-gradient(135deg, var(--blue), var(--cyan));
       flex-shrink: 0;
+      user-select: none;
     }
     .identity-body { min-width: 0; }
-    .identity-name-row {
-      display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
-    }
+    .identity-name-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
     .identity-name {
       font-family: 'DM Sans', 'Inter', sans-serif;
       font-size: 1.25rem; font-weight: 700; color: var(--navy);
       line-height: 1.2;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .identity-role {
-      font-size: .84rem; color: var(--muted);
-      margin-top: .15rem;
-    }
+    .identity-role { font-size: .84rem; color: var(--muted); margin-top: .15rem; }
     .identity-stats {
       display: flex; gap: 1.75rem; flex-wrap: wrap;
       margin-top: .85rem;
@@ -204,11 +195,6 @@
     .stat-value.ok { color: var(--ok); }
     .stat-value.warn { color: var(--warn); }
     .stat-value.numeric { font-size: 1.35rem; }
-
-    .identity-actions {
-      display: flex; flex-direction: column; gap: .55rem;
-      flex-shrink: 0;
-    }
 
     .badge {
       display: inline-flex; align-items: center; gap: .3rem;
@@ -277,23 +263,16 @@
     }
     .menu-item:last-child { border-bottom: 0; }
     .menu-item:hover { background: #FAFBFD; }
-    .menu-item.active {
-      background: #F0FAFB;
-    }
+    .menu-item.active { background: #F0FAFB; }
     .menu-item.active::before {
-      content: "";
-      position: absolute; left: 0; top: 14%; bottom: 14%;
-      width: 3px;
-      border-radius: 0 3px 3px 0;
-      background: var(--cyan);
+      content: ""; position: absolute; left: 0; top: 14%; bottom: 14%;
+      width: 3px; border-radius: 0 3px 3px 0; background: var(--cyan);
     }
     .menu-num {
       font-family: 'DM Sans', 'Inter', sans-serif;
       font-size: .72rem; font-weight: 700;
       color: var(--muted);
-      width: 22px;
-      flex-shrink: 0;
-      letter-spacing: .05em;
+      width: 22px; flex-shrink: 0; letter-spacing: .05em;
     }
     .menu-item.active .menu-num { color: var(--ok); }
     .menu-text { flex: 1; min-width: 0; }
@@ -301,7 +280,6 @@
       font-size: .88rem; font-weight: 600; color: var(--navy);
       line-height: 1.2;
     }
-    .menu-item.active .menu-title { color: var(--navy); }
     .menu-desc {
       font-size: .72rem; color: var(--muted);
       margin-top: .15rem;
@@ -360,6 +338,20 @@
       display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
     }
 
+    /* Sub-section separator (for linked children inside personal info) */
+    .sub-section {
+      margin-top: 1.4rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border-soft);
+    }
+    .sub-title {
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      font-size: .88rem; font-weight: 700; color: var(--navy);
+      display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+      margin-bottom: .3rem;
+    }
+    .sub-desc { font-size: .78rem; color: var(--muted); margin-bottom: .55rem; }
+
     .note {
       font-size: .78rem; color: #5A6C84;
       background: var(--bg);
@@ -388,7 +380,13 @@
     }
     .row-meta { font-size: .76rem; color: var(--muted); margin-top: .1rem; }
 
-    /* ── Password requirements ────────────────────────────── */
+    /* ── Password section actions ─────────────────────────── */
+    .actions-row {
+      display: flex; gap: .65rem; flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    /* ── Password requirements (inside modal) ─────────────── */
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
     .form-group { display: flex; flex-direction: column; gap: .3rem; }
     .form-group.full { grid-column: 1 / -1; }
@@ -418,14 +416,8 @@
       font-size: .78rem; color: var(--muted);
       display: flex; align-items: center; gap: .5rem;
     }
-    .password-requirements li::before {
-      content: "○";
-      font-size: .7rem;
-      color: #A0B8D4;
-    }
-    .password-requirements li.met {
-      color: var(--ok); font-weight: 600;
-    }
+    .password-requirements li::before { content: "○"; font-size: .7rem; color: #A0B8D4; }
+    .password-requirements li.met { color: var(--ok); font-weight: 600; }
     .password-requirements li.met::before { content: "●"; color: var(--cyan); }
 
     /* ── Skeleton ─────────────────────────────────────────── */
@@ -538,7 +530,6 @@
       .layout { grid-template-columns: 1fr; }
       .menu { position: static; }
       .identity { grid-template-columns: auto minmax(0,1fr); }
-      .identity-actions { grid-column: 1 / -1; flex-direction: row; }
       .detail-grid { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; }
     }
@@ -564,7 +555,6 @@
 </head>
 <body>
   <div class="page">
-    <!-- Minimal header -->
     <header class="header">
       <div class="header-brand">
         <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
@@ -589,23 +579,20 @@
       <h1 class="page-title">My Profile</h1>
       <p class="page-subhead">Manage your personal information and account security.</p>
 
-      <!-- Skeleton -->
       <div class="page-skeleton">
         <div class="sk sk-identity"></div>
         <div class="sk sk-menu"></div>
         <div class="sk sk-panel"></div>
       </div>
 
-      <!-- Content -->
       <div class="page-content">
 
-        <!-- Identity panel -->
+        <!-- Identity panel — minimal -->
         <section class="identity">
           <div class="identity-avatar" id="identityAvatar">—</div>
           <div class="identity-body">
             <div class="identity-name-row">
               <span class="identity-name" id="identityName">—</span>
-              <span class="badge badge-ok"><i class="fa-solid fa-check"></i> Verified</span>
             </div>
             <div class="identity-role">Parent / Guardian</div>
             <div class="identity-stats">
@@ -613,36 +600,18 @@
                 <span class="stat-label">Parent ID</span>
                 <span class="stat-value" id="identityParentId">—</span>
               </div>
-              <div class="stat-item">
-                <span class="stat-label">Linked children</span>
-                <span class="stat-value numeric" id="identityChildCount">00</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-label">Email status</span>
-                <span class="stat-value ok" id="identityEmailStatus">Verified</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-label">Account status</span>
-                <span class="stat-value ok" id="identityAccountStatus">Active</span>
-              </div>
             </div>
-          </div>
-          <div class="identity-actions">
-            <button class="btn btn-secondary" type="button" onclick="openPhotoModal()">
-              <i class="fa-solid fa-camera"></i> Photo
-            </button>
           </div>
         </section>
 
         <!-- Section switcher + panel -->
         <div class="layout">
-          <!-- Menu -->
           <aside class="menu" role="tablist" aria-label="Profile sections">
             <button class="menu-item active" role="tab" data-section="personal">
               <span class="menu-num">01</span>
               <span class="menu-text">
                 <span class="menu-title">Personal information</span>
-                <span class="menu-desc">Name, date of birth, occupation, address</span>
+                <span class="menu-desc">Details, contact, linked children</span>
               </span>
               <i class="fa-solid fa-chevron-right menu-arrow"></i>
             </button>
@@ -662,16 +631,8 @@
               </span>
               <i class="fa-solid fa-chevron-right menu-arrow"></i>
             </button>
-            <button class="menu-item" role="tab" data-section="children">
-              <span class="menu-num">04</span>
-              <span class="menu-text">
-                <span class="menu-title">Linked children</span>
-                <span class="menu-desc">Children connected to your account</span>
-              </span>
-              <i class="fa-solid fa-chevron-right menu-arrow"></i>
-            </button>
             <button class="menu-item" role="tab" data-section="privacy">
-              <span class="menu-num">05</span>
+              <span class="menu-num">04</span>
               <span class="menu-text">
                 <span class="menu-title">Privacy &amp; account</span>
                 <span class="menu-desc">Data requests &amp; account management</span>
@@ -680,7 +641,6 @@
             </button>
           </aside>
 
-          <!-- Content panel -->
           <section class="panel" id="panel" role="tabpanel"></section>
         </div>
 
@@ -750,7 +710,6 @@
     }
     window.toast = toast;
 
-    /* API */
     async function api(path, options = {}) {
       if (!API_BASE_URL) throw new Error('API base URL not configured');
       const res = await fetch(`${API_BASE_URL}${path}`, {
@@ -783,13 +742,11 @@
     let pendingEmailChange = null;
     let pendingPhoneChange = null;
 
-    /* Placeholder session list (no backend session API wired yet) */
     const activeSessions = [
       { device: 'Chrome — Windows 11', location: 'Lagos, Nigeria', lastActive: 'Active now', current: true },
       { device: 'Safari — iPhone 14', location: 'Lagos, Nigeria', lastActive: '2 hours ago', current: false },
     ];
 
-    /* Load */
     async function loadProfile() {
       const main = $('main');
       if (firstLoad) main.classList.remove('loaded');
@@ -811,27 +768,12 @@
       }
     }
 
-    /* Identity panel */
+    /* Identity panel — minimal */
     function renderIdentity() {
       if (!profile) return;
       $('identityAvatar').textContent = getInitials(profile.full_name);
       $('identityName').textContent = `${profile.title || ''} ${profile.full_name || ''}`.trim() || '—';
       $('identityParentId').textContent = profile.parent_id || '—';
-      $('identityChildCount').textContent = String(children.length).padStart(2, '0');
-
-      const emailBadge = $('identityEmailStatus');
-      if (pendingEmailChange) {
-        emailBadge.textContent = 'Pending change';
-        emailBadge.className = 'stat-value warn';
-      } else {
-        emailBadge.textContent = 'Verified';
-        emailBadge.className = 'stat-value ok';
-      }
-
-      const accountBadge = $('identityAccountStatus');
-      const st = String(profile.status || 'Active').toLowerCase();
-      accountBadge.textContent = st === 'active' ? 'Active' : (profile.status || 'Active');
-      accountBadge.className = 'stat-value ' + (st === 'active' ? 'ok' : 'warn');
     }
 
     /* Section switcher */
@@ -844,16 +786,15 @@
       });
     });
 
-    /* Section renderer */
     function renderSection(key) {
       const panel = $('panel');
       if (key === 'personal') return renderPersonal(panel);
       if (key === 'contact') return renderContact(panel);
       if (key === 'security') return renderSecurity(panel);
-      if (key === 'children') return renderChildren(panel);
       if (key === 'privacy') return renderPrivacy(panel);
     }
 
+    /* Personal information — now includes linked children */
     function renderPersonal(panel) {
       const p = profile || {};
       panel.innerHTML = `
@@ -898,7 +839,31 @@
               <span class="detail-value">${esc(p.parent_id || '—')} <span class="badge badge-muted">Read-only</span></span>
             </div>
           </div>
+
+          <!-- Linked children inside personal info -->
+          <div class="sub-section">
+            <div class="sub-title">
+              <span>Linked children</span>
+              <span class="badge badge-info">${children.length} child${children.length === 1 ? '' : 'ren'}</span>
+            </div>
+            <div class="sub-desc">Students officially linked to your verified parent account.</div>
+            <div class="row-list" id="childrenList"></div>
+          </div>
         </div>`;
+
+      const list = $('childrenList');
+      if (children.length === 0) {
+        list.innerHTML = `<div class="note" style="margin-top:0; text-align:center;">No students linked to your account yet.</div>`;
+        return;
+      }
+      list.innerHTML = children.map(c => `
+        <div class="row-item">
+          <div>
+            <div class="row-title">${esc(c.full_name)}</div>
+            <div class="row-meta">${esc(c.class || '—')} · Adm: ${esc(c.admission_no || '—')}</div>
+          </div>
+          <span class="badge badge-ok">${esc(profile?.relationship || 'Guardian')}</span>
+        </div>`).join('');
     }
 
     function renderContact(panel) {
@@ -946,55 +911,34 @@
         </div>`;
     }
 
+    /* Password & security — modal-driven password change + session list */
     function renderSecurity(panel) {
       panel.innerHTML = `
         <div class="panel-head">
           <span class="panel-title">Password &amp; security</span>
         </div>
         <div class="panel-body">
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="currentPassword">Current password</label>
-              <input class="form-input" type="password" id="currentPassword" placeholder="Enter current password" autocomplete="current-password">
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="newPassword">New password</label>
-              <input class="form-input" type="password" id="newPassword" placeholder="Enter new password" autocomplete="new-password">
-            </div>
-            <div class="form-group full">
-              <label class="form-label" for="confirmPassword">Confirm new password</label>
-              <input class="form-input" type="password" id="confirmPassword" placeholder="Re-enter new password" autocomplete="new-password">
-            </div>
-            <div class="form-group full">
-              <span class="form-label">Password requirements</span>
-              <ul class="password-requirements" id="pwdReqs">
-                <li id="reqLength">At least 8 characters</li>
-                <li id="reqUpper">One uppercase letter</li>
-                <li id="reqNumber">One number</li>
-                <li id="reqSpecial">One special character</li>
-              </ul>
-            </div>
+          <div class="actions-row">
+            <button class="btn btn-primary" type="button" onclick="openChangePasswordModal()">
+              <i class="fa-solid fa-lock"></i> Change password
+            </button>
+            <button class="btn btn-secondary" type="button" onclick="signOutAllDevices()">
+              <i class="fa-solid fa-power-off"></i> Sign out other devices
+            </button>
           </div>
-          <button class="btn btn-primary" type="button" id="updatePwdBtn" disabled onclick="requestPasswordChange()">
-            <i class="fa-solid fa-lock"></i> Update password
-          </button>
           <div class="note">
-            <b>Note.</b> Password changes are submitted to the school's backend. You will stay signed in on this device after the change is confirmed.
+            <b>Password.</b> Click <em>Change password</em> to open the password form. You will stay signed in on this device after the change is confirmed.
           </div>
 
-          <div style="margin-top:1.5rem; padding-top:1.15rem; border-top:1px solid var(--border-soft);">
-            <div style="font-family:'DM Sans','Inter',sans-serif; font-size:.95rem; font-weight:700; color:var(--navy);">Active sessions</div>
-            <div style="font-size:.78rem; color:var(--muted); margin-top:.15rem;">Devices currently signed in to your parent account.</div>
-            <div class="row-list" id="sessionList"></div>
-            <div style="margin-top:.85rem;">
-              <button class="btn btn-secondary" type="button" onclick="signOutAllDevices()">
-                <i class="fa-solid fa-power-off"></i> Sign out other devices
-              </button>
+          <div class="sub-section">
+            <div class="sub-title">
+              <span>Active sessions</span>
             </div>
+            <div class="sub-desc">Devices currently signed in to your parent account.</div>
+            <div class="row-list" id="sessionList"></div>
           </div>
         </div>`;
 
-      bindPasswordCheck();
       renderSessions();
     }
 
@@ -1010,34 +954,6 @@
           ${s.current ? '' : `<button class="btn-ghost" type="button" onclick="signOutSingleSession(${idx})">Sign out</button>`}
         </div>
       `).join('');
-    }
-
-    function renderChildren(panel) {
-      panel.innerHTML = `
-        <div class="panel-head">
-          <span class="panel-title">Linked children</span>
-          <span class="badge badge-info">${children.length} child${children.length === 1 ? '' : 'ren'}</span>
-        </div>
-        <div class="panel-body">
-          <div class="row-list" id="childrenList"></div>
-          <div class="note">
-            <b>Note.</b> Children linked to your account are maintained by the school administration. To update a link, contact the school office.
-          </div>
-        </div>`;
-
-      const list = $('childrenList');
-      if (children.length === 0) {
-        list.innerHTML = `<div class="note" style="margin-top:0; text-align:center;">No students linked to your account yet.</div>`;
-        return;
-      }
-      list.innerHTML = children.map(c => `
-        <div class="row-item">
-          <div>
-            <div class="row-title">${esc(c.full_name)}</div>
-            <div class="row-meta">${esc(c.class || '—')} · Adm: ${esc(c.admission_no || '—')}</div>
-          </div>
-          <span class="badge badge-ok">${esc(profile?.relationship || 'Guardian')}</span>
-        </div>`).join('');
     }
 
     function renderPrivacy(panel) {
@@ -1213,6 +1129,45 @@
       }, 50);
     }
 
+    /* Change password modal */
+    function openChangePasswordModal() {
+      $('modalTitle').textContent = 'Change password';
+      $('modalSubtitle').textContent = 'Choose a strong password with at least 8 characters';
+      modalBody.innerHTML = `
+        <div class="form-row">
+          <div class="form-group full">
+            <label class="form-label" for="currentPassword">Current password</label>
+            <input class="form-input" type="password" id="currentPassword" placeholder="Enter current password" autocomplete="current-password">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="newPassword">New password</label>
+            <input class="form-input" type="password" id="newPassword" placeholder="Enter new password" autocomplete="new-password">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirmPassword">Confirm new password</label>
+            <input class="form-input" type="password" id="confirmPassword" placeholder="Re-enter new password" autocomplete="new-password">
+          </div>
+          <div class="form-group full">
+            <span class="form-label">Password requirements</span>
+            <ul class="password-requirements" id="pwdReqs">
+              <li id="reqLength">At least 8 characters</li>
+              <li id="reqUpper">One uppercase letter</li>
+              <li id="reqNumber">One number</li>
+              <li id="reqSpecial">One special character</li>
+            </ul>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" type="button" id="updatePwdBtn" disabled onclick="requestPasswordChange()">
+            <i class="fa-solid fa-lock"></i> Update password
+          </button>
+        </div>`;
+      modalOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      bindPasswordCheck();
+    }
+
     function closeModal() {
       modalOverlay.classList.remove('open');
       document.body.style.overflow = '';
@@ -1357,14 +1312,14 @@
 
     function requestPasswordChange() {
       const btn = $('updatePwdBtn');
-      if (btn.disabled) return;
+      if (btn && btn.disabled) return;
       /* No backend endpoint wired yet — be honest about it */
+      closeModal();
       toast('Password change is a placeholder — no backend endpoint is wired yet.');
     }
 
     function signOutSingleSession(idx) {
       if (!activeSessions[idx]) return;
-      /* Only updates the local placeholder list — real session revocation needs a backend endpoint */
       activeSessions[idx].lastActive = 'Marked signed out (local only)';
       renderSessions();
       toast(`Marked ${activeSessions[idx].device} as signed out (local only).`);
@@ -1388,7 +1343,6 @@
         toast('Please choose a photo first.');
         return;
       }
-      /* Upload placeholder — no backend endpoint wired yet */
       closeModal();
       toast('Photo upload is a placeholder — no backend endpoint is wired yet.');
     }
@@ -1420,6 +1374,7 @@
     /* Expose to inline handlers */
     window.openSectionModal = openSectionModal;
     window.openPhotoModal = openPhotoModal;
+    window.openChangePasswordModal = openChangePasswordModal;
     window.closeModal = closeModal;
     window.savePersonal = savePersonal;
     window.saveContact = saveContact;
@@ -1431,7 +1386,6 @@
     window.requestDeactivation = requestDeactivation;
     window.submitPhoto = submitPhoto;
 
-    /* Init */
     loadProfile();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) loadProfile(); });
   </script>
