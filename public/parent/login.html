@@ -43,6 +43,8 @@
       line-height: 1.5;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
       overflow-x: hidden;
     }
 
@@ -54,6 +56,7 @@
       display: grid;
       grid-template-columns: 42% 58%;
       min-height: 100vh;
+      min-height: 100dvh;
     }
 
     /* ── Left panel — school identity ─────────────────────── */
@@ -65,6 +68,7 @@
       position: relative;
       overflow: hidden;
       isolation: isolate;
+      min-width: 0;
     }
     .brand-panel::before {
       content: "";
@@ -93,12 +97,13 @@
       z-index: 1;
       display: flex; flex-direction: column;
       height: 100%;
+      min-width: 0;
     }
 
-    /* Top — logo + school name */
     .brand-top {
       display: flex; align-items: center; gap: .9rem;
       animation: fadeSlideIn .7s var(--ease) both;
+      min-width: 0;
     }
     .brand-mark {
       width: 44px; height: 44px;
@@ -109,10 +114,13 @@
       box-shadow: 0 8px 20px rgba(53,185,197,.32);
       flex-shrink: 0;
     }
-    .brand-school { font-weight: 800; font-size: 1.15rem; letter-spacing: -.01em; }
+    .brand-top > div:last-child { min-width: 0; }
+    .brand-school {
+      font-weight: 800; font-size: 1.15rem; letter-spacing: -.01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
     .brand-portal { font-size: .76rem; color: #7EB8E8; font-weight: 500; }
 
-    /* Middle — pitch + benefits */
     .brand-pitch {
       margin: auto 0;
       padding: 3rem 0 2rem;
@@ -149,6 +157,7 @@
       line-height: 1.55;
       opacity: 0; transform: translateY(8px);
       animation: featureIn .55s var(--ease) forwards;
+      min-width: 0;
     }
     .brand-feature:nth-child(1) { animation-delay: .28s; }
     .brand-feature:nth-child(2) { animation-delay: .38s; }
@@ -167,6 +176,7 @@
       flex-shrink: 0;
       margin-top: .05rem;
     }
+    .brand-feature > div { min-width: 0; }
     .brand-feature b {
       display: block; color: #fff; font-weight: 600;
       margin-bottom: .15rem;
@@ -177,7 +187,6 @@
       font-size: .82rem; line-height: 1.5;
     }
 
-    /* Bottom — footer */
     .brand-footer {
       position: relative; z-index: 1;
       padding-top: 1.5rem;
@@ -195,6 +204,7 @@
       padding: 2.5rem 3rem;
       background: var(--bg);
       position: relative;
+      min-width: 0;
     }
     .form-panel::before {
       content: "";
@@ -235,9 +245,11 @@
     .mobile-brand-school {
       font-weight: 800; font-size: 1rem; color: var(--navy);
       line-height: 1.15;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .mobile-brand-portal {
       font-size: .74rem; color: var(--muted); font-weight: 500;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     .form-heading h2 {
@@ -367,6 +379,7 @@
       width: 15px; height: 15px;
       accent-color: var(--blue);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .btn {
@@ -416,18 +429,115 @@
     }
 
     /* ── Responsive ───────────────────────────────────────── */
-    @media (max-width: 960px) {
+
+    /* Tablet — soften the split ratio */
+    @media (max-width: 1024px) {
+      .split { grid-template-columns: 46% 54%; }
+      .brand-panel { padding: 2.5rem 2.25rem 2rem; }
+      .form-panel { padding: 2.5rem 2rem; }
+      .brand-pitch h1 { font-size: 1.95rem; }
+    }
+
+    /* Small tablet / large mobile — collapse to single column */
+    @media (max-width: 900px) {
       .split { grid-template-columns: 1fr; }
       .brand-panel { display: none; }
-      .form-panel { min-height: 100vh; padding: 2rem 1.25rem; }
+      .form-panel {
+        padding: 2rem 1.5rem;
+        align-items: flex-start;
+        padding-top: 2.5rem;
+      }
       .form-panel::before { display: none; }
       .mobile-brand { display: flex; }
+      .form-wrap {
+        max-width: 440px;
+        margin: 0 auto;
+      }
+      .form-heading h2 {
+        font-size: 1.85rem;
+        margin-bottom: 1.25rem;
+      }
     }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+      .form-panel {
+        padding: 1.75rem 1.15rem 1.5rem;
+      }
+      .form-wrap { max-width: 100%; }
+      .mobile-brand { margin-bottom: 1.25rem; }
+      .form-heading h2 {
+        font-size: 1.65rem;
+        margin-bottom: 1.1rem;
+      }
+      .form-card {
+        padding: 1.75rem 1.35rem 1.6rem;
+        border-radius: 16px;
+      }
+      .field { margin-bottom: 1.05rem; }
+      .options-row { margin: .3rem 0 1.2rem; }
+    }
+
+    /* Small mobile — iOS-safe input font size (16px prevents zoom-on-focus) */
     @media (max-width: 520px) {
-      .form-panel { padding: 1.5rem 1rem; }
-      .form-heading h2 { font-size: 1.7rem; margin-bottom: 1.25rem; }
-      .form-card { padding: 1.5rem 1.2rem; border-radius: 14px; }
+      .form-panel {
+        padding: 1.4rem 1rem 1.25rem;
+      }
+      .form-heading h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+      .form-card {
+        padding: 1.5rem 1.15rem 1.35rem;
+        border-radius: 14px;
+        box-shadow: 0 10px 24px -16px rgba(20,43,74,.24);
+      }
+      .input-wrap input {
+        font-size: 16px; /* prevents iOS Safari zoom on focus */
+        padding: .85rem .9rem;
+        padding-left: 2.4rem;
+        padding-right: 2.75rem;
+      }
+      .field-label { font-size: .78rem; }
+      .btn { padding: .9rem 1.1rem; font-size: .92rem; }
+      .mobile-brand-mark { width: 36px; height: 36px; font-size: .92rem; }
+      .mobile-brand-school { font-size: .95rem; }
+      .mobile-brand-portal { font-size: .7rem; }
+      .remember-label { font-size: .8rem; }
     }
+
+    /* Very small phones */
+    @media (max-width: 380px) {
+      .form-panel { padding: 1.1rem .85rem 1rem; }
+      .form-heading h2 { font-size: 1.35rem; margin-bottom: .9rem; }
+      .form-card { padding: 1.25rem 1rem 1.2rem; border-radius: 12px; }
+      .field { margin-bottom: .95rem; }
+      .field-label { font-size: .74rem; margin-bottom: .35rem; }
+      .input-wrap input {
+        padding-top: .8rem; padding-bottom: .8rem;
+        padding-left: 2.25rem; padding-right: 2.5rem;
+      }
+      .input-wrap .input-icon { left: .8rem; font-size: .78rem; }
+      .toggle-eye { width: 2rem; height: 2rem; font-size: .82rem; }
+      .btn { padding: .85rem 1rem; font-size: .88rem; }
+      .mobile-brand { gap: .6rem; margin-bottom: 1rem; }
+      .mobile-brand-mark { width: 34px; height: 34px; font-size: .85rem; border-radius: 10px; }
+      .mobile-brand-school { font-size: .9rem; }
+      .mobile-brand-portal { font-size: .68rem; }
+    }
+
+    /* Landscape mobile — allow the form panel to scroll internally if short */
+    @media (max-height: 480px) and (orientation: landscape) {
+      .form-panel {
+        align-items: flex-start;
+        padding-top: 1.25rem;
+        padding-bottom: 1.25rem;
+        overflow-y: auto;
+      }
+      .form-heading h2 { font-size: 1.4rem; margin-bottom: .85rem; }
+      .mobile-brand { margin-bottom: .85rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
@@ -439,7 +549,7 @@
 </head>
 <body>
   <div class="split">
-    <!-- LEFT: School identity (hidden on mobile) -->
+    <!-- LEFT: School identity (hidden on mobile/tablet ≤900px) -->
     <aside class="brand-panel">
       <div class="brand-content">
         <div class="brand-top">
