@@ -167,6 +167,27 @@
     }
     .topbar-left { display: flex; align-items: center; gap: .85rem; flex: 1; min-width: 0; }
 
+    .mobile-brand {
+      display: none;
+      align-items: center;
+      gap: .5rem;
+      font-weight: 800;
+      font-size: .96rem;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mobile-brand-mark {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg,var(--blue),var(--cyan));
+      color: #fff;
+      display: grid; place-items: center;
+      font-size: .8rem;
+      flex-shrink: 0;
+    }
+
     .hamburger {
       display: none;
       width: 38px; height: 38px;
@@ -669,6 +690,587 @@
       }
       .reveal { opacity: 1; transform: none; }
     }
+
+    /* ==========================================
+       SAINT ACADEMY — MOBILE DASHBOARD
+       ========================================== */
+
+    /* Tablet and smaller laptops */
+    @media (max-width: 900px) {
+      .stats,
+      .sk-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .85rem;
+      }
+
+      .stats .stat:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .grid,
+      .sk-panels {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 1rem;
+      }
+
+      .ring {
+        width: 125px;
+        height: 125px;
+      }
+    }
+
+    /* Main mobile layout */
+    @media (max-width: 820px) {
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        overflow-x: hidden;
+      }
+
+      body {
+        display: block;
+        min-height: 100dvh;
+      }
+
+      .page {
+        width: 100%;
+        min-height: 100dvh;
+        margin-left: 0;
+      }
+
+      /* Mobile sidebar */
+      .sidebar {
+        width: min(300px, 86vw);
+        max-width: 300px;
+        padding:
+          calc(1.1rem + env(safe-area-inset-top, 0px))
+          .85rem
+          calc(1.2rem + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-105%);
+        transition: transform .35s cubic-bezier(.22,1,.36,1);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-close,
+      .hamburger,
+      .signout {
+        min-width: 44px;
+        min-height: 44px;
+      }
+
+      .nav-item {
+        min-height: 46px;
+        padding: .75rem;
+        font-size: .87rem;
+      }
+
+      .nav-item:hover {
+        transform: none;
+      }
+
+      /* Top navigation */
+      .topbar {
+        position: sticky;
+        top: 0;
+        min-height: 62px;
+        padding:
+          .55rem 1rem;
+        padding-top: calc(.55rem + env(safe-area-inset-top, 0px));
+        gap: .6rem;
+        background: rgba(255,255,255,.94);
+        backdrop-filter: blur(16px);
+        z-index: 900;
+      }
+
+      .topbar-left {
+        gap: .65rem;
+      }
+
+      .mobile-brand {
+        display: inline-flex;
+      }
+
+      .hamburger {
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        font-size: 1rem;
+      }
+
+      .topbar-right {
+        gap: .5rem;
+      }
+
+      .session {
+        display: none;
+      }
+
+      .signout {
+        border-radius: 12px;
+      }
+
+      /* Main content */
+      .main {
+        width: 100%;
+        padding:
+          1rem
+          .9rem
+          calc(2rem + env(safe-area-inset-bottom, 0px));
+      }
+
+      /* Loading skeleton */
+      .sk-hero {
+        height: 250px;
+      }
+
+      .sk-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .75rem;
+      }
+
+      .sk-stats .sk {
+        height: 105px;
+      }
+
+      .sk-panels {
+        grid-template-columns: 1fr;
+      }
+
+      /* Welcome hero */
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 105px;
+        align-items: center;
+        gap: .8rem;
+        padding: 1.3rem;
+        border-radius: 18px;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.35rem, 5vw, 1.8rem);
+        line-height: 1.25;
+        margin: .25rem 0 1.1rem;
+      }
+
+      .greeting {
+        font-size: .78rem;
+      }
+
+      .hero-figures {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .8rem .6rem;
+        align-items: start;
+      }
+
+      .hero-figures > div:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .fig-label {
+        font-size: .7rem;
+      }
+
+      .fig-value {
+        font-size: 1rem;
+      }
+
+      .fig-value.big {
+        font-size: 1.4rem;
+      }
+
+      .ring {
+        width: 105px;
+        height: 105px;
+        order: initial;
+        align-self: center;
+      }
+
+      .ring circle {
+        stroke-width: 11;
+      }
+
+      .ring-pct {
+        font-size: 1.45rem;
+      }
+
+      .ring-sub {
+        font-size: .65rem;
+      }
+
+      .hero-cta {
+        width: 100%;
+        justify-content: center;
+        margin-top: 1.1rem;
+        padding: .75rem .8rem;
+        min-height: 44px;
+        font-size: .8rem;
+      }
+
+      /* Statistics */
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .75rem;
+        margin: 1rem 0;
+      }
+
+      .stat,
+      .stats .stat:last-child {
+        grid-column: auto;
+        padding: .9rem;
+        gap: .65rem;
+        align-items: flex-start;
+        border-radius: 14px;
+      }
+
+      .stat-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        font-size: .9rem;
+      }
+
+      .stat-label {
+        font-size: .7rem;
+        line-height: 1.4;
+      }
+
+      .stat-value {
+        font-size: 1.4rem;
+        margin-top: .15rem;
+      }
+
+      .stat-sub {
+        font-size: .68rem;
+      }
+
+      .meter {
+        margin-top: .55rem;
+      }
+
+      /* Dashboard panels */
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: .9rem;
+      }
+
+      .panel {
+        width: 100%;
+        padding: 1rem;
+        border-radius: 15px;
+      }
+
+      .panel-header {
+        gap: .5rem;
+        margin-bottom: .8rem;
+      }
+
+      .panel-title {
+        font-size: .92rem;
+      }
+
+      .panel-action {
+        font-size: .75rem;
+        min-height: 38px;
+      }
+
+      /* Children list */
+      .student-list {
+        gap: .35rem;
+      }
+
+      .student-row {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: .7rem;
+        padding: .75rem .5rem;
+        border-radius: 11px;
+        min-height: 68px;
+      }
+
+      .student-row:hover {
+        transform: none;
+      }
+
+      .avatar {
+        width: 42px;
+        height: 42px;
+        font-size: .82rem;
+      }
+
+      .student-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .student-name {
+        font-size: .84rem;
+      }
+
+      .student-meta {
+        font-size: .7rem;
+        gap: .35rem;
+      }
+
+      .chip {
+        font-size: .65rem;
+        padding: .1rem .4rem;
+      }
+
+      .status {
+        font-size: .65rem;
+        padding: .22rem .45rem;
+        margin-left: auto;
+      }
+
+      /* School announcements */
+      .notice-list {
+        gap: .35rem;
+      }
+
+      .notice-item {
+        padding: .75rem .45rem;
+        gap: .7rem;
+      }
+
+      .notice-dot {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        font-size: .82rem;
+      }
+
+      .notice-title {
+        font-size: .83rem;
+        gap: .35rem;
+      }
+
+      .notice-desc {
+        font-size: .76rem;
+        line-height: 1.5;
+      }
+
+      .tag {
+        font-size: .64rem;
+      }
+
+      .empty-state {
+        padding: 1.2rem .4rem;
+        font-size: .8rem;
+      }
+
+      /* Footer */
+      .footer {
+        margin-top: 1.3rem;
+        padding-top: 1rem;
+        font-size: .72rem;
+        text-align: center;
+      }
+
+      /* Sign-out dialog */
+      .modal-overlay {
+        padding:
+          1rem
+          1rem
+          calc(1rem + env(safe-area-inset-bottom, 0px));
+      }
+
+      .modal {
+        padding: 1.3rem;
+        border-radius: 16px;
+      }
+
+      .btn {
+        min-height: 44px;
+      }
+    }
+
+    /* Small phones */
+    @media (max-width: 480px) {
+      .main {
+        padding-left: .75rem;
+        padding-right: .75rem;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr) 88px;
+        padding: 1.05rem;
+        gap: .5rem;
+        border-radius: 16px;
+      }
+
+      .hero h1 {
+        font-size: 1.35rem;
+        overflow-wrap: anywhere;
+      }
+
+      .ring {
+        width: 88px;
+        height: 88px;
+      }
+
+      .ring-pct {
+        font-size: 1.25rem;
+      }
+
+      .ring-sub {
+        font-size: .58rem;
+      }
+
+      .hero-figures {
+        gap: .7rem .4rem;
+      }
+
+      .fig-value.big {
+        font-size: 1.25rem;
+      }
+
+      .hero-cta {
+        font-size: .75rem;
+        padding: .7rem .5rem;
+      }
+
+      .stats {
+        gap: .6rem;
+      }
+
+      .stat,
+      .stats .stat:last-child {
+        padding: .75rem .65rem;
+        gap: .5rem;
+      }
+
+      .stat-icon {
+        width: 33px;
+        height: 33px;
+        font-size: .8rem;
+        border-radius: 9px;
+      }
+
+      .stat-label {
+        font-size: .66rem;
+      }
+
+      .stat-value {
+        font-size: 1.25rem;
+      }
+
+      .stat-sub {
+        font-size: .62rem;
+      }
+
+      .panel {
+        padding: .85rem;
+      }
+
+      .student-row {
+        gap: .55rem;
+        padding: .65rem .35rem;
+      }
+
+      .avatar {
+        width: 38px;
+        height: 38px;
+      }
+
+      .student-name {
+        font-size: .79rem;
+      }
+
+      .student-meta {
+        font-size: .65rem;
+      }
+
+      .status {
+        font-size: .6rem;
+        padding: .2rem .35rem;
+      }
+
+      .panel-title {
+        font-size: .85rem;
+      }
+
+      .panel-action {
+        font-size: .69rem;
+      }
+
+      .notice-title {
+        font-size: .79rem;
+      }
+
+      .notice-desc {
+        font-size: .72rem;
+      }
+    }
+
+    /* Very narrow phones */
+    @media (max-width: 360px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .ring {
+        width: 100px;
+        height: 100px;
+        justify-self: center;
+        grid-row: 1;
+        margin-bottom: .4rem;
+      }
+
+      .hero-figures {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-figures > div:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .hero h1 {
+        font-size: 1.4rem;
+      }
+
+      .stat,
+      .stats .stat:last-child {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .student-row {
+        flex-wrap: wrap;
+      }
+
+      .status {
+        margin-left: auto;
+      }
+    }
+
+    /* Accessibility and touch improvements */
+    @media (hover: none) {
+      .stat:hover,
+      .student-row:hover,
+      .notice-item:hover,
+      .hero-cta:hover {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar {
+        transition: none;
+      }
+    }
 </style>
 </head>
 <body>
@@ -733,6 +1335,10 @@
   <header class="topbar">
     <div class="topbar-left">
       <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <div class="mobile-brand">
+        <span class="mobile-brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span>Saint Academy</span>
+      </div>
     </div>
     <div class="topbar-right">
       <span class="session" id="sessionBadge">Session —</span>
