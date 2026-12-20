@@ -757,6 +757,548 @@
       .drawer { position: static; width: 100%; box-shadow: none; transform: none !important; }
       .drawer-close, .modal-actions { display: none; }
     }
+
+    /* ==========================================
+       SAINT ACADEMY — RESPONSIVE MOBILE LAYOUT
+       Academic Records
+    ========================================== */
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    /* Tablet */
+    @media (max-width: 1100px) {
+      .main {
+        padding: 1.5rem 1.25rem 2rem;
+      }
+
+      .topbar {
+        padding: .8rem 1.25rem;
+      }
+
+      .stats,
+      .sk-stats {
+        max-width: 100%;
+      }
+
+      table.records-table {
+        min-width: 720px;
+      }
+    }
+
+    /* Mobile navigation */
+    @media (max-width: 820px) {
+      body {
+        display: block;
+      }
+
+      .page {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      .sidebar {
+        width: min(290px, 86vw);
+        max-width: 86vw;
+        padding: 1.25rem .85rem;
+        padding-top: max(1.25rem, env(safe-area-inset-top));
+        padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+      }
+
+      .nav-item {
+        min-height: 46px;
+        padding: .75rem;
+      }
+
+      .sidebar-close,
+      .hamburger,
+      .signout {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        padding: .65rem 1rem;
+        min-height: 62px;
+        gap: .6rem;
+      }
+
+      .topbar-left {
+        gap: .5rem;
+      }
+
+      .topbar-right {
+        gap: .5rem;
+      }
+
+      .session {
+        display: inline-flex;
+        font-size: .7rem;
+        padding: .3rem .65rem;
+      }
+
+      .main {
+        padding: 1.25rem 1rem 2rem;
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+      }
+
+      .page-subhead {
+        font-size: .86rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .crumbs {
+        font-size: .74rem;
+      }
+
+      .toolbar {
+        padding: 1rem;
+        gap: .85rem;
+        border-radius: 14px;
+      }
+
+      .filter-group {
+        min-width: 100%;
+      }
+
+      .select {
+        min-height: 46px;
+        font-size: 16px;
+      }
+
+      .panel {
+        border-radius: 14px;
+      }
+
+      .panel-header {
+        padding: 1rem;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+      }
+
+      table.records-table {
+        min-width: 720px;
+      }
+
+      table.records-table th,
+      table.records-table td {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      .view-link {
+        min-height: 42px;
+      }
+    }
+
+    /* Small mobile */
+    @media (max-width: 640px) {
+      .main {
+        padding: 1.1rem .85rem 1.75rem;
+      }
+
+      .page-title {
+        font-size: 1.4rem;
+      }
+
+      .page-subhead {
+        font-size: .83rem;
+        line-height: 1.6;
+      }
+
+      /* Statistics */
+      .stats,
+      .sk-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .65rem;
+        margin-bottom: 1rem;
+      }
+
+      .stat {
+        padding: .85rem .75rem;
+        gap: .5rem;
+        border-radius: 13px;
+        min-width: 0;
+      }
+
+      .stat-icon {
+        display: none;
+      }
+
+      .stat-label {
+        font-size: .7rem;
+        line-height: 1.4;
+      }
+
+      .stat-value {
+        font-size: 1.55rem;
+        margin: .12rem 0;
+      }
+
+      .stat-sub {
+        font-size: .65rem;
+        line-height: 1.4;
+      }
+
+      .sk-stats .sk {
+        height: 94px;
+      }
+
+      /* Filters */
+      .toolbar {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: .8rem;
+        padding: .9rem;
+        margin-bottom: 1rem;
+      }
+
+      .filter-group {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .filter-label {
+        font-size: .75rem;
+      }
+
+      .select {
+        min-height: 46px;
+        width: 100%;
+      }
+
+      /* Results panel */
+      .panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: .3rem;
+        padding: .95rem;
+      }
+
+      .panel-title {
+        font-size: .94rem;
+      }
+
+      .panel-meta {
+        font-size: .74rem;
+      }
+
+      table.records-table {
+        min-width: 690px;
+        font-size: .81rem;
+      }
+
+      table.records-table thead th {
+        padding: .8rem .9rem;
+        font-size: .7rem;
+      }
+
+      table.records-table tbody td {
+        padding: .85rem .9rem;
+      }
+
+      .student-name {
+        font-size: .84rem;
+      }
+
+      .student-meta {
+        font-size: .72rem;
+      }
+
+      .avg-display {
+        font-size: .95rem;
+      }
+
+      .footer {
+        margin-top: 1.25rem;
+        font-size: .72rem;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+
+      /* Full-screen report card */
+      .drawer,
+      .drawer.wide {
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        height: 100dvh;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 0;
+      }
+
+      .drawer-head {
+        padding: max(1.1rem, env(safe-area-inset-top)) 1rem .9rem;
+        gap: .7rem;
+        flex-shrink: 0;
+      }
+
+      .drawer-title {
+        font-size: 1.05rem;
+      }
+
+      .drawer-sub {
+        font-size: .72rem;
+        line-height: 1.5;
+      }
+
+      .drawer-close {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+      }
+
+      .drawer-body {
+        padding: 1rem .8rem;
+        padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .report-card {
+        padding: .95rem .8rem;
+        border-radius: 12px;
+      }
+
+      .report-head {
+        flex-direction: column;
+        gap: .7rem;
+        padding-bottom: .85rem;
+        margin-bottom: 1rem;
+      }
+
+      .report-school-name {
+        font-size: 1rem;
+      }
+
+      .report-school-detail {
+        font-size: .7rem;
+        overflow-wrap: anywhere;
+      }
+
+      .report-bio {
+        gap: .8rem;
+      }
+
+      .avatar {
+        width: 46px;
+        height: 46px;
+        font-size: .9rem;
+      }
+
+      .report-bio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        min-width: 0;
+        gap: .75rem .6rem;
+      }
+
+      .dl {
+        font-size: .68rem;
+      }
+
+      .dv {
+        font-size: .78rem;
+        overflow-wrap: anywhere;
+      }
+
+      /* Subject table */
+      .d-sec {
+        min-width: 0;
+      }
+
+      .d-sec h4 {
+        font-size: .8rem;
+      }
+
+      .report-table {
+        min-width: 500px;
+        font-size: .76rem;
+      }
+
+      .report-table th {
+        font-size: .68rem;
+        white-space: nowrap;
+      }
+
+      .report-table th,
+      .report-table td {
+        padding: .55rem .5rem;
+      }
+
+      .report-card .d-sec:nth-child(3) {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      /* Summary tiles */
+      .tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .5rem;
+      }
+
+      .tile {
+        padding: .7rem;
+        min-width: 0;
+      }
+
+      .tile small {
+        font-size: .68rem;
+      }
+
+      .tile b {
+        font-size: .95rem;
+      }
+
+      .remarks-block {
+        grid-template-columns: 1fr;
+        gap: .6rem;
+      }
+
+      .remark-box {
+        padding: .75rem;
+      }
+
+      .remark-box-text {
+        font-size: .78rem;
+      }
+
+      .note {
+        font-size: .73rem;
+        padding: .75rem;
+      }
+
+      .signature-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .signature-item {
+        min-width: 0;
+      }
+
+      .signature-item:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .modal-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: .55rem;
+        margin-top: 1rem;
+        padding-top: .85rem;
+      }
+
+      .btn {
+        min-height: 44px;
+        padding: .65rem .5rem;
+        font-size: .78rem;
+      }
+
+      /* Sign out */
+      .so-overlay {
+        padding: 1rem;
+        padding-bottom: max(1rem, env(safe-area-inset-bottom));
+      }
+
+      .so-modal {
+        padding: 1.25rem;
+        border-radius: 16px;
+      }
+
+      .so-actions .btn {
+        min-width: 0;
+      }
+
+      .toast {
+        width: calc(100% - 2rem);
+        max-width: 420px;
+        bottom: max(1rem, env(safe-area-inset-bottom));
+        font-size: .8rem;
+      }
+    }
+
+    /* Very small phones */
+    @media (max-width: 380px) {
+      .main {
+        padding-left: .7rem;
+        padding-right: .7rem;
+      }
+
+      .stat {
+        padding: .75rem .6rem;
+      }
+
+      .stat-label {
+        font-size: .66rem;
+      }
+
+      .stat-value {
+        font-size: 1.4rem;
+      }
+
+      .stat-sub {
+        font-size: .6rem;
+      }
+
+      .report-bio-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .modal-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .signature-row {
+        grid-template-columns: 1fr;
+      }
+
+      .signature-item:last-child {
+        grid-column: auto;
+      }
+    }
+
+    /* Touch devices */
+    @media (hover: none) {
+      .stat:hover {
+        transform: none;
+        box-shadow: none;
+      }
+
+      .nav-item:hover {
+        transform: none;
+      }
+
+      .signout:hover {
+        transform: none;
+      }
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
   </style>
 </head>
 <body>
@@ -991,7 +1533,9 @@
       sidebar.classList.remove('open');
       overlay.classList.remove('active');
       hamburgerBtn.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
+      if (!drawerOverlay.classList.contains('open') && !signOutModal.classList.contains('open')) {
+        document.body.style.overflow = '';
+      }
     }
 
     hamburgerBtn.addEventListener('click', () => {
@@ -1009,7 +1553,7 @@
       if (innerWidth > 820) closeSidebar();
     });
 
-    // ── API helper (FIXED template literals) ─────────────────
+    // ── API helper ───────────────────────────────────────────
     async function api(path, options = {}) {
       if (!API_BASE_URL) {
         throw new Error('API base URL not configured (VITE_API_BASE_URL is empty)');
@@ -1068,17 +1612,15 @@
       return 'grade-d';
     }
 
-    // ── Load data (FIXED) ────────────────────────────────────
+    // ── Load data ────────────────────────────────────────────
     async function loadRecords() {
       const main = $('main');
       if (firstLoad) main.classList.remove('loaded');
 
       try {
-        // 1. Load children
         const list = await api('/api/children');
         children = Array.isArray(list) ? list : [];
 
-        // 2. Load school session (non-blocking)
         fetch(`${API_BASE_URL}/api/school`)
           .then(r => r.json())
           .then(sc => {
@@ -1086,7 +1628,6 @@
           })
           .catch(() => {});
 
-        // 3. Load academics for every child (with proper error visibility)
         const perChild = await Promise.all(
           children.map(async (c) => {
             try {
@@ -1100,7 +1641,6 @@
           })
         );
 
-        // 4. Flatten into allResults
         allResults = [];
         perChild.forEach(({ student, payload }) => {
           const grouped = payload?.grouped || [];
@@ -1116,7 +1656,6 @@
           });
         });
 
-        // 5. Update stats + table
         countUp($('statStudents'), children.length);
         countUp($('statResults'), allResults.length);
 
@@ -1324,7 +1863,13 @@
 
     function closeDrawer() {
       drawerOverlay.classList.remove('open');
-      document.body.style.overflow = '';
+
+      if (
+        !signOutModal.classList.contains('open') &&
+        !sidebar.classList.contains('open')
+      ) {
+        document.body.style.overflow = '';
+      }
     }
 
     $('drawerClose').addEventListener('click', closeDrawer);
@@ -1342,7 +1887,9 @@
     }
     function closeSignOutModal() {
       signOutModal.classList.remove('open');
-      document.body.style.overflow = '';
+      if (!drawerOverlay.classList.contains('open') && !sidebar.classList.contains('open')) {
+        document.body.style.overflow = '';
+      }
     }
 
     $('topbarSignOut').addEventListener('click', openSignOutModal);
