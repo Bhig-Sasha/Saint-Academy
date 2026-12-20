@@ -558,7 +558,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    /* Printable report sheet (statement + receipt) */
+    /* Printable report sheet */
     .report-sheet {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -621,7 +621,6 @@
     .tile b.owed { color: var(--danger); }
     .tile b.ok { color: var(--ok); }
 
-    /* Sheet table (fee breakdown + payment history) */
     .sheet-table {
       width: 100%; border-collapse: collapse;
       font-size: .82rem; font-variant-numeric: tabular-nums;
@@ -659,18 +658,17 @@
 
     /* Signature block */
     .signature-row {
-      display: flex; justify-content: space-between; align-items: flex-end;
+      display: flex; justify-content: flex-start; align-items: flex-end;
       gap: 1.2rem; margin-top: 1.2rem; padding-top: .8rem;
       border-top: 1px solid var(--border); flex-wrap: wrap;
     }
     .signature-item {
       display: flex; flex-direction: column; gap: .25rem;
-      min-width: 140px; flex: 1;
+      min-width: 140px; max-width: 260px; flex: 0 1 260px;
     }
     .signature-line { border-bottom: 1px solid var(--text); height: 1.3rem; width: 100%; }
     .signature-label { font-size: .7rem; color: var(--muted); font-weight: 500; }
 
-    /* Receipt */
     .rcpt { border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; }
     .rcpt-head {
       display: flex; justify-content: space-between; align-items: flex-start;
@@ -692,7 +690,7 @@
       display: flex; justify-content: flex-end; gap: .6rem; flex-wrap: wrap;
     }
 
-    /* Payment drawer specific */
+    /* Payment drawer */
     .pay-form { display: flex; flex-direction: column; gap: 1rem; }
     .fg { display: flex; flex-direction: column; gap: .35rem; }
     .fg label {
@@ -846,7 +844,7 @@
       }
     }
 
-    /* ── PRINT — dedicated report sheet for statement & receipt ── */
+    /* Print */
     @page { size: A4 portrait; margin: 0; }
     @media print {
       html, body {
@@ -859,9 +857,7 @@
         overflow: visible !important;
         display: block !important;
       }
-      /* Hide everything */
       body * { visibility: hidden !important; }
-      /* Show only the open drawer + its contents */
       .drawer-overlay.open, .drawer-overlay.open * { visibility: visible !important; }
       .drawer-overlay.open {
         position: static !important;
@@ -890,8 +886,6 @@
         padding: 0 !important;
         margin: 0 !important;
       }
-
-      /* Report sheet prints as a clean full-page document */
       .report-sheet {
         border: none !important;
         border-radius: 0 !important;
@@ -906,7 +900,6 @@
         page-break-inside: avoid !important;
         break-inside: avoid !important;
       }
-
       .sheet-head {
         border-bottom: 2px solid var(--navy) !important;
         padding-bottom: 8px !important;
@@ -942,7 +935,6 @@
       .bio-grid { gap: 5px 12px !important; }
       .dl { color: var(--muted) !important; font-size: 7pt !important; }
       .dv { color: var(--text) !important; font-size: 9.5pt !important; }
-
       .tiles { gap: 6px !important; margin-bottom: 10px !important; }
       .tile {
         background: #FAFBFD !important;
@@ -953,7 +945,6 @@
       .tile b { color: var(--navy) !important; font-size: 11pt !important; }
       .tile b.owed { color: var(--danger) !important; }
       .tile b.ok { color: var(--ok) !important; }
-
       .sheet-table { font-size: 9pt !important; border-collapse: collapse !important; }
       .sheet-table thead { display: table-header-group; }
       .sheet-table th {
@@ -977,13 +968,6 @@
         color: var(--navy) !important;
         font-weight: 700 !important;
       }
-      .sheet-table .row-total td {
-        border-top: 2px solid var(--navy) !important;
-        background: var(--cyan-bg) !important;
-        color: var(--navy) !important;
-        font-weight: 700 !important;
-      }
-
       .note {
         background: var(--bg) !important;
         border: 1px solid var(--border) !important;
@@ -1000,19 +984,6 @@
       }
       .signature-line { border-bottom: 1px solid #333 !important; height: 1.1rem !important; }
       .signature-label { color: #444 !important; font-size: 8pt !important; }
-
-      .rcpt {
-        border: none !important;
-        padding: 0 !important;
-      }
-      .rcpt-head {
-        border-bottom: 2px solid var(--navy) !important;
-        padding-bottom: 8px !important;
-        margin-bottom: 12px !important;
-      }
-      .rcpt-school { color: var(--navy) !important; font-size: 15pt !important; }
-      .rcpt-head small { color: #444 !important; font-size: 9pt !important; }
-      .dgrid { gap: 10px 16px !important; }
     }
   </style>
 </head>
@@ -1081,7 +1052,6 @@
         <div class="crumbs">Parent portal <i class="fa-solid fa-chevron-right"></i> Finance</div>
         <h1 class="page-title">Fees &amp; payments</h1>
 
-        <!-- SKELETON -->
         <div class="page-skeleton" style="margin-top:1.25rem">
           <div class="sk-overview">
             <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
@@ -1091,10 +1061,8 @@
           <div class="sk sk-accounts small"></div>
         </div>
 
-        <!-- CONTENT -->
         <div class="page-content">
 
-          <!-- Overview -->
           <section class="section" style="margin-top:1.25rem">
             <div class="overview">
               <div class="ov-card primary">
@@ -1120,7 +1088,6 @@
             </div>
           </section>
 
-          <!-- Filters -->
           <section class="section">
             <div class="filters">
               <div class="tabs" id="termTabs" role="tablist" aria-label="Select term">
@@ -1141,12 +1108,10 @@
             </div>
           </section>
 
-          <!-- Student accounts -->
           <section class="section">
             <div class="accounts" id="accountsList"></div>
           </section>
 
-          <!-- Payment history -->
           <section class="section">
             <div class="ledger">
               <div class="ledger-head">
@@ -1198,14 +1163,12 @@
   </div>
 
   <script type="module">
-    /* CONFIG */
     const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
     const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
     const ACCESS_TOKEN = sessionStorage.getItem('saintAcademy_access_token');
     if (!ACCESS_TOKEN) window.location.replace('/parent/login');
 
-    /* HELPERS */
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -1230,7 +1193,7 @@
       toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
     }
 
-    /* SIDEBAR */
+    /* Sidebar */
     const sidebar = $('sidebar');
     const overlay = $('sidebarOverlay');
     const hamburgerBtn = $('hamburgerBtn');
@@ -1279,7 +1242,7 @@
       return res.json();
     }
 
-    /* STATE */
+    /* State */
     let children = [];
     let firstLoad = true;
     const feeData = {};
@@ -1315,7 +1278,6 @@
       requestAnimationFrame(tick);
     }
 
-    /* LOAD */
     async function loadFees() {
       const main = $('main');
       if (firstLoad) main.classList.remove('loaded');
@@ -1374,7 +1336,6 @@
       filterSession.value = state.session;
     }
 
-    /* OVERVIEW */
     function renderOverview() {
       let total = 0, paid = 0, owed = 0;
       children.forEach(c => {
@@ -1401,7 +1362,6 @@
       }));
     }
 
-    /* ACCOUNTS */
     const shown = () => state.student === 'all' ? children : children.filter(c => sameId(c.id, state.student));
 
     function breakdownStatus(item, accTotalValue, accPaidValue) {
@@ -1492,7 +1452,6 @@
       }));
     }
 
-    /* LEDGER */
     function renderLedger() {
       const rows = [];
       shown().forEach(c => {
@@ -1521,7 +1480,7 @@
       }).join('');
     }
 
-    /* DRAWERS */
+    /* Drawers */
     const drawerOverlay = $('drawerOverlay');
     const drawerBody = $('drawerBody');
 
@@ -1542,7 +1501,11 @@
       if (e.target === drawerOverlay) closeDrawer();
     });
 
-    /* ============ FEE STATEMENT (printable) ============ */
+    window.closeDrawerAndPrint = function () {
+      setTimeout(() => window.print(), 100);
+    };
+
+    /* Fee statement — Bursar signature only, no Note */
     function openStatement(id) {
       const st = children.find(c => sameId(c.id, id));
       if (!st) return;
@@ -1638,14 +1601,8 @@
           </section>
 
           <section class="d-sec">
-            <div class="note">
-              <b>Note:</b> This statement reflects records captured by the school for the selected session and term.
-              Payments are recorded against this child's fee account. Every verified payment has its own receipt.
-            </div>
             <div class="signature-row">
               <div class="signature-item"><div class="signature-line"></div><div class="signature-label">Bursar</div></div>
-              <div class="signature-item"><div class="signature-line"></div><div class="signature-label">Principal</div></div>
-              <div class="signature-item"><div class="signature-line"></div><div class="signature-label">School stamp</div></div>
             </div>
           </section>
         </div>
@@ -1656,7 +1613,7 @@
       `);
     }
 
-    /* ============ PAYMENT RECEIPT (printable) ============ */
+    /* Payment receipt — Bursar signature only */
     function openReceipt(studentId, reference) {
       const st = children.find(c => sameId(c.id, studentId));
       const acc = st && accOf(st.id);
@@ -1720,8 +1677,6 @@
           <section class="d-sec">
             <div class="signature-row">
               <div class="signature-item"><div class="signature-line"></div><div class="signature-label">Bursar</div></div>
-              <div class="signature-item"><div class="signature-line"></div><div class="signature-label">Parent / Guardian</div></div>
-              <div class="signature-item"><div class="signature-line"></div><div class="signature-label">School stamp</div></div>
             </div>
           </section>
         </div>
@@ -1732,13 +1687,7 @@
       `);
     }
 
-    /* Close then print — same pattern as Attendance */
-    window.closeDrawerAndPrint = function () {
-      // Small delay so the drawer's print CSS kicks in before the dialog opens.
-      setTimeout(() => window.print(), 100);
-    };
-
-    /* ============ PAYMENT DRAWER ============ */
+    /* Payment drawer */
     function openPayment(studentId) {
       const st = children.find(c => sameId(c.id, studentId));
       if (!st) return;
@@ -1826,7 +1775,6 @@
       update();
     }
 
-    /* RENDER ALL */
     function renderAll() {
       renderOverview();
       renderAccounts();
@@ -1871,7 +1819,7 @@
       toast('Full transaction ledger is available in the payment history section.');
     });
 
-    /* SIGN OUT */
+    /* Sign out */
     const signOutModal = $('signOutModal');
     const modalConfirm = $('modalConfirm');
     function openSignOutModal() { signOutModal.classList.add('open'); document.body.style.overflow = 'hidden'; }
