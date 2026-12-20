@@ -62,16 +62,13 @@
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: #B7C6DA; border-radius: 99px; border: 2px solid var(--bg); }
 
-    /* ============================================================
-       SIDEBAR
-       ============================================================ */
+    /* Sidebar */
     .overlay {
       position: fixed; inset: 0;
       background: rgba(11,27,49,.55);
       backdrop-filter: blur(3px);
       opacity: 0; visibility: hidden;
-      transition: .3s;
-      z-index: 998;
+      transition: .3s; z-index: 998;
     }
     .overlay.active { opacity: 1; visibility: visible; }
 
@@ -86,53 +83,40 @@
       overscroll-behavior: contain;
       z-index: 999;
       transition: transform .4s var(--ease);
-      scrollbar-width: thin;
-      scrollbar-color: transparent transparent;
+      scrollbar-width: thin; scrollbar-color: transparent transparent;
     }
     .sidebar:hover { scrollbar-color: rgba(255,255,255,.18) transparent; }
     .sidebar::-webkit-scrollbar { width: 6px; }
-    .sidebar::-webkit-scrollbar-track { background: transparent; }
-    .sidebar::-webkit-scrollbar-thumb { background: transparent; border: 0; border-radius: 99px; transition: background .3s; }
+    .sidebar::-webkit-scrollbar-thumb { background: transparent; border: 0; border-radius: 99px; }
     .sidebar:hover::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); }
 
     .brand {
       display: flex; align-items: center; gap: .75rem;
-      padding: .25rem .65rem 1.4rem;
-      margin-bottom: .5rem;
+      padding: .25rem .65rem 1.4rem; margin-bottom: .5rem;
       border-bottom: 1px solid rgba(255,255,255,.08);
     }
     .brand-mark {
-      width: 38px; height: 38px;
-      border-radius: 11px;
+      width: 38px; height: 38px; border-radius: 11px;
       background: linear-gradient(135deg,var(--blue),var(--cyan));
-      display: grid; place-items: center;
-      font-size: 1rem;
+      display: grid; place-items: center; font-size: 1rem;
       box-shadow: 0 6px 16px rgba(53,185,197,.28);
     }
     .brand-text { flex: 1; min-width: 0; }
     .school-name { font-weight: 800; font-size: 1.02rem; }
     .portal-label { font-size: .72rem; color: #7EB8E8; font-weight: 500; }
     .sidebar-close {
-      display: none;
-      background: rgba(255,255,255,.07);
-      border: 0;
-      color: #C9D6E6;
-      width: 32px; height: 32px;
-      border-radius: 8px;
-      cursor: pointer;
+      display: none; background: rgba(255,255,255,.07);
+      border: 0; color: #C9D6E6;
+      width: 32px; height: 32px; border-radius: 8px; cursor: pointer;
     }
 
     .nav-title { font-size: .72rem; font-weight: 600; color: #7A8CA6; padding: 1rem .75rem .45rem; }
     .nav-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
     .nav-item {
       display: flex; align-items: center; gap: .8rem;
-      padding: .65rem .75rem;
-      border-radius: 10px;
-      font-size: .88rem;
-      font-weight: 500;
-      color: #B9C8DC;
-      cursor: pointer;
-      position: relative;
+      padding: .65rem .75rem; border-radius: 10px;
+      font-size: .88rem; font-weight: 500; color: #B9C8DC;
+      cursor: pointer; position: relative;
       transition: background .25s, color .25s;
     }
     .nav-item:hover { background: rgba(255,255,255,.06); color: #fff; }
@@ -141,29 +125,21 @@
       color: #fff;
     }
     .nav-item.active::before {
-      content: "";
-      position: absolute;
-      left: -.85rem; top: 22%; bottom: 22%;
-      width: 3px;
-      border-radius: 0 3px 3px 0;
-      background: var(--cyan);
+      content: ""; position: absolute; left: -.85rem;
+      top: 22%; bottom: 22%; width: 3px;
+      border-radius: 0 3px 3px 0; background: var(--cyan);
     }
     .nav-icon { width: 20px; text-align: center; font-size: .9rem; }
     .nav-item.active .nav-icon { color: var(--cyan); }
     .account { margin-top: auto; }
 
-    /* ============================================================
-       TOPBAR
-       ============================================================ */
+    /* Topbar */
     .page {
-      flex: 1;
-      display: flex; flex-direction: column;
-      min-width: 0;
-      margin-left: var(--sidebar);
+      flex: 1; display: flex; flex-direction: column;
+      min-width: 0; margin-left: var(--sidebar);
     }
     .topbar {
-      position: sticky; top: 0;
-      z-index: 900;
+      position: sticky; top: 0; z-index: 900;
       display: flex; align-items: center; gap: 1rem;
       padding: .8rem 2.25rem;
       background: rgba(255,255,255,.82);
@@ -171,157 +147,88 @@
       border-bottom: 1px solid var(--border);
     }
     .topbar-left { display: flex; align-items: center; gap: .85rem; flex: 1; min-width: 0; }
-
     .hamburger {
-      display: none;
-      width: 38px; height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--navy);
-      cursor: pointer;
+      display: none; width: 38px; height: 38px;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: #fff; color: var(--navy); cursor: pointer;
     }
-
     .topbar-right { display: flex; align-items: center; gap: .7rem; }
-
     .session {
       display: inline-flex; align-items: center; gap: .45rem;
-      font-size: .78rem; font-weight: 600;
-      color: var(--navy);
-      background: var(--cyan-bg);
-      border: 1px solid var(--cyan-border);
-      border-radius: 99px;
-      padding: .32rem .8rem;
+      font-size: .78rem; font-weight: 600; color: var(--navy);
+      background: var(--cyan-bg); border: 1px solid var(--cyan-border);
+      border-radius: 99px; padding: .32rem .8rem;
     }
     .session::before {
-      content: "";
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: var(--cyan);
-      animation: pulse 2s infinite;
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan); animation: pulse 2s infinite;
     }
     @keyframes pulse {
       0% { box-shadow: 0 0 0 0 rgba(53,185,197,.5); }
       70% { box-shadow: 0 0 0 7px rgba(53,185,197,0); }
       100% { box-shadow: 0 0 0 0 rgba(53,185,197,0); }
     }
-
     .signout {
-      width: 38px; height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--navy);
-      cursor: pointer;
-      transition: .25s;
+      width: 38px; height: 38px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff;
+      color: var(--navy); cursor: pointer; transition: .25s;
     }
-    .signout:hover {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger);
-    }
+    .signout:hover { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
 
-    /* ============================================================
-       MAIN
-       ============================================================ */
+    /* Main */
     .main {
       padding: 1.5rem 2.25rem 2rem;
-      max-width: 1320px;
-      width: 100%;
-      margin: 0 auto;
+      max-width: 1320px; width: 100%; margin: 0 auto;
     }
-
     .heading { margin-bottom: 1.1rem; }
-    .crumbs {
-      font-size: .78rem;
-      color: var(--muted);
-      margin-bottom: .35rem;
-    }
+    .crumbs { font-size: .78rem; color: var(--muted); margin-bottom: .35rem; }
     .crumbs i { font-size: .55rem; margin: 0 .4rem; color: #A0B8D4; }
-
     .page-title {
       font-family: 'DM Sans', 'Inter', system-ui, sans-serif;
-      font-weight: 700;
-      font-size: 1.55rem;
-      color: var(--navy);
-      letter-spacing: -0.025em;
-      line-height: 1.15;
+      font-weight: 700; font-size: 1.55rem; color: var(--navy);
+      letter-spacing: -0.025em; line-height: 1.15;
     }
     .page-subhead {
-      font-size: 0.88rem;
-      color: var(--muted);
-      max-width: 520px;
-      margin-top: .25rem;
+      font-size: 0.88rem; color: var(--muted);
+      max-width: 520px; margin-top: .25rem;
     }
     .updated-line {
-      font-size: .76rem;
-      color: #8293A8;
-      margin-top: .45rem;
-      display: inline-flex;
-      align-items: center;
-      gap: .35rem;
+      font-size: .76rem; color: #8293A8; margin-top: .45rem;
+      display: inline-flex; align-items: center; gap: .35rem;
     }
     .updated-line i { font-size: .55rem; color: var(--cyan); }
 
-    /* ============================================================
-       FILTERS
-       ============================================================ */
+    /* Filters */
     .filters {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: .85rem 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: .8rem 1rem;
-      align-items: flex-end;
-      margin-bottom: 1.1rem;
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 14px; padding: .85rem 1rem;
+      display: flex; flex-wrap: wrap; gap: .8rem 1rem;
+      align-items: flex-end; margin-bottom: 1.1rem;
     }
-    .filter-group {
-      display: flex; flex-direction: column; gap: .3rem;
-      min-width: 150px;
-      flex: 1;
-    }
+    .filter-group { display: flex; flex-direction: column; gap: .3rem; min-width: 150px; flex: 1; }
     .filter-label {
-      font-size: .68rem;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .06em;
+      font-size: .68rem; font-weight: 600; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .06em;
     }
     .select {
-      font-family: inherit;
-      font-size: .86rem;
-      color: var(--text);
+      font-family: inherit; font-size: .86rem; color: var(--text);
       background: #fff url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%3E%3Cpath%20fill%3D%22%23718096%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E") no-repeat right .75rem center;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: .55rem 2rem .55rem .8rem;
-      appearance: none;
-      cursor: pointer;
-      width: 100%;
-      transition: border-color .2s;
+      border: 1px solid var(--border); border-radius: 9px;
+      padding: .55rem 2rem .55rem .8rem; appearance: none;
+      cursor: pointer; width: 100%; transition: border-color .2s;
     }
     .select:hover { border-color: var(--border-strong); }
     .select:focus { outline: none; border-color: var(--blue); }
 
-    /* ============================================================
-       SUMMARY — one large + three small
-       ============================================================ */
+    /* Summary */
     .summary {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr 1fr 1fr;
-      gap: .9rem;
-      margin-bottom: 1.15rem;
+      display: grid; grid-template-columns: 1.45fr 1fr 1fr 1fr;
+      gap: .9rem; margin-bottom: 1.15rem;
     }
     .stat {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem 1.1rem;
-      display: flex;
-      flex-direction: column;
-      gap: .25rem;
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 14px; padding: 1rem 1.1rem;
+      display: flex; flex-direction: column; gap: .25rem;
       transition: transform .25s var(--ease), box-shadow .25s var(--ease);
     }
     .stat:hover {
@@ -330,86 +237,49 @@
     }
     .stat.primary {
       background: linear-gradient(135deg, #162f50 0%, #1d4372 100%);
-      border-color: transparent;
-      color: #fff;
+      border-color: transparent; color: #fff;
       padding: 1.15rem 1.25rem;
       box-shadow: 0 10px 26px -14px rgba(20,43,74,.4);
     }
     .stat.primary .stat-label { color: #A6C6E6; font-size: .72rem; }
     .stat.primary .stat-value { color: #fff; font-size: 2.1rem; }
     .stat.primary .stat-sub { color: #C9DCEF; }
-
-    .stat-label {
-      font-size: .74rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .stat-label { font-size: .74rem; color: var(--muted); font-weight: 500; }
     .stat-value {
       font-family: 'DM Sans', 'Inter', sans-serif;
-      font-weight: 700;
-      font-size: 1.65rem;
-      color: var(--navy);
-      line-height: 1.15;
-      letter-spacing: -.02em;
+      font-weight: 700; font-size: 1.65rem; color: var(--navy);
+      line-height: 1.15; letter-spacing: -.02em;
       font-variant-numeric: tabular-nums;
     }
     .stat-sub { font-size: .72rem; color: var(--muted); }
 
-    /* ============================================================
-       PANEL
-       ============================================================ */
+    /* Overview panel */
     .panel {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
     }
     .panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: .75rem;
-      padding: .95rem 1.2rem;
-      border-bottom: 1px solid #EDF1F6;
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: .75rem; padding: .95rem 1.2rem;
+      border-bottom: 1px solid #EDF1F6; flex-wrap: wrap;
     }
-    .panel-title {
-      font-size: .92rem;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -.01em;
-    }
-    .panel-meta {
-      font-size: .74rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .panel-title { font-size: .92rem; font-weight: 700; color: var(--navy); letter-spacing: -.01em; }
+    .panel-meta { font-size: .74rem; color: var(--muted); font-weight: 500; }
 
-    /* ============================================================
-       OVERVIEW TABLE
-       ============================================================ */
     .table-wrap { overflow-x: auto; }
     .att-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: .86rem;
-      min-width: 560px;
+      width: 100%; border-collapse: collapse;
+      font-size: .86rem; min-width: 560px;
     }
     .att-table thead th {
-      text-align: left;
-      padding: .7rem 1.2rem;
-      font-size: .68rem;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      background: #FAFBFD;
-      border-bottom: 1px solid var(--border);
+      text-align: left; padding: .7rem 1.2rem;
+      font-size: .68rem; font-weight: 600; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .06em;
+      background: #FAFBFD; border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
     .att-table tbody td {
-      padding: .8rem 1.2rem;
-      border-bottom: 1px solid #EDF1F6;
+      padding: .8rem 1.2rem; border-bottom: 1px solid #EDF1F6;
       vertical-align: middle;
     }
     .att-table tbody tr:last-child td { border-bottom: none; }
@@ -418,32 +288,23 @@
 
     .student-cell { display: flex; align-items: center; gap: .7rem; min-width: 0; }
     .avatar {
-      width: 34px; height: 34px;
-      border-radius: 11px;
+      width: 34px; height: 34px; border-radius: 11px;
       background: linear-gradient(135deg,#4a86cf,#2aa8b4);
-      color: #fff;
-      font-weight: 700;
-      font-size: .72rem;
-      display: grid; place-items: center;
-      flex-shrink: 0;
+      color: #fff; font-weight: 700; font-size: .72rem;
+      display: grid; place-items: center; flex-shrink: 0;
     }
     .student-name { font-weight: 600; color: var(--navy); font-size: .88rem; }
     .student-class { font-size: .72rem; color: var(--muted); }
 
     .rate-cell { display: flex; align-items: center; gap: .55rem; min-width: 120px; }
     .rate-bar {
-      flex: 1; height: 6px;
-      background: #EAF0F7;
-      border-radius: 99px;
-      overflow: hidden;
-      min-width: 60px;
+      flex: 1; height: 6px; background: #EAF0F7;
+      border-radius: 99px; overflow: hidden; min-width: 60px;
     }
     .rate-bar span {
-      display: block; height: 100%;
-      border-radius: 99px;
+      display: block; height: 100%; border-radius: 99px;
       background: linear-gradient(90deg,#3f7fc4,#2aa8b4);
-      width: 0;
-      transition: width 1s var(--ease) .2s;
+      width: 0; transition: width 1s var(--ease) .2s;
     }
     .rate-num {
       font-weight: 700; color: var(--navy);
@@ -459,27 +320,20 @@
     .num-late    { color: var(--late); }
 
     .view-details {
-      background: none; border: 0;
-      font-size: .78rem; font-weight: 600;
-      color: var(--blue); cursor: pointer;
-      padding: 0;
-      display: inline-flex; align-items: center; gap: .3rem;
+      background: none; border: 0; font-size: .78rem;
+      font-weight: 600; color: var(--blue); cursor: pointer;
+      padding: 0; display: inline-flex; align-items: center; gap: .3rem;
       white-space: nowrap;
     }
     .view-details i { font-size: .62rem; transition: transform .25s var(--ease); }
     .view-details:hover i { transform: translateX(3px); }
 
-    /* ============================================================
-       BADGES
-       ============================================================ */
+    /* Badges */
     .badge {
       font-size: .64rem; font-weight: 700;
-      padding: .15rem .55rem;
-      border-radius: 99px;
-      border: 1px solid transparent;
-      white-space: nowrap;
-      text-transform: uppercase;
-      letter-spacing: .04em;
+      padding: .15rem .55rem; border-radius: 99px;
+      border: 1px solid transparent; white-space: nowrap;
+      text-transform: uppercase; letter-spacing: .04em;
     }
     .badge.present { background: var(--cyan-bg); color: var(--ok); border-color: var(--cyan-border); }
     .badge.absent  { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
@@ -487,16 +341,13 @@
     .badge.excused { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
     .badge.none    { background: #FAFBFD; color: var(--muted); border-color: var(--border); }
 
-    /* ============================================================
-       EMPTY + SKELETON
-       ============================================================ */
+    /* Empty + skeleton */
     .empty { padding: 2.2rem 1.5rem; text-align: center; color: var(--muted); font-size: .88rem; }
     .empty i { display: block; font-size: 1.6rem; color: #B7C6DA; margin-bottom: .5rem; }
 
     .sk {
       background: linear-gradient(90deg,#E9EEF5,#F5F8FC,#E9EEF5);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite;
+      background-size: 200% 100%; animation: shimmer 1.4s infinite;
       border-radius: 12px;
     }
     @keyframes shimmer { to { background-position: -200% 0; } }
@@ -509,20 +360,13 @@
     .loaded .page-content { display: block; }
     .loaded .page-skeleton { display: none; }
 
-    /* ============================================================
-       FOOTER
-       ============================================================ */
     .footer {
-      margin-top: 1.5rem;
-      padding-top: 1rem;
+      margin-top: 1.5rem; padding-top: 1rem;
       border-top: 1px solid var(--border);
-      font-size: .74rem;
-      color: var(--muted);
+      font-size: .74rem; color: var(--muted);
     }
 
-    /* ============================================================
-       DRAWER
-       ============================================================ */
+    /* ── Drawer (report sheet) ──────────────────────────────── */
     .drawer-overlay {
       position: fixed; inset: 0;
       background: rgba(11,27,49,.5);
@@ -533,9 +377,8 @@
     }
     .drawer-overlay.open { opacity: 1; visibility: visible; }
     .drawer {
-      position: absolute;
-      top: 0; right: 0; bottom: 0;
-      width: min(540px, 100%);
+      position: absolute; top: 0; right: 0; bottom: 0;
+      width: min(760px, 100%);
       background: #fff;
       display: flex; flex-direction: column;
       transform: translateX(100%);
@@ -545,190 +388,257 @@
     .drawer-overlay.open .drawer { transform: none; }
 
     .drawer-head {
+      position: relative;
       padding: 1.35rem 1.5rem 1.05rem;
       border-bottom: 1px solid var(--border);
       display: flex; justify-content: space-between;
       gap: 1rem; align-items: flex-start;
     }
+    .drawer-head::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
+    }
     .drawer-title {
       font-family: 'DM Sans', 'Inter', sans-serif;
       font-size: 1.15rem; font-weight: 700;
-      color: var(--navy); letter-spacing: -.015em;
-      line-height: 1.25;
+      color: var(--navy); letter-spacing: -.015em; line-height: 1.25;
     }
     .drawer-sub { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
     .drawer-close {
       width: 32px; height: 32px;
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 9px;
-      cursor: pointer;
-      color: var(--muted);
-      flex-shrink: 0;
-      transition: background .2s, color .2s;
+      border: 1px solid var(--border); background: #fff;
+      border-radius: 9px; cursor: pointer; color: var(--muted);
+      flex-shrink: 0; transition: background .2s, color .2s;
     }
-    .drawer-close:hover { background: var(--bg); color: var(--navy); }
+    .drawer-close:hover { background: var(--bg); color: var(--navy); transform: rotate(90deg); }
 
     .drawer-body {
       padding: 1.15rem 1.5rem 1.6rem;
       overflow-y: auto; flex: 1;
     }
-    .d-sec { margin-bottom: 1.25rem; }
+    .d-sec { margin-bottom: 1.25rem; opacity: 0; }
+    .drawer-overlay.open .d-sec {
+      animation: rise .55s var(--ease) both;
+      animation-delay: calc(.12s + var(--i,0)*60ms);
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
     .d-sec h4 {
-      font-size: .72rem; font-weight: 700;
-      color: var(--muted);
-      margin-bottom: .55rem;
-      text-transform: uppercase;
-      letter-spacing: .06em;
+      font-size: .72rem; font-weight: 700; color: var(--muted);
+      margin-bottom: .55rem; text-transform: uppercase; letter-spacing: .06em;
     }
 
-    .d-hero {
-      display: flex; align-items: center; gap: .95rem;
-      padding-bottom: 1.05rem;
-      border-bottom: 1px solid #EDF1F6;
-      margin-bottom: 1.15rem;
-    }
-    .d-hero .avatar { width: 50px; height: 50px; border-radius: 14px; font-size: .95rem; }
-    .d-hero-name {
-      font-family: 'DM Sans', 'Inter', sans-serif;
-      font-size: 1.02rem; font-weight: 700; color: var(--navy);
-    }
-    .d-hero-meta { font-size: .78rem; color: var(--muted); margin-top: .1rem; }
-
-    .d-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
-    .d-tile {
-      background: #FAFBFD;
+    /* Report sheet look */
+    .report-sheet {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: .6rem .65rem;
-      text-align: center;
+      border-radius: 12px;
+      padding: 1.35rem 1.35rem 1.25rem;
+      background: #fff;
     }
-    .d-tile small {
-      display: block;
-      font-size: .62rem; color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .05em; font-weight: 700;
-      margin-bottom: .15rem;
-    }
-    .d-tile b {
-      font-family: 'DM Sans', 'Inter', sans-serif;
-      font-size: 1.08rem; font-weight: 700;
-      color: var(--navy);
-      font-variant-numeric: tabular-nums;
-    }
-    .d-tile.present b { color: var(--ok); }
-    .d-tile.absent  b { color: var(--danger); }
-    .d-tile.late    b { color: var(--late); }
-
-    .d-monthly { display: flex; flex-direction: column; gap: .5rem; }
-    .d-month {
-      display: grid;
-      grid-template-columns: 120px 1fr 38px;
-      gap: .65rem; align-items: center;
-      font-size: .78rem;
-    }
-    .d-month-label { font-weight: 600; color: var(--navy); }
-    .d-month-bar {
-      height: 6px; background: #EAF0F7;
-      border-radius: 99px; overflow: hidden;
-    }
-    .d-month-bar span {
-      display: block; height: 100%; border-radius: 99px;
-      background: linear-gradient(90deg,#3f7fc4,#2aa8b4);
-    }
-    .d-month-pct {
-      font-weight: 700; color: var(--navy);
-      text-align: right; font-variant-numeric: tabular-nums;
-    }
-
-    .d-list {
-      display: flex; flex-direction: column;
-      max-height: 210px; overflow-y: auto;
-      padding-right: .2rem;
-    }
-    .d-row {
-      display: grid;
-      grid-template-columns: 100px 1fr auto;
-      gap: .55rem; align-items: center;
-      padding: .5rem 0;
-      border-bottom: 1px solid #EDF1F6;
-      font-size: .78rem;
-    }
-    .d-row:last-child { border-bottom: none; }
-    .d-row-date { font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
-    .d-row-remark { color: var(--muted); font-size: .74rem; }
-
-    /* Print action bar inside drawer */
-    .d-actions {
-      display: flex;
-      gap: .55rem;
-      padding-top: .9rem;
-      margin-top: .9rem;
-      border-top: 1px solid var(--border);
+    .sheet-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: .95rem;
+      border-bottom: 2px solid var(--navy);
+      margin-bottom: 1rem;
       flex-wrap: wrap;
     }
+    .sheet-school-name { font-size: 1.05rem; font-weight: 800; color: var(--navy); letter-spacing: -.01em; }
+    .sheet-school-meta { font-size: .74rem; color: var(--muted); }
+    .sheet-badge {
+      font-size: .64rem; font-weight: 700;
+      padding: .25rem .65rem; border-radius: 99px;
+      background: var(--cyan-bg); color: var(--ok);
+      border: 1px solid var(--cyan-border);
+      text-transform: uppercase; letter-spacing: .05em;
+    }
 
-    /* ============================================================
-       BUTTONS
-       ============================================================ */
+    .sheet-bio {
+      display: flex; gap: 1rem; align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #EDF1F6;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .sheet-bio .avatar {
+      width: 50px; height: 50px; border-radius: 14px; font-size: .95rem;
+    }
+    .bio-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: .5rem 1.2rem; flex: 1; min-width: 220px;
+    }
+    .dl { font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+    .dv { font-size: .88rem; font-weight: 600; color: var(--text); margin-top: .1rem; }
+
+    /* Summary tiles */
+    .tiles {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: .55rem;
+      margin-bottom: 1.1rem;
+    }
+    .tile {
+      background: #FAFBFD; border: 1px solid var(--border);
+      border-radius: 10px; padding: .7rem .75rem; text-align: center;
+    }
+    .tile small {
+      display: block; font-size: .62rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .05em;
+      font-weight: 700; margin-bottom: .15rem;
+    }
+    .tile b {
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--navy); font-variant-numeric: tabular-nums;
+    }
+    .tile.present b { color: var(--ok); }
+    .tile.absent  b { color: var(--danger); }
+    .tile.late    b { color: var(--late); }
+
+    /* Monthly */
+    .monthly { display: flex; flex-direction: column; gap: .45rem; }
+    .month-row {
+      display: grid; grid-template-columns: 130px 1fr 46px;
+      gap: .65rem; align-items: center; font-size: .78rem;
+    }
+    .month-label { font-weight: 600; color: var(--navy); }
+    .month-bar { height: 6px; background: #EAF0F7; border-radius: 99px; overflow: hidden; }
+    .month-bar span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg,#3f7fc4,#2aa8b4); }
+    .month-pct {
+      font-weight: 700; color: var(--navy); text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Attendance history table (spreadsheet-like) */
+    .sheet-table {
+      width: 100%; border-collapse: collapse;
+      font-size: .78rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .sheet-table th {
+      text-align: left; font-size: .66rem; color: var(--muted);
+      font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+      padding: .5rem .55rem; border-bottom: 1px solid var(--border);
+      background: #F9FAFC;
+    }
+    .sheet-table td {
+      padding: .55rem .55rem;
+      border-bottom: 1px solid #EDF1F6;
+      color: var(--text);
+      vertical-align: middle;
+    }
+    .sheet-table tr:last-child td { border-bottom: none; }
+    .sheet-table tfoot td {
+      border-top: 1px solid var(--border); border-bottom: none;
+      padding-top: .65rem; font-weight: 700; color: var(--navy);
+      background: #FAFBFD;
+    }
+    .sheet-table .status-dot {
+      display: inline-block; width: 8px; height: 8px;
+      border-radius: 50%; margin-right: .4rem;
+      vertical-align: middle;
+    }
+    .sheet-table .status-dot.present { background: var(--ok); }
+    .sheet-table .status-dot.absent  { background: var(--danger); }
+    .sheet-table .status-dot.late    { background: var(--late); }
+    .sheet-table .status-dot.excused { background: var(--info); }
+    .sheet-table .status-dot.none    { background: #B7C6DA; }
+
+    /* Remarks + signature */
+    .remarks-block { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .remark-box {
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: .75rem .9rem; background: #FAFBFD;
+    }
+    .remark-box-text {
+      font-size: .84rem; color: var(--text); font-style: italic;
+      margin-top: .2rem;
+    }
+
+    .signature-row {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 1.2rem; margin-top: 1.2rem; padding-top: .8rem;
+      border-top: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .signature-item {
+      display: flex; flex-direction: column; gap: .25rem;
+      min-width: 140px; flex: 1;
+    }
+    .signature-line { border-bottom: 1px solid var(--text); height: 1.3rem; width: 100%; }
+    .signature-label { font-size: .7rem; color: var(--muted); font-weight: 500; }
+
+    .note {
+      font-size: .76rem; color: #5A6C84;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: .75rem .95rem; line-height: 1.55;
+      margin-top: .8rem;
+    }
+
+    /* Drawer actions */
+    .d-actions {
+      display: flex; justify-content: flex-end; gap: .55rem;
+      padding-top: .9rem; margin-top: .9rem;
+      border-top: 1px solid var(--border); flex-wrap: wrap;
+    }
+
+    /* Buttons */
     .btn {
-      font-family: inherit;
-      font-size: .82rem; font-weight: 600;
-      padding: .5rem .95rem;
-      border-radius: 9px;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: .2s;
-      display: inline-flex; align-items: center; gap: .4rem;
+      font-family: inherit; font-size: .82rem; font-weight: 600;
+      padding: .5rem .95rem; border-radius: 9px;
+      cursor: pointer; border: 1px solid transparent;
+      transition: .2s; display: inline-flex; align-items: center; gap: .4rem;
       white-space: nowrap;
     }
     .btn i { font-size: .74rem; }
     .btn-secondary { background: #fff; color: var(--navy); border-color: var(--border); }
     .btn-secondary:hover { background: var(--bg); border-color: var(--border-strong); }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-primary:hover { background: var(--navy-deep); }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-danger:hover { background: #9A2F2F; }
 
-    /* ============================================================
-       SIGN-OUT
-       ============================================================ */
+    /* Sign-out modal */
     .so-overlay {
       position: fixed; inset: 0;
-      background: rgba(11,27,49,.55);
-      backdrop-filter: blur(4px);
+      background: rgba(11,27,49,.55); backdrop-filter: blur(4px);
       display: flex; align-items: center; justify-content: center;
-      padding: 1.25rem;
-      opacity: 0; visibility: hidden;
-      transition: .25s;
-      z-index: 2000;
+      padding: 1.25rem; opacity: 0; visibility: hidden;
+      transition: .25s; z-index: 2000;
     }
     .so-overlay.open { opacity: 1; visibility: visible; }
     .so-modal {
-      background: #fff;
-      border-radius: 16px;
-      max-width: 400px; width: 100%;
-      padding: 1.5rem;
+      background: #fff; border-radius: 16px;
+      max-width: 400px; width: 100%; padding: 1.5rem;
       transform: translateY(12px) scale(.97);
       transition: transform .35s var(--ease);
       box-shadow: 0 24px 52px rgba(11,27,49,.32);
     }
     .so-overlay.open .so-modal { transform: none; }
     .so-icon {
-      width: 42px; height: 42px;
-      border-radius: 12px;
-      background: var(--danger-bg);
-      color: var(--danger);
-      display: grid; place-items: center;
-      margin-bottom: .8rem;
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--danger-bg); color: var(--danger);
+      display: grid; place-items: center; margin-bottom: .8rem;
     }
     .so-title { font-weight: 700; font-size: 1.05rem; color: var(--navy); }
     .so-text { font-size: .84rem; color: var(--muted); margin: .35rem 0 1.3rem; }
     .so-actions { display: flex; justify-content: flex-end; gap: .55rem; }
 
-    /* ============================================================
-       RESPONSIVE
-       ============================================================ */
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 1.5rem;
+      transform: translate(-50%, 30px);
+      background: var(--navy); color: #fff;
+      font-size: .86rem; font-weight: 500;
+      padding: .7rem 1.2rem; border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(11,27,49,.35);
+      opacity: 0; pointer-events: none;
+      transition: .4s var(--ease); z-index: 3000;
+      display: flex; gap: .6rem; align-items: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Responsive */
     @media (max-width: 1180px) {
       .summary { grid-template-columns: 1fr 1fr; }
       .sk-summary { grid-template-columns: 1fr 1fr; }
@@ -754,14 +664,15 @@
       .filters { flex-direction: column; align-items: stretch; }
       .filter-group { min-width: 0; }
     }
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .summary, .sk-summary { grid-template-columns: 1fr 1fr; gap: .65rem; }
       .stat { padding: .85rem .9rem; }
       .stat.primary { padding: 1rem 1.05rem; }
       .stat.primary .stat-value { font-size: 1.75rem; }
-      .d-tiles { grid-template-columns: 1fr 1fr; }
-      .d-month { grid-template-columns: 84px 1fr 34px; }
-      .d-row { grid-template-columns: 82px 1fr auto; }
+      .tiles { grid-template-columns: 1fr 1fr; }
+      .bio-grid { grid-template-columns: 1fr 1fr; }
+      .remarks-block { grid-template-columns: 1fr; }
+      .month-row { grid-template-columns: 84px 1fr 34px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -769,9 +680,11 @@
         transition-duration: .001ms !important;
         transition-delay: 0s !important;
       }
+      .d-sec { opacity: 1; }
     }
 
-    /* Print: show only the currently open student drawer */
+    /* ── PRINT: clean spreadsheet layout ────────────────────── */
+    @page { size: A4 landscape; margin: 12mm 10mm; }
     @media print {
       body { background: #fff; }
       body * { visibility: hidden; }
@@ -780,9 +693,80 @@
       .drawer-overlay.open .drawer {
         position: static; width: 100%; max-width: 100%;
         box-shadow: none; transform: none !important;
+        display: block; overflow: visible;
       }
-      .drawer-close, .d-actions { display: none !important; }
-      .drawer-body { overflow: visible; }
+      .drawer-head, .drawer-close, .d-actions { display: none !important; }
+      .drawer-body { overflow: visible; padding: 0; }
+
+      .report-sheet {
+        border: none; border-radius: 0;
+        padding: 0; background: #fff;
+      }
+      .sheet-head {
+        border-bottom: 2px solid #000;
+        padding-bottom: 8px; margin-bottom: 12px;
+      }
+      .sheet-school-name { font-size: 14pt; }
+      .sheet-school-meta { font-size: 9pt; color: #333; }
+      .sheet-badge { border: 1px solid #000; color: #000; background: #fff; }
+
+      .sheet-bio {
+        border-bottom: 1px solid #000;
+        padding-bottom: 8px; margin-bottom: 12px;
+      }
+      .dl { color: #333; }
+      .dv { color: #000; }
+
+      .tiles { gap: 4px; margin-bottom: 10px; }
+      .tile {
+        background: #fff; border: 1px solid #000;
+        padding: 5px 6px;
+      }
+      .tile small { color: #333; }
+      .tile b { color: #000; }
+
+      .monthly { gap: 3px; }
+      .month-row { grid-template-columns: 110px 1fr 40px; font-size: 9pt; }
+      .month-bar { background: #E5E5E5; }
+      .month-bar span { background: #000; }
+
+      .sheet-table {
+        font-size: 9pt; border: 1px solid #000;
+        page-break-inside: auto;
+      }
+      .sheet-table thead { display: table-header-group; }
+      .sheet-table tr { page-break-inside: avoid; }
+      .sheet-table th {
+        background: #F0F0F0; border: 1px solid #000;
+        color: #000; padding: 4px 5px;
+      }
+      .sheet-table td {
+        border: 1px solid #000; padding: 4px 5px;
+        color: #000;
+      }
+      .sheet-table tfoot td {
+        background: #F0F0F0; border: 1px solid #000;
+        font-weight: 700; color: #000;
+      }
+      .sheet-table .status-dot { border: 1px solid #000; }
+      .sheet-table .status-dot.present,
+      .sheet-table .status-dot.absent,
+      .sheet-table .status-dot.late,
+      .sheet-table .status-dot.excused { background: #000; }
+      .sheet-table .status-dot.none { background: #fff; }
+
+      .remarks-block { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .remark-box {
+        background: #fff; border: 1px solid #000;
+        padding: 6px 8px;
+      }
+      .remark-box-text { color: #000; }
+      .note { background: #fff; border: 1px solid #000; color: #000; }
+      .signature-row { border-top: 1px solid #000; }
+      .signature-line { border-bottom: 1px solid #000; }
+      .signature-label { color: #000; }
+
+      .d-sec { opacity: 1 !important; animation: none !important; }
     }
   </style>
 </head>
@@ -801,44 +785,35 @@
     <div class="nav-title">Menu</div>
     <ul class="nav-list">
       <li class="nav-item" onclick="location.href='/parent/home'">
-        <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
-        Dashboard
+        <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span> Dashboard
       </li>
       <li class="nav-item" onclick="location.href='/parent/student'">
-        <span class="nav-icon"><i class="fa-solid fa-children"></i></span>
-        My Children
+        <span class="nav-icon"><i class="fa-solid fa-children"></i></span> My Children
       </li>
       <li class="nav-item" onclick="location.href='/parent/records'">
-        <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
-        Academic Records
+        <span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span> Academic Records
       </li>
       <li class="nav-item active">
-        <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
-        Attendance
+        <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span> Attendance
       </li>
       <li class="nav-item" onclick="location.href='/parent/fees'">
-        <span class="nav-icon"><i class="fa-solid fa-naira-sign"></i></span>
-        Fees &amp; Payments
+        <span class="nav-icon"><i class="fa-solid fa-naira-sign"></i></span> Fees &amp; Payments
       </li>
       <li class="nav-item" onclick="location.href='/parent/assignment'">
-        <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
-        Assignments
+        <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span> Assignments
       </li>
       <li class="nav-item" onclick="location.href='/parent/calendar'">
-        <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
-        Timetable &amp; Calendar
+        <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span> Timetable &amp; Calendar
       </li>
       <li class="nav-item" onclick="location.href='/parent/inform'">
-        <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
-        Announcements
+        <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span> Announcements
       </li>
     </ul>
     <div class="account">
       <div class="nav-title">Account</div>
       <ul class="nav-list">
         <li class="nav-item" onclick="location.href='/parent/profile'">
-          <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span>
-          My Account
+          <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span> My Account
         </li>
       </ul>
     </div>
@@ -870,7 +845,6 @@
       </div>
 
       <div class="page-content">
-
         <section class="filters">
           <div class="filter-group">
             <label class="filter-label" for="filterSession">Session</label>
@@ -934,7 +908,6 @@
             </table>
           </div>
         </section>
-
       </div>
 
       <footer class="footer">© 2026 Saint Academy</footer>
@@ -945,7 +918,7 @@
     <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
       <div class="drawer-head">
         <div>
-          <div class="drawer-title" id="drawerTitle">Student attendance</div>
+          <div class="drawer-title" id="drawerTitle">Student attendance report</div>
           <div class="drawer-sub" id="drawerSub"></div>
         </div>
         <button class="drawer-close" id="drawerClose" aria-label="Close details"><i class="fa-solid fa-xmark"></i></button>
@@ -953,6 +926,8 @@
       <div class="drawer-body" id="drawerBody"></div>
     </aside>
   </div>
+
+  <div class="toast" id="toast" role="status"></div>
 
   <div class="so-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
     <div class="so-modal">
@@ -985,7 +960,6 @@
     const initials = (n) => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
     const key = (s) => String(s || '').toLowerCase();
     const toneOf = (s) => ({ present: 'present', absent: 'absent', late: 'late', excused: 'excused' }[key(s)] || 'none');
-    const iconOf = (s) => ({ present: 'fa-check', absent: 'fa-xmark', late: 'fa-clock', excused: 'fa-file-circle-check' }[key(s)] || 'fa-minus');
 
     const fmtDate = (iso) => {
       if (!iso) return '—';
@@ -993,6 +967,16 @@
       if (isNaN(d)) return iso;
       return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
     };
+
+    let toastTimer;
+    function toast(msg) {
+      const t = $('toast');
+      t.innerHTML = `<i class="fa-solid fa-circle-info" style="color:#35B9C5"></i>${esc(msg)}`;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+    }
+    window.toast = toast;
 
     const animateValue = (el, to, format = (v) => String(v), duration = 900) => {
       to = Number(to) || 0;
@@ -1009,6 +993,7 @@
       requestAnimationFrame(tick);
     };
 
+    /* ── Sidebar ────────────────────────────────────────────── */
     const sidebar = $('sidebar');
     const overlay = $('sidebarOverlay');
     const hamburgerBtn = $('hamburgerBtn');
@@ -1033,6 +1018,7 @@
     });
     window.addEventListener('resize', () => { if (innerWidth > 820) closeSidebar(); });
 
+    /* ── API helper ─────────────────────────────────────────── */
     async function api(path, options = {}) {
       if (!API_BASE_URL) throw new Error('API base URL not configured');
       const res = await fetch(`${API_BASE_URL}${path}`, {
@@ -1057,6 +1043,7 @@
       return res.json();
     }
 
+    /* ── State ──────────────────────────────────────────────── */
     const state = {
       children: [],
       records: [],
@@ -1064,7 +1051,6 @@
       term: 'First Term',
       studentFilter: 'all',
       loadedOnce: false,
-      drawerStudent: null,
     };
 
     const isSchoolDay = (iso) => {
@@ -1099,6 +1085,7 @@
       return true;
     });
 
+    /* ── Load ───────────────────────────────────────────────── */
     async function loadAttendance() {
       const main = $('main');
       if (!state.loadedOnce) main.classList.remove('loaded');
@@ -1116,7 +1103,8 @@
           try {
             const payload = await api(`/api/children/${c.id}/attendance`);
             return { child: c, payload: payload || { records: [] } };
-          } catch (_) {
+          } catch (err) {
+            console.error(`Attendance failed for ${c.full_name}:`, err.message);
             return { child: c, payload: { records: [] } };
           }
         }));
@@ -1130,12 +1118,13 @@
               studentName: child.full_name || '—',
               admissionNo: child.admission_no || '—',
               className: child.class || '—',
+              level: child.level || '—',
               date: r.date || '',
               status: r.status || '—',
               arrival: r.arrival_time || r.arrival || '—',
               remark: r.note || r.remark || '',
-              term: r.term || state.term,
-              session: r.session || state.session || '',
+              term: state.term,
+              session: state.session || '',
               isSchoolDay: isSchoolDay(r.date || ''),
             });
           }
@@ -1166,6 +1155,7 @@
       } catch (err) {
         $('overviewBody').innerHTML = `<tr><td colspan="6"><div class="empty"><i class="fa-regular fa-face-frown"></i>Couldn't load attendance. Refresh to try again.</div></td></tr>`;
         main.classList.add('loaded');
+        toast(err.message || 'Failed to load attendance');
       }
     }
 
@@ -1233,7 +1223,9 @@
           <td><span class="num-pill num-absent">${summary.absent + summary.excused}</span></td>
           <td><span class="num-pill num-late">${summary.late}</span></td>
           <td style="text-align:right;">
-            <button class="view-details" data-open-student="${esc(child.id)}">Details <i class="fa-solid fa-arrow-right"></i></button>
+            <button class="view-details" data-open-student="${esc(child.id)}">
+              Details <i class="fa-solid fa-arrow-right"></i>
+            </button>
           </td>
         </tr>
       `).join('');
@@ -1243,44 +1235,31 @@
       }));
     }
 
-    function renderAll() {
-      renderSummary();
-      renderOverviewTable();
-    }
+    function renderAll() { renderSummary(); renderOverviewTable(); }
 
-    $('filterSession').addEventListener('change', (e) => {
-      state.session = e.target.value;
-      renderAll();
-    });
-    $('filterTerm').addEventListener('change', (e) => {
-      state.term = e.target.value;
-      renderAll();
-    });
-    $('filterStudent').addEventListener('change', (e) => {
-      state.studentFilter = e.target.value;
-      renderAll();
-    });
+    $('filterSession').addEventListener('change', (e) => { state.session = e.target.value; renderAll(); });
+    $('filterTerm').addEventListener('change', (e) => { state.term = e.target.value; renderAll(); });
+    $('filterStudent').addEventListener('change', (e) => { state.studentFilter = e.target.value; renderAll(); });
 
     $('overviewBody').addEventListener('click', (e) => {
       const row = e.target.closest('tr[data-student]');
       if (!row) return;
-      openStudentDrawer(row.dataset.student);
+      openStudentReport(row.dataset.student);
     });
 
+    /* ── Detailed Report Drawer (spreadsheet style) ─────────── */
     const drawerOverlay = $('drawerOverlay');
     const drawerBody = $('drawerBody');
 
-    function openStudentDrawer(studentId) {
+    function openStudentReport(studentId) {
       const child = state.children.find(c => String(c.id) === String(studentId));
       if (!child) return;
-      state.drawerStudent = child;
 
-      const own = getScopedRecords().filter(r => String(r.studentId) === String(studentId));
+      const own = getScopedRecords()
+        .filter(r => String(r.studentId) === String(studentId))
+        .sort((a, b) => new Date(b.date) - new Date(a.date));
+
       const s = summarize(own);
-      const desc = [...own].sort((a, b) => new Date(b.date) - new Date(a.date));
-
-      $('drawerTitle').textContent = child.full_name || 'Student';
-      $('drawerSub').textContent = `${child.class || '—'}${child.admission_no ? ' · ' + child.admission_no : ''}`;
 
       // Monthly breakdown
       const months = {};
@@ -1293,83 +1272,150 @@
         const t = key(r.status);
         if (months[k][t] !== undefined) months[k][t]++;
       }
-      const monthRows = Object.entries(months).sort(([a], [b]) => b.localeCompare(a)).map(([k, v]) => {
-        const rate = computeRate(v);
-        const [y, m] = k.split('-').map(Number);
+      const monthRows = Object.entries(months)
+        .sort(([a], [b]) => b.localeCompare(a))
+        .map(([k, v]) => {
+          const rate = computeRate(v);
+          const [y, m] = k.split('-').map(Number);
+          return `
+            <div class="month-row">
+              <div class="month-label">${MONTHS[m - 1]} ${y}</div>
+              <div class="month-bar"><span style="width:${rate.toFixed(1)}%"></span></div>
+              <div class="month-pct">${rate.toFixed(0)}%</div>
+            </div>`;
+        }).join('') || `<div style="color:var(--muted); font-size:.82rem; font-style:italic;">No monthly data.</div>`;
+
+      // Full attendance table (spreadsheet)
+      const tableRows = own.map(r => {
+        const tone = toneOf(r.status);
         return `
-          <div class="d-month">
-            <div class="d-month-label">${MONTHS[m - 1]} ${y}</div>
-            <div class="d-month-bar"><span style="width:${rate.toFixed(1)}%"></span></div>
-            <div class="d-month-pct">${rate.toFixed(0)}%</div>
-          </div>`;
-      }).join('') || `<div style="color:var(--muted); font-size:.82rem; font-style:italic;">No monthly data.</div>`;
+          <tr>
+            <td>${esc(fmtDate(r.date))}</td>
+            <td><span class="status-dot ${tone}"></span>${esc(r.status || '—')}</td>
+            <td>${esc(r.arrival && r.arrival !== '—' ? r.arrival : '—')}</td>
+            <td>${esc(r.remark || '—')}</td>
+          </tr>`;
+      }).join('') || `<tr><td colspan="4" style="text-align:center; color:var(--muted); padding:1rem;">No attendance entries.</td></tr>`;
 
-      const historyRows = desc.slice(0, 20).map(r => `
-        <div class="d-row">
-          <div class="d-row-date">${esc(fmtDate(r.date))}</div>
-          <div class="d-row-remark">${esc(r.remark || (r.arrival && r.arrival !== '—' ? 'Arrived ' + r.arrival : '—'))}</div>
-          <span class="badge ${toneOf(r.status)}">${esc(r.status || '—')}</span>
-        </div>`).join('') || `<div style="color:var(--muted); font-size:.82rem; font-style:italic;">No history.</div>`;
+      $('drawerTitle').textContent = 'Attendance report sheet';
+      $('drawerSub').textContent = `${child.full_name} · ${state.session || '—'} · ${state.term}`;
 
-      const absRows = desc.filter(r => key(r.status) === 'absent').slice(0, 6).map(r => `
-        <div class="d-row">
-          <div class="d-row-date">${esc(fmtDate(r.date))}</div>
-          <div class="d-row-remark">${esc(r.remark || 'No reason recorded')}</div>
-          <span class="badge absent">Absent</span>
-        </div>`).join('');
-
-      const lateRows = desc.filter(r => key(r.status) === 'late').slice(0, 6).map(r => `
-        <div class="d-row">
-          <div class="d-row-date">${esc(fmtDate(r.date))}</div>
-          <div class="d-row-remark">${esc(r.arrival && r.arrival !== '—' ? 'Arrived ' + r.arrival : 'Late')}${r.remark ? ' · ' + esc(r.remark) : ''}</div>
-          <span class="badge late">Late</span>
-        </div>`).join('');
-
+      drawerBody.scrollTop = 0;
       drawerBody.innerHTML = `
-        <section class="d-sec">
-          <div class="d-hero">
-            <div class="avatar">${esc(initials(child.full_name))}</div>
-            <div>
-              <div class="d-hero-name">${esc(child.full_name)}</div>
-              <div class="d-hero-meta">${esc(child.class || '—')}${child.admission_no ? ' · ' + esc(child.admission_no) : ''}</div>
+        <div class="report-sheet">
+          <section class="d-sec" style="--i:0">
+            <div class="sheet-head">
+              <div>
+                <div class="sheet-school-name">Saint Academy</div>
+                <div class="sheet-school-meta">123 Education Avenue, Lagos, Nigeria</div>
+                <div class="sheet-school-meta">Tel: +234 800 000 0000 · info@saintacademy.edu.ng</div>
+              </div>
+              <span class="sheet-badge">Attendance report</span>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section class="d-sec">
-          <h4>Summary</h4>
-          <div class="d-tiles">
-            <div class="d-tile"><small>Rate</small><b>${s.rate.toFixed(0)}%</b></div>
-            <div class="d-tile present"><small>Present</small><b>${s.present}</b></div>
-            <div class="d-tile absent"><small>Absent</small><b>${s.absent + s.excused}</b></div>
-            <div class="d-tile late"><small>Late</small><b>${s.late}</b></div>
-          </div>
-        </section>
+          <section class="d-sec" style="--i:1">
+            <div class="sheet-bio">
+              <div class="avatar">${esc(initials(child.full_name))}</div>
+              <div class="bio-grid">
+                <div><div class="dl">Student name</div><div class="dv">${esc(child.full_name)}</div></div>
+                <div><div class="dl">Admission no.</div><div class="dv">${esc(child.admission_no || '—')}</div></div>
+                <div><div class="dl">Class / Arm</div><div class="dv">${esc(child.class || '—')}</div></div>
+                <div><div class="dl">Session</div><div class="dv">${esc(state.session || '—')}</div></div>
+                <div><div class="dl">Term</div><div class="dv">${esc(state.term)}</div></div>
+                <div><div class="dl">Level</div><div class="dv">${esc(child.level || '—')}</div></div>
+              </div>
+            </div>
+          </section>
 
-        <section class="d-sec">
-          <h4>Monthly</h4>
-          <div class="d-monthly">${monthRows}</div>
-        </section>
+          <section class="d-sec" style="--i:2">
+            <h4>Summary</h4>
+            <div class="tiles">
+              <div class="tile"><small>Rate</small><b>${s.rate.toFixed(0)}%</b></div>
+              <div class="tile present"><small>Present</small><b>${s.present}</b></div>
+              <div class="tile absent"><small>Absent</small><b>${s.absent + s.excused}</b></div>
+              <div class="tile late"><small>Late</small><b>${s.late}</b></div>
+            </div>
+          </section>
 
-        <section class="d-sec">
-          <h4>History</h4>
-          <div class="d-list">${historyRows}</div>
-        </section>
+          <section class="d-sec" style="--i:3">
+            <h4>Monthly breakdown</h4>
+            <div class="monthly">${monthRows}</div>
+          </section>
 
-        ${absRows ? `<section class="d-sec"><h4>Absences</h4><div class="d-list">${absRows}</div></section>` : ''}
-        ${lateRows ? `<section class="d-sec"><h4>Late arrivals</h4><div class="d-list">${lateRows}</div></section>` : ''}
+          <section class="d-sec" style="--i:4">
+            <h4>Attendance register</h4>
+            <table class="sheet-table">
+              <thead>
+                <tr>
+                  <th style="width:32%;">Date</th>
+                  <th style="width:22%;">Status</th>
+                  <th style="width:18%;">Arrival</th>
+                  <th>Remark</th>
+                </tr>
+              </thead>
+              <tbody>${tableRows}</tbody>
+              <tfoot>
+                <tr>
+                  <td>Totals</td>
+                  <td>${s.total} days</td>
+                  <td colspan="2">
+                    Present ${s.present} · Absent ${s.absent} · Late ${s.late} · Excused ${s.excused}
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </section>
+
+          <section class="d-sec" style="--i:5">
+            <h4>Remarks &amp; notes</h4>
+            <div class="remarks-block">
+              <div class="remark-box">
+                <div class="dl">Class teacher's remarks</div>
+                <div class="remark-box-text">"—"</div>
+              </div>
+              <div class="remark-box">
+                <div class="dl">Principal's remarks</div>
+                <div class="remark-box-text">"—"</div>
+              </div>
+            </div>
+            <div class="note">
+              <b>Note:</b> This attendance report reflects records captured by the school for the selected
+              session and term. Late arrivals are counted as half-days for the purpose of the attendance rate.
+            </div>
+            <div class="signature-row">
+              <div class="signature-item">
+                <div class="signature-line"></div>
+                <div class="signature-label">Class teacher</div>
+              </div>
+              <div class="signature-item">
+                <div class="signature-line"></div>
+                <div class="signature-label">Principal</div>
+              </div>
+              <div class="signature-item">
+                <div class="signature-line"></div>
+                <div class="signature-label">School stamp</div>
+              </div>
+            </div>
+          </section>
+        </div>
 
         <div class="d-actions">
-          <button class="btn btn-primary" type="button" id="drawerPrintBtn">
-            <i class="fa-solid fa-print"></i> Print this student's attendance
+          <button class="btn btn-secondary" type="button" id="printBtn">
+            <i class="fa-solid fa-print"></i> Print report
+          </button>
+          <button class="btn btn-primary" type="button" id="pdfBtn">
+            <i class="fa-solid fa-file-arrow-down"></i> Download PDF
           </button>
         </div>
       `;
 
-      // Bind print button — prints just the currently open drawer
-      $('drawerPrintBtn').addEventListener('click', () => window.print());
+      $('printBtn').addEventListener('click', () => window.print());
+      $('pdfBtn').addEventListener('click', () => {
+        toast('Choose "Save as PDF" in the print dialog');
+        setTimeout(() => window.print(), 250);
+      });
 
-      drawerBody.scrollTop = 0;
       drawerOverlay.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -1377,13 +1423,13 @@
     function closeDrawer() {
       drawerOverlay.classList.remove('open');
       document.body.style.overflow = '';
-      state.drawerStudent = null;
     }
     $('drawerClose').addEventListener('click', closeDrawer);
     drawerOverlay.addEventListener('click', (e) => {
       if (e.target === drawerOverlay) closeDrawer();
     });
 
+    /* ── Sign out ───────────────────────────────────────────── */
     const signOutModal = $('signOutModal');
     const modalConfirm = $('modalConfirm');
     function openSignOutModal() { signOutModal.classList.add('open'); document.body.style.overflow = 'hidden'; }
