@@ -59,7 +59,7 @@
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: #B7C6DA; border-radius: 99px; border: 2px solid var(--bg); }
 
-    /* ── Sidebar ───────────────────────────────────────────── */
+    /* Sidebar */
     .overlay {
       position: fixed; inset: 0;
       background: rgba(11,27,49,.55);
@@ -125,16 +125,13 @@
     .nav-item.active .nav-icon { color: var(--cyan); }
     .account { margin-top: auto; }
 
-    /* ── Page column ───────────────────────────────────────── */
+    /* Page column */
     .page {
-      flex: 1;
-      display: flex; flex-direction: column;
-      min-width: 0;
-      height: 100vh;
-      overflow: hidden;
+      flex: 1; display: flex; flex-direction: column;
+      min-width: 0; height: 100vh; overflow: hidden;
     }
 
-    /* ── Topbar (clean, session + signout only) ───────────── */
+    /* Topbar */
     .topbar {
       flex-shrink: 0;
       display: flex; align-items: center; gap: 1rem;
@@ -172,15 +169,12 @@
     }
     .signout:hover { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
 
-    /* ── Scrollable main ──────────────────────────────────── */
+    /* Scrollable main */
     .main {
-      flex: 1;
-      overflow-y: auto;
+      flex: 1; overflow-y: auto;
       padding: 1.75rem 2.25rem 2rem;
     }
-    .main-inner {
-      max-width: 1320px; width: 100%; margin: 0 auto;
-    }
+    .main-inner { max-width: 1320px; width: 100%; margin: 0 auto; }
 
     .crumbs { font-size: .8rem; color: var(--muted); margin-bottom: .4rem; }
     .crumbs i { font-size: .6rem; margin: 0 .45rem; color: #A0B8D4; }
@@ -191,19 +185,16 @@
       letter-spacing: -.025em; line-height: 1.15;
     }
 
-    /* ── Sections ────────────────────────────────────────── */
     .section { margin-bottom: 2rem; }
 
-    /* 01 · Financial overview */
+    /* Overview */
     .overview {
       display: grid; grid-template-columns: repeat(4, 1fr);
       gap: 1rem;
     }
     .ov-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.15rem 1.25rem;
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.15rem 1.25rem;
       transition: transform .25s var(--ease), box-shadow .25s var(--ease);
     }
     .ov-card:hover {
@@ -212,8 +203,7 @@
     }
     .ov-card.primary {
       background: linear-gradient(135deg, #162f50 0%, #1d4372 100%);
-      border-color: transparent;
-      color: #fff;
+      border-color: transparent; color: #fff;
       box-shadow: 0 10px 24px -14px rgba(20,43,74,.4);
     }
     .ov-label {
@@ -250,32 +240,24 @@
       width: 0; transition: width 1.3s var(--ease) .3s;
     }
 
-    /* 02 · Filters */
+    /* Filters */
     .filters {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1rem 1.25rem;
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      gap: 1.25rem;
-      align-items: end;
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 16px; padding: 1rem 1.25rem;
+      display: grid; grid-template-columns: auto 1fr auto;
+      gap: 1.25rem; align-items: end;
     }
     .tabs {
-      display: inline-flex;
-      gap: .25rem;
-      background: var(--bg);
-      padding: .25rem;
+      display: inline-flex; gap: .25rem;
+      background: var(--bg); padding: .25rem;
       border-radius: 12px;
     }
     .tab {
       border: 0; background: transparent;
       color: var(--muted);
       font-size: .84rem; font-weight: 600;
-      padding: .5rem .9rem;
-      border-radius: 9px;
-      cursor: pointer;
-      white-space: nowrap;
+      padding: .5rem .9rem; border-radius: 9px;
+      cursor: pointer; white-space: nowrap;
       transition: background .2s, color .2s, box-shadow .2s;
     }
     .tab:hover { color: var(--navy); }
@@ -283,10 +265,7 @@
       background: #fff; color: var(--navy);
       box-shadow: 0 2px 8px rgba(20,43,74,.12);
     }
-    .selects {
-      display: flex; gap: .7rem;
-      justify-content: flex-end;
-    }
+    .selects { display: flex; gap: .7rem; justify-content: flex-end; }
     .filter-group { display: flex; flex-direction: column; gap: .3rem; }
     .filter-label {
       font-size: .68rem; font-weight: 600; color: var(--muted);
@@ -305,13 +284,11 @@
     .select:hover { border-color: var(--blue); }
     .select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(52,120,200,.15); }
 
-    /* 03 · Student accounts */
+    /* Accounts */
     .accounts { display: flex; flex-direction: column; gap: 1rem; }
     .account-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden;
     }
     .acct-head {
       display: flex; align-items: center; gap: 1rem;
@@ -322,8 +299,7 @@
       width: 48px; height: 48px; border-radius: 14px;
       background: linear-gradient(135deg,var(--blue),var(--cyan));
       color: #fff; font-weight: 700; font-size: .88rem;
-      display: grid; place-items: center;
-      flex-shrink: 0;
+      display: grid; place-items: center; flex-shrink: 0;
     }
     .acct-who { flex: 1; min-width: 0; }
     .acct-name {
@@ -331,9 +307,7 @@
       font-size: 1.05rem; font-weight: 700; color: var(--navy);
       line-height: 1.2;
     }
-    .acct-meta {
-      font-size: .78rem; color: var(--muted); margin-top: .15rem;
-    }
+    .acct-meta { font-size: .78rem; color: var(--muted); margin-top: .15rem; }
     .acct-meta b { color: var(--text); font-weight: 600; }
 
     .badge {
@@ -387,8 +361,7 @@
     }
 
     .breakdown {
-      margin-top: 1.1rem;
-      padding-top: 1.05rem;
+      margin-top: 1.1rem; padding-top: 1.05rem;
       border-top: 1px solid var(--border-soft);
     }
     .breakdown h5 {
@@ -460,32 +433,25 @@
       border-top: 1px solid var(--border-soft);
     }
 
-    /* 04 · Payment history */
+    /* Ledger */
     .ledger {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
     }
     .ledger-head {
       display: grid;
       grid-template-columns: 160px minmax(0,1fr) 130px 120px 110px;
-      gap: 1rem;
-      padding: .85rem 1.25rem;
-      background: #FAFBFD;
-      border-bottom: 1px solid var(--border);
-      font-size: .68rem; font-weight: 700;
-      color: var(--muted);
+      gap: 1rem; padding: .85rem 1.25rem;
+      background: #FAFBFD; border-bottom: 1px solid var(--border);
+      font-size: .68rem; font-weight: 700; color: var(--muted);
       text-transform: uppercase; letter-spacing: .08em;
     }
     .ledger-row {
       display: grid;
       grid-template-columns: 160px minmax(0,1fr) 130px 120px 110px;
-      gap: 1rem;
-      padding: 1rem 1.25rem;
+      gap: 1rem; padding: 1rem 1.25rem;
       border-bottom: 1px solid var(--border-soft);
-      align-items: center;
-      cursor: pointer;
+      align-items: center; cursor: pointer;
       transition: background .2s;
     }
     .ledger-row:last-child { border-bottom: 0; }
@@ -497,11 +463,9 @@
     .l-amt {
       font-family: 'DM Sans', 'Inter', sans-serif;
       font-weight: 700; color: var(--navy);
-      font-variant-numeric: tabular-nums;
-      font-size: .95rem;
+      font-variant-numeric: tabular-nums; font-size: .95rem;
     }
     .l-status { text-align: right; }
-
     .ledger-empty {
       padding: 2rem 1.25rem; text-align: center;
       color: var(--muted); font-size: .86rem;
@@ -511,31 +475,9 @@
       margin-bottom: .5rem;
     }
     .ledger-foot {
-      padding: .85rem 1.25rem;
-      border-top: 1px solid var(--border);
+      padding: .85rem 1.25rem; border-top: 1px solid var(--border);
       display: flex; justify-content: flex-end;
     }
-
-    /* 05 · Support */
-    .support {
-      display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem;
-    }
-    .support-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.35rem 1.45rem;
-    }
-    .support-card h4 {
-      font-family: 'DM Sans', 'Inter', sans-serif;
-      font-size: 1rem; font-weight: 700; color: var(--navy);
-      margin-bottom: .55rem;
-    }
-    .support-card p {
-      font-size: .86rem; color: #5A6C84; line-height: 1.65;
-    }
-    .support-card p + p { margin-top: .55rem; }
-    .support-card b { color: var(--navy); }
 
     /* Skeleton */
     .sk {
@@ -558,7 +500,7 @@
     .loaded .page-content { display: block; }
     .loaded .page-skeleton { display: none; }
 
-    /* Drawers */
+    /* Drawer */
     .drawer-overlay {
       position: fixed; inset: 0;
       background: rgba(11,27,49,.5);
@@ -570,7 +512,7 @@
     .drawer-overlay.open { opacity: 1; visibility: visible; }
     .drawer {
       position: absolute; top: 0; right: 0; bottom: 0;
-      width: min(620px, 100%);
+      width: min(680px, 100%);
       background: #fff;
       display: flex; flex-direction: column;
       transform: translateX(100%);
@@ -616,6 +558,52 @@
       border-bottom: 1px solid var(--border);
     }
 
+    /* Printable report sheet (statement + receipt) */
+    .report-sheet {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem 1.35rem 1.25rem;
+      background: #fff;
+    }
+    .sheet-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 1rem; padding-bottom: .95rem;
+      border-bottom: 2px solid var(--navy);
+      margin-bottom: 1rem; flex-wrap: wrap;
+    }
+    .sheet-school-name {
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      font-size: 1.05rem; font-weight: 800; color: var(--navy);
+      letter-spacing: -.01em;
+    }
+    .sheet-school-meta { font-size: .74rem; color: var(--muted); }
+    .sheet-badge {
+      font-size: .64rem; font-weight: 700;
+      padding: .25rem .65rem; border-radius: 99px;
+      background: var(--cyan-bg); color: var(--ok);
+      border: 1px solid var(--cyan-border);
+      text-transform: uppercase; letter-spacing: .05em;
+    }
+    .sheet-badge.warn {
+      background: var(--warn-bg); color: var(--warn);
+      border-color: var(--warn-border);
+    }
+    .sheet-bio {
+      display: flex; gap: 1rem; align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 1rem; flex-wrap: wrap;
+    }
+    .sheet-bio .avatar {
+      width: 50px; height: 50px; border-radius: 14px; font-size: .95rem;
+    }
+    .bio-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: .5rem 1.2rem; flex: 1; min-width: 220px;
+    }
+    .dl { font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+    .dv { font-size: .88rem; font-weight: 600; color: var(--text); margin-top: .1rem; }
+
     .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
     .tile {
       background: var(--bg); border: 1px solid var(--border);
@@ -633,32 +621,78 @@
     .tile b.owed { color: var(--danger); }
     .tile b.ok { color: var(--ok); }
 
-    .brow {
-      display: flex; justify-content: space-between; gap: 1rem;
-      padding: .55rem 0; border-bottom: 1px solid var(--border-soft);
-      font-size: .86rem;
+    /* Sheet table (fee breakdown + payment history) */
+    .sheet-table {
+      width: 100%; border-collapse: collapse;
+      font-size: .82rem; font-variant-numeric: tabular-nums;
     }
-    .brow b { font-variant-numeric: tabular-nums; font-weight: 600; }
-    .brow.tot {
-      border-top: 2px solid var(--navy); border-bottom: 0;
-      margin-top: .35rem; font-weight: 700; color: var(--navy);
+    .sheet-table thead { display: table-header-group; }
+    .sheet-table th {
+      text-align: left; font-size: .68rem; color: var(--muted);
+      font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+      padding: .5rem .6rem; border-bottom: 1px solid var(--border);
+      background: #F9FAFC;
     }
-    .hrow {
-      display: grid; grid-template-columns: minmax(0,1fr) auto auto;
-      gap: .8rem; align-items: center;
-      padding: .6rem 0; border-bottom: 1px solid var(--border-soft);
-      font-size: .85rem;
+    .sheet-table td {
+      padding: .55rem .6rem;
+      border-bottom: 1px solid var(--border-soft);
+      color: var(--text); vertical-align: middle;
     }
-    .hrow:last-child { border-bottom: 0; }
-    .hrow small { display: block; color: var(--muted); font-size: .74rem; }
-    .muted-i { font-size: .82rem; color: var(--muted); font-style: italic; }
+    .sheet-table tr:last-child td { border-bottom: none; }
+    .sheet-table tfoot td {
+      border-top: 2px solid var(--navy);
+      border-bottom: none; padding-top: .65rem;
+      font-weight: 700; color: var(--navy);
+    }
+    .sheet-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .sheet-table .row-total td {
+      border-top: 2px solid var(--navy);
+      font-weight: 700; color: var(--navy);
+    }
+
     .note {
       font-size: .78rem; color: #5A6C84;
       background: var(--bg); border: 1px solid var(--border);
       border-radius: 10px; padding: .75rem .95rem; line-height: 1.55;
+      margin-top: .8rem;
     }
 
-    /* payment drawer */
+    /* Signature block */
+    .signature-row {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 1.2rem; margin-top: 1.2rem; padding-top: .8rem;
+      border-top: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .signature-item {
+      display: flex; flex-direction: column; gap: .25rem;
+      min-width: 140px; flex: 1;
+    }
+    .signature-line { border-bottom: 1px solid var(--text); height: 1.3rem; width: 100%; }
+    .signature-label { font-size: .7rem; color: var(--muted); font-weight: 500; }
+
+    /* Receipt */
+    .rcpt { border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; }
+    .rcpt-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: .8rem; flex-wrap: wrap;
+      padding-bottom: .9rem; border-bottom: 2px solid var(--navy);
+      margin-bottom: 1rem;
+    }
+    .rcpt-school {
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      font-weight: 700; color: var(--navy); font-size: 1.05rem;
+    }
+    .rcpt-head small { display: block; color: var(--muted); font-size: .74rem; }
+    .dgrid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: .8rem 1.2rem;
+    }
+
+    .d-actions {
+      display: flex; justify-content: flex-end; gap: .6rem; flex-wrap: wrap;
+    }
+
+    /* Payment drawer specific */
     .pay-form { display: flex; flex-direction: column; gap: 1rem; }
     .fg { display: flex; flex-direction: column; gap: .35rem; }
     .fg label {
@@ -691,7 +725,6 @@
     }
     .qchip:hover { background: #fff; border-color: var(--blue); color: var(--blue); }
     .qchip:active { transform: scale(.96); }
-
     .pay-summary {
       background: var(--bg); border: 1px solid var(--border);
       border-radius: 12px; padding: .35rem 1rem;
@@ -709,50 +742,12 @@
     }
     .pay-summary .grand { padding: .8rem 0; }
     .pay-summary .grand b { font-size: 1.2rem; }
-
-    .pay-msg {
-      font-size: .8rem; color: var(--danger);
-      min-height: 1.2rem; margin-top: .4rem;
-    }
+    .pay-msg { font-size: .8rem; color: var(--danger); min-height: 1.2rem; margin-top: .4rem; }
     .secure {
       display: flex; gap: .55rem; font-size: .76rem;
       color: var(--muted); margin-top: .85rem; line-height: 1.5;
     }
     .secure i { color: var(--cyan); margin-top: .15rem; }
-
-    .rcpt { border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; }
-    .rcpt-head {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: .8rem; flex-wrap: wrap;
-      padding-bottom: .9rem; border-bottom: 2px solid var(--navy);
-      margin-bottom: 1rem;
-    }
-    .rcpt-school {
-      font-family: 'DM Sans', 'Inter', sans-serif;
-      font-weight: 700; color: var(--navy); font-size: 1.05rem;
-    }
-    .rcpt-head small { display: block; color: var(--muted); font-size: .74rem; }
-    .dgrid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: .8rem 1.2rem;
-    }
-    .dl { font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
-    .dv { font-size: .88rem; font-weight: 600; margin-top: .1rem; }
-    .rcpt-sign {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      gap: 1rem; margin-top: 1.6rem; padding-top: .9rem;
-      border-top: 1px solid var(--border);
-    }
-    .rcpt-sign i {
-      display: block; border-bottom: 1px solid var(--text);
-      height: 1.4rem; width: 150px;
-    }
-    .rcpt-sign small { font-size: .72rem; color: var(--muted); }
-
-    .d-actions {
-      display: flex; justify-content: flex-end; gap: .6rem;
-      flex-wrap: wrap;
-    }
 
     /* Toast */
     .toast {
@@ -823,7 +818,6 @@
       .topbar { padding: .7rem 1rem; }
       .session { display: none; }
       .main { padding: 1.1rem 1rem 1.5rem; }
-      .support { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .overview { grid-template-columns: 1fr 1fr; gap: .75rem; }
@@ -851,12 +845,180 @@
         transition-delay: 0s !important;
       }
     }
+
+    /* ── PRINT — dedicated report sheet for statement & receipt ── */
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        height: auto !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      /* Hide everything */
+      body * { visibility: hidden !important; }
+      /* Show only the open drawer + its contents */
+      .drawer-overlay.open, .drawer-overlay.open * { visibility: visible !important; }
+      .drawer-overlay.open {
+        position: static !important;
+        inset: auto !important;
+        opacity: 1 !important;
+        background: none !important;
+        backdrop-filter: none !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .drawer-overlay.open .drawer {
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        box-shadow: none !important;
+        transform: none !important;
+        display: block !important;
+        background: #fff !important;
+      }
+      .drawer-head, .drawer-close, .d-actions { display: none !important; }
+      .drawer-body {
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      /* Report sheet prints as a clean full-page document */
+      .report-sheet {
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 12mm 14mm 12mm !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .d-sec {
+        margin-bottom: 12px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .sheet-head {
+        border-bottom: 2px solid var(--navy) !important;
+        padding-bottom: 8px !important;
+        margin-bottom: 12px !important;
+      }
+      .sheet-school-name { color: var(--navy) !important; font-size: 15pt !important; }
+      .sheet-school-meta { color: #444 !important; font-size: 9pt !important; }
+      .sheet-badge {
+        background: var(--cyan-bg) !important;
+        color: var(--ok) !important;
+        border: 1px solid var(--cyan-border) !important;
+        font-size: 8pt !important;
+        padding: 3px 10px !important;
+      }
+      .sheet-badge.warn {
+        background: var(--warn-bg) !important;
+        color: var(--warn) !important;
+        border-color: var(--warn-border) !important;
+      }
+      .sheet-bio {
+        border-bottom: 1px solid var(--border) !important;
+        padding-bottom: 8px !important;
+        margin-bottom: 12px !important;
+        gap: .7rem !important;
+      }
+      .sheet-bio .avatar {
+        width: 40px !important; height: 40px !important;
+        border-radius: 12px !important;
+        font-size: .8rem !important;
+        background: linear-gradient(135deg,var(--blue),var(--cyan)) !important;
+        color: #fff !important;
+      }
+      .bio-grid { gap: 5px 12px !important; }
+      .dl { color: var(--muted) !important; font-size: 7pt !important; }
+      .dv { color: var(--text) !important; font-size: 9.5pt !important; }
+
+      .tiles { gap: 6px !important; margin-bottom: 10px !important; }
+      .tile {
+        background: #FAFBFD !important;
+        border: 1px solid var(--border) !important;
+        padding: 6px 8px !important;
+      }
+      .tile small { color: var(--muted) !important; font-size: 7pt !important; }
+      .tile b { color: var(--navy) !important; font-size: 11pt !important; }
+      .tile b.owed { color: var(--danger) !important; }
+      .tile b.ok { color: var(--ok) !important; }
+
+      .sheet-table { font-size: 9pt !important; border-collapse: collapse !important; }
+      .sheet-table thead { display: table-header-group; }
+      .sheet-table th {
+        background: var(--navy) !important;
+        color: #fff !important;
+        border: 1px solid var(--navy) !important;
+        padding: 5px 7px !important;
+        font-size: 8pt !important;
+      }
+      .sheet-table td {
+        border: 1px solid var(--border-strong) !important;
+        padding: 5px 7px !important;
+        color: var(--text) !important;
+      }
+      .sheet-table tbody tr:nth-child(even) td {
+        background: #FAFBFD !important;
+      }
+      .sheet-table tfoot td {
+        border-top: 2px solid var(--navy) !important;
+        background: var(--cyan-bg) !important;
+        color: var(--navy) !important;
+        font-weight: 700 !important;
+      }
+      .sheet-table .row-total td {
+        border-top: 2px solid var(--navy) !important;
+        background: var(--cyan-bg) !important;
+        color: var(--navy) !important;
+        font-weight: 700 !important;
+      }
+
+      .note {
+        background: var(--bg) !important;
+        border: 1px solid var(--border) !important;
+        color: #333 !important;
+        font-size: 8pt !important;
+        padding: 6px 9px !important;
+        margin-top: 8px !important;
+      }
+      .signature-row {
+        border-top: 1px solid var(--border) !important;
+        margin-top: 16px !important;
+        padding-top: 10px !important;
+        gap: 1rem !important;
+      }
+      .signature-line { border-bottom: 1px solid #333 !important; height: 1.1rem !important; }
+      .signature-label { color: #444 !important; font-size: 8pt !important; }
+
+      .rcpt {
+        border: none !important;
+        padding: 0 !important;
+      }
+      .rcpt-head {
+        border-bottom: 2px solid var(--navy) !important;
+        padding-bottom: 8px !important;
+        margin-bottom: 12px !important;
+      }
+      .rcpt-school { color: var(--navy) !important; font-size: 15pt !important; }
+      .rcpt-head small { color: #444 !important; font-size: 9pt !important; }
+      .dgrid { gap: 10px 16px !important; }
+    }
   </style>
 </head>
 <body>
   <div class="overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
-  <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar" aria-label="Parent portal navigation">
     <div class="brand">
       <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
@@ -903,7 +1065,6 @@
     </div>
   </aside>
 
-  <!-- PAGE -->
   <div class="page">
     <header class="topbar">
       <div class="topbar-left">
@@ -1002,21 +1163,6 @@
             </div>
           </section>
 
-          <!-- Support -->
-          <section class="section">
-            <div class="support">
-              <div class="support-card">
-                <h4>Payment support</h4>
-                <p>If a payment is missing or an amount looks wrong, <button class="link" id="reportBtn">report the issue <i class="fa-solid fa-arrow-right"></i></button> or contact the school bursary directly.</p>
-                <p><b>Paying for several children?</b> Make one payment per child. Each payment is recorded against that child's own fee account.</p>
-              </div>
-              <div class="support-card">
-                <h4>Bursary contact</h4>
-                <p><b>Phone:</b> +234 800 000 0000<br><b>Email:</b> bursary@saintacademy.edu.ng<br><b>Hours:</b> Mon – Fri, 8am – 4pm</p>
-              </div>
-            </div>
-          </section>
-
         </div>
 
         <footer class="footer">© 2026 Saint Academy</footer>
@@ -1024,7 +1170,6 @@
     </main>
   </div>
 
-  <!-- DRAWER -->
   <div class="drawer-overlay" id="drawerOverlay">
     <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
       <div class="drawer-head">
@@ -1040,7 +1185,6 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <!-- SIGN-OUT MODAL -->
   <div class="so-overlay" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutTitle">
     <div class="so-modal">
       <div class="so-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
@@ -1161,10 +1305,7 @@
     function countMoney(el, to, dur = 1100) {
       const from = Number(el.dataset.v || 0);
       el.dataset.v = to;
-      if (reduced || from === to) {
-        el.textContent = formatNaira(to);
-        return;
-      }
+      if (reduced || from === to) { el.textContent = formatNaira(to); return; }
       const t0 = performance.now();
       const tick = (now) => {
         const p = Math.min((now - t0) / dur, 1);
@@ -1260,7 +1401,7 @@
       }));
     }
 
-    /* STUDENT ACCOUNTS */
+    /* ACCOUNTS */
     const shown = () => state.student === 'all' ? children : children.filter(c => sameId(c.id, state.student));
 
     function breakdownStatus(item, accTotalValue, accPaidValue) {
@@ -1285,9 +1426,7 @@
             <div class="avatar">${esc(initials(c.full_name))}</div>
             <div class="acct-who">
               <div class="acct-name">${esc(c.full_name)}</div>
-              <div class="acct-meta">
-                ${esc(c.class || '—')} · <b>${esc(c.admission_no || '—')}</b>
-              </div>
+              <div class="acct-meta">${esc(c.class || '—')} · <b>${esc(c.admission_no || '—')}</b></div>
             </div>
             ${badge}
           </div>`;
@@ -1302,7 +1441,6 @@
         const total = accTotal(acc), paid = accPaid(acc), owed = accOwed(acc);
         const st = statusFor(owed, total);
         const pct = total > 0 ? Math.min(100, Math.round(paid / total * 100)) : 0;
-
         const items = Array.isArray(acc.breakdown) ? acc.breakdown : [];
         const itemRows = items.length
           ? items.map(b => {
@@ -1335,12 +1473,10 @@
               <div class="progress-bar"><span data-w="${pct}"></span></div>
               <span class="pct">${pct}%</span>
             </div>
-
             <div class="breakdown">
               <h5>Fee breakdown</h5>
               ${itemRows}
             </div>
-
             <div class="acct-actions">
               <button class="link" data-statement="${esc(c.id)}">View full statement <i class="fa-solid fa-arrow-right"></i></button>
               ${actions}
@@ -1356,7 +1492,7 @@
       }));
     }
 
-    /* PAYMENT HISTORY */
+    /* LEDGER */
     function renderLedger() {
       const rows = [];
       shown().forEach(c => {
@@ -1406,8 +1542,7 @@
       if (e.target === drawerOverlay) closeDrawer();
     });
 
-    const printBtn = `<section class="d-sec d-actions"><button class="btn btn-primary" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button></section>`;
-
+    /* ============ FEE STATEMENT (printable) ============ */
     function openStatement(id) {
       const st = children.find(c => sameId(c.id, id));
       if (!st) return;
@@ -1421,76 +1556,189 @@
 
       const total = accTotal(acc), paid = accPaid(acc), owed = accOwed(acc);
       const items = Array.isArray(acc.breakdown) ? acc.breakdown : [];
-      const itemRows = items.length
-        ? items.map(b => `<div class="brow"><span>${esc(b.item || b.description || '—')}</span><b>${formatNaira(b.amount)}</b></div>`).join('')
-        : `<div class="muted-i">No breakdown items on file.</div>`;
       const txns = acc.fee_transactions || [];
+
+      const itemRows = items.length
+        ? items.map(b => `<tr><td>${esc(b.item || b.description || '—')}</td><td class="num">${formatNaira(b.amount)}</td></tr>`).join('')
+        : `<tr><td colspan="2" style="color:var(--muted);font-style:italic;">No breakdown items on file.</td></tr>`;
+
       const txnRows = txns.length
-        ? txns.map(t => `
-            <div class="hrow">
-              <div>${esc(t.reference)}<small>${esc(formatDate(t.paid_at))}${t.method ? ', ' + esc(t.method) : ''}</small></div>
-              <b>${formatNaira(t.amount)}</b>
-              <span class="badge ${t.status === 'Verified' ? 'paid' : 'partial'}">${esc(t.status || 'Pending')}</span>
-            </div>`).join('')
-        : `<div class="muted-i">No payments recorded yet.</div>`;
+        ? txns.map(t => `<tr>
+            <td>${esc(formatDate(t.paid_at))}</td>
+            <td>${esc(t.reference)}${t.method ? ' · ' + esc(t.method) : ''}</td>
+            <td class="num">${formatNaira(t.amount)}</td>
+            <td><span class="badge ${t.status === 'Verified' ? 'paid' : 'partial'}">${esc(t.status || 'Pending')}</span></td>
+          </tr>`).join('')
+        : `<tr><td colspan="4" style="color:var(--muted);font-style:italic;">No payments recorded yet.</td></tr>`;
 
       showDrawer('Fee statement', sub, `
-        <section class="d-sec">
-          <div class="tiles">
-            <div class="tile"><small>Total fee</small><b>${formatNaira(total)}</b></div>
-            <div class="tile"><small>Paid</small><b class="ok">${formatNaira(paid)}</b></div>
-            <div class="tile"><small>Outstanding</small><b class="${owed > 0 ? 'owed' : 'ok'}">${formatNaira(owed)}</b></div>
-          </div>
-        </section>
-        <section class="d-sec">
-          <h4>Fee breakdown</h4>${itemRows}
-          <div class="brow tot"><span>Total</span><b>${formatNaira(total)}</b></div>
-          <div class="brow"><span>Amount paid</span><b>${formatNaira(paid)}</b></div>
-          <div class="brow"><span>Balance</span><b style="color:${owed > 0 ? 'var(--danger)' : 'var(--ok)'}">${formatNaira(owed)}</b></div>
-        </section>
-        <section class="d-sec"><h4>Payment history</h4>${txnRows}</section>
-        <section class="d-sec"><div class="note"><b>Note:</b> Each child's payments go against their own fee account, and every verified payment gets its own receipt.</div></section>
-        ${printBtn}`);
+        <div class="report-sheet">
+          <section class="d-sec">
+            <div class="sheet-head">
+              <div>
+                <div class="sheet-school-name">Saint Academy</div>
+                <div class="sheet-school-meta">123 Education Avenue, Lagos, Nigeria</div>
+                <div class="sheet-school-meta">Tel: +234 800 000 0000 · info@saintacademy.edu.ng</div>
+              </div>
+              <span class="sheet-badge">Fee statement</span>
+            </div>
+          </section>
+
+          <section class="d-sec">
+            <div class="sheet-bio">
+              <div class="avatar">${esc(initials(st.full_name))}</div>
+              <div class="bio-grid">
+                <div><div class="dl">Student name</div><div class="dv">${esc(st.full_name)}</div></div>
+                <div><div class="dl">Admission no.</div><div class="dv">${esc(st.admission_no || '—')}</div></div>
+                <div><div class="dl">Class / Arm</div><div class="dv">${esc(st.class || '—')}</div></div>
+                <div><div class="dl">Session</div><div class="dv">${esc(acc.session || state.session || '—')}</div></div>
+                <div><div class="dl">Term</div><div class="dv">${esc(acc.term || state.term)}</div></div>
+                <div><div class="dl">Level</div><div class="dv">${esc(st.level || '—')}</div></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="d-sec">
+            <h4>Summary</h4>
+            <div class="tiles">
+              <div class="tile"><small>Total fees</small><b>${formatNaira(total)}</b></div>
+              <div class="tile"><small>Paid</small><b class="ok">${formatNaira(paid)}</b></div>
+              <div class="tile"><small>Balance</small><b class="${owed > 0 ? 'owed' : 'ok'}">${formatNaira(owed)}</b></div>
+            </div>
+          </section>
+
+          <section class="d-sec">
+            <h4>Fee breakdown</h4>
+            <table class="sheet-table">
+              <thead>
+                <tr><th style="width:70%;">Item</th><th class="num" style="width:30%;">Amount</th></tr>
+              </thead>
+              <tbody>${itemRows}</tbody>
+              <tfoot>
+                <tr><td class="num">Total</td><td class="num">${formatNaira(total)}</td></tr>
+              </tfoot>
+            </table>
+          </section>
+
+          <section class="d-sec">
+            <h4>Payment history</h4>
+            <table class="sheet-table">
+              <thead>
+                <tr><th>Date</th><th>Reference</th><th class="num">Amount</th><th>Status</th></tr>
+              </thead>
+              <tbody>${txnRows}</tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="2" class="num">Amount paid</td>
+                  <td class="num">${formatNaira(paid)}</td>
+                  <td>Balance: ${formatNaira(owed)}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </section>
+
+          <section class="d-sec">
+            <div class="note">
+              <b>Note:</b> This statement reflects records captured by the school for the selected session and term.
+              Payments are recorded against this child's fee account. Every verified payment has its own receipt.
+            </div>
+            <div class="signature-row">
+              <div class="signature-item"><div class="signature-line"></div><div class="signature-label">Bursar</div></div>
+              <div class="signature-item"><div class="signature-line"></div><div class="signature-label">Principal</div></div>
+              <div class="signature-item"><div class="signature-line"></div><div class="signature-label">School stamp</div></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="d-actions" style="margin-top:1rem">
+          <button class="btn btn-secondary" type="button" onclick="closeDrawerAndPrint()"><i class="fa-solid fa-print"></i> Print statement</button>
+        </div>
+      `);
     }
 
+    /* ============ PAYMENT RECEIPT (printable) ============ */
     function openReceipt(studentId, reference) {
       const st = children.find(c => sameId(c.id, studentId));
       const acc = st && accOf(st.id);
       const txn = acc && (acc.fee_transactions || []).find(t => t.reference === reference);
       if (!txn) return;
       const ok = txn.status === 'Verified';
-      const item = (l, v) => `<div><div class="dl">${l}</div><div class="dv">${v}</div></div>`;
 
       showDrawer('Payment receipt', `${st.full_name} — ${reference}`, `
-        <section class="d-sec">
-          <div class="rcpt">
-            <div class="rcpt-head">
+        <div class="report-sheet">
+          <section class="d-sec">
+            <div class="sheet-head">
               <div>
-                <div class="rcpt-school">Saint Academy</div>
-                <small>123 Education Avenue, Lagos, Nigeria</small>
-                <small>Tel: +234 800 000 0000</small>
+                <div class="sheet-school-name">Saint Academy</div>
+                <div class="sheet-school-meta">123 Education Avenue, Lagos, Nigeria</div>
+                <div class="sheet-school-meta">Tel: +234 800 000 0000 · info@saintacademy.edu.ng</div>
               </div>
-              <span class="badge ${ok ? 'paid' : 'partial'}">${ok ? 'Official receipt' : 'Pending verification'}</span>
+              <span class="sheet-badge ${ok ? '' : 'warn'}">${ok ? 'Official receipt' : 'Pending verification'}</span>
             </div>
-            <div class="dgrid">
-              ${item('Student', esc(st.full_name))}
-              ${item('Admission no.', esc(st.admission_no || '—'))}
-              ${item('Class', esc(st.class || '—'))}
-              ${item('Term', `${esc(acc.session)}, ${esc(acc.term)}`)}
-              ${item('Reference', esc(txn.reference))}
-              ${item('Date', esc(formatDate(txn.paid_at)))}
+          </section>
+
+          <section class="d-sec">
+            <div class="sheet-bio">
+              <div class="avatar">${esc(initials(st.full_name))}</div>
+              <div class="bio-grid">
+                <div><div class="dl">Student name</div><div class="dv">${esc(st.full_name)}</div></div>
+                <div><div class="dl">Admission no.</div><div class="dv">${esc(st.admission_no || '—')}</div></div>
+                <div><div class="dl">Class / Arm</div><div class="dv">${esc(st.class || '—')}</div></div>
+                <div><div class="dl">Session</div><div class="dv">${esc(acc.session || '—')}</div></div>
+                <div><div class="dl">Term</div><div class="dv">${esc(acc.term || '—')}</div></div>
+                <div><div class="dl">Reference</div><div class="dv">${esc(txn.reference)}</div></div>
+              </div>
             </div>
-            <div class="brow" style="margin-top:1rem"><span>${esc(acc.term)} fees (${esc(acc.session)})</span><b>${formatNaira(txn.amount)}</b></div>
-            <div class="brow tot"><span>Total paid</span><b>${formatNaira(txn.amount)}</b></div>
-            <div class="rcpt-sign">
-              <div><i></i><small>Bursar's signature</small></div>
-              <span class="badge ${ok ? 'paid' : 'partial'}">${esc(txn.status || 'Pending')}</span>
+          </section>
+
+          <section class="d-sec">
+            <h4>Payment details</h4>
+            <table class="sheet-table">
+              <thead>
+                <tr><th style="width:55%;">Description</th><th class="num" style="width:25%;">Amount</th><th style="width:20%;">Status</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>${esc(acc.term)} fees (${esc(acc.session)})${txn.method ? ' · ' + esc(txn.method) : ''}</td>
+                  <td class="num">${formatNaira(txn.amount)}</td>
+                  <td><span class="badge ${ok ? 'paid' : 'partial'}">${esc(txn.status || 'Pending')}</span></td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td class="num">Total paid</td>
+                  <td class="num">${formatNaira(txn.amount)}</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+            <div class="note" style="margin-top:.85rem">
+              <b>Paid on:</b> ${esc(formatDate(txn.paid_at))} · <b>Reference:</b> ${esc(txn.reference)}
             </div>
-          </div>
-        </section>
-        <section class="d-sec d-actions"><button class="btn btn-primary" onclick="window.print()"><i class="fa-solid fa-print"></i> Print receipt</button></section>`);
+          </section>
+
+          <section class="d-sec">
+            <div class="signature-row">
+              <div class="signature-item"><div class="signature-line"></div><div class="signature-label">Bursar</div></div>
+              <div class="signature-item"><div class="signature-line"></div><div class="signature-label">Parent / Guardian</div></div>
+              <div class="signature-item"><div class="signature-line"></div><div class="signature-label">School stamp</div></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="d-actions" style="margin-top:1rem">
+          <button class="btn btn-secondary" type="button" onclick="closeDrawerAndPrint()"><i class="fa-solid fa-print"></i> Print receipt</button>
+        </div>
+      `);
     }
 
+    /* Close then print — same pattern as Attendance */
+    window.closeDrawerAndPrint = function () {
+      // Small delay so the drawer's print CSS kicks in before the dialog opens.
+      setTimeout(() => window.print(), 100);
+    };
+
+    /* ============ PAYMENT DRAWER ============ */
     function openPayment(studentId) {
       const st = children.find(c => sameId(c.id, studentId));
       if (!st) return;
@@ -1585,7 +1833,6 @@
       renderLedger();
     }
 
-    /* FILTER EVENTS */
     filterStudent.addEventListener('change', (e) => {
       state.student = e.target.value;
       renderAccounts();
@@ -1603,7 +1850,6 @@
       renderAll();
     });
 
-    /* DELEGATED CLICKS */
     $('accountsList').addEventListener('click', (e) => {
       const stmt = e.target.closest('[data-statement]');
       if (stmt) return openStatement(stmt.dataset.statement);
@@ -1624,7 +1870,6 @@
     $('viewAllTxns').addEventListener('click', () => {
       toast('Full transaction ledger is available in the payment history section.');
     });
-    $('reportBtn').addEventListener('click', () => toast('Please contact the school bursary to report a payment problem.'));
 
     /* SIGN OUT */
     const signOutModal = $('signOutModal');
@@ -1657,7 +1902,6 @@
       else if (sidebar.classList.contains('open')) closeSidebar();
     });
 
-    /* INIT */
     loadFees();
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) loadFees();
