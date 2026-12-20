@@ -1119,7 +1119,7 @@
     </div>
   </div>
 
-  <script type="module">
+<script type="module">
     const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
     const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
@@ -1218,17 +1218,23 @@
     const catKey = (c) => String(c || '').toLowerCase();
     const catCls = (c) => ['academic', 'finance', 'events', 'meeting'].includes(catKey(c)) ? 'cat-' + catKey(c) : 'cat-general';
     const catIcon = (c) => CAT_ICON[catKey(c)] || 'fa-bullhorn';
+
+    /* Prominence: any of these priorities keeps the notice in Announcements, read or not */
+    const PROMINENT_KEYS = ['urgent', 'important', 'high', 'critical', 'priority'];
+    const isProminent = (a) => PROMINENT_KEYS.includes(String(a.priority || '').toLowerCase());
+
     const prio = (p) => {
       const k = String(p || '').toLowerCase();
-      if (k === 'urgent') return { label: 'Urgent', cls: 'urgent', tone: 'prio-urgent', icon: 'fa-triangle-exclamation' };
-      if (k === 'important') return { label: 'Important', cls: 'important', tone: 'prio-important', icon: 'fa-circle-info' };
+      if (['urgent', 'critical', 'high'].includes(k)) {
+        return { label: 'Urgent', cls: 'urgent', tone: 'prio-urgent', icon: 'fa-triangle-exclamation' };
+      }
+      if (['important', 'priority'].includes(k)) {
+        return { label: 'Important', cls: 'important', tone: 'prio-important', icon: 'fa-circle-info' };
+      }
       return { label: 'Notice', cls: 'normal', tone: 'prio-normal', icon: 'fa-bullhorn' };
     };
+
     const firstLine = (a) => String(a.message || '').split('\n')[0];
-    const isProminent = (a) => {
-      const p = String(a.priority || '').toLowerCase();
-      return p === 'urgent' || p === 'important';
-    };
 
     function hl(text) {
       const t = state.search.trim();
@@ -1277,11 +1283,7 @@
       const hit = pick();
       const wrap = $('urgentBanner');
 
-      if (!hit) {
-        wrap.style.display = 'none';
-        wrap.innerHTML = '';
-        return;
-      }
+      if (!hit) { wrap.style.display = 'none'; wrap.innerHTML = ''; return; }
 
       const { a, p } = hit;
       const icon = p.cls === 'urgent' ? 'fa-triangle-exclamation' : 'fa-circle-info';
@@ -1368,7 +1370,7 @@
         </div>`;
     }
 
-    /* 05 · Announcements — unread + prominent, non-pinned */
+    /* 05 · Announcements — unread OR prominent (urgent/important/high/critical/priority), non-pinned */
     function feedVisible() {
       return filtered(announcements.filter(a => !a.pinned && (isUnread(a) || isProminent(a))));
     }
@@ -1388,10 +1390,7 @@
     function renderPinned() {
       const pinned = filtered(announcements.filter(a => a.pinned));
       const section = $('pinnedSection');
-      if (pinned.length === 0) {
-        section.style.display = 'none';
-        return;
-      }
+      if (pinned.length === 0) { section.style.display = 'none'; return; }
       section.style.display = '';
       $('pinnedCount').textContent = `${pinned.length} notice${pinned.length === 1 ? '' : 's'}`;
 
@@ -1415,24 +1414,18 @@
       }).join('');
     }
 
-    /* 06 · Recent announcements */
+    /* 06 · Recent announcements — only read + normal-priority + non-pinned notices */
     function renderArchived() {
       const arch = filtered(announcements.filter(a =>
         !a.pinned && !isProminent(a) && !isUnread(a)
       )).sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0));
 
       const section = $('archivedSection');
-      if (arch.length === 0) {
-        section.style.display = 'none';
-        return;
-      }
+      if (arch.length === 0) { section.style.display = 'none'; return; }
       section.style.display = '';
       $('archList').innerHTML = arch.map(postHtml).join('');
-      if (!$('archivedBox').classList.contains('open')) {
-        $('archToggleText').textContent = `Show (${arch.length})`;
-      } else {
-        $('archToggleText').textContent = 'Hide';
-      }
+      $('archToggleText').textContent = $('archivedBox').classList.contains('open')
+        ? 'Hide' : `Show (${arch.length})`;
     }
 
     function renderAll() {
@@ -1449,9 +1442,7 @@
       if (!tab) return;
       state.category = tab.dataset.cat;
       document.querySelectorAll('#catTabs .tab').forEach(t => t.classList.toggle('active', t === tab));
-      renderPinned();
-      renderFeed();
-      renderArchived();
+      renderPinned(); renderFeed(); renderArchived();
     });
 
     let searchTimer;
@@ -1459,20 +1450,15 @@
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
         state.search = e.target.value;
-        renderPinned();
-        renderFeed();
-        renderArchived();
+        renderPinned(); renderFeed(); renderArchived();
       }, 150);
     });
 
     function markRead(id, rerender = true) {
       readIds.add(String(id));
       saveRead();
-      if (rerender) {
-        renderOverview();
-        renderFeed();
-        renderArchived();
-      } else {
+      if (rerender) { renderOverview(); renderFeed(); renderArchived(); }
+      else {
         document.querySelectorAll(`[data-id="${CSS.escape(String(id))}"]`).forEach(el => {
           el.classList.remove('unread');
           el.querySelector('.udot')?.remove();
@@ -1484,10 +1470,7 @@
     $('markAll').addEventListener('click', () => {
       announcements.forEach(a => readIds.add(String(a.id)));
       saveRead();
-      renderOverview();
-      renderPinned();
-      renderFeed();
-      renderArchived();
+      renderOverview(); renderPinned(); renderFeed(); renderArchived();
       toast('All announcements marked as read');
     });
 
@@ -1632,6 +1615,6 @@
 
     loadAnnouncements();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) loadAnnouncements(); });
-  </script>
+</script>
 </body>
 </html>
