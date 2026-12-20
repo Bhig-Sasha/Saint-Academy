@@ -510,6 +510,569 @@
       }
       .reveal { opacity: 1; }
     }
+
+    /* =========================================
+       SAINT ACADEMY — MOBILE RESPONSIVE PROFILE
+       Add before the closing </style> tag
+    ========================================= */
+
+    /* Prevent horizontal overflow */
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .page,
+    .main,
+    .page-content,
+    .settings-grid,
+    .settings-card {
+      min-width: 0;
+    }
+
+    .detail-value,
+    .profile-meta-value {
+      overflow-wrap: anywhere;
+    }
+
+    /* Tablet */
+    @media (max-width: 1100px) {
+      .main {
+        padding: 1.4rem 1.25rem 2rem;
+      }
+
+      .topbar {
+        padding: .8rem 1.25rem;
+      }
+
+      .profile-summary {
+        gap: 1.2rem;
+      }
+
+      .profile-meta-row {
+        gap: .8rem 1.4rem;
+      }
+
+      .detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .8rem 1.2rem;
+      }
+
+      .detail-item.full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Mobile navigation and layout */
+    @media (max-width: 820px) {
+      body {
+        display: block;
+        min-height: 100vh;
+      }
+
+      .page {
+        width: 100%;
+        margin-left: 0;
+      }
+
+      .sidebar {
+        width: min(290px, 85vw);
+        max-width: 85vw;
+        padding: 1.2rem .85rem;
+      }
+
+      .topbar {
+        width: 100%;
+        min-height: 62px;
+        padding: .65rem 1rem;
+        justify-content: space-between;
+      }
+
+      .topbar-left {
+        flex: 1;
+      }
+
+      .topbar-right {
+        gap: .5rem;
+      }
+
+      .hamburger,
+      .signout {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+      }
+
+      .session {
+        display: none;
+      }
+
+      .main {
+        width: 100%;
+        padding: 1.2rem 1rem 1.75rem;
+      }
+
+      .crumbs {
+        font-size: .74rem;
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+      }
+
+      .page-subhead {
+        font-size: .84rem;
+      }
+
+      /* Profile summary */
+      .profile-summary {
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.2rem;
+        border-radius: 14px;
+      }
+
+      .avatar {
+        width: 62px;
+        height: 62px;
+        border-radius: 17px;
+        font-size: 1.15rem;
+      }
+
+      .profile-summary-main {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .profile-name {
+        font-size: 1.12rem;
+        overflow-wrap: anywhere;
+      }
+
+      .profile-role {
+        font-size: .8rem;
+      }
+
+      .profile-name-row {
+        gap: .4rem;
+      }
+
+      .badge {
+        font-size: .68rem;
+      }
+
+      .profile-meta-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .75rem;
+        margin-top: .75rem;
+        padding-top: .75rem;
+      }
+
+      .profile-meta-label {
+        font-size: .69rem;
+      }
+
+      .profile-meta-value {
+        font-size: .79rem;
+      }
+
+      .profile-summary-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .6rem;
+      }
+
+      .profile-summary-actions .btn {
+        justify-content: center;
+        white-space: normal;
+        min-height: 42px;
+        padding: .55rem .6rem;
+        font-size: .77rem;
+      }
+
+      /* Settings cards */
+      .settings-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .settings-card {
+        border-radius: 14px;
+      }
+
+      .settings-card-header {
+        padding: 1rem;
+        align-items: center;
+      }
+
+      .settings-card-title {
+        font-size: .94rem;
+      }
+
+      .settings-card-desc {
+        font-size: .73rem;
+        line-height: 1.5;
+      }
+
+      .settings-card-header .btn {
+        padding: .5rem .8rem;
+        font-size: .78rem;
+      }
+
+      .settings-card-body {
+        padding: 1rem;
+      }
+
+      .detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .75rem;
+      }
+
+      .detail-label {
+        font-size: .7rem;
+      }
+
+      .detail-value {
+        font-size: .81rem;
+      }
+
+      /* Linked children */
+      .linked-child-row {
+        padding: .75rem;
+        gap: .6rem;
+      }
+
+      .linked-child-name {
+        font-size: .82rem;
+      }
+
+      .linked-child-meta {
+        font-size: .7rem;
+      }
+
+      .sub-title {
+        font-size: .87rem;
+      }
+
+      .sub-desc {
+        font-size: .73rem;
+        line-height: 1.5;
+      }
+
+      /* Modals */
+      .modal-overlay,
+      .so-overlay {
+        padding: .75rem;
+        align-items: center;
+      }
+
+      .modal {
+        width: 100%;
+        max-width: 520px;
+        border-radius: 16px;
+      }
+
+      .modal-header {
+        padding: 1.1rem 1rem .9rem;
+      }
+
+      .modal-body {
+        padding: 1rem;
+        max-height: calc(100dvh - 145px);
+      }
+
+      .modal-title {
+        font-size: 1.02rem;
+      }
+
+      .modal-subtitle {
+        font-size: .74rem;
+      }
+
+      .form-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .8rem;
+      }
+
+      .form-group.full {
+        grid-column: 1 / -1;
+      }
+
+      .form-input,
+      .form-select {
+        min-height: 43px;
+        font-size: 16px;
+      }
+
+      .modal-actions {
+        gap: .5rem;
+      }
+
+      .footer {
+        font-size: .72rem;
+      }
+    }
+
+    /* Small phones */
+    @media (max-width: 560px) {
+      .main {
+        padding: 1rem .8rem 1.5rem;
+      }
+
+      .topbar {
+        padding: .6rem .8rem;
+      }
+
+      .page-title {
+        font-size: 1.35rem;
+      }
+
+      .crumbs {
+        margin-bottom: .3rem;
+      }
+
+      .profile-summary {
+        display: grid;
+        grid-template-columns: 54px minmax(0, 1fr);
+        gap: .85rem;
+        padding: 1rem;
+      }
+
+      .avatar {
+        width: 54px;
+        height: 54px;
+        font-size: 1rem;
+        border-radius: 15px;
+      }
+
+      .profile-summary-main {
+        width: 100%;
+      }
+
+      .profile-name {
+        font-size: 1rem;
+      }
+
+      .profile-role {
+        font-size: .76rem;
+      }
+
+      .profile-name-row .badge {
+        white-space: normal;
+        line-height: 1.4;
+      }
+
+      .profile-meta-row {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .7rem;
+      }
+
+      .profile-summary-actions {
+        grid-column: 1 / -1;
+        grid-template-columns: 1fr;
+      }
+
+      .profile-summary-actions .btn {
+        width: 100%;
+        min-height: 44px;
+        font-size: .82rem;
+      }
+
+      .settings-card-header {
+        align-items: flex-start;
+      }
+
+      .settings-card-header > div {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .settings-card-header .btn {
+        flex-shrink: 0;
+      }
+
+      .settings-card-body {
+        padding: .9rem;
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: .7rem;
+      }
+
+      .detail-item {
+        min-width: 0;
+        padding-bottom: .55rem;
+      }
+
+      .detail-value {
+        font-size: .78rem;
+      }
+
+      .linked-child-row {
+        align-items: flex-start;
+      }
+
+      .linked-child-row .badge {
+        white-space: normal;
+      }
+
+      /* Edit modal */
+      .modal-overlay {
+        padding: .5rem;
+      }
+
+      .modal {
+        max-height: 94dvh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .modal-header {
+        flex-shrink: 0;
+      }
+
+      .modal-body {
+        overflow-y: auto;
+        max-height: none;
+        padding: .9rem;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: .8rem;
+      }
+
+      .form-group.full {
+        grid-column: auto;
+      }
+
+      .form-label {
+        font-size: .76rem;
+      }
+
+      .form-hint {
+        font-size: .7rem;
+      }
+
+      .modal-actions {
+        display: flex;
+        flex-direction: column-reverse;
+        margin-top: 1rem;
+        padding-top: .85rem;
+      }
+
+      .modal-actions .btn {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
+      }
+
+      .so-modal {
+        padding: 1.25rem;
+      }
+
+      .so-actions {
+        flex-direction: column-reverse;
+      }
+
+      .so-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .toast {
+        width: calc(100% - 2rem);
+        max-width: 400px;
+        justify-content: center;
+        text-align: center;
+        bottom: 1rem;
+        font-size: .8rem;
+      }
+    }
+
+    /* Extra-small phones */
+    @media (max-width: 360px) {
+      .main {
+        padding-left: .65rem;
+        padding-right: .65rem;
+      }
+
+      .profile-summary {
+        padding: .85rem;
+      }
+
+      .profile-meta-row {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-item.full {
+        grid-column: auto;
+      }
+
+      .settings-card-header {
+        flex-wrap: wrap;
+      }
+
+      .settings-card-header .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* Landscape phones */
+    @media (max-width: 820px) and (orientation: landscape) {
+      .sidebar {
+        padding-top: .8rem;
+        padding-bottom: .8rem;
+      }
+
+      .modal-body {
+        max-height: 65dvh;
+      }
+    }
+
+    /* Better touch interaction */
+    @media (hover: none) {
+      .profile-summary:hover {
+        transform: none;
+        box-shadow: none;
+      }
+
+      .profile-summary:hover .avatar {
+        transform: none;
+        border-radius: 17px;
+      }
+
+      .settings-card:hover {
+        box-shadow: none;
+      }
+
+      .nav-item:hover {
+        transform: none;
+      }
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .profile-summary,
+      .settings-card,
+      .avatar,
+      .nav-item,
+      .btn {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1257,7 +1820,6 @@
           profile.photo_url = res.photo_url;
           closeModal();
           toast('Profile photo updated.');
-          // If you display the photo anywhere, re-render here.
         } catch (err) {
           toast('Unable to upload photo: ' + err.message);
         }
