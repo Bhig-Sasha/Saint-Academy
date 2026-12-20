@@ -374,7 +374,7 @@
     .note.danger-accent { border-left-color: var(--danger); }
     .note b { color: var(--navy); }
 
-    /* Session list & row lists */
+    /* Session list & row lists (kept for style reuse but hidden on page) */
     .session-list, .linked-children-list, .account-actions-list {
       display: flex; flex-direction: column; gap: .65rem; margin-top: .75rem;
     }
@@ -384,9 +384,7 @@
       border: 1px solid var(--border); border-radius: 12px;
       background: var(--bg); flex-wrap: wrap;
     }
-    .account-action-row {
-      background: #fff; transition: border-color .2s, background .2s;
-    }
+    .account-action-row { background: #fff; transition: border-color .2s, background .2s; }
     .account-action-row:hover { border-color: var(--border-strong); background: var(--bg); }
     .session-device, .linked-child-name, .account-action-title {
       font-size: .88rem; font-weight: 700; color: var(--navy);
@@ -592,11 +590,10 @@
     <main class="main" id="main">
       <div class="crumbs">Parent portal <i class="fa-solid fa-chevron-right"></i> Account settings</div>
       <h1 class="page-title">My profile</h1>
-      <p class="page-subhead">Manage your personal details, contact channels, security settings, and account preferences.</p>
+      <p class="page-subhead">Manage your personal details, contact channels, and linked children.</p>
 
       <div class="page-skeleton">
         <div class="sk sk-hero"></div>
-        <div class="sk sk-card"></div>
         <div class="sk sk-card"></div>
       </div>
 
@@ -629,8 +626,15 @@
             </div>
           </div>
           <div class="profile-summary-actions">
-            <button class="btn btn-secondary" type="button" onclick="openPhotoModal()">Change photo</button>
-            <button class="btn btn-primary" type="button" onclick="openSectionModal('personal')">Edit profile</button>
+            <button class="btn btn-secondary" type="button" onclick="openPhotoModal()">
+              <i class="fa-solid fa-camera"></i> Change photo
+            </button>
+            <button class="btn btn-primary" type="button" onclick="openSectionModal('personal')">
+              <i class="fa-solid fa-pen"></i> Edit profile
+            </button>
+            <button class="btn btn-secondary" type="button" onclick="openChangePasswordModal()">
+              <i class="fa-solid fa-lock"></i> Change password
+            </button>
           </div>
         </section>
 
@@ -680,7 +684,6 @@
                 </div>
               </div>
 
-              <!-- Linked children inside personal info -->
               <div class="sub-section">
                 <div class="sub-title">
                   <span>Linked children</span>
@@ -729,87 +732,6 @@
               </div>
             </div>
           </section>
-
-          <!-- PASSWORD & SECURITY (compact — buttons open modal) -->
-          <section class="settings-card reveal" style="--i:3">
-            <div class="settings-card-header">
-              <div>
-                <div class="settings-card-title">Password &amp; security</div>
-                <div class="settings-card-desc">Change your password and monitor active sessions</div>
-              </div>
-            </div>
-            <div class="settings-card-body">
-              <div class="btn-row" style="margin-top:0;">
-                <button class="btn btn-primary" type="button" onclick="openChangePasswordModal()">
-                  <i class="fa-solid fa-lock"></i> Change password
-                </button>
-                <button class="btn btn-secondary" type="button" onclick="signOutAllDevices()">
-                  <i class="fa-solid fa-power-off"></i> Sign out other devices
-                </button>
-              </div>
-
-              <div class="sub-section">
-                <div class="sub-title">
-                  <span>Active sessions</span>
-                </div>
-                <div class="sub-desc">Devices currently signed in to your parent account.</div>
-                <div class="session-list" id="sessionList"></div>
-              </div>
-            </div>
-          </section>
-
-          <!-- PRIVACY & ACCOUNT MANAGEMENT -->
-          <section class="settings-card reveal" style="--i:4">
-            <div class="settings-card-header">
-              <div>
-                <div class="settings-card-title">Privacy &amp; account management</div>
-                <div class="settings-card-desc">Account corrections and access control</div>
-              </div>
-            </div>
-            <div class="settings-card-body">
-              <div style="font-size:.9rem; font-weight:700; color:var(--navy); margin-top:.25rem;">Account actions</div>
-              <div class="account-actions-list">
-                <div class="account-action-row">
-                  <div>
-                    <div class="account-action-title">Request account information correction</div>
-                    <div class="account-action-desc">Submit a request to correct registered parent details.</div>
-                  </div>
-                  <button class="btn btn-secondary" type="button" onclick="toast('Correction request form is handled by the school administration.')">Request</button>
-                </div>
-                <div class="account-action-row">
-                  <div>
-                    <div class="account-action-title">Request guardian change</div>
-                    <div class="account-action-desc">Request a change of registered parent or guardian details.</div>
-                  </div>
-                  <button class="btn btn-secondary" type="button" onclick="toast('Guardian change requests require verification with the school office.')">Request</button>
-                </div>
-                <div class="account-action-row">
-                  <div>
-                    <div class="account-action-title">View privacy policy</div>
-                    <div class="account-action-desc">Read the school's data protection and privacy policy.</div>
-                  </div>
-                  <button class="btn btn-secondary" type="button" onclick="toast('Saint Academy protects parent and student records under school privacy guidelines.')">View</button>
-                </div>
-                <div class="account-action-row">
-                  <div>
-                    <div class="account-action-title">Sign out of all devices</div>
-                    <div class="account-action-desc">End all active sessions on other devices for security.</div>
-                  </div>
-                  <button class="btn btn-secondary" type="button" onclick="signOutAllDevices()">Sign out</button>
-                </div>
-                <div class="account-action-row" style="border-color:var(--danger-border);">
-                  <div>
-                    <div class="account-action-title">Request account deactivation</div>
-                    <div class="account-action-desc">Deactivation requests are reviewed by the school administration.</div>
-                  </div>
-                  <button class="btn-danger-outline" type="button" onclick="requestDeactivation()">Request</button>
-                </div>
-              </div>
-              <div class="note danger-accent">
-                <b>Important.</b> Parents cannot independently remove a child from the school's official records.
-              </div>
-            </div>
-          </section>
         </div>
 
         <footer class="footer">© 2026 Saint Academy</footer>
@@ -817,7 +739,6 @@
     </main>
   </div>
 
-  <!-- Edit modal -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
@@ -930,10 +851,6 @@
     let profile = null;
     let children = [];
     let firstLoad = true;
-    const activeSessions = [
-      { device: 'Chrome — Windows 11', location: 'Lagos, Nigeria', lastActive: 'Active now', current: true },
-      { device: 'Safari — iPhone 14', location: 'Lagos, Nigeria', lastActive: '2 hours ago', current: false },
-    ];
 
     async function loadProfile() {
       const main = $('main');
@@ -957,7 +874,6 @@
         renderSummary();
         renderPersonal();
         renderContact();
-        renderSessions();
         renderLinkedChildren();
 
         main.classList.add('loaded');
@@ -997,28 +913,6 @@
       $('ciEmail').textContent = profile.email || '—';
       $('ciWhatsapp').textContent = profile.whatsapp || '—';
       $('ciPreferred').textContent = profile.preferred_contact || '—';
-    }
-
-    function renderSessions() {
-      $('sessionList').innerHTML = activeSessions.map((s, idx) => `
-        <div class="session-item">
-          <div>
-            <div class="session-device">
-              ${esc(s.device)}
-              ${s.current ? '<span class="badge t-reviewed">This device</span>' : ''}
-            </div>
-            <div class="session-meta">${esc(s.location)} · ${esc(s.lastActive)}</div>
-          </div>
-          ${s.current ? '' : `<button class="btn-ghost" type="button" onclick="signOutSingleSession(${idx})">Sign out</button>`}
-        </div>
-      `).join('');
-    }
-
-    function signOutSingleSession(idx) {
-      if (!activeSessions[idx]) return;
-      activeSessions[idx].lastActive = 'Marked signed out (local only)';
-      renderSessions();
-      toast(`Marked ${activeSessions[idx].device} as signed out (local only).`);
     }
 
     function renderLinkedChildren() {
@@ -1130,7 +1024,6 @@
       document.body.style.overflow = 'hidden';
     }
 
-    /* Change password modal */
     function openChangePasswordModal() {
       $('modalTitle').textContent = 'Change password';
       $('modalSubtitle').textContent = 'Choose a strong password with at least 8 characters';
@@ -1335,18 +1228,6 @@
       toast('Password change is a placeholder — no backend endpoint is wired yet.');
     }
 
-    function signOutAllDevices() {
-      activeSessions.forEach(s => { if (!s.current) s.lastActive = 'Marked signed out (local only)'; });
-      renderSessions();
-      toast('Other devices marked as signed out (local only — no backend endpoint wired yet).');
-    }
-
-    function requestDeactivation() {
-      if (confirm('Request account deactivation? Your request will be reviewed by the school administration. This will not remove your children from school records.')) {
-        toast('Deactivation request submitted to the school administration.');
-      }
-    }
-
     function submitPhoto() {
       const input = $('photoInput');
       if (!input || !input.files[0]) {
@@ -1396,9 +1277,6 @@
     window.saveContact = saveContact;
     window.confirmOTP = confirmOTP;
     window.requestPasswordChange = requestPasswordChange;
-    window.signOutSingleSession = signOutSingleSession;
-    window.signOutAllDevices = signOutAllDevices;
-    window.requestDeactivation = requestDeactivation;
     window.submitPhoto = submitPhoto;
 
     loadProfile();
