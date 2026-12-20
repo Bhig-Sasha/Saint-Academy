@@ -6,12 +6,9 @@
   <title>Saint Academy · Parent Portal Sign In</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
-    /* ============================================================
-       MIDNIGHT BLUE & SKY — Design System
-       ============================================================ */
     :root {
       --navy: #142B4A;
       --navy-deep: #0B1B31;
@@ -20,10 +17,10 @@
       --cyan: #35B9C5;
       --cyan-bg: #E6F7F9;
       --cyan-border: #B8E5EA;
-      --bg: #F2F6FB;
+      --bg: #F3F6FA;
       --card: #fff;
       --text: #18283D;
-      --muted: #6B7C93;
+      --muted: #718096;
       --border: #E2E8F0;
       --border-strong: #CBD5E0;
       --danger: #B33A3A;
@@ -52,238 +49,197 @@
     button, input { font-family: inherit; }
     :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
-    /* ============================================================
-       SPLIT LAYOUT
-       ============================================================ */
+    /* ── Split layout ─────────────────────────────────────── */
     .split {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 42% 58%;
       min-height: 100vh;
     }
 
-    /* ============================================================
-       LEFT PANEL — BRANDING
-       ============================================================ */
+    /* ── Left panel — school identity ─────────────────────── */
     .brand-panel {
       background: linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
       color: #fff;
-      padding: 3rem 3.25rem 2.25rem;
-      display: flex;
-      flex-direction: column;
+      padding: 3rem 3rem 2.25rem;
+      display: flex; flex-direction: column;
       position: relative;
       overflow: hidden;
       isolation: isolate;
     }
-
-    /* Floating gradient orbs */
-    .brand-panel::before,
+    /* Subtle architectural pattern */
+    .brand-panel::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    /* Soft blue accent gradient in the corner */
     .brand-panel::after {
       content: "";
       position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-      filter: blur(75px);
-      z-index: 0;
-    }
-    .brand-panel::before {
       width: 460px; height: 460px;
-      background: radial-gradient(circle, rgba(52,120,200,.42) 0%, rgba(52,120,200,0) 70%);
-      top: -160px; right: -140px;
-      animation: floatOrbA 18s ease-in-out infinite alternate;
-    }
-    .brand-panel::after {
-      width: 520px; height: 520px;
-      background: radial-gradient(circle, rgba(53,185,197,.28) 0%, rgba(53,185,197,0) 70%);
-      bottom: -220px; left: -160px;
-      animation: floatOrbB 22s ease-in-out infinite alternate;
-    }
-
-    @keyframes floatOrbA {
-      0%   { transform: translate3d(0,0,0) scale(1); }
-      100% { transform: translate3d(-40px, 40px, 0) scale(1.12); }
-    }
-    @keyframes floatOrbB {
-      0%   { transform: translate3d(0,0,0) scale(1); }
-      100% { transform: translate3d(60px, -30px, 0) scale(1.08); }
-    }
-
-    /* Fine grain overlay for a less "flat" look */
-    .brand-panel .grain {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(52,120,200,.28) 0%, rgba(52,120,200,0) 70%);
+      bottom: -220px; right: -180px;
       pointer-events: none;
-      opacity: .07;
-      background-image:
-        radial-gradient(rgba(255,255,255,.35) 1px, transparent 1px),
-        radial-gradient(rgba(255,255,255,.2) 1px, transparent 1px);
-      background-size: 22px 22px, 13px 13px;
-      background-position: 0 0, 11px 11px;
-      mix-blend-mode: overlay;
+      filter: blur(60px);
+      z-index: 0;
     }
 
     .brand-content {
       position: relative;
       z-index: 1;
-      display: flex;
-      flex-direction: column;
+      display: flex; flex-direction: column;
       height: 100%;
     }
 
+    /* Top — logo + school name */
     .brand-top {
-      display: flex;
-      align-items: center;
-      gap: .85rem;
+      display: flex; align-items: center; gap: .9rem;
       animation: fadeSlideIn .7s var(--ease) both;
     }
-
     .brand-mark {
-      width: 42px; height: 42px;
+      width: 44px; height: 44px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--blue), var(--cyan));
       display: grid; place-items: center;
       font-size: 1.05rem;
-      box-shadow: 0 8px 20px rgba(53,185,197,.35);
+      box-shadow: 0 8px 20px rgba(53,185,197,.32);
       flex-shrink: 0;
-      position: relative;
-      overflow: hidden;
     }
-    .brand-mark::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.35) 50%, transparent 75%);
-      transform: translateX(-100%);
-      animation: shimmer 4.5s ease-in-out infinite;
-    }
-    @keyframes shimmer {
-      0%, 60% { transform: translateX(-100%); }
-      100%    { transform: translateX(100%); }
-    }
-
     .brand-school { font-weight: 800; font-size: 1.15rem; letter-spacing: -.01em; }
     .brand-portal { font-size: .76rem; color: #7EB8E8; font-weight: 500; }
 
+    /* Middle — pitch + benefits */
     .brand-pitch {
       margin: auto 0;
-      padding: 2.5rem 0;
-      max-width: 460px;
+      padding: 3rem 0 2rem;
+      max-width: 440px;
     }
-
     .brand-pitch h1 {
-      font-size: 2.25rem;
-      font-weight: 800;
-      line-height: 1.18;
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.22;
       letter-spacing: -.025em;
       margin-bottom: 1.1rem;
       animation: fadeSlideIn .8s var(--ease) .08s both;
     }
     .brand-pitch p {
-      font-size: .98rem;
+      font-size: .95rem;
       color: #C2D3E8;
-      line-height: 1.65;
+      line-height: 1.7;
       animation: fadeSlideIn .8s var(--ease) .16s both;
     }
 
     .brand-features {
       display: flex;
       flex-direction: column;
-      gap: .85rem;
-      margin-top: 1.85rem;
+      gap: 1rem;
+      margin-top: 2rem;
     }
     .brand-feature {
       display: flex;
-      align-items: center;
-      gap: .8rem;
+      align-items: flex-start;
+      gap: .85rem;
       font-size: .9rem;
       color: #D2E0F2;
-      opacity: 0;
-      transform: translateY(8px);
+      line-height: 1.55;
+      opacity: 0; transform: translateY(8px);
       animation: featureIn .55s var(--ease) forwards;
     }
     .brand-feature:nth-child(1) { animation-delay: .28s; }
     .brand-feature:nth-child(2) { animation-delay: .38s; }
     .brand-feature:nth-child(3) { animation-delay: .48s; }
-    .brand-feature:nth-child(4) { animation-delay: .58s; }
 
-    @keyframes featureIn {
-      to { opacity: 1; transform: none; }
-    }
+    @keyframes featureIn { to { opacity: 1; transform: none; } }
 
     .brand-feature-icon {
-      width: 24px; height: 24px;
+      width: 28px; height: 28px;
       border-radius: 8px;
       background: rgba(53,185,197,.16);
       border: 1px solid rgba(53,185,197,.35);
       color: var(--cyan);
       display: grid; place-items: center;
-      font-size: .72rem;
+      font-size: .74rem;
       flex-shrink: 0;
-      transition: transform .3s var(--ease), background .3s, border-color .3s;
+      margin-top: .05rem;
     }
-    .brand-feature:hover .brand-feature-icon {
-      transform: scale(1.15) rotate(-6deg);
-      background: rgba(53,185,197,.28);
-      border-color: rgba(53,185,197,.55);
+    .brand-feature b {
+      display: block; color: #fff; font-weight: 600;
+      margin-bottom: .15rem;
+      font-size: .92rem;
+    }
+    .brand-feature small {
+      display: block; color: #A9BED6;
+      font-size: .82rem; line-height: 1.5;
     }
 
+    /* Bottom — footer */
     .brand-footer {
-      position: relative;
-      z-index: 1;
+      position: relative; z-index: 1;
       padding-top: 1.5rem;
       border-top: 1px solid rgba(255,255,255,.1);
-      font-size: .78rem;
+      font-size: .76rem;
       color: #849EBF;
       letter-spacing: .01em;
-      animation: fadeSlideIn .9s var(--ease) .65s both;
+      animation: fadeSlideIn .9s var(--ease) .55s both;
     }
+    .brand-footer b { color: #C9DCEF; font-weight: 600; }
 
-    /* ============================================================
-       RIGHT PANEL — SIGN-IN FORM
-       ============================================================ */
+    /* ── Right panel — login form ─────────────────────────── */
     .form-panel {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2.5rem 2rem;
+      display: flex; align-items: center; justify-content: center;
+      padding: 2.5rem 3rem;
       background: var(--bg);
       position: relative;
     }
-
-    /* very faint radial accent */
+    /* Very soft accent in the background */
     .form-panel::before {
       content: "";
       position: absolute;
-      width: 520px; height: 520px;
+      width: 560px; height: 560px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(52,120,200,.08) 0%, rgba(52,120,200,0) 70%);
-      top: -200px; right: -160px;
+      background: radial-gradient(circle, rgba(52,120,200,.06) 0%, rgba(52,120,200,0) 70%);
+      top: -240px; right: -200px;
       pointer-events: none;
-      filter: blur(20px);
+      filter: blur(30px);
     }
 
     .form-wrap {
       width: 100%;
-      max-width: 420px;
+      max-width: 460px;
       position: relative;
       z-index: 1;
       animation: rise .65s var(--ease) both;
     }
 
-    .form-heading {
-      margin-bottom: 1.5rem;
+    .form-kicker {
+      font-size: .68rem; font-weight: 700;
+      color: var(--blue);
+      text-transform: uppercase; letter-spacing: .12em;
+      margin-bottom: .5rem;
+      animation: fadeSlideIn .7s var(--ease) .05s both;
     }
+
     .form-heading h2 {
-      font-size: 1.65rem;
-      font-weight: 800;
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
       color: var(--navy);
-      letter-spacing: -.02em;
-      margin-bottom: .3rem;
+      letter-spacing: -.025em;
+      line-height: 1.15;
+      margin-bottom: .35rem;
       animation: fadeSlideIn .7s var(--ease) .1s both;
     }
     .form-heading p {
-      font-size: .9rem;
+      font-size: .95rem;
       color: var(--muted);
+      margin-bottom: 1.75rem;
       animation: fadeSlideIn .7s var(--ease) .18s both;
     }
 
@@ -292,30 +248,20 @@
       overflow: hidden;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.85rem;
-      box-shadow: 0 14px 32px -18px rgba(20,43,74,.25);
+      border-radius: 18px;
+      padding: 2rem 1.9rem 1.9rem;
+      box-shadow: 0 14px 32px -18px rgba(20,43,74,.22);
       animation: rise .8s var(--ease) .12s both;
-      transition: box-shadow .35s var(--ease), transform .35s var(--ease);
+      transition: box-shadow .35s var(--ease);
     }
-    .form-card:hover {
-      box-shadow: 0 20px 44px -20px rgba(20,43,74,.32);
-      transform: translateY(-2px);
-    }
+    .form-card:hover { box-shadow: 0 20px 44px -20px rgba(20,43,74,.28); }
 
-    /* top accent */
+    /* Top accent */
     .form-card::before {
       content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
+      position: absolute; top: 0; left: 0; right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--blue), var(--cyan), var(--blue));
-      background-size: 200% 100%;
-      animation: accentShift 5s ease-in-out infinite;
-    }
-    @keyframes accentShift {
-      0%, 100% { background-position: 0% 50%; }
-      50%      { background-position: 100% 50%; }
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
     }
 
     .notice {
@@ -332,41 +278,45 @@
     .notice.error   { color: var(--danger); background: var(--danger-bg); border-color: var(--danger-border); }
     .notice.success { color: var(--ok);     background: var(--cyan-bg);   border-color: var(--cyan-border); }
     .notice.info    { color: var(--info);   background: var(--info-bg);   border-color: var(--info-border); }
-
     @keyframes noticeIn {
       from { opacity: 0; transform: translateY(-6px); }
       to   { opacity: 1; transform: none; }
     }
 
-    .field { margin-bottom: 1.15rem; }
-
+    .field { margin-bottom: 1.2rem; }
     .field-label {
       display: block;
       font-size: .78rem;
       font-weight: 600;
       color: var(--navy);
       margin-bottom: .4rem;
-      transition: color .2s;
     }
 
     .input-wrap {
       position: relative;
-      display: flex;
-      align-items: center;
+      display: flex; align-items: center;
     }
-
+    .input-wrap .input-icon {
+      position: absolute;
+      left: .9rem; top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: .82rem;
+      pointer-events: none;
+    }
     .input-wrap input {
       width: 100%;
-      padding: .72rem .9rem;
+      padding: .78rem .9rem;
+      padding-left: 2.4rem;
       padding-right: 2.75rem;
-      font-size: .9rem;
+      font-size: .92rem;
       color: var(--text);
       background: #fff;
       border: 1px solid var(--border-strong);
       border-radius: 10px;
       transition: border-color .2s, box-shadow .2s, background .2s;
     }
-    .input-wrap input::placeholder { color: var(--muted); }
+    .input-wrap input::placeholder { color: #9AA9BD; }
     .input-wrap input:hover  { border-color: var(--blue); }
     .input-wrap input:focus {
       outline: none;
@@ -382,90 +332,50 @@
 
     .toggle-eye {
       position: absolute;
-      right: .5rem;
-      background: none;
-      border: none;
-      width: 2.1rem; height: 2.1rem;
+      right: .45rem;
+      background: none; border: none;
+      width: 2.2rem; height: 2.2rem;
       border-radius: 8px;
       cursor: pointer;
       color: var(--muted);
       display: grid; place-items: center;
       font-size: .88rem;
-      transition: color .2s, background .2s, transform .2s var(--ease);
+      transition: color .2s, background .2s;
     }
-    .toggle-eye:hover {
-      color: var(--blue);
-      background: var(--info-bg);
-      transform: scale(1.06);
-    }
-    .toggle-eye:active { transform: scale(.95); }
-
-    .field-hint {
-      font-size: .74rem;
-      color: var(--muted);
-      margin-top: .35rem;
-      line-height: 1.4;
-    }
+    .toggle-eye:hover { color: var(--blue); background: var(--info-bg); }
 
     .options-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between;
       gap: .75rem;
-      margin-bottom: 1.35rem;
+      margin: .3rem 0 1.35rem;
       flex-wrap: wrap;
     }
-
     .remember-label {
-      display: flex;
-      align-items: center;
-      gap: .45rem;
-      font-size: .84rem;
-      color: var(--text);
-      cursor: pointer;
-      user-select: none;
-      transition: color .2s;
+      display: flex; align-items: center; gap: .45rem;
+      font-size: .84rem; color: var(--text);
+      cursor: pointer; user-select: none;
     }
     .remember-label:hover { color: var(--navy); }
     .remember-label input[type="checkbox"] {
       width: 15px; height: 15px;
       accent-color: var(--blue);
       cursor: pointer;
-      transition: transform .15s var(--ease);
     }
-    .remember-label input[type="checkbox"]:active { transform: scale(.9); }
 
     .link-btn {
-      background: none;
-      border: none;
-      font-size: .84rem;
-      font-weight: 600;
+      background: none; border: none;
+      font-size: .84rem; font-weight: 600;
       color: var(--blue);
       cursor: pointer;
       padding: .15rem 0;
-      position: relative;
       transition: color .2s;
     }
-    .link-btn::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; bottom: -2px;
-      height: 1.5px;
-      background: currentColor;
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform .3s var(--ease);
-    }
-    .link-btn:hover { color: var(--blue-hover); }
-    .link-btn:hover::after {
-      transform: scaleX(1);
-      transform-origin: left;
-    }
+    .link-btn:hover { color: var(--blue-hover); text-decoration: underline; }
 
     .btn {
       width: 100%;
-      padding: .8rem 1.2rem;
-      font-size: .9rem;
+      padding: .88rem 1.2rem;
+      font-size: .92rem;
       font-weight: 600;
       border-radius: 10px;
       cursor: pointer;
@@ -474,26 +384,16 @@
       position: relative;
       overflow: hidden;
     }
-
     .btn-primary {
       color: #fff;
       background: var(--navy);
       border-color: var(--navy);
-    }
-    .btn-primary::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.18) 50%, transparent 70%);
-      transform: translateX(-120%);
-      transition: transform .6s var(--ease);
     }
     .btn-primary:hover {
       background: var(--navy-deep);
       box-shadow: 0 10px 22px -10px rgba(20,43,74,.55);
       transform: translateY(-1px);
     }
-    .btn-primary:hover::after { transform: translateX(120%); }
     .btn-primary:active { transform: scale(.99); }
     .btn-primary:disabled {
       background: #A0B8D4;
@@ -501,25 +401,6 @@
       cursor: not-allowed;
       box-shadow: none;
       transform: none;
-    }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: .75rem;
-      margin: 1.35rem 0;
-      color: var(--muted);
-      font-size: .74rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-    }
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
     }
 
     .btn-secondary {
@@ -533,107 +414,117 @@
       background: var(--bg);
       border-color: var(--blue);
       color: var(--blue);
-      transform: translateY(-1px);
     }
-    .btn-secondary:active { transform: scale(.99); }
 
-    /* ============================================================
-       MODALS
-       ============================================================ */
+    /* Security note below the form */
+    .security-note {
+      margin-top: 1.25rem;
+      padding: 1rem 1.1rem;
+      background: #F8FAFD;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      font-size: .8rem;
+      color: #5A6C84;
+      line-height: 1.55;
+      animation: fadeSlideIn .8s var(--ease) .3s both;
+    }
+    .security-note .sn-icon {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      background: var(--cyan-bg);
+      color: var(--ok);
+      display: grid; place-items: center;
+      font-size: .78rem;
+      flex-shrink: 0;
+    }
+    .security-note b { color: var(--navy); font-weight: 600; }
+    .security-note a {
+      color: var(--blue); font-weight: 600;
+      text-decoration: none;
+    }
+    .security-note a:hover { text-decoration: underline; }
+
+    /* ── Modals ───────────────────────────────────────────── */
     .modal-overlay {
       display: none;
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background: rgba(11,27,49,.55);
       backdrop-filter: blur(4px);
       z-index: 1500;
-      align-items: center;
-      justify-content: center;
+      align-items: center; justify-content: center;
       padding: 1.25rem;
       overflow-y: auto;
       animation: overlayIn .25s var(--ease);
     }
     .modal-overlay.open { display: flex; }
-
     @keyframes overlayIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
+      from { opacity: 0; } to { opacity: 1; }
     }
 
     .modal {
       position: relative;
       background: #fff;
       border-radius: 18px;
-      max-width: 440px;
+      max-width: 460px;
       width: 100%;
       box-shadow: 0 30px 60px rgba(11,27,49,.35);
       border: 1px solid var(--border);
       animation: modalIn .3s var(--ease);
       overflow: hidden;
     }
-
     @keyframes modalIn {
       from { opacity: 0; transform: translateY(14px) scale(.97); }
       to   { opacity: 1; transform: none; }
     }
-
     .modal-header {
       position: relative;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding: 1.35rem 1.5rem .95rem;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 1.4rem 1.5rem 1rem;
       gap: 1rem;
       border-bottom: 1px solid #EDF0F4;
     }
     .modal-header::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
+      content: ""; position: absolute; top: 0; left: 0; right: 0;
       height: 3px;
       background: linear-gradient(90deg, var(--blue), var(--cyan));
     }
-    .modal-header h3 { font-size: 1.08rem; font-weight: 700; color: var(--navy); }
-    .modal-header p { font-size: .8rem; color: var(--muted); margin-top: .2rem; line-height: 1.45; }
-
+    .modal-header h3 {
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      font-size: 1.1rem; font-weight: 700; color: var(--navy);
+      display: flex; align-items: center; gap: .55rem;
+    }
+    .modal-header h3 i {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--cyan-bg); color: var(--ok);
+      display: grid; place-items: center; font-size: .82rem;
+    }
+    .modal-header p { font-size: .82rem; color: var(--muted); margin-top: .35rem; line-height: 1.5; }
     .modal-close {
       width: 34px; height: 34px;
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 10px;
-      cursor: pointer;
-      color: var(--muted);
+      border: 1px solid var(--border); background: #fff;
+      border-radius: 10px; cursor: pointer; color: var(--muted);
       display: grid; place-items: center;
       flex-shrink: 0;
-      transition: transform .35s var(--ease), background .2s, color .2s, border-color .2s;
+      transition: transform .35s var(--ease), background .2s, color .2s;
     }
-    .modal-close:hover {
-      background: var(--bg);
-      color: var(--navy);
-      border-color: var(--border-strong);
-      transform: rotate(90deg);
-    }
-
+    .modal-close:hover { background: var(--bg); color: var(--navy); transform: rotate(90deg); }
     .modal-body { padding: 1.35rem 1.5rem 1.5rem; }
-    .modal-body .field:last-of-type { margin-bottom: 0; }
-
     .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: .6rem;
-      margin-top: 1.35rem;
-      padding-top: 1.05rem;
+      display: flex; justify-content: flex-end; gap: .6rem;
+      margin-top: 1.35rem; padding-top: 1.05rem;
       border-top: 1px solid #EDF0F4;
     }
-    .modal-actions .btn {
-      width: auto;
-      padding: .6rem 1.1rem;
-      font-size: .84rem;
+    .modal-actions .btn { width: auto; padding: .62rem 1.1rem; font-size: .84rem; }
+
+    .field-hint {
+      font-size: .76rem; color: var(--muted);
+      margin-top: .45rem; line-height: 1.5;
     }
 
-    /* ============================================================
-       SHARED KEYFRAMES
-       ============================================================ */
+    /* ── Shared keyframes ─────────────────────────────────── */
     @keyframes rise {
       from { opacity: 0; transform: translateY(14px) scale(.99); }
       to   { opacity: 1; transform: none; }
@@ -643,18 +534,17 @@
       to   { opacity: 1; transform: none; }
     }
 
-    /* ============================================================
-       RESPONSIVE
-       ============================================================ */
+    /* ── Responsive ───────────────────────────────────────── */
     @media (max-width: 960px) {
       .split { grid-template-columns: 1fr; }
       .brand-panel { display: none; }
       .form-panel { min-height: 100vh; padding: 2rem 1.25rem; }
+      .form-panel::before { display: none; }
     }
     @media (max-width: 520px) {
       .form-panel { padding: 1.5rem 1rem; }
-      .form-heading h2 { font-size: 1.45rem; }
-      .form-card { padding: 1.45rem 1.15rem; border-radius: 14px; }
+      .form-heading h2 { font-size: 1.7rem; }
+      .form-card { padding: 1.5rem 1.2rem; border-radius: 14px; }
       .modal-actions { flex-direction: column-reverse; }
       .modal-actions .btn { width: 100%; }
     }
@@ -669,9 +559,8 @@
 </head>
 <body>
   <div class="split">
-    <!-- LEFT: Branding -->
+    <!-- LEFT: School identity -->
     <aside class="brand-panel">
-      <div class="grain" aria-hidden="true"></div>
       <div class="brand-content">
         <div class="brand-top">
           <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
@@ -682,44 +571,52 @@
         </div>
 
         <div class="brand-pitch">
-          <h1>Your child's education, all in one place.</h1>
+          <h1>Your child's school journey, connected.</h1>
           <p>
-            Stay connected with your child's academic progress, attendance, school
-            activities and important updates.
+            Stay connected with everything that matters — from academic progress
+            to attendance, fees and important school updates — all in one secure
+            parent portal.
           </p>
 
           <div class="brand-features">
             <div class="brand-feature">
-              <span class="brand-feature-icon"><i class="fa-solid fa-check"></i></span>
-              <span>Track academic results and report cards</span>
+              <span class="brand-feature-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+              <div>
+                <b>Academic performance</b>
+                <small>Results, report cards and term-by-term progress.</small>
+              </div>
             </div>
             <div class="brand-feature">
-              <span class="brand-feature-icon"><i class="fa-solid fa-check"></i></span>
-              <span>Monitor attendance and assignment deadlines</span>
+              <span class="brand-feature-icon"><i class="fa-solid fa-calendar-check"></i></span>
+              <div>
+                <b>Attendance &amp; activities</b>
+                <small>Daily attendance records and school events.</small>
+              </div>
             </div>
             <div class="brand-feature">
-              <span class="brand-feature-icon"><i class="fa-solid fa-check"></i></span>
-              <span>View fee statements and pay securely</span>
-            </div>
-            <div class="brand-feature">
-              <span class="brand-feature-icon"><i class="fa-solid fa-check"></i></span>
-              <span>Receive official school announcements</span>
+              <span class="brand-feature-icon"><i class="fa-solid fa-bullhorn"></i></span>
+              <div>
+                <b>Fees &amp; announcements</b>
+                <small>Statements, secure payments and official notices.</small>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="brand-footer">
-          Parent Portal · Saint Academy
+          <b>Official school portal</b> · Saint Academy Parent Portal<br>
+          © 2026 Saint Academy
         </div>
       </div>
     </aside>
 
-    <!-- RIGHT: Sign-in form -->
+    <!-- RIGHT: Sign-in -->
     <main class="form-panel">
       <div class="form-wrap">
         <div class="form-heading">
-          <h2>Welcome back</h2>
-          <p>Sign in to your parent account to continue.</p>
+          <div class="form-kicker">Parent Portal</div>
+          <h2>Welcome back.</h2>
+          <p>Sign in to access your child's school information.</p>
         </div>
 
         <div class="form-card">
@@ -729,6 +626,7 @@
             <div class="field">
               <label class="field-label" for="loginId">Email address</label>
               <div class="input-wrap">
+                <i class="fa-regular fa-envelope input-icon" aria-hidden="true"></i>
                 <input
                   type="text"
                   id="loginId"
@@ -743,6 +641,7 @@
             <div class="field">
               <label class="field-label" for="password">Password</label>
               <div class="input-wrap">
+                <i class="fa-solid fa-lock input-icon" aria-hidden="true"></i>
                 <input
                   type="password"
                   id="password"
@@ -775,17 +674,26 @@
             </button>
           </form>
         </div>
+
+        <div class="security-note">
+          <div class="sn-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <b>Your account is protected.</b>
+            Sign in using your registered parent credentials.
+            Need assistance? <a href="mailto:info@saintacademy.edu.ng">Contact the school office</a>.
+          </div>
+        </div>
       </div>
     </main>
   </div>
 
-  <!-- MODAL: Forgot Password -->
+  <!-- MODAL: Password assistance -->
   <div class="modal-overlay" id="forgotModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
       <div class="modal-header">
         <div>
-          <h3 id="forgotTitle">Reset your password</h3>
-          <p>Enter your registered email address. Contact school administration if you need a password reset.</p>
+          <h3 id="forgotTitle"><i class="fa-solid fa-lock"></i> Password assistance</h3>
+          <p>Parent password resets are handled by the school administration. Enter your registered email to view what to do next.</p>
         </div>
         <button class="modal-close" type="button" data-close="forgotModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
       </div>
@@ -794,15 +702,16 @@
         <div class="field">
           <label class="field-label" for="forgotId">Registered email address</label>
           <div class="input-wrap">
+            <i class="fa-regular fa-envelope input-icon" aria-hidden="true"></i>
             <input type="text" id="forgotId" placeholder="Enter registered email address" />
           </div>
           <div class="field-hint">
-            Parent account password resets are handled by the school administration.
+            For security reasons, parent account password resets are completed by the school office after verifying your identity. Contact <a href="mailto:info@saintacademy.edu.ng" style="color:var(--blue); font-weight:600; text-decoration:none;">info@saintacademy.edu.ng</a> or visit the school administration.
           </div>
         </div>
         <div class="modal-actions">
           <button class="btn btn-secondary" type="button" data-close="forgotModal">Cancel</button>
-          <button class="btn btn-primary" type="button" id="sendResetBtn">Request reset help</button>
+          <button class="btn btn-primary" type="button" id="sendResetBtn">Request assistance</button>
         </div>
       </div>
     </div>
