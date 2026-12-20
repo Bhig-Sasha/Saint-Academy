@@ -187,7 +187,7 @@
 
     .section { margin-bottom: 2rem; }
 
-    /* ── 01 · Assignment overview ───────────────────────── */
+    /* 01 · Assignment overview */
     .overview {
       display: grid; grid-template-columns: repeat(4, 1fr);
       gap: 1rem;
@@ -250,118 +250,7 @@
       width: 0; transition: width 1.3s var(--ease) .3s;
     }
 
-    /* ── 02 · Child assignment overview ─────────────────── */
-    .children-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
-      gap: 1rem;
-    }
-    .child-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex; flex-direction: column;
-    }
-    .child-head {
-      display: flex; align-items: center; gap: .9rem;
-      padding: 1.1rem 1.25rem;
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .avatar {
-      width: 44px; height: 44px; border-radius: 13px;
-      background: linear-gradient(135deg,var(--blue),var(--cyan));
-      color: #fff; font-weight: 700; font-size: .82rem;
-      display: grid; place-items: center; flex-shrink: 0;
-    }
-    .child-who { flex: 1; min-width: 0; }
-    .child-name {
-      font-family: 'DM Sans', 'Inter', sans-serif;
-      font-size: 1rem; font-weight: 700; color: var(--navy);
-      line-height: 1.2;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .child-meta {
-      font-size: .76rem; color: var(--muted); margin-top: .1rem;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .child-meta b { color: var(--text); font-weight: 600; }
-    .child-counts {
-      display: flex; gap: .35rem; flex-shrink: 0;
-    }
-    .cc {
-      display: flex; flex-direction: column; align-items: center;
-      min-width: 46px; padding: .3rem .4rem;
-      border-radius: 9px;
-      background: #FAFBFD; border: 1px solid var(--border);
-    }
-    .cc small {
-      font-size: .58rem; font-weight: 700; letter-spacing: .06em;
-      text-transform: uppercase; color: var(--muted);
-    }
-    .cc b {
-      font-family: 'DM Sans', 'Inter', sans-serif;
-      font-size: .95rem; font-weight: 700; color: var(--navy);
-      font-variant-numeric: tabular-nums;
-    }
-    .cc.pending b { color: var(--warn); }
-    .cc.pending small { color: var(--warn); }
-    .cc.overdue b { color: var(--danger); }
-    .cc.overdue small { color: var(--danger); }
-    .cc.submitted b { color: var(--ok); }
-    .cc.submitted small { color: var(--ok); }
-
-    .child-list { flex: 1; padding: .35rem 0; }
-    .mini-row {
-      display: grid;
-      grid-template-columns: 36px minmax(0,1fr) auto;
-      gap: .8rem; align-items: center;
-      padding: .6rem 1.25rem;
-      cursor: pointer;
-      transition: background .2s;
-    }
-    .mini-row:hover { background: #F7FAFD; }
-    .mini-icon {
-      width: 36px; height: 36px; border-radius: 10px;
-      display: grid; place-items: center;
-      border: 1px solid transparent;
-      font-size: .82rem;
-    }
-    .mini-body { min-width: 0; }
-    .mini-subject {
-      font-size: .72rem; font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase; letter-spacing: .05em;
-    }
-    .mini-title {
-      font-size: .88rem; font-weight: 600; color: var(--navy);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .mini-meta {
-      font-size: .74rem; color: var(--muted); margin-top: .1rem;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .mini-side {
-      display: flex; flex-direction: column; align-items: flex-end; gap: .25rem;
-    }
-    .mini-due {
-      font-size: .72rem; color: var(--muted);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-    .mini-due.late { color: var(--danger); font-weight: 600; }
-
-    .child-more {
-      padding: .85rem 1.25rem;
-      border-top: 1px solid var(--border-soft);
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .child-empty {
-      padding: 1.25rem;
-      color: var(--muted); font-size: .86rem; font-style: italic;
-    }
-
-    /* ── 03 · Search + filters toolbar ──────────────────── */
+    /* Filters toolbar */
     .toolbar {
       background: #fff; border: 1px solid var(--border);
       border-radius: 16px; padding: 1rem 1.25rem;
@@ -434,7 +323,7 @@
     .select:hover { border-color: var(--blue); }
     .select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(52,120,200,.15); }
 
-    /* ── 04 · Assignment directory ──────────────────────── */
+    /* 03 · Assignment directory */
     .panel {
       background: #fff; border: 1px solid var(--border);
       border-radius: 16px; overflow: hidden;
@@ -533,53 +422,6 @@
     .badge.overdue { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
     .badge.reviewed { background: var(--cyan-bg); color: var(--ok); border-color: var(--cyan-border); }
 
-    /* ── 05 · Upcoming deadlines ────────────────────────── */
-    .deadline-list { display: flex; flex-direction: column; }
-    .deadline-row {
-      display: grid;
-      grid-template-columns: 46px minmax(0,1fr) auto auto;
-      gap: 1rem; align-items: center;
-      padding: .9rem 1.35rem;
-      border-bottom: 1px solid var(--border-soft);
-      cursor: pointer;
-      transition: background .2s;
-    }
-    .deadline-row:last-child { border-bottom: 0; }
-    .deadline-row:hover { background: #F7FAFD; }
-
-    .d-icon {
-      width: 46px; height: 46px; border-radius: 12px;
-      display: grid; place-items: center;
-      border: 1px solid transparent;
-      font-size: .95rem;
-    }
-    .d-icon.pending { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
-    .d-icon.overdue { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
-    .d-title {
-      font-size: .9rem; font-weight: 600; color: var(--navy);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .d-meta {
-      font-size: .76rem; color: var(--muted); margin-top: .1rem;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .d-when {
-      text-align: right; white-space: nowrap;
-    }
-    .d-due {
-      font-size: .78rem; color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-    .chip {
-      display: inline-block;
-      font-size: .68rem; font-weight: 700;
-      padding: .18rem .55rem; border-radius: 99px;
-      white-space: nowrap;
-    }
-    .chip.urgent { background: var(--danger-bg); color: var(--danger); }
-    .chip.soon { background: var(--warn-bg); color: var(--warn); }
-    .chip.normal { background: var(--info-bg); color: var(--info); }
-
     /* Skeleton */
     .sk {
       background: linear-gradient(90deg,#E5ECF5,#F6F9FD,#E5ECF5);
@@ -593,13 +435,8 @@
       gap: 1rem; margin-bottom: 1.5rem;
     }
     .sk-overview .sk { height: 100px; }
-    .sk-children {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
-      gap: 1rem; margin-bottom: 1.5rem;
-    }
-    .sk-children .sk { height: 220px; }
     .sk-toolbar { height: 70px; margin-bottom: 1.5rem; }
-    .sk-list { height: 300px; }
+    .sk-list { height: 320px; }
 
     .page-content { display: none; }
     .loaded .page-content { display: block; }
@@ -792,8 +629,6 @@
     /* Responsive */
     @media (max-width: 1100px) {
       .overview { grid-template-columns: repeat(2, 1fr); }
-      .children-grid { grid-template-columns: 1fr; }
-      .sk-children { grid-template-columns: 1fr; }
     }
     @media (max-width: 820px) {
       body { flex-direction: column; }
@@ -815,7 +650,6 @@
       .overview { grid-template-columns: 1fr 1fr; gap: .75rem; }
       .ov-card { padding: .95rem 1rem; }
       .ov-value { font-size: 1.45rem; }
-      .child-counts { display: none; }
       .a-row {
         grid-template-columns: 40px minmax(0,1fr) 14px;
         padding: .85rem 1rem;
@@ -823,12 +657,6 @@
       .a-icon { width: 40px; height: 40px; }
       .a-side { grid-column: 2/-1; flex-direction: row; justify-content: space-between; align-items: center; }
       .a-go { grid-row: 1; grid-column: 3; }
-      .deadline-row {
-        grid-template-columns: 40px minmax(0,1fr) auto;
-        padding: .85rem 1rem;
-      }
-      .d-icon { width: 40px; height: 40px; }
-      .d-when { grid-column: 2/-1; text-align: left; }
       .dgrid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -910,9 +738,6 @@
           <div class="sk-overview">
             <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
           </div>
-          <div class="sk-children">
-            <div class="sk"></div><div class="sk"></div>
-          </div>
           <div class="sk sk-toolbar"></div>
           <div class="sk sk-list"></div>
         </div>
@@ -946,12 +771,7 @@
             </div>
           </section>
 
-          <!-- 02 · Child assignment overview -->
-          <section class="section">
-            <div class="children-grid" id="childrenGrid"></div>
-          </section>
-
-          <!-- 03 · Search + filters -->
+          <!-- 02 · Search + filters -->
           <section class="section">
             <div class="toolbar">
               <div class="search-wrap">
@@ -982,7 +802,7 @@
             </div>
           </section>
 
-          <!-- 04 · Assignment directory -->
+          <!-- 03 · Assignment directory -->
           <section class="section">
             <div class="panel">
               <div class="panel-head">
@@ -990,17 +810,6 @@
                 <span class="panel-meta" id="assignMeta">0 records</span>
               </div>
               <div class="directory" id="assignList"></div>
-            </div>
-          </section>
-
-          <!-- 05 · Upcoming deadlines -->
-          <section class="section">
-            <div class="panel">
-              <div class="panel-head">
-                <span class="panel-title">Upcoming deadlines</span>
-                <span class="panel-meta" id="deadlineMeta">0 assignments</span>
-              </div>
-              <div class="deadline-list" id="deadlineList"></div>
             </div>
           </section>
 
@@ -1040,21 +849,18 @@
   </div>
 
   <script type="module">
-    /* CONFIG */
     const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
     const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
     const ACCESS_TOKEN = sessionStorage.getItem('saintAcademy_access_token');
     if (!ACCESS_TOKEN) window.location.replace('/parent/login');
 
-    /* HELPERS */
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pad = (v) => String(v).padStart(2, '0');
-    const initials = (n) => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
     const sameId = (a, b) => String(a) === String(b);
 
     const formatDate = (iso) => {
@@ -1071,16 +877,6 @@
       return Math.round((tgt - today) / 86400000);
     }
 
-    function countdown(iso) {
-      const diff = daysUntil(iso);
-      if (diff < 0) return { text: `${Math.abs(diff)} day${Math.abs(diff) !== 1 ? 's' : ''} overdue`, cls: 'urgent', diff };
-      if (diff === 0) return { text: 'Due today', cls: 'urgent', diff };
-      if (diff === 1) return { text: '1 day left', cls: 'urgent', diff };
-      if (diff <= 3) return { text: `${diff} days left`, cls: 'soon', diff };
-      return { text: `${diff} days left`, cls: 'normal', diff };
-    }
-
-    /* Derived overdue — parent does not modify DB */
     function effStatus(a) {
       if (a.status === 'Pending' && daysUntil(a.due_date) < 0) return 'Overdue';
       return a.status || 'Pending';
@@ -1212,9 +1008,7 @@
         firstLoad = false;
       } catch (err) {
         console.error('Assignments load failed:', err);
-        $('childrenGrid').innerHTML = `<div class="empty"><i class="fa-regular fa-face-frown"></i>We couldn't load children.</div>`;
-        $('assignList').innerHTML = `<div class="empty">Couldn't load assignments.</div>`;
-        $('deadlineList').innerHTML = `<div class="empty">Couldn't load deadlines.</div>`;
+        $('assignList').innerHTML = `<div class="empty"><i class="fa-regular fa-face-frown"></i>Couldn't load assignments. Refresh the page to try again.</div>`;
         main.classList.add('loaded');
       }
     }
@@ -1232,7 +1026,6 @@
       filterSubject.value = state.subject;
     }
 
-    /* Filters: directory-scoped (student + subject + search). Status applied separately. */
     function scoped() {
       const q = state.search.trim().toLowerCase();
       return allAssignments.filter(a =>
@@ -1242,7 +1035,7 @@
       );
     }
 
-    /* 01 · Assignment overview */
+    /* 01 · Overview */
     function renderStats() {
       const total = allAssignments.length;
       const count = (s) => allAssignments.filter(a => effStatus(a) === s).length;
@@ -1265,70 +1058,7 @@
       });
     }
 
-    /* 02 · Child assignment overview */
-    function renderChildren() {
-      if (children.length === 0) {
-        $('childrenGrid').innerHTML = `<div class="empty"><i class="fa-regular fa-folder-open"></i>No children linked to your account.</div>`;
-        return;
-      }
-
-      $('childrenGrid').innerHTML = children.map(c => {
-        const own = allAssignments.filter(a => sameId(a.student.id, c.id));
-        const pending = own.filter(a => effStatus(a) === 'Pending').length;
-        const overdue = own.filter(a => effStatus(a) === 'Overdue').length;
-        const submitted = own.filter(a => ['Submitted', 'Reviewed'].includes(effStatus(a))).length;
-
-        // Most urgent: overdue first, then pending by earliest due
-        const focus = [...own]
-          .filter(a => ['Pending', 'Overdue'].includes(effStatus(a)))
-          .sort((a, b) => new Date(a.due_date) - new Date(b.due_date))
-          .slice(0, 3);
-
-        const focusHtml = focus.length
-          ? focus.map(a => {
-              const st = effStatus(a);
-              const tone = st.toLowerCase();
-              const late = st === 'Overdue';
-              return `
-                <div class="mini-row" role="button" tabindex="0" data-id="${esc(a.id)}">
-                  <div class="mini-icon a-icon ${tone}"><i class="fa-solid ${subjectIcon(a.subject)}"></i></div>
-                  <div class="mini-body">
-                    <div class="mini-subject">${esc(a.subject || '—')}</div>
-                    <div class="mini-title">${esc(a.title)}</div>
-                    <div class="mini-meta">Due ${esc(formatDate(a.due_date))}</div>
-                  </div>
-                  <div class="mini-side">
-                    <span class="badge ${tone}">${esc(st)}</span>
-                  </div>
-                </div>`;
-            }).join('')
-          : `<div class="child-empty">No pending or overdue work. Everything is caught up.</div>`;
-
-        return `<article class="child-card">
-          <div class="child-head">
-            <div class="avatar">${esc(initials(c.full_name))}</div>
-            <div class="child-who">
-              <div class="child-name">${esc(c.full_name)}</div>
-              <div class="child-meta">${esc(c.class || '—')} · <b>${esc(c.admission_no || '—')}</b></div>
-            </div>
-            <div class="child-counts">
-              <div class="cc pending"><small>Pending</small><b>${pending}</b></div>
-              <div class="cc overdue"><small>Overdue</small><b>${overdue}</b></div>
-              <div class="cc submitted"><small>Done</small><b>${submitted}</b></div>
-            </div>
-          </div>
-          <div class="child-list">${focusHtml}</div>
-          <div class="child-more">
-            <button class="btn btn-secondary" data-view-child="${esc(c.id)}">
-              View all assignments <i class="fa-solid fa-arrow-right"></i>
-            </button>
-            <span class="panel-meta">${own.length} total</span>
-          </div>
-        </article>`;
-      }).join('');
-    }
-
-    /* 04 · Assignment directory */
+    /* 03 · Directory */
     function renderAssignments() {
       const rows = scoped()
         .filter(a => state.status === 'all' || effStatus(a) === state.status)
@@ -1352,7 +1082,7 @@
               <div class="a-title">${esc(a.title)}</div>
               <div class="a-meta">
                 <span><i class="fa-solid fa-book"></i>${esc(a.subject || '—')}</span>
-                <span><i class="fa-solid fa-user"></i>${esc(a.student.full_name || '')}</span>
+                <span><i class="fa-solid fa-user"></i>${esc(a.student.full_name || '')}${a.student.class ? ', ' + esc(a.student.class) : ''}</span>
               </div>
             </div>
             <div class="a-side">
@@ -1364,45 +1094,9 @@
       }).join('');
     }
 
-    /* 05 · Upcoming deadlines */
-    function renderDeadlines() {
-      const upcoming = scoped()
-        .filter(a => ['Pending', 'Overdue'].includes(effStatus(a)))
-        .sort((a, b) => new Date(a.due_date) - new Date(b.due_date))
-        .slice(0, 6);
-
-      $('deadlineMeta').textContent = `${upcoming.length} assignment${upcoming.length === 1 ? '' : 's'}`;
-
-      if (upcoming.length === 0) {
-        $('deadlineList').innerHTML = `<div class="empty"><i class="fa-regular fa-circle-check"></i>You're all caught up. No deadlines coming.</div>`;
-        return;
-      }
-
-      $('deadlineList').innerHTML = upcoming.map(a => {
-        const st = effStatus(a);
-        const cd = countdown(a.due_date);
-        const tone = st.toLowerCase();
-        return `
-          <div class="deadline-row" role="button" tabindex="0" data-id="${esc(a.id)}">
-            <div class="d-icon ${tone}"><i class="fa-solid ${subjectIcon(a.subject)}"></i></div>
-            <div>
-              <div class="d-title">${esc(a.title)}</div>
-              <div class="d-meta">${esc(a.student.full_name || '')} · ${esc(a.subject || '—')}</div>
-            </div>
-            <div class="d-when">
-              <div class="d-due">${esc(formatDate(a.due_date))}</div>
-              <span class="chip ${cd.cls}">${cd.text}</span>
-            </div>
-            <i class="fa-solid fa-chevron-right a-go"></i>
-          </div>`;
-      }).join('');
-    }
-
     function renderAll() {
       renderStats();
-      renderChildren();
       renderAssignments();
-      renderDeadlines();
     }
 
     /* Drawer */
@@ -1414,7 +1108,6 @@
       if (!a) return;
       const s = a.student;
       const st = effStatus(a);
-      const cd = countdown(a.due_date);
       const done = st === 'Submitted' || st === 'Reviewed';
       const tone = st.toLowerCase();
 
@@ -1434,8 +1127,14 @@
         ? `<div class="fb"><em>"${esc(a.feedback || '—')}"</em>${a.score ? `<div class="score"><span>Score</span><b>${esc(a.score)}</b></div>` : ''}</div>`
         : `<div class="muted-i">Your child's teacher hasn't added feedback yet.</div>`;
 
+      const diff = daysUntil(a.due_date);
+      const bannerText = done
+        ? `${st} by the school`
+        : diff < 0 ? `${Math.abs(diff)} day${Math.abs(diff) !== 1 ? 's' : ''} overdue`
+        : diff === 0 ? 'Due today'
+        : diff === 1 ? '1 day left'
+        : `${diff} days left`;
       const bannerIcon = st === 'Overdue' ? 'fa-triangle-exclamation' : done ? 'fa-circle-check' : 'fa-hourglass-half';
-      const bannerText = done ? `${st} by the school` : cd.text;
 
       drawerBody.innerHTML = `
         <section class="d-sec">
@@ -1478,43 +1177,17 @@
       if (att) toast(`Downloading ${att.dataset.name}…`);
     });
 
-    /* Delegated row opening */
-    const bindOpen = (container, selector) => {
-      container.addEventListener('click', (e) => {
-        const el = e.target.closest(selector);
-        if (el) openAssignment(el.dataset.id);
-      });
-      container.addEventListener('keydown', (e) => {
-        const el = e.target.closest(selector);
-        if (el && (e.key === 'Enter' || e.key === ' ')) {
-          e.preventDefault();
-          openAssignment(el.dataset.id);
-        }
-      });
-    };
-    bindOpen($('childrenGrid'), '.mini-row');
-    bindOpen($('assignList'), '.a-row');
-    bindOpen($('deadlineList'), '.deadline-row');
-
-    /* "View all assignments" on child card — jump to directory pre-filtered by child */
-    $('childrenGrid').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-view-child]');
-      if (!btn) return;
-      state.student = btn.dataset.viewChild;
-      state.status = 'all';
-      state.subject = 'all';
-      state.search = '';
-      filterStudent.value = state.student;
-      filterSubject.value = 'all';
-      searchInput.value = '';
-      document.querySelectorAll('#statusTabs .tab').forEach(t => {
-        t.classList.toggle('active', t.dataset.status === 'all');
-      });
-      renderStats();
-      renderAssignments();
-      renderDeadlines();
-      // scroll to directory
-      $('assignList').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    /* Row click → open drawer */
+    $('assignList').addEventListener('click', (e) => {
+      const row = e.target.closest('.a-row');
+      if (row) openAssignment(row.dataset.id);
+    });
+    $('assignList').addEventListener('keydown', (e) => {
+      const row = e.target.closest('.a-row');
+      if (row && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        openAssignment(row.dataset.id);
+      }
     });
 
     /* Filters */
@@ -1537,7 +1210,6 @@
       state.search = e.target.value;
       renderStats();
       renderAssignments();
-      renderDeadlines();
     });
 
     /* Sign out */
