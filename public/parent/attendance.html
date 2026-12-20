@@ -188,39 +188,8 @@
       font-weight: 700; font-size: 1.55rem; color: var(--navy);
       letter-spacing: -0.025em; line-height: 1.15;
     }
-    .page-subhead {
-      font-size: 0.88rem; color: var(--muted);
-      max-width: 520px; margin-top: .25rem;
-    }
-    .updated-line {
-      font-size: .76rem; color: #8293A8; margin-top: .45rem;
-      display: inline-flex; align-items: center; gap: .35rem;
-    }
-    .updated-line i { font-size: .55rem; color: var(--cyan); }
 
-    /* Filters */
-    .filters {
-      background: #fff; border: 1px solid var(--border);
-      border-radius: 14px; padding: .85rem 1rem;
-      display: flex; flex-wrap: wrap; gap: .8rem 1rem;
-      align-items: flex-end; margin-bottom: 1.1rem;
-    }
-    .filter-group { display: flex; flex-direction: column; gap: .3rem; min-width: 150px; flex: 1; }
-    .filter-label {
-      font-size: .68rem; font-weight: 600; color: var(--muted);
-      text-transform: uppercase; letter-spacing: .06em;
-    }
-    .select {
-      font-family: inherit; font-size: .86rem; color: var(--text);
-      background: #fff url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%3E%3Cpath%20fill%3D%22%23718096%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E") no-repeat right .75rem center;
-      border: 1px solid var(--border); border-radius: 9px;
-      padding: .55rem 2rem .55rem .8rem; appearance: none;
-      cursor: pointer; width: 100%; transition: border-color .2s;
-    }
-    .select:hover { border-color: var(--border-strong); }
-    .select:focus { outline: none; border-color: var(--blue); }
-
-    /* Summary */
+    /* Summary cards — now FIRST */
     .summary {
       display: grid; grid-template-columns: 1.45fr 1fr 1fr 1fr;
       gap: .9rem; margin-bottom: 1.15rem;
@@ -252,6 +221,28 @@
       font-variant-numeric: tabular-nums;
     }
     .stat-sub { font-size: .72rem; color: var(--muted); }
+
+    /* Filters — after the cards */
+    .filters {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 14px; padding: .85rem 1rem;
+      display: flex; flex-wrap: wrap; gap: .8rem 1rem;
+      align-items: flex-end; margin-bottom: 1.1rem;
+    }
+    .filter-group { display: flex; flex-direction: column; gap: .3rem; min-width: 150px; flex: 1; }
+    .filter-label {
+      font-size: .68rem; font-weight: 600; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .06em;
+    }
+    .select {
+      font-family: inherit; font-size: .86rem; color: var(--text);
+      background: #fff url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%3E%3Cpath%20fill%3D%22%23718096%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E") no-repeat right .75rem center;
+      border: 1px solid var(--border); border-radius: 9px;
+      padding: .55rem 2rem .55rem .8rem; appearance: none;
+      cursor: pointer; width: 100%; transition: border-color .2s;
+    }
+    .select:hover { border-color: var(--border-strong); }
+    .select:focus { outline: none; border-color: var(--blue); }
 
     /* Overview panel */
     .panel {
@@ -327,19 +318,6 @@
     }
     .view-details i { font-size: .62rem; transition: transform .25s var(--ease); }
     .view-details:hover i { transform: translateX(3px); }
-
-    /* Badges */
-    .badge {
-      font-size: .64rem; font-weight: 700;
-      padding: .15rem .55rem; border-radius: 99px;
-      border: 1px solid transparent; white-space: nowrap;
-      text-transform: uppercase; letter-spacing: .04em;
-    }
-    .badge.present { background: var(--cyan-bg); color: var(--ok); border-color: var(--cyan-border); }
-    .badge.absent  { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
-    .badge.late    { background: var(--late-bg); color: var(--late); border-color: var(--late-border); }
-    .badge.excused { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
-    .badge.none    { background: #FAFBFD; color: var(--muted); border-color: var(--border); }
 
     /* Empty + skeleton */
     .empty { padding: 2.2rem 1.5rem; text-align: center; color: var(--muted); font-size: .88rem; }
@@ -431,7 +409,7 @@
       margin-bottom: .55rem; text-transform: uppercase; letter-spacing: .06em;
     }
 
-    /* Report sheet look */
+    /* Report sheet */
     .report-sheet {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -540,7 +518,7 @@
     .sheet-table .status-dot.excused { background: var(--info); }
     .sheet-table .status-dot.none    { background: #B7C6DA; }
 
-    /* Totals strip (shown once, below the table) */
+    /* Totals strip */
     .totals-strip {
       display: flex;
       flex-wrap: wrap;
@@ -736,7 +714,6 @@
         margin: 0 !important;
       }
 
-      /* Whole report on one page */
       .report-sheet {
         border: none !important;
         border-radius: 0 !important;
@@ -756,7 +733,6 @@
         break-inside: avoid;
       }
 
-      /* Header */
       .sheet-head {
         border-bottom: 2px solid var(--navy) !important;
         padding-bottom: 6px !important;
@@ -772,7 +748,6 @@
         padding: 2px 8px !important;
       }
 
-      /* Bio */
       .sheet-bio {
         border-bottom: 1px solid var(--border) !important;
         padding-bottom: 6px !important;
@@ -790,7 +765,6 @@
       .dl { color: var(--muted) !important; font-size: 6.5pt !important; }
       .dv { color: var(--text) !important; font-size: 8pt !important; }
 
-      /* Summary tiles */
       .tiles { gap: 4px !important; margin-bottom: 8px !important; }
       .tile {
         background: #FAFBFD !important;
@@ -803,14 +777,12 @@
       .tile.absent  b { color: var(--danger) !important; }
       .tile.late    b { color: var(--late) !important; }
 
-      /* Monthly bars */
       .month-row { grid-template-columns: 110px 1fr 36px !important; font-size: 8pt !important; gap: 4px !important; }
       .month-label { color: var(--navy) !important; }
       .month-bar { background: #EAF0F7 !important; height: 5px !important; }
       .month-bar span { background: linear-gradient(90deg,#3f7fc4,#2aa8b4) !important; }
       .month-pct { color: var(--navy) !important; }
 
-      /* Attendance register — compact, no break, no repeat footer */
       .sheet-table {
         font-size: 7.5pt !important;
         border-collapse: collapse !important;
@@ -844,7 +816,6 @@
       .sheet-table .status-dot.excused { background: var(--info) !important; }
       .sheet-table .status-dot.none    { background: #B7C6DA !important; }
 
-      /* Totals strip — shown once, below table */
       .totals-strip {
         display: flex !important;
         flex-wrap: wrap !important;
@@ -862,7 +833,6 @@
       }
       .totals-strip span { white-space: nowrap; }
 
-      /* Remarks + note */
       .remarks-block { grid-template-columns: 1fr 1fr !important; gap: 6px !important; }
       .remark-box {
         background: #FAFBFD !important;
@@ -879,7 +849,6 @@
         margin-top: 5px !important;
       }
 
-      /* Signatures */
       .signature-row {
         border-top: 1px solid var(--border) !important;
         margin-top: 8px !important;
@@ -955,36 +924,16 @@
       <section class="heading">
         <div class="crumbs">Parent portal <i class="fa-solid fa-chevron-right"></i> Attendance</div>
         <h1 class="page-title">Attendance</h1>
-        <p class="page-subhead">Track presence, absences and late arrivals.</p>
-        <div class="updated-line"><i class="fa-solid fa-circle"></i><span id="updatedLine">Loading records…</span></div>
       </section>
 
       <div class="page-skeleton">
-        <div class="sk sk-bar"></div>
         <div class="sk-summary"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+        <div class="sk sk-bar"></div>
         <div class="sk sk-panel"></div>
       </div>
 
       <div class="page-content">
-        <section class="filters">
-          <div class="filter-group">
-            <label class="filter-label" for="filterSession">Session</label>
-            <select class="select" id="filterSession"></select>
-          </div>
-          <div class="filter-group">
-            <label class="filter-label" for="filterTerm">Term</label>
-            <select class="select" id="filterTerm">
-              <option value="First Term">First Term</option>
-              <option value="Second Term">Second Term</option>
-              <option value="Third Term">Third Term</option>
-            </select>
-          </div>
-          <div class="filter-group">
-            <label class="filter-label" for="filterStudent">Student</label>
-            <select class="select" id="filterStudent"><option value="all">All children</option></select>
-          </div>
-        </section>
-
+        <!-- Summary cards FIRST -->
         <section class="summary">
           <div class="stat primary">
             <div class="stat-label">Attendance rate</div>
@@ -1005,6 +954,26 @@
             <div class="stat-label">Late arrivals</div>
             <div class="stat-value" id="statLate">—</div>
             <div class="stat-sub">Recorded lates</div>
+          </div>
+        </section>
+
+        <!-- Filters AFTER the cards -->
+        <section class="filters">
+          <div class="filter-group">
+            <label class="filter-label" for="filterSession">Session</label>
+            <select class="select" id="filterSession"></select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="filterTerm">Term</label>
+            <select class="select" id="filterTerm">
+              <option value="First Term">First Term</option>
+              <option value="Second Term">Second Term</option>
+              <option value="Third Term">Third Term</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="filterStudent">Student</label>
+            <select class="select" id="filterStudent"><option value="all">All children</option></select>
           </div>
         </section>
 
@@ -1087,6 +1056,26 @@
       const d = new Date(iso);
       if (isNaN(d)) return iso;
       return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    };
+
+    /* Date → term / session fallback helpers */
+    const termFromDate = (iso) => {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (isNaN(d)) return '';
+      const m = d.getMonth() + 1;
+      if (m >= 9 && m <= 12) return 'First Term';
+      if (m >= 1 && m <= 3)  return 'Second Term';
+      if (m >= 4 && m <= 7)  return 'Third Term';
+      return 'Vacation';
+    };
+    const sessionFromDate = (iso) => {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (isNaN(d)) return '';
+      const y = d.getFullYear();
+      const m = d.getMonth() + 1;
+      return m >= 9 ? `${y}/${y + 1}` : `${y - 1}/${y}`;
     };
 
     let toastTimer;
@@ -1244,32 +1233,26 @@
               status: r.status || '—',
               arrival: r.arrival_time || r.arrival || '—',
               remark: r.note || r.remark || '',
-              term: state.term,
-              session: state.session || '',
+              // Prefer DB columns; fall back to deriving from date
+              term: r.term || termFromDate(r.date),
+              session: r.session || sessionFromDate(r.date),
               isSchoolDay: isSchoolDay(r.date || ''),
             });
           }
         }
 
+        // Pick the most recent session that actually has data
         if (!state.session) {
-          const sessions = [...new Set(state.records.map(r => r.session).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+          const sessions = [...new Set(state.records.map(r => r.session).filter(Boolean))]
+            .sort((a, b) => b.localeCompare(a));
           const y = new Date().getFullYear();
           state.session = sessions[0] || `${y}/${y + 1}`;
         }
 
         populateSessionFilter();
         populateStudentFilter();
+        ensureTermHasData();
         renderAll();
-
-        const allDates = state.records.map(r => new Date(r.date)).filter(d => !isNaN(d));
-        if (allDates.length) {
-          const latest = new Date(Math.max(...allDates));
-          const days = Math.round((Date.now() - latest) / 86400000);
-          const when = days <= 0 ? 'today' : days === 1 ? 'yesterday' : `${days} days ago`;
-          $('updatedLine').textContent = `Last record ${when} · ${state.records.length} entries loaded`;
-        } else {
-          $('updatedLine').textContent = 'No attendance records yet';
-        }
 
         main.classList.add('loaded');
         state.loadedOnce = true;
@@ -1277,6 +1260,24 @@
         $('overviewBody').innerHTML = `<tr><td colspan="6"><div class="empty"><i class="fa-regular fa-face-frown"></i>Couldn't load attendance. Refresh to try again.</div></td></tr>`;
         main.classList.add('loaded');
         toast(err.message || 'Failed to load attendance');
+      }
+    }
+
+    /* If the selected term has no rows for the selected session,
+       fall back to the first term that does (so the table is never empty on load). */
+    function ensureTermHasData() {
+      const has = (term) => state.records.some(r =>
+        (!state.session || r.session === state.session) &&
+        r.term === term
+      );
+      if (has(state.term)) return;
+      for (const candidate of ['First Term', 'Second Term', 'Third Term']) {
+        if (has(candidate)) {
+          state.term = candidate;
+          const sel = $('filterTerm');
+          if (sel && [...sel.options].some(o => o.value === candidate)) sel.value = candidate;
+          return;
+        }
       }
     }
 
@@ -1358,9 +1359,19 @@
 
     function renderAll() { renderSummary(); renderOverviewTable(); }
 
-    $('filterSession').addEventListener('change', (e) => { state.session = e.target.value; renderAll(); });
-    $('filterTerm').addEventListener('change', (e) => { state.term = e.target.value; renderAll(); });
-    $('filterStudent').addEventListener('change', (e) => { state.studentFilter = e.target.value; renderAll(); });
+    $('filterSession').addEventListener('change', (e) => {
+      state.session = e.target.value;
+      ensureTermHasData();
+      renderAll();
+    });
+    $('filterTerm').addEventListener('change', (e) => {
+      state.term = e.target.value;
+      renderAll();
+    });
+    $('filterStudent').addEventListener('change', (e) => {
+      state.studentFilter = e.target.value;
+      renderAll();
+    });
 
     $('overviewBody').addEventListener('click', (e) => {
       const row = e.target.closest('tr[data-student]');
@@ -1406,7 +1417,7 @@
             </div>`;
         }).join('') || `<div style="color:var(--muted); font-size:.82rem; font-style:italic;">No monthly data.</div>`;
 
-      // Full attendance register (no tfoot — totals go below)
+      // Attendance register (no tfoot — totals go below)
       const tableRows = own.map(r => {
         const tone = toneOf(r.status);
         return `
