@@ -240,23 +240,7 @@
     .t-reviewed { background: var(--cyan-bg); color: var(--ok); border-color: var(--cyan-border); }
     .t-total { background: #E8EEF7; color: var(--navy); }
 
-    /* Welcome, hero, schedule, panels */
-    .welcome {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem;
-    }
-    .welcome h1 {
-      font-size: clamp(1.35rem,2.4vw,1.7rem);
-      font-weight: 800; color: var(--navy);
-      letter-spacing: -.02em;
-      animation: slideIn .6s var(--ease) both;
-      overflow-wrap: anywhere;
-    }
-    .welcome p {
-      font-size: .9rem; color: var(--muted);
-      animation: slideIn .6s var(--ease) .08s both;
-    }
-
+    /* Hero */
     .hero {
       position: relative; overflow: hidden;
       border-radius: 20px; padding: 1.7rem 2rem; color: #fff;
@@ -290,6 +274,16 @@
       font-size: 5.5rem; color: rgba(255,255,255,.1);
     }
 
+    /* Hero row — name + chips on left, date pill on right */
+    .hero-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-main { flex: 1; min-width: 0; }
+
     .hero-title {
       font-size: clamp(1.4rem,2.6vw,1.9rem);
       font-weight: 800; letter-spacing: -.02em;
@@ -310,6 +304,21 @@
     @keyframes pop {
       from { opacity: 0; transform: scale(.6); }
       to { opacity: 1; transform: none; }
+    }
+
+    .hero-date {
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      font-size: .95rem;
+      font-weight: 600;
+      color: #D0DEF0;
+      white-space: nowrap;
+      padding: .35rem .95rem;
+      border-radius: 99px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      backdrop-filter: blur(4px);
+      align-self: flex-start;
+      flex-shrink: 0;
     }
 
     .layout {
@@ -415,32 +424,6 @@
     .resp-title { font-weight: 700; color: var(--navy); font-size: .9rem; }
     .resp-desc { font-size: .8rem; color: var(--muted); }
     .resp-side { display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; }
-
-    .qa {
-      display: grid; grid-template-columns: repeat(4,1fr);
-      gap: .8rem; padding: 1.15rem 1.35rem;
-    }
-    .qbtn {
-      display: flex; flex-direction: column; align-items: center; gap: .6rem;
-      padding: 1.1rem .5rem;
-      border: 1px solid var(--border); border-radius: 14px;
-      background: var(--bg); color: var(--navy);
-      font-family: inherit; font-size: .84rem; font-weight: 600;
-      cursor: pointer; text-align: center;
-      transition: transform .35s var(--ease), border-color .2s, background .2s, box-shadow .35s;
-    }
-    .qbtn:hover {
-      transform: translateY(-4px); background: #fff;
-      border-color: var(--cyan);
-      box-shadow: 0 16px 28px -16px rgba(20,43,74,.35);
-    }
-    .qbtn i {
-      width: 42px; height: 42px; display: grid; place-items: center;
-      border-radius: 12px; background: var(--cyan-bg); color: var(--ok);
-      font-size: 1rem;
-      transition: transform .45s var(--ease), background .3s, color .3s;
-    }
-    .qbtn:hover i { transform: rotate(-8deg) scale(1.1); background: var(--cyan); color: #fff; }
 
     .ann {
       display: flex; gap: .9rem; align-items: center;
@@ -578,7 +561,6 @@
       .topbar { padding: .8rem 1.5rem; }
       .main { padding: 1.5rem; }
       .stats, .sk-stats { grid-template-columns: 1fr 1fr; }
-      .qa { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 820px) {
       body { flex-direction: column; }
@@ -606,6 +588,8 @@
       .lesson:not(:last-child)::after { left: calc(52px + .6rem + 6px); }
       .resp { flex-direction: column; }
       .resp-side { flex-direction: row; align-items: center; justify-content: space-between; }
+      .hero-row { flex-direction: column; align-items: stretch; gap: 1rem; }
+      .hero-date { align-self: flex-start; font-size: .85rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -704,17 +688,15 @@
 
       <!-- CONTENT -->
       <div class="page-content">
-        <section class="welcome">
-          <div>
-            <h1 id="welcomeName">Welcome</h1>
-            <p id="welcomeMeta">—</p>
-          </div>
-        </section>
-
         <section class="hero reveal" style="--i:0">
           <i class="fa-solid fa-chalkboard-user hero-art"></i>
-          <div class="hero-title" id="bannerTitle">—</div>
-          <div class="hero-chips" id="bannerChips"></div>
+          <div class="hero-row">
+            <div class="hero-main">
+              <div class="hero-title" id="bannerTitle">—</div>
+              <div class="hero-chips" id="bannerChips"></div>
+            </div>
+            <div class="hero-date" id="heroDate">—</div>
+          </div>
         </section>
 
         <section class="stats">
@@ -751,16 +733,6 @@
         </section>
 
         <section class="panel stack reveal" style="--i:7">
-          <div class="panel-header"><span class="panel-title"><i class="fa-solid fa-bolt"></i>Quick actions</span></div>
-          <div class="qa">
-            <button class="qbtn" data-go="attendance"><i class="fa-solid fa-calendar-check"></i>Record attendance</button>
-            <button class="qbtn" data-go="assignments"><i class="fa-solid fa-book-open"></i>Create assignment</button>
-            <button class="qbtn" data-go="results"><i class="fa-solid fa-graduation-cap"></i>Upload results</button>
-            <button class="qbtn" data-go="notes"><i class="fa-solid fa-pen-to-square"></i>Write lesson note</button>
-          </div>
-        </section>
-
-        <section class="panel stack reveal" style="--i:8">
           <div class="panel-header">
             <span class="panel-title"><i class="fa-solid fa-bullhorn"></i>Recent announcements</span>
             <button class="link" data-go="announcements">View all <i class="fa-solid fa-arrow-right"></i></button>
@@ -938,11 +910,6 @@
     /* Load */
     let firstLoad = true;
 
-    function greetingForHour(h) {
-      if (h < 12) return 'Good morning';
-      if (h < 17) return 'Good afternoon';
-      return 'Good evening';
-    }
     function formatLongDate(d) {
       return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     }
@@ -977,16 +944,13 @@
         const full = `${title ? title + ' ' : ''}${name}`;
         const now = new Date();
 
-        /* Welcome row — no "Active" pill, no topbar name block */
-        $('welcomeName').textContent = `${greetingForHour(now.getHours())}, ${full}`;
-        $('welcomeMeta').textContent = `${formatLongDate(now)}, Academic Session ${school?.session || '—'}`;
-
-        /* Hero banner — full staff name as the title, chips stay beneath */
+        /* Hero — name on left, date pill on right */
         const formClass = staff?.form_class || stats?.form_class;
         const classesCount = stats?.classes_count ?? 0;
         const subjectsCount = stats?.subjects_count ?? 0;
 
         $('bannerTitle').textContent = full;
+        $('heroDate').textContent = formatLongDate(now);
 
         const chips = [`${classesCount} assigned class${classesCount === 1 ? '' : 'es'}`];
         if (subjectsCount > 0) chips.push(`${subjectsCount} subject${subjectsCount === 1 ? '' : 's'}`);
