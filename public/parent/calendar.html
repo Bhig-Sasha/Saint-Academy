@@ -249,7 +249,6 @@
       border: 1px solid rgba(255,255,255,.2);
     }
 
-    /* Filters inside Today card */
     .today-filters {
       display: flex; gap: .6rem; flex-wrap: wrap;
       justify-content: flex-end;
@@ -314,10 +313,10 @@
       white-space: nowrap;
     }
 
-    /* Weekly timetable */
+    /* ── Child cards (class + exam combined) ─────────────── */
     .children {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
       gap: 1rem;
     }
     .child-card {
@@ -346,7 +345,28 @@
       font-size: .76rem; color: var(--muted); margin-top: .1rem;
     }
     .child-meta b { color: var(--text); font-weight: 600; }
-    .child-tools { display: flex; gap: .4rem; }
+    .child-tools { display: flex; gap: .4rem; flex-wrap: wrap; justify-content: flex-end; }
+
+    /* Class timetable block */
+    .tt-block { border-bottom: 1px solid var(--border-soft); }
+    .tt-block:last-child { border-bottom: 0; }
+    .tt-block-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: .5rem;
+      padding: .75rem 1.25rem;
+      background: #FAFBFD;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .tt-block-title {
+      font-size: .68rem; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .08em;
+    }
+    .tt-block-count {
+      font-size: .68rem; font-weight: 700; color: var(--navy);
+      padding: .18rem .55rem;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 99px;
+    }
 
     .tt-grid { display: flex; flex-direction: column; }
     .tt-day {
@@ -385,42 +405,30 @@
       font-size: .72rem; color: var(--muted); white-space: nowrap;
     }
     .tt-empty {
-      padding: 1.1rem 1.25rem;
-      font-size: .84rem; color: var(--muted);
+      padding: 1rem 1.25rem;
+      font-size: .82rem; color: var(--muted);
       font-style: italic;
     }
     .tt-empty strong { font-weight: 600; color: var(--text); font-style: normal; }
 
-    /* Exams */
-    .exams {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
-      gap: 1rem;
-    }
-    .exam-card {
-      background: #fff; border: 1px solid var(--border);
-      border-radius: 18px; overflow: hidden;
-    }
-    .exam-head {
+    /* Exam block inside child card */
+    .exam-block { border-top: 1px solid var(--border-soft); }
+    .exam-block-head {
       display: flex; justify-content: space-between; align-items: center;
-      gap: .75rem; padding: 1rem 1.25rem;
+      gap: .5rem;
+      padding: .75rem 1.25rem;
+      background: #FAFBFD;
       border-bottom: 1px solid var(--border-soft);
     }
-    .exam-who {
-      display: flex; align-items: center; gap: .75rem; min-width: 0;
+    .exam-block-title {
+      font-size: .68rem; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .08em;
     }
-    .exam-name {
-      font-family: 'DM Sans', 'Inter', sans-serif;
-      font-size: .92rem; font-weight: 700; color: var(--navy);
-      line-height: 1.2;
-    }
-    .exam-class { font-size: .74rem; color: var(--muted); }
-    .exam-count {
-      font-size: .72rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: .06em;
-      padding: .25rem .65rem; border-radius: 99px;
-      background: var(--warn-bg); color: var(--warn);
-      border: 1px solid var(--warn-border);
+    .exam-block-count {
+      font-size: .68rem; font-weight: 700; color: var(--warn);
+      padding: .18rem .55rem;
+      background: var(--warn-bg); border: 1px solid var(--warn-border);
+      border-radius: 99px;
     }
     .exam-rows { display: flex; flex-direction: column; }
     .exam-row {
@@ -458,11 +466,11 @@
       white-space: nowrap; font-variant-numeric: tabular-nums;
     }
     .exam-empty {
-      padding: 1.25rem;
-      font-size: .84rem; color: var(--muted); font-style: italic;
+      padding: 1rem 1.25rem;
+      font-size: .82rem; color: var(--muted); font-style: italic;
     }
 
-    /* Calendar layout — calendar on the left, selected-day on the right */
+    /* Calendar layout */
     .cal-layout {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -787,7 +795,6 @@
     /* Responsive */
     @media (max-width: 1100px) {
       .children { grid-template-columns: 1fr; }
-      .exams { grid-template-columns: 1fr; }
       .cal-layout { grid-template-columns: 1fr; }
     }
     @media (max-width: 820px) {
@@ -918,14 +925,9 @@
             <div class="today-card" id="todayCard"></div>
           </section>
 
-          <!-- Weekly timetable -->
+          <!-- Child cards: combined class timetable + exam schedule -->
           <section class="section">
             <div class="children" id="childrenGrid"></div>
-          </section>
-
-          <!-- Exam schedules -->
-          <section class="section">
-            <div class="exams" id="examsGrid"></div>
           </section>
 
           <!-- Calendar + selected day -->
@@ -1317,52 +1319,100 @@
       if (ft) ft.addEventListener('change', (e) => { state.term = e.target.value; renderToday(); });
     }
 
-    /* Weekly */
-    function renderWeekly() {
+    /* Child cards — combined class timetable + exam schedule per child */
+    function renderChildren() {
       if (children.length === 0) {
         $('childrenGrid').innerHTML = `<div class="empty"><i class="fa-regular fa-folder-open"></i>No children linked to your account.</div>`;
         return;
       }
       const todayName = new Date().toLocaleDateString('en-GB', { weekday: 'long' });
+
       $('childrenGrid').innerHTML = children.map(c => {
         const tt = timetables[c.id] || {};
-        const hasAny = DAYS.some(d => (tt[d.toLowerCase()] || tt[d.slice(0,3).toLowerCase()] || []).length > 0);
-        if (!hasAny) {
-          return `<article class="child-card">
-            <div class="child-head">
-              <div class="avatar">${esc(initials(c.full_name))}</div>
-              <div class="child-who">
-                <div class="child-name">${esc(c.full_name)}</div>
-                <div class="child-meta">${esc(c.class || '—')} · <b>${esc(c.admission_no || '—')}</b></div>
+        const dayList = DAYS.map(d => ({ day: d, lessons: tt[d.toLowerCase()] || tt[d.slice(0,3)] || [] }));
+        const hasClass = dayList.some(x => x.lessons.length > 0);
+
+        const exList = (exams[c.id] || []).slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+        const hasExams = exList.length > 0;
+
+        /* Class timetable block */
+        let classBlock = '';
+        if (hasClass) {
+          const daysHtml = dayList.map(({ day, lessons }) => {
+            const isToday = day === todayName;
+            const rowsHtml = lessons.length
+              ? lessons.map(l => `
+                  <div class="tt-lesson">
+                    <div class="tt-time">${esc((l.start || '').slice(0, 5))}${l.end ? ' – ' + esc((l.end || '').slice(0, 5)) : ''}</div>
+                    <div class="tt-subject">${esc(l.subject || '—')}</div>
+                    <div class="tt-room">${esc(l.room || '')}</div>
+                  </div>`).join('')
+              : `<div class="tt-time" style="color:var(--muted);font-weight:500;">—</div>`;
+            return `
+              <div class="tt-day ${isToday ? 'today' : ''}">
+                <div class="tt-day-label">${day.slice(0,3).toUpperCase()}</div>
+                <div class="tt-lessons">${rowsHtml}</div>
+              </div>`;
+          }).join('');
+          classBlock = `
+            <div class="tt-block">
+              <div class="tt-block-head">
+                <span class="tt-block-title">Class timetable</span>
+                <span class="tt-block-count">Weekly</span>
               </div>
-              <div class="child-tools">
-                <button class="btn-icon" data-dl-tt="${esc(c.id)}"><i class="fa-solid fa-download"></i> Download</button>
-              </div>
-            </div>
-            <div class="tt-empty">
-              <strong>Timetable not published yet.</strong>
-              The school hasn't published this child's weekly class timetable. Check back soon or contact the class teacher.
-            </div>
-          </article>`;
-        }
-        const daysHtml = DAYS.map(day => {
-          const key = day.toLowerCase();
-          const lessons = tt[key] || tt[key.slice(0,3)] || [];
-          const isToday = day === todayName;
-          const rowsHtml = lessons.length
-            ? lessons.map(l => `
-                <div class="tt-lesson">
-                  <div class="tt-time">${esc((l.start || '').slice(0, 5))}${l.end ? ' – ' + esc((l.end || '').slice(0, 5)) : ''}</div>
-                  <div class="tt-subject">${esc(l.subject || '—')}</div>
-                  <div class="tt-room">${esc(l.room || '')}</div>
-                </div>`).join('')
-            : `<div class="tt-time" style="color:var(--muted);font-weight:500;">—</div>`;
-          return `
-            <div class="tt-day ${isToday ? 'today' : ''}">
-              <div class="tt-day-label">${day.slice(0,3).toUpperCase()}</div>
-              <div class="tt-lessons">${rowsHtml}</div>
+              <div class="tt-grid">${daysHtml}</div>
             </div>`;
-        }).join('');
+        } else {
+          classBlock = `
+            <div class="tt-block">
+              <div class="tt-block-head">
+                <span class="tt-block-title">Class timetable</span>
+                <span class="tt-block-count">Not published</span>
+              </div>
+              <div class="tt-empty">
+                <strong>Timetable not published yet.</strong>
+                The school hasn't published this child's weekly class timetable.
+              </div>
+            </div>`;
+        }
+
+        /* Exam schedule block (always shown; empty state when none) */
+        let examBlock = '';
+        if (hasExams) {
+          const rowsHtml = exList.map(x => {
+            const d = toDate(x.date);
+            return `
+              <div class="exam-row" data-event="${esc(x.eventId || '')}">
+                <div class="exam-date">
+                  <small>${d.toLocaleDateString('en-GB', { month: 'short' })}</small>
+                  ${pad(d.getDate())}
+                </div>
+                <div>
+                  <div class="exam-title">${esc(x.subject)}</div>
+                  <div class="exam-meta">${esc(x.venue || '—')}${x.start ? ' · ' + esc(x.start) + (x.end ? ' – ' + esc(x.end) : '') : ''}</div>
+                </div>
+                <div class="exam-when">${esc(formatDate(x.date))}</div>
+              </div>`;
+          }).join('');
+          examBlock = `
+            <div class="exam-block">
+              <div class="exam-block-head">
+                <span class="exam-block-title">Exam schedule</span>
+                <span class="exam-block-count">${exList.length} exam${exList.length === 1 ? '' : 's'}</span>
+              </div>
+              <div class="exam-rows">${rowsHtml}</div>
+            </div>`;
+        } else {
+          examBlock = `
+            <div class="exam-block">
+              <div class="exam-block-head">
+                <span class="exam-block-title">Exam schedule</span>
+                <span class="exam-block-count" style="background:var(--bg);color:var(--muted);border-color:var(--border);">Not published</span>
+              </div>
+              <div class="exam-empty">No published exams for this child yet.</div>
+            </div>`;
+        }
+
         return `<article class="child-card">
           <div class="child-head">
             <div class="avatar">${esc(initials(c.full_name))}</div>
@@ -1371,55 +1421,12 @@
               <div class="child-meta">${esc(c.class || '—')} · <b>${esc(c.admission_no || '—')}</b></div>
             </div>
             <div class="child-tools">
-              <button class="btn-icon" data-dl-tt="${esc(c.id)}"><i class="fa-solid fa-download"></i> Download</button>
+              ${hasClass ? `<button class="btn-icon" data-dl-tt="${esc(c.id)}"><i class="fa-solid fa-download"></i> Download</button>` : ''}
               <button class="btn-icon" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>
             </div>
           </div>
-          <div class="tt-grid">${daysHtml}</div>
-        </article>`;
-      }).join('');
-    }
-
-    /* Exams — hides section entirely when there are no exams */
-    function renderExams() {
-      const totalExams = Object.values(exams).reduce((s, a) => s + a.length, 0);
-      const section = $('examsGrid').closest('section');
-      if (totalExams === 0) {
-        if (section) section.style.display = 'none';
-        $('examsGrid').innerHTML = '';
-        return;
-      }
-      if (section) section.style.display = '';
-      $('examsGrid').innerHTML = children.map(c => {
-        const list = (exams[c.id] || []).slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-        if (!list.length) return '';
-        const rowsHtml = list.map(x => {
-          const d = toDate(x.date);
-          return `
-            <div class="exam-row" data-event="${esc(x.eventId || '')}">
-              <div class="exam-date">
-                <small>${d.toLocaleDateString('en-GB', { month: 'short' })}</small>
-                ${pad(d.getDate())}
-              </div>
-              <div>
-                <div class="exam-title">${esc(x.subject)}</div>
-                <div class="exam-meta">${esc(x.venue || '—')}${x.start ? ' · ' + esc(x.start) + (x.end ? ' – ' + esc(x.end) : '') : ''}</div>
-              </div>
-              <div class="exam-when">${esc(formatDate(x.date))}</div>
-            </div>`;
-        }).join('');
-        return `<article class="exam-card">
-          <div class="exam-head">
-            <div class="exam-who">
-              <div class="avatar" style="width:36px;height:36px;border-radius:10px;font-size:.72rem;">${esc(initials(c.full_name))}</div>
-              <div style="min-width:0">
-                <div class="exam-name">${esc(c.full_name)}</div>
-                <div class="exam-class">${esc(c.class || '—')}</div>
-              </div>
-            </div>
-            <span class="exam-count">${list.length} exam${list.length === 1 ? '' : 's'}</span>
-          </div>
-          <div class="exam-rows">${rowsHtml}</div>
+          ${classBlock}
+          ${examBlock}
         </article>`;
       }).join('');
     }
@@ -1515,8 +1522,7 @@
 
     function renderAll() {
       renderToday();
-      renderWeekly();
-      renderExams();
+      renderChildren();
       renderCalendar();
       renderSelectedDay();
     }
@@ -1677,7 +1683,7 @@
       });
     }
     bindOpen($('selList'), '.sel-item');
-    $('examsGrid').addEventListener('click', (e) => {
+    $('childrenGrid').addEventListener('click', (e) => {
       const row = e.target.closest('.exam-row');
       if (row && row.dataset.event) openEvent(row.dataset.event);
     });
