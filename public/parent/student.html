@@ -118,6 +118,27 @@
       flex-shrink: 0;
     }
 
+    .sidebar-session {
+      display: none;
+      margin: .35rem .65rem .65rem;
+      padding: .5rem .75rem;
+      border-radius: 10px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      font-size: .78rem;
+      font-weight: 600;
+      color: #CBE7F5;
+      align-items: center;
+      gap: .45rem;
+    }
+    .sidebar-session::before {
+      content: "";
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      flex-shrink: 0;
+    }
+
     .nav-title { font-size: .72rem; font-weight: 600; color: #7A8CA6; padding: 1rem .75rem .45rem; }
     .nav-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
     .nav-item {
@@ -157,13 +178,31 @@
     .topbar {
       position: sticky; top: 0;
       z-index: 900;
-      display: flex; align-items: center; gap: 1rem;
+      display: flex; align-items: center; justify-content: space-between; gap: .75rem;
       padding: .8rem 2.25rem;
       background: rgba(255,255,255,.86);
       backdrop-filter: blur(14px) saturate(1.4);
       border-bottom: 1px solid var(--border);
     }
     .topbar-left { display: flex; align-items: center; gap: .85rem; flex: 1; min-width: 0; }
+
+    .mobile-brand {
+      display: none;
+      align-items: center;
+      gap: .5rem;
+      font-weight: 800;
+      font-size: .96rem;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .mobile-brand-mark {
+      width: 30px; height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg,var(--blue),var(--cyan));
+      color: #fff;
+      display: grid; place-items: center;
+      font-size: .85rem;
+    }
 
     .hamburger {
       display: none;
@@ -233,6 +272,14 @@
     }
     .crumbs i { font-size: .6rem; margin: 0 .45rem; color: #A0B8D4; }
 
+    .heading-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .4rem 1rem;
+    }
+
     .page-title {
       font-size: clamp(1.4rem, 2.5vw, 1.65rem);
       font-weight: 800;
@@ -240,6 +287,18 @@
       letter-spacing: -.02em;
       animation: slideIn .6s var(--ease) .05s both;
     }
+
+    .count-pill {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--ok);
+      background: var(--cyan-bg);
+      border: 1px solid var(--cyan-border);
+      border-radius: 99px;
+      padding: .2rem .7rem;
+      white-space: nowrap;
+    }
+
     .page-subhead {
       font-size: .92rem;
       color: var(--muted);
@@ -268,7 +327,7 @@
       max-width: 900px;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.1rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: .65rem;
     }
     .stat {
       background: var(--card);
@@ -298,6 +357,14 @@
       font-variant-numeric: tabular-nums;
     }
     .stat-sub { font-size: .76rem; color: var(--muted); }
+
+    .classes-note {
+      display: none;
+      font-size: .78rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      padding: 0 .15rem;
+    }
 
     .t-pending { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
     .t-submitted { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
@@ -463,8 +530,14 @@
       color: #5A6C84;
       cursor: pointer;
       font-size: .82rem;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
       transition: transform .3s var(--ease), background .2s, color .2s, border-color .2s;
     }
+    .qi span { display: none; font-size: .64rem; font-weight: 600; line-height: 1.1; }
     .qi:hover {
       transform: translateY(-3px);
       background: #fff;
@@ -707,53 +780,425 @@
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-danger:hover { background: #9A2F2F; }
 
-    @media (max-width: 1100px) {
-      .topbar { padding: .8rem 1.5rem; }
-      .main { padding: 1.5rem; }
-    }
-    @media (max-width: 1024px) {
-      .stats, .sk-stats { max-width: none; }
-    }
+    /* =========================================
+       SAINT ACADEMY — RESPONSIVE MOBILE LAYOUT
+       ========================================= */
+
+    /* Tablet */
     @media (max-width: 820px) {
-      body { flex-direction: column; }
-      .page { margin-left: 0; }
-      .hamburger { display: inline-grid; place-items: center; }
+      body {
+        display: block;
+      }
+
+      .page {
+        margin-left: 0;
+        width: 100%;
+      }
+
       .sidebar {
         transform: translateX(-100%);
-        max-width: min(85vw, 300px);
-        box-shadow: 8px 0 30px rgba(11,27,49,.3);
+        width: min(300px, 85vw);
+        max-width: 300px;
       }
-      .sidebar.open { transform: none; }
-      .sidebar-close { display: grid; place-items: center; }
-      .topbar { padding: .7rem 1rem; }
-      .session { display: none; }
-      .main { padding: 1.1rem 1rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
-      .panel-header { padding: .9rem 1.1rem; }
-      .search { max-width: 100%; }
-      .search:focus-within { max-width: 100%; }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-close {
+        display: grid;
+        place-items: center;
+      }
+
+      .sidebar-session {
+        display: flex;
+      }
+
+      .hamburger {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      .topbar {
+        min-height: 60px;
+        padding: .65rem 1rem;
+      }
+
+      .topbar-left {
+        flex: 0 0 auto;
+      }
+
+      .mobile-brand {
+        display: inline-flex;
+      }
+
+      .session {
+        display: none;
+      }
+
+      .main {
+        padding: 1.25rem 1rem 2rem;
+      }
+
+      .stats,
+      .sk-stats {
+        max-width: none;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .75rem;
+      }
+
+      .stat:nth-child(3) {
+        display: none;
+      }
+
+      .classes-note {
+        display: block;
+      }
+
+      .stat {
+        padding: .9rem;
+        gap: .7rem;
+        border-radius: 13px;
+      }
+
+      .stat-icon {
+        width: 38px;
+        height: 38px;
+        font-size: .9rem;
+      }
+
+      .stat-value {
+        font-size: 1.5rem;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .85rem;
+        padding: 1rem;
+      }
+
+      .kid {
+        padding: 1.1rem;
+      }
+
+      .panel-header {
+        padding: 1rem;
+      }
+
+      .drawer {
+        width: 100%;
+      }
     }
-    @media (max-width: 640px) {
-      .stats, .sk-stats { grid-template-columns: 1fr 1fr; gap: .75rem; }
-      .stat { padding: .9rem; }
-      .stat-icon { display: none; }
-      .stat-value { font-size: 1.45rem; }
-      .cards { grid-template-columns: 1fr; padding: 1rem; }
-      .dgrid { grid-template-columns: 1fr; }
-      .drawer-head, .drawer-body { padding-left: 1.1rem; padding-right: 1.1rem; }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .topbar {
+        min-height: 58px;
+        padding: .6rem .85rem;
+      }
+
+      .hamburger,
+      .signout {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+      }
+
+      .main {
+        padding: 1.15rem .85rem 2rem;
+      }
+
+      .crumbs {
+        font-size: .72rem;
+        margin-bottom: .5rem;
+      }
+
+      .page-title {
+        font-size: 1.55rem;
+        letter-spacing: -.035em;
+      }
+
+      .page-subhead {
+        font-size: .83rem;
+        line-height: 1.55;
+        margin: .35rem 0 1.2rem;
+      }
+
+      /* Statistics */
+      .stats,
+      .sk-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .65rem;
+        margin-bottom: .55rem;
+      }
+
+      .stat {
+        padding: .85rem .75rem;
+        min-height: 90px;
+        align-items: flex-start;
+      }
+
+      .stat-icon {
+        display: none;
+      }
+
+      .stat-label {
+        font-size: .7rem;
+        line-height: 1.35;
+      }
+
+      .stat-value {
+        font-size: 1.5rem;
+        margin-top: .15rem;
+      }
+
+      .stat-sub {
+        font-size: .66rem;
+      }
+
+      /* Student directory */
+      .panel {
+        border-radius: 14px;
+      }
+
+      .panel-header {
+        align-items: stretch;
+        flex-direction: column;
+        gap: .8rem;
+        padding: 1rem;
+      }
+
+      .panel-title {
+        font-size: .95rem;
+      }
+
+      .search {
+        width: 100%;
+        max-width: none;
+        flex: none;
+      }
+
+      .search input {
+        min-height: 44px;
+        font-size: .82rem;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+        padding: .75rem;
+        gap: .75rem;
+      }
+
+      /* Student card */
+      .kid {
+        padding: .95rem;
+        border-radius: 14px;
+      }
+
+      .kid:hover {
+        transform: none;
+        box-shadow: none;
+      }
+
+      .kid:hover .avatar {
+        transform: none;
+        border-radius: 14px;
+      }
+
+      .kid-top {
+        gap: .75rem;
+      }
+
+      .avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        font-size: .95rem;
+      }
+
+      .kid-name {
+        font-size: .9rem;
+        margin-bottom: .3rem;
+      }
+
+      .badge {
+        font-size: .67rem;
+      }
+
+      .kid-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .65rem;
+        margin: .8rem 0;
+      }
+
+      .kid-meta div {
+        font-size: .69rem;
+      }
+
+      .kid-meta b {
+        font-size: .8rem;
+        margin-top: .12rem;
+      }
+
+      .kid-foot {
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: .75rem;
+        gap: .6rem;
+      }
+
+      .qlinks {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: .35rem;
+      }
+
+      .qi {
+        width: 100%;
+        height: auto;
+        min-height: 46px;
+        padding: .35rem .2rem;
+        border-radius: 9px;
+      }
+
+      .qi span {
+        display: block;
+      }
+
+      .link {
+        justify-content: center;
+        font-size: .8rem;
+        padding: .45rem .6rem;
+        border-radius: 9px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+      }
+
+      /* Full-screen student profile */
+      .drawer-overlay {
+        padding: 0;
+      }
+
+      .drawer,
+      .drawer.wide {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        max-width: none;
+        border-radius: 0;
+        transform: translateY(100%);
+        transition: transform .35s var(--ease);
+      }
+
+      .drawer-overlay.open .drawer {
+        transform: translateY(0);
+      }
+
+      .drawer-head {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #fff;
+        padding: 1rem;
+        align-items: center;
+      }
+
+      .drawer-close {
+        width: 40px;
+        height: 40px;
+      }
+
+      .drawer-title {
+        font-size: 1.05rem;
+      }
+
+      .drawer-body {
+        padding: 1.1rem 1rem calc(2rem + env(safe-area-inset-bottom, 0px));
+      }
+
+      .phead .avatar {
+        width: 54px;
+        height: 54px;
+      }
+
+      .phead b {
+        font-size: .98rem;
+      }
+
+      .phead span {
+        font-size: .76rem;
+      }
+
+      .dgrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .85rem;
+      }
+
+      .tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tile {
+        padding: .8rem;
+      }
+
+      .tile b {
+        font-size: .95rem;
+      }
+
+      .hrow {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      .footer {
+        font-size: .7rem;
+        margin-top: 1.25rem;
+      }
+
+      /* Sign-out dialog */
+      .so-modal {
+        max-width: 360px;
+        padding: 1.3rem;
+      }
+
+      .so-actions {
+        flex-direction: column-reverse;
+      }
+
+      .so-actions .btn {
+        width: 100%;
+        min-height: 44px;
+      }
     }
-    @media (max-width: 480px) {
-      .stats, .sk-stats { grid-template-columns: 1fr; }
-      .kid { padding: 1.1rem 1rem; }
-      .kid-meta { grid-template-columns: 1fr; gap: .5rem; }
-      .hrow { grid-template-columns: 1fr; justify-items: start; }
+
+    /* Small phones */
+    @media (max-width: 380px) {
+      .main {
+        padding-left: .7rem;
+        padding-right: .7rem;
+      }
+
+      .kid-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .qlinks {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .dgrid {
+        grid-template-columns: 1fr;
+      }
     }
+
+    /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         animation: none !important;
-        transition-duration: .001ms !important;
-        transition-delay: 0s !important;
+        transition: none !important;
       }
-      .reveal, .d-sec { opacity: 1; }
     }
   </style>
 </head>
@@ -769,6 +1214,7 @@
       </div>
       <button class="sidebar-close" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
     </div>
+    <div class="sidebar-session" id="sidebarSession">Session —</div>
     <div class="nav-title">Menu</div>
     <ul class="nav-list">
       <li class="nav-item" onclick="location.href='/parent/home'">
@@ -820,6 +1266,10 @@
       <div class="topbar-left">
         <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
       </div>
+      <div class="mobile-brand">
+        <span class="mobile-brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span>Saint Academy</span>
+      </div>
       <div class="topbar-right">
         <span class="session" id="sessionBadge">Session —</span>
         <button class="signout" id="topbarSignOut" aria-label="Sign out" title="Sign out"><i class="fa-solid fa-right-from-bracket"></i></button>
@@ -828,8 +1278,11 @@
 
     <main class="main" id="main">
       <div class="crumbs">Parent portal <i class="fa-solid fa-chevron-right"></i> Students</div>
-      <h1 class="page-title">My children</h1>
-      <p class="page-subhead">Open a child's profile to see their results, attendance, fees and assignments in one place.</p>
+      <div class="heading-row">
+        <h1 class="page-title">My Children</h1>
+        <span class="count-pill" id="registeredCountLabel">0 Registered Children</span>
+      </div>
+      <p class="page-subhead">View and manage your children's school information.</p>
 
       <div class="page-skeleton">
         <div class="sk-stats"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
@@ -851,6 +1304,7 @@
             <div class="stat-body"><div class="stat-label">Classes</div><div class="stat-value" id="statClasses">00</div><div class="stat-sub">Across your children</div></div>
           </div>
         </section>
+        <p class="classes-note" id="classesSummaryNote">Across 0 classes</p>
 
         <section class="panel reveal" style="--i:3">
           <div class="panel-header">
@@ -1032,14 +1486,26 @@
 
         fetch(`${API_BASE_URL}/api/school`)
           .then(r => r.json())
-          .then(sc => { if (sc?.session) $('sessionBadge').textContent = `Session ${sc.session}`; })
+          .then(sc => {
+            if (sc?.session) {
+              const label = `Session ${sc.session}`;
+              $('sessionBadge').textContent = label;
+              $('sidebarSession').textContent = label;
+            }
+          })
           .catch(() => {});
 
         children = Array.isArray(list) ? list : [];
 
-        countUp($('statRegistered'), children.length);
-        countUp($('statEnrolled'), children.filter(isEnrolled).length);
-        countUp($('statClasses'), new Set(children.map(c => c.class).filter(Boolean)).size);
+        const total = children.length;
+        const enrolled = children.filter(isEnrolled).length;
+        const classCount = new Set(children.map(c => c.class).filter(Boolean)).size;
+
+        countUp($('statRegistered'), total);
+        countUp($('statEnrolled'), enrolled);
+        countUp($('statClasses'), classCount);
+        $('registeredCountLabel').textContent = `${total} Registered ${total === 1 ? 'Child' : 'Children'}`;
+        $('classesSummaryNote').textContent = `Across ${classCount} ${classCount === 1 ? 'class' : 'classes'}`;
 
         renderCards();
         main.classList.add('loaded');
@@ -1051,10 +1517,10 @@
     }
 
     const QUICK = [
-      ['fa-graduation-cap', 'Academic records', '/parent/records'],
-      ['fa-calendar-check', 'Attendance', '/parent/attendance'],
-      ['fa-naira-sign', 'Fees and payments', '/parent/fees'],
-      ['fa-book-open', 'Assignments', '/parent/assignment'],
+      ['fa-graduation-cap', 'Results', 'Academic records', '/parent/records'],
+      ['fa-calendar-check', 'Attendance', 'Attendance', '/parent/attendance'],
+      ['fa-naira-sign', 'Fees', 'Fees and payments', '/parent/fees'],
+      ['fa-book-open', 'Tasks', 'Assignments', '/parent/assignment'],
     ];
 
     function renderCards() {
@@ -1082,8 +1548,8 @@
             <div>Admission no.<b>${hl(c.admission_no || '—')}</b></div>
           </div>
           <div class="kid-foot">
-            <div class="qlinks">${QUICK.map(q => `<button class="qi" data-href="${q[2]}" title="${q[1]}" aria-label="${q[1]}"><i class="fa-solid ${q[0]}"></i></button>`).join('')}</div>
-            <span class="link">View profile <i class="fa-solid fa-arrow-right"></i></span>
+            <div class="qlinks">${QUICK.map(q => `<button type="button" class="qi" data-href="${q[3]}" title="${q[2]}" aria-label="${q[2]}"><i class="fa-solid ${q[0]}"></i><span>${q[1]}</span></button>`).join('')}</div>
+            <span class="link">View Profile <i class="fa-solid fa-arrow-right"></i></span>
           </div>
         </article>`).join('');
     }
@@ -1099,9 +1565,15 @@
 
     const openCard = (e) => {
       const q = e.target.closest('.qi');
-      if (q) return void (location.href = q.dataset.href);
+      if (q) {
+        e.stopPropagation();
+        location.href = q.dataset.href;
+        return;
+      }
       const card = e.target.closest('.kid');
-      if (card) openProfile(card.dataset.id);
+      if (card) {
+        openProfile(card.dataset.id);
+      }
     };
     $('studentCards').addEventListener('click', openCard);
     $('studentCards').addEventListener('keydown', (e) => {
