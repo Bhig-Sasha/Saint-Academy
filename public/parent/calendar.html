@@ -189,40 +189,6 @@
       max-width: 560px; margin: .25rem 0 1rem;
     }
 
-    /* Session / term controls */
-    .controls {
-      display: flex; flex-wrap: wrap; gap: 1rem;
-      padding: 1rem 1.25rem;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      margin-bottom: 1.5rem;
-      align-items: flex-end;
-    }
-    .ctrl-group { display: flex; flex-direction: column; gap: .3rem; min-width: 170px; }
-    .ctrl-label {
-      font-size: .68rem; font-weight: 600; color: var(--muted);
-      text-transform: uppercase; letter-spacing: .08em;
-    }
-    .select {
-      font-family: inherit; font-size: .86rem; color: var(--text);
-      background: #fff url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%3E%3Cpath%20fill%3D%22%23718096%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E") no-repeat right .7rem center;
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: .55rem 2rem .55rem .85rem;
-      appearance: none; cursor: pointer; width: 100%;
-      transition: border-color .2s, box-shadow .2s;
-    }
-    .select:hover { border-color: var(--blue); }
-    .select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(52,120,200,.15); }
-    .ctrl-date {
-      font-family: 'DM Sans', 'Inter', sans-serif;
-      font-size: .96rem; font-weight: 700; color: var(--navy);
-    }
-    .ctrl-meta {
-      font-size: .74rem; color: var(--muted);
-    }
-
     /* Section */
     .section { margin-bottom: 2rem; }
     .section-head {
@@ -250,7 +216,6 @@
     .panel-title {
       font-size: .92rem; font-weight: 700; color: var(--navy);
     }
-    .panel-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
     .panel-meta { font-size: .78rem; color: var(--muted); font-weight: 500; }
 
     .btn-icon {
@@ -266,7 +231,7 @@
     .btn-icon:hover { background: var(--bg); border-color: var(--border-strong); }
     .btn-icon i { font-size: .72rem; }
 
-    /* 01 · Today's schedule */
+    /* 01 · Today card */
     .today-card {
       background: linear-gradient(135deg, #162f50 0%, #1d4372 100%);
       color: #fff;
@@ -280,6 +245,11 @@
       padding-bottom: 1rem;
       border-bottom: 1px solid rgba(255,255,255,.15);
       margin-bottom: 1rem;
+    }
+    .today-left { min-width: 0; }
+    .today-right {
+      display: flex; flex-direction: column; align-items: flex-end; gap: .8rem;
+      min-width: 240px;
     }
     .today-label {
       font-size: .7rem; font-weight: 700; text-transform: uppercase;
@@ -304,6 +274,36 @@
       color: #fff;
       border: 1px solid rgba(255,255,255,.2);
     }
+
+    /* Inline filters inside Today card */
+    .today-filters {
+      display: flex; gap: .6rem; flex-wrap: wrap;
+      justify-content: flex-end;
+      border-top: 1px solid rgba(255,255,255,.15);
+      padding-top: .8rem;
+      width: 100%;
+    }
+    .today-filters .ctrl-group {
+      display: flex; flex-direction: column; gap: .25rem; min-width: 140px;
+    }
+    .today-filters .ctrl-label {
+      font-size: .62rem; font-weight: 700; color: #A6C6E6;
+      text-transform: uppercase; letter-spacing: .08em;
+    }
+    .today-filters .select {
+      font-family: inherit; font-size: .82rem;
+      color: #fff;
+      background: rgba(255,255,255,.12) url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%3E%3Cpath%20fill%3D%22%23C9DCEF%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E") no-repeat right .6rem center;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 8px;
+      padding: .45rem 1.75rem .45rem .7rem;
+      appearance: none; cursor: pointer; width: 100%;
+      transition: background .2s, border-color .2s;
+    }
+    .today-filters .select:hover { background-color: rgba(255,255,255,.18); border-color: rgba(255,255,255,.4); }
+    .today-filters .select:focus { outline: none; border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.15); }
+    .today-filters .select option { color: #142B4A; background: #fff; }
+
     .today-items { display: flex; flex-direction: column; gap: .55rem; }
     .t-item {
       display: grid;
@@ -338,11 +338,6 @@
       background: rgba(255,255,255,.18);
       color: #fff;
       white-space: nowrap;
-    }
-    .today-empty {
-      font-size: .88rem; color: #C9DCEF;
-      font-style: italic;
-      padding: .5rem 0;
     }
 
     /* 02 · Weekly timetable */
@@ -379,9 +374,7 @@
     .child-meta b { color: var(--text); font-weight: 600; }
     .child-tools { display: flex; gap: .4rem; }
 
-    .tt-grid {
-      display: flex; flex-direction: column;
-    }
+    .tt-grid { display: flex; flex-direction: column; }
     .tt-day {
       display: grid;
       grid-template-columns: 64px minmax(0,1fr);
@@ -422,9 +415,7 @@
       font-size: .84rem; color: var(--muted);
       font-style: italic;
     }
-    .tt-empty strong {
-      font-weight: 600; color: var(--text); font-style: normal;
-    }
+    .tt-empty strong { font-weight: 600; color: var(--text); font-style: normal; }
 
     /* 03 · Exam schedule */
     .exams {
@@ -892,9 +883,10 @@
       .topbar { padding: .7rem 1rem; }
       .session { display: none; }
       .main { padding: 1.1rem 1rem 1.5rem; }
-      .controls { flex-direction: column; align-items: stretch; }
     }
     @media (max-width: 640px) {
+      .today-right { align-items: flex-start; width: 100%; }
+      .today-filters { justify-content: flex-start; }
       .t-item { grid-template-columns: 56px minmax(0,1fr); }
       .t-tag { grid-column: 2; justify-self: start; }
       .tt-lesson { grid-template-columns: 80px minmax(0,1fr); }
@@ -912,7 +904,7 @@
       }
     }
 
-    /* Print — schedule friendly */
+    /* Print */
     @page { size: A4 portrait; margin: 12mm; }
     @media print {
       html, body { height: auto !important; overflow: visible !important; display: block !important; }
@@ -920,9 +912,9 @@
       body * { visibility: hidden; }
       .main, .main * { visibility: visible; }
       .main { position: static; overflow: visible; padding: 0 !important; }
-      .topbar, .sidebar, .overlay, .controls, .panel-actions, .child-tools,
-      .btn-icon, .cal-btns, .today-card, .footer, .toast, .so-overlay,
-      .drawer-overlay, .section-hint { display: none !important; }
+      .topbar, .sidebar, .overlay, .today-filters, .child-tools,
+      .btn-icon, .cal-btns, .footer, .toast, .so-overlay,
+      .drawer-overlay, .section-hint, .today-card { display: none !important; }
       .page { margin: 0 !important; height: auto !important; overflow: visible !important; }
     }
   </style>
@@ -993,7 +985,6 @@
         <h1 class="page-title">School Schedule</h1>
         <p class="page-subhead">Your children's academic schedules and school activities.</p>
 
-        <!-- SKELETON -->
         <div class="page-skeleton" style="margin-top:1.25rem">
           <div class="sk sk-today"></div>
           <div class="sk sk-section"></div>
@@ -1002,27 +993,7 @@
 
         <div class="page-content">
 
-          <!-- Session / term controls -->
-          <section class="controls" aria-label="Session filters">
-            <div class="ctrl-group">
-              <label class="ctrl-label" for="filterSession">Academic session</label>
-              <select class="select" id="filterSession"></select>
-            </div>
-            <div class="ctrl-group">
-              <label class="ctrl-label" for="filterTerm">Term</label>
-              <select class="select" id="filterTerm">
-                <option value="First Term">First Term</option>
-                <option value="Second Term">Second Term</option>
-                <option value="Third Term">Third Term</option>
-              </select>
-            </div>
-            <div class="ctrl-group" style="min-width:auto">
-              <span class="ctrl-label">Today</span>
-              <span class="ctrl-date" id="ctrlDate">—</span>
-            </div>
-          </section>
-
-          <!-- 01 · Today's schedule -->
+          <!-- 01 · Today's schedule (with embedded filters on the right) -->
           <section class="section">
             <div class="section-head">
               <span class="section-title">Today at Saint Academy</span>
@@ -1110,7 +1081,6 @@
     </main>
   </div>
 
-  <!-- EVENT DRAWER -->
   <div class="drawer-overlay" id="drawerOverlay">
     <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
       <div class="drawer-head">
@@ -1149,7 +1119,6 @@
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pad = (v) => String(v).padStart(2, '0');
     const initials = (n) => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
     const sameId = (a, b) => String(a) === String(b);
@@ -1183,13 +1152,12 @@
 
     const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
 
-    /* State */
     let children = [];
     let events = [];
     let schoolSession = '';
     let firstLoad = true;
-    const timetables = {};   /* childId -> { monday: [], tuesday: [], ... } */
-    const exams = {};        /* childId -> [{ subject, date, start, end, venue }] */
+    const timetables = {};
+    const exams = {};
     const state = {
       session: '',
       term: 'First Term',
@@ -1276,7 +1244,6 @@
           events = Array.isArray(ev) ? ev : [];
         } catch (_) { events = []; }
 
-        /* Try to fetch per-child weekly timetable (optional endpoint). Fail gracefully. */
         await Promise.all(children.map(async c => {
           try {
             const res = await api(`/api/children/${c.id}/timetable`);
@@ -1286,7 +1253,6 @@
           }
         }));
 
-        /* Derive exam schedules from events (title contains 'exam', category academic) */
         children.forEach(c => { exams[c.id] = []; });
         events
           .filter(e => (e.category || '').toLowerCase() === 'academic' && (e.title || '').toLowerCase().includes('exam'))
@@ -1303,7 +1269,21 @@
             });
           });
 
-        populateSessionFilter();
+        /* Seed default session from school session, else most recent event session */
+        const sessions = new Set();
+        if (schoolSession) sessions.add(schoolSession);
+        events.forEach(e => {
+          const d = toDate(e.event_date);
+          if (isNaN(d)) return;
+          const y = d.getFullYear();
+          sessions.add(d.getMonth() >= 8 ? `${y}/${y + 1}` : `${y - 1}/${y}`);
+        });
+        if (sessions.size === 0) {
+          const y = new Date().getFullYear();
+          sessions.add(`${y}/${y + 1}`);
+        }
+        const sorted = [...sessions].sort((a, b) => b.localeCompare(a));
+        state.session = sorted[0];
 
         if (firstLoad) {
           const today = todayStart();
@@ -1320,16 +1300,12 @@
         firstLoad = false;
       } catch (err) {
         console.error('Schedule load failed:', err);
-        $('todayCard').innerHTML = `<div class="today-empty">We couldn't load your schedule. Refresh the page to try again.</div>`;
+        $('todayCard').innerHTML = `<div class="t-empty" style="color:#C9DCEF;">We couldn't load your schedule. Refresh the page to try again.</div>`;
         main.classList.add('loaded');
       }
     }
 
     function normaliseTimetable(res) {
-      /* Accept several shapes:
-         - { monday: [...], tuesday: [...], ... }  (already grouped)
-         - [ { day_of_week, start_time, end_time, subject, room } ]  (flat rows)
-         - { timetable: [...] } */
       const raw = Array.isArray(res) ? res : (res?.timetable || []);
       if (Array.isArray(raw) && raw.length && (raw[0]?.day_of_week || raw[0]?.day)) {
         const by = {};
@@ -1350,11 +1326,10 @@
       return {};
     }
 
-    function todayStart() {
-      const t = new Date(); t.setHours(0,0,0,0); return t;
-    }
+    function todayStart() { const t = new Date(); t.setHours(0,0,0,0); return t; }
 
-    function populateSessionFilter() {
+    /* Build the session options dynamically (used by the in-card select) */
+    function sessionOptionsHtml() {
       const sessions = new Set();
       if (schoolSession) sessions.add(schoolSession);
       events.forEach(e => {
@@ -1367,20 +1342,18 @@
         const y = new Date().getFullYear();
         sessions.add(`${y}/${y + 1}`);
       }
-      const sorted = [...sessions].sort((a, b) => b.localeCompare(a));
-      $('filterSession').innerHTML = sorted.map(x => `<option value="${x}">${x}</option>`).join('');
-      if (!state.session || !sorted.includes(state.session)) state.session = sorted[0] || '';
-      $('filterSession').value = state.session;
+      return [...sessions].sort((a, b) => b.localeCompare(a))
+        .map(x => `<option value="${esc(x)}" ${x === state.session ? 'selected' : ''}>${esc(x)}</option>`)
+        .join('');
     }
 
-    /* 01 · Today */
+    /* 01 · Today — with embedded session + term selects on the right */
     function renderToday() {
       const today = new Date();
       const todayIso = isoOf(today);
       const dayName = today.toLocaleDateString('en-GB', { weekday: 'long' });
       const dayLong = today.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 
-      $('ctrlDate').textContent = dayLong;
       $('todayHint').textContent = `Your schedule for ${dayName}`;
 
       const todayEvents = events
@@ -1395,7 +1368,6 @@
       }, 0);
 
       const items = [];
-
       todayEvents.forEach(e => {
         items.push(`
           <div class="t-item ok">
@@ -1407,7 +1379,6 @@
             <span class="t-tag">${e.mandatory ? 'Mandatory' : 'Optional'}</span>
           </div>`);
       });
-
       if (lessonCount > 0) {
         items.push(`
           <div class="t-item">
@@ -1422,19 +1393,41 @@
 
       $('todayCard').innerHTML = `
         <div class="today-top">
-          <div>
+          <div class="today-left">
             <div class="today-label">Today</div>
             <div class="today-date">${esc(dayLong)}</div>
             <div class="today-sub">${esc(state.session || '—')} · ${esc(state.term)}</div>
           </div>
-          <span class="today-badge">${todayEvents.length ? `${todayEvents.length} event${todayEvents.length === 1 ? '' : 's'}` : 'No events'}</span>
+          <div class="today-right">
+            <span class="today-badge">${todayEvents.length ? `${todayEvents.length} event${todayEvents.length === 1 ? '' : 's'}` : 'No events'}</span>
+            <div class="today-filters">
+              <div class="ctrl-group">
+                <label class="ctrl-label" for="filterSession">Academic session</label>
+                <select class="select" id="filterSession">${sessionOptionsHtml()}</select>
+              </div>
+              <div class="ctrl-group">
+                <label class="ctrl-label" for="filterTerm">Term</label>
+                <select class="select" id="filterTerm">
+                  <option value="First Term" ${state.term === 'First Term' ? 'selected' : ''}>First Term</option>
+                  <option value="Second Term" ${state.term === 'Second Term' ? 'selected' : ''}>Second Term</option>
+                  <option value="Third Term" ${state.term === 'Third Term' ? 'selected' : ''}>Third Term</option>
+                </select>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="today-items">
-          ${items.length ? items.join('') : '<div class="today-empty">Nothing scheduled for today. Enjoy the day.</div>'}
+          ${items.length ? items.join('') : ''}
         </div>`;
+
+      /* Re-bind the inline filters after the card re-render */
+      const fs = $('filterSession');
+      const ft = $('filterTerm');
+      if (fs) fs.addEventListener('change', (e) => { state.session = e.target.value; renderAll(); });
+      if (ft) ft.addEventListener('change', (e) => { state.term = e.target.value; renderToday(); });
     }
 
-    /* 02 · Weekly timetable */
+    /* 02 · Weekly */
     function renderWeekly() {
       $('weeklyHint').textContent = `${children.length} student${children.length === 1 ? '' : 's'}`;
 
@@ -1504,7 +1497,7 @@
       }).join('');
     }
 
-    /* 03 · Exam schedule */
+    /* 03 · Exams */
     function renderExams() {
       const totalExams = Object.values(exams).reduce((s, a) => s + a.length, 0);
       $('examHint').textContent = totalExams ? `${totalExams} exam${totalExams === 1 ? '' : 's'} across all children` : 'No published exams';
@@ -1559,8 +1552,7 @@
 
     function renderCalendar() {
       const { viewYear: year, viewMonth: month } = state;
-      const title = $('calTitle');
-      title.textContent = new Date(year, month, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+      $('calTitle').textContent = new Date(year, month, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 
       const byDate = {};
       visibleEvents().forEach(e => (byDate[e.event_date] = byDate[e.event_date] || []).push(e));
@@ -1571,9 +1563,7 @@
       const todayIso = isoOf(new Date());
       let html = '';
 
-      for (let i = startOffset - 1; i >= 0; i--) {
-        html += `<div class="cal-day out">${prevDays - i}</div>`;
-      }
+      for (let i = startOffset - 1; i >= 0; i--) html += `<div class="cal-day out">${prevDays - i}</div>`;
       for (let d = 1; d <= daysInMonth; d++) {
         const iso = `${year}-${pad(month + 1)}-${pad(d)}`;
         const evs = byDate[iso] || [];
@@ -1594,7 +1584,6 @@
       if (cell) cell.classList.add('sel');
       renderSelectedDay();
     }
-
     $('calDays').addEventListener('click', (e) => {
       const cell = e.target.closest('.cal-day[data-date]');
       if (cell) selectDate(cell.dataset.date);
@@ -1652,7 +1641,6 @@
         $('upcomingList').innerHTML = `<div class="empty"><i class="fa-regular fa-bell"></i>No upcoming events.</div>`;
         return;
       }
-
       $('upcomingList').innerHTML = upcoming.map(e => {
         const d = toDate(e.event_date);
         const rel = relDay(e.event_date);
@@ -1679,11 +1667,7 @@
       renderUpcoming();
     }
 
-    /* Filters */
-    $('filterSession').addEventListener('change', (e) => { state.session = e.target.value; renderAll(); });
-    $('filterTerm').addEventListener('change', (e) => { state.term = e.target.value; renderToday(); });
-
-    /* Weekly timetable downloads (CSV) */
+    /* Weekly timetable download */
     $('childrenGrid').addEventListener('click', (e) => {
       const b = e.target.closest('[data-dl-tt]');
       if (!b) return;
