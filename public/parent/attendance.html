@@ -510,7 +510,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Attendance history table (spreadsheet-like) */
+    /* Attendance history table */
     .sheet-table {
       width: 100%; border-collapse: collapse;
       font-size: .78rem;
@@ -529,11 +529,6 @@
       vertical-align: middle;
     }
     .sheet-table tr:last-child td { border-bottom: none; }
-    .sheet-table tfoot td {
-      border-top: 1px solid var(--border); border-bottom: none;
-      padding-top: .65rem; font-weight: 700; color: var(--navy);
-      background: #FAFBFD;
-    }
     .sheet-table .status-dot {
       display: inline-block; width: 8px; height: 8px;
       border-radius: 50%; margin-right: .4rem;
@@ -544,6 +539,23 @@
     .sheet-table .status-dot.late    { background: var(--late); }
     .sheet-table .status-dot.excused { background: var(--info); }
     .sheet-table .status-dot.none    { background: #B7C6DA; }
+
+    /* Totals strip (shown once, below the table) */
+    .totals-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin-top: .55rem;
+      padding: .5rem .75rem;
+      background: var(--cyan-bg);
+      border: 1px solid var(--cyan-border);
+      border-radius: 8px;
+      font-size: .78rem;
+      color: var(--navy);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .totals-strip span { white-space: nowrap; }
 
     /* Remarks + signature */
     .remarks-block { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
@@ -683,7 +695,7 @@
       .d-sec { opacity: 1; }
     }
 
-    /* ── PRINT: full-colour detailed report, no top gap ─────── */
+    /* ── PRINT: full-colour, one page, no top gap ───────────── */
     @page { size: A4 landscape; margin: 0; }
     @media print {
       html, body {
@@ -692,6 +704,7 @@
         background: #fff !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+        font-size: 9pt !important;
       }
       body * { visibility: hidden; }
       .drawer-overlay.open, .drawer-overlay.open * { visibility: visible; }
@@ -723,93 +736,107 @@
         margin: 0 !important;
       }
 
-      /* Report sheet: no outer chrome, full-bleed inside page */
+      /* Whole report on one page */
       .report-sheet {
         border: none !important;
         border-radius: 0 !important;
-        padding: 10mm 12mm 12mm !important;
+        padding: 8mm 10mm 10mm !important;
         background: #fff !important;
         box-shadow: none !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
       }
       .d-sec {
         opacity: 1 !important;
         animation: none !important;
-        margin-bottom: 14px !important;
+        margin-bottom: 8px !important;
         page-break-inside: avoid;
+        break-inside: avoid;
       }
 
       /* Header */
       .sheet-head {
-        border-bottom: 3px solid var(--navy) !important;
-        padding-bottom: 10px !important;
-        margin-bottom: 14px !important;
+        border-bottom: 2px solid var(--navy) !important;
+        padding-bottom: 6px !important;
+        margin-bottom: 8px !important;
       }
-      .sheet-school-name { color: var(--navy) !important; font-size: 15pt !important; }
-      .sheet-school-meta { color: #444 !important; font-size: 9pt !important; }
+      .sheet-school-name { color: var(--navy) !important; font-size: 13pt !important; }
+      .sheet-school-meta { color: #444 !important; font-size: 8pt !important; }
       .sheet-badge {
         background: var(--cyan-bg) !important;
         color: var(--ok) !important;
         border: 1px solid var(--cyan-border) !important;
-        font-size: 8pt !important;
-        padding: 3px 10px !important;
+        font-size: 7pt !important;
+        padding: 2px 8px !important;
       }
 
       /* Bio */
       .sheet-bio {
         border-bottom: 1px solid var(--border) !important;
-        padding-bottom: 10px !important;
-        margin-bottom: 14px !important;
+        padding-bottom: 6px !important;
+        margin-bottom: 8px !important;
+        gap: .6rem !important;
       }
       .sheet-bio .avatar {
+        width: 36px !important; height: 36px !important;
+        border-radius: 10px !important;
+        font-size: .72rem !important;
         background: linear-gradient(135deg,#4a86cf,#2aa8b4) !important;
         color: #fff !important;
       }
-      .dl { color: var(--muted) !important; }
-      .dv { color: var(--text) !important; }
+      .bio-grid { gap: 4px 10px !important; }
+      .dl { color: var(--muted) !important; font-size: 6.5pt !important; }
+      .dv { color: var(--text) !important; font-size: 8pt !important; }
 
       /* Summary tiles */
-      .tiles { gap: 6px !important; margin-bottom: 12px !important; }
+      .tiles { gap: 4px !important; margin-bottom: 8px !important; }
       .tile {
         background: #FAFBFD !important;
         border: 1px solid var(--border) !important;
-        padding: 7px 8px !important;
+        padding: 4px 6px !important;
       }
-      .tile small { color: var(--muted) !important; }
-      .tile b { color: var(--navy) !important; }
+      .tile small { color: var(--muted) !important; font-size: 6pt !important; }
+      .tile b { color: var(--navy) !important; font-size: 9.5pt !important; }
       .tile.present b { color: var(--ok) !important; }
       .tile.absent  b { color: var(--danger) !important; }
       .tile.late    b { color: var(--late) !important; }
 
       /* Monthly bars */
-      .month-row { grid-template-columns: 120px 1fr 42px !important; font-size: 9pt !important; }
+      .month-row { grid-template-columns: 110px 1fr 36px !important; font-size: 8pt !important; gap: 4px !important; }
       .month-label { color: var(--navy) !important; }
-      .month-bar { background: #EAF0F7 !important; }
+      .month-bar { background: #EAF0F7 !important; height: 5px !important; }
       .month-bar span { background: linear-gradient(90deg,#3f7fc4,#2aa8b4) !important; }
       .month-pct { color: var(--navy) !important; }
 
-      /* Attendance register — spreadsheet look with colour */
-      .sheet-table { font-size: 9pt !important; border-collapse: collapse !important; }
+      /* Attendance register — compact, no break, no repeat footer */
+      .sheet-table {
+        font-size: 7.5pt !important;
+        border-collapse: collapse !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
       .sheet-table thead { display: table-header-group; }
       .sheet-table tr { page-break-inside: avoid; }
       .sheet-table th {
         background: var(--navy) !important;
         color: #fff !important;
         border: 1px solid var(--navy) !important;
-        padding: 5px 6px !important;
+        padding: 3px 5px !important;
+        font-size: 7pt !important;
       }
       .sheet-table td {
         border: 1px solid var(--border-strong) !important;
-        padding: 5px 6px !important;
+        padding: 2.5px 5px !important;
         color: var(--text) !important;
+        line-height: 1.25 !important;
       }
       .sheet-table tbody tr:nth-child(even) td {
         background: #FAFBFD !important;
       }
-      .sheet-table tfoot td {
-        background: var(--cyan-bg) !important;
-        border: 1px solid var(--cyan-border) !important;
-        color: var(--navy) !important;
-        font-weight: 700 !important;
+      .sheet-table .status-dot {
+        width: 6px !important; height: 6px !important; margin-right: 4px !important;
       }
       .sheet-table .status-dot.present { background: var(--ok) !important; }
       .sheet-table .status-dot.absent  { background: var(--danger) !important; }
@@ -817,29 +844,50 @@
       .sheet-table .status-dot.excused { background: var(--info) !important; }
       .sheet-table .status-dot.none    { background: #B7C6DA !important; }
 
+      /* Totals strip — shown once, below table */
+      .totals-strip {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        margin-top: 4px !important;
+        padding: 4px 8px !important;
+        background: var(--cyan-bg) !important;
+        border: 1px solid var(--cyan-border) !important;
+        border-radius: 6px !important;
+        font-size: 7.5pt !important;
+        color: var(--navy) !important;
+        font-weight: 700 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .totals-strip span { white-space: nowrap; }
+
       /* Remarks + note */
-      .remarks-block { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+      .remarks-block { grid-template-columns: 1fr 1fr !important; gap: 6px !important; }
       .remark-box {
         background: #FAFBFD !important;
         border: 1px solid var(--border) !important;
-        padding: 7px 9px !important;
+        padding: 5px 7px !important;
       }
-      .remark-box-text { color: var(--text) !important; }
+      .remark-box-text { color: var(--text) !important; font-size: 8pt !important; }
       .note {
         background: var(--bg) !important;
         border: 1px solid var(--border) !important;
         color: #333 !important;
-        padding: 8px 10px !important;
+        padding: 5px 8px !important;
+        font-size: 7pt !important;
+        margin-top: 5px !important;
       }
 
       /* Signatures */
       .signature-row {
         border-top: 1px solid var(--border) !important;
-        margin-top: 14px !important;
-        padding-top: 10px !important;
+        margin-top: 8px !important;
+        padding-top: 6px !important;
+        gap: .8rem !important;
       }
-      .signature-line { border-bottom: 1px solid #333 !important; }
-      .signature-label { color: #444 !important; }
+      .signature-line { border-bottom: 1px solid #333 !important; height: 1rem !important; }
+      .signature-label { color: #444 !important; font-size: 7pt !important; }
     }
   </style>
 </head>
@@ -1358,7 +1406,7 @@
             </div>`;
         }).join('') || `<div style="color:var(--muted); font-size:.82rem; font-style:italic;">No monthly data.</div>`;
 
-      // Full attendance register
+      // Full attendance register (no tfoot — totals go below)
       const tableRows = own.map(r => {
         const tone = toneOf(r.status);
         return `
@@ -1428,16 +1476,18 @@
                 </tr>
               </thead>
               <tbody>${tableRows}</tbody>
-              <tfoot>
-                <tr>
-                  <td>Totals</td>
-                  <td>${s.total} days</td>
-                  <td colspan="2">
-                    Present ${s.present} · Absent ${s.absent} · Late ${s.late} · Excused ${s.excused}
-                  </td>
-                </tr>
-              </tfoot>
             </table>
+            <div class="totals-strip">
+              <span>${s.total} days</span>
+              <span>·</span>
+              <span style="color:var(--ok);">Present ${s.present}</span>
+              <span>·</span>
+              <span style="color:var(--danger);">Absent ${s.absent}</span>
+              <span>·</span>
+              <span style="color:var(--late);">Late ${s.late}</span>
+              <span>·</span>
+              <span style="color:var(--info);">Excused ${s.excused}</span>
+            </div>
           </section>
 
           <section class="d-sec" style="--i:5">
