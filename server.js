@@ -1,13 +1,12 @@
 // ============================================================
-// Saint Academy — API Server (Single File)
-// Database: Supabase (PostgreSQL) — service_role key
-// Auth: Direct table auth against public.parents & public.staff
+// Saint Academy — API Server
 // ============================================================
 
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const crypto = require('crypto');
+const rateLimit = require('express-rate-limit');
 const { createClient } = require('@supabase/supabase-js');
 
 const app = express();
@@ -129,7 +128,7 @@ function verifyPortalToken(token) {
 }
 
 // ============================================================
-// PASSWORD VERIFICATION (pgcrypto via RPC)
+// PASSWORD VERIFICATION + HASHING
 // ============================================================
 async function verifyDbPassword(plainPassword, passwordHash) {
   if (!plainPassword || !passwordHash) return false;
@@ -142,6 +141,15 @@ async function verifyDbPassword(plainPassword, passwordHash) {
     return false;
   }
   return data === true;
+}
+
+async function hashDbPassword(plainPassword) {
+  const { data, error } = await supabase.rpc('hash_password', {
+    plain_password: plainPassword
+  });
+  if (error) throw error;
+  if (!data) throw new AppError('Password hashing failed', 500, 'HASH_FAILED');
+  return data;
 }
 
 function sanitizeParent(row) {
@@ -277,7 +285,6 @@ async function resolveClassByIdOrCode(classIdOrCode) {
     if (data) return data;
   }
 
-  // exact match first
   const { data: exact, error: exactErr } = await supabase
     .from('classes')
     .select('id, class_code, class_name, level, arm')
@@ -286,7 +293,6 @@ async function resolveClassByIdOrCode(classIdOrCode) {
   if (exactErr) throw exactErr;
   if (exact) return exact;
 
-  // case-insensitive fallback
   const { data: byCode, error: codeErr } = await supabase
     .from('classes')
     .select('id, class_code, class_name, level, arm')
@@ -317,7 +323,6 @@ async function getAssignedClassMeta(staffId) {
   return { assignments: list, classIds, classCodes };
 }
 
-/** Throws if staff is not assigned to the class */
 async function assertStaffOwnsClass(staffId, classIdOrCode) {
   const cls = await resolveClassByIdOrCode(classIdOrCode);
   if (!cls) throw notFound('Class not found');
@@ -331,6 +336,15 @@ async function assertStaffOwnsClass(staffId, classIdOrCode) {
 function isValidDateString(str) {
   return str && /^\d{4}-\d{2}-\d{2}$/.test(str) && !Number.isNaN(Date.parse(str));
 }
+
+// Rate limiter for login endpoints
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many login attempts. Please try again in 15 minutes.' }
+});
 
 // ============================================================
 // HEALTH
@@ -366,7 +380,7 @@ app.get('/api/school', (req, res) => {
 // ============================================================
 // AUTH — PARENT LOGIN
 // ============================================================
-app.post('/api/auth/parent/login', async (req, res, next) => {
+app.post('/api/auth/parent/login', loginLimiter, async (req, res, next) => {
   try {
     const email = String(req.body?.email || '').trim().toLowerCase();
     const password = String(req.body?.password || '');
@@ -403,7 +417,7 @@ app.post('/api/auth/parent/login', async (req, res, next) => {
 // ============================================================
 // AUTH — STAFF LOGIN
 // ============================================================
-app.post('/api/auth/staff/login', async (req, res, next) => {
+app.post('/api/auth/staff/login', loginLimiter, async (req, res, next) => {
   try {
     const identifier = String(req.body?.identifier || req.body?.email || req.body?.staff_id || '').trim();
     const password = String(req.body?.password || '');
@@ -438,7 +452,6 @@ app.post('/api/auth/staff/login', async (req, res, next) => {
   }
 });
 
-// Optional: resolve staff email by Staff ID
 app.post('/api/staff/resolve', async (req, res, next) => {
   try {
     const staffId = String(req.body?.staff_id || '').trim();
@@ -471,7 +484,8 @@ app.patch('/api/me', requireParentAuth, async (req, res, next) => {
   try {
     const allowed = [
       'title', 'full_name', 'gender', 'dob', 'relationship', 'occupation',
-      'address', 'primary_phone', 'alt_phone', 'whatsapp', 'preferred_contact'
+      'address', 'primary_phone', 'alt_phone', 'whatsapp', 'preferred_contact',
+      'email'
     ];
     const updates = {};
     for (const key of allowed) {
@@ -488,6 +502,92 @@ app.patch('/api/me', requireParentAuth, async (req, res, next) => {
 
     if (error) throw error;
     res.json(sanitizeParent(data));
+  } catch (err) {
+    next(err);
+  }
+});
+
+// ============================================================
+// PARENT — CHANGE PASSWORD
+// ============================================================
+app.post('/api/me/password', requireParentAuth, async (req, res, next) => {
+  try {
+    const currentPassword = String(req.body?.current_password || '');
+    const newPassword = String(req.body?.new_password || '');
+
+    if (!currentPassword || !newPassword) {
+      throw badRequest('current_password and new_password are required');
+    }
+    if (newPassword.length < 8) throw badRequest('New password must be at least 8 characters');
+    if (!/[A-Z]/.test(newPassword)) throw badRequest('New password must contain an uppercase letter');
+    if (!/\d/.test(newPassword)) throw badRequest('New password must contain a number');
+    if (!/[^A-Za-z0-9]/.test(newPassword)) throw badRequest('New password must contain a special character');
+    if (newPassword === currentPassword) throw badRequest('New password must be different from the current password');
+
+    const { data: parent, error } = await supabase
+      .from('parents')
+      .select('id, password_hash')
+      .eq('id', req.parent.id)
+      .maybeSingle();
+    if (error) throw error;
+    if (!parent) throw notFound('Parent profile not found');
+
+    const ok = await verifyDbPassword(currentPassword, parent.password_hash);
+    if (!ok) throw unauthorized('Current password is incorrect');
+
+    const hashed = await hashDbPassword(newPassword);
+
+    const { error: updErr } = await supabase
+      .from('parents')
+      .update({ password_hash: hashed })
+      .eq('id', req.parent.id);
+    if (updErr) throw updErr;
+
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// ============================================================
+// PARENT — PROFILE PHOTO
+// ============================================================
+app.post('/api/me/photo', requireParentAuth, async (req, res, next) => {
+  try {
+    const { data_url } = req.body || {};
+    if (!data_url || !/^data:image\/(png|jpe?g);base64,/i.test(data_url)) {
+      throw badRequest('Provide data_url as a base64-encoded PNG or JPEG');
+    }
+
+    const m = /^data:(image\/[a-z0-9.+-]+);base64,(.+)$/i.exec(data_url);
+    const mime = m[1].toLowerCase();
+    const b64 = m[2];
+    const buffer = Buffer.from(b64, 'base64');
+    if (buffer.length > 2 * 1024 * 1024) {
+      throw badRequest('Photo must be 2 MB or smaller');
+    }
+
+    const ext = mime.split('/')[1].replace('jpeg', 'jpg');
+    const path = `${req.parent.id}/avatar.${ext}`;
+
+    const { error: upErr } = await supabase.storage
+      .from('parent-photos')
+      .upload(path, buffer, { contentType: mime, upsert: true });
+    if (upErr) throw upErr;
+
+    const { data: pub } = supabase.storage.from('parent-photos').getPublicUrl(path);
+    const url = pub?.publicUrl || null;
+    if (!url) throw new AppError('Could not build public URL', 500, 'STORAGE');
+
+    const { data, error } = await supabase
+      .from('parents')
+      .update({ photo_url: url })
+      .eq('id', req.parent.id)
+      .select()
+      .single();
+    if (error) throw error;
+
+    res.json({ photo_url: url, parent: sanitizeParent(data) });
   } catch (err) {
     next(err);
   }
@@ -606,6 +706,35 @@ app.get('/api/children/:studentId/attendance', requireParentAuth, async (req, re
 });
 
 // ============================================================
+// PARENT — TIMETABLE
+// ============================================================
+app.get('/api/children/:studentId/timetable', requireParentAuth, async (req, res, next) => {
+  try {
+    const student = await assertStudentOwnership(req.parent.id, req.params.studentId);
+
+    const { data: cls, error: clsErr } = await supabase
+      .from('classes')
+      .select('id, class_code, class_name, level, arm')
+      .ilike('class_name', student.class || '')
+      .maybeSingle();
+    if (clsErr) throw clsErr;
+    if (!cls) return res.json({ class: null, timetable: [] });
+
+    const { data: rows, error } = await supabase
+      .from('timetable')
+      .select('id, day_of_week, start_time, end_time, subject, room')
+      .eq('class_id', cls.id)
+      .order('day_of_week')
+      .order('start_time');
+    if (error) throw error;
+
+    res.json({ class: cls, timetable: rows || [] });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// ============================================================
 // PARENT — FEES
 // ============================================================
 app.get('/api/children/:studentId/fees', requireParentAuth, async (req, res, next) => {
@@ -634,6 +763,61 @@ app.get('/api/children/:studentId/fees', requireParentAuth, async (req, res, nex
     });
 
     res.json(enriched);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// ============================================================
+// PARENT — FEE PAYMENT INITIATION
+// ============================================================
+app.post('/api/children/:studentId/fees/pay', requireParentAuth, async (req, res, next) => {
+  try {
+    const student = await assertStudentOwnership(req.parent.id, req.params.studentId);
+    const { category, amount, session, term } = req.body || {};
+
+    const amt = Number(amount);
+    if (!amt || amt <= 0) throw badRequest('amount must be a positive number');
+    if (!category) throw badRequest('category is required');
+
+    let accQuery = supabase
+      .from('fee_accounts')
+      .select('id, total_fee, amount_paid, session, term')
+      .eq('student_id', student.id);
+
+    if (session) accQuery = accQuery.eq('session', session);
+    if (term) accQuery = accQuery.eq('term', term);
+
+    const { data: acc, error: accErr } = await accQuery
+      .order('session', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (accErr) throw accErr;
+    if (!acc) throw notFound('No fee account found for this student for the selected period');
+
+    const reference = 'PAY-' + Date.now() + '-' + Math.floor(Math.random() * 9000 + 1000);
+
+    const { data: txn, error: txnErr } = await supabase
+      .from('fee_transactions')
+      .insert({
+        fee_account_id: acc.id,
+        reference,
+        amount: amt,
+        method: category,
+        status: 'Pending'
+      })
+      .select()
+      .single();
+    if (txnErr) throw txnErr;
+
+    res.status(201).json({
+      ok: true,
+      reference: txn.reference,
+      amount: txn.amount,
+      status: txn.status,
+      fee_account_id: acc.id,
+      next_step: 'Complete payment via the school payment channel using this reference.'
+    });
   } catch (err) {
     next(err);
   }
@@ -940,7 +1124,6 @@ app.get('/api/staff/summary', requireStaffAuth, async (req, res, next) => {
           .eq('status', 'Submitted');
         pendingAssignments = asgCount || 0;
 
-        // Only results belonging to students in this teacher's classes
         const { count: resCount } = await supabase
           .from('academic_results')
           .select('id', { count: 'exact', head: true })
@@ -1487,7 +1670,7 @@ app.post('/api/staff/assignments/:id/submissions/:studentId/review', requireStaf
 });
 
 // ============================================================
-// STAFF — RESULTS (NEW)
+// STAFF — RESULTS
 // ============================================================
 app.get('/api/staff/results', requireStaffAuth, async (req, res, next) => {
   try {
@@ -1647,7 +1830,7 @@ app.patch('/api/staff/results/:id/publish', requireStaffAuth, async (req, res, n
 });
 
 // ============================================================
-// STAFF — TIMETABLE (NEW)
+// STAFF — TIMETABLE
 // ============================================================
 app.get('/api/staff/timetable', requireStaffAuth, async (req, res, next) => {
   try {
