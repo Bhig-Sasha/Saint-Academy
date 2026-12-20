@@ -972,10 +972,11 @@
       t.innerHTML = `<i class="fa-solid fa-circle-info" style="color:#35B9C5"></i>${esc(msg)}`;
       t.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
     }
     window.toast = toast;
 
+    // ── Sidebar ──────────────────────────────────────────────
     const sidebar = $('sidebar');
     const overlay = $('sidebarOverlay');
     const hamburgerBtn = $('hamburgerBtn');
@@ -1008,8 +1009,12 @@
       if (innerWidth > 820) closeSidebar();
     });
 
+    // ── API helper (FIXED template literals) ─────────────────
     async function api(path, options = {}) {
-      if (!API_BASE_URL) throw new Error('API base URL not configured');
+      if (!API_BASE_URL) {
+        throw new Error('API base URL not configured (VITE_API_BASE_URL is empty)');
+      }
+
       const res = await fetch(`${API_BASE_URL}${path}`, {
         ...options,
         headers: {
@@ -1038,6 +1043,7 @@
       return res.json();
     }
 
+    // ── State ────────────────────────────────────────────────
     let children = [];
     let allResults = [];
     let firstLoad = true;
@@ -1062,28 +1068,39 @@
       return 'grade-d';
     }
 
+    // ── Load data (FIXED) ────────────────────────────────────
     async function loadRecords() {
       const main = $('main');
       if (firstLoad) main.classList.remove('loaded');
 
       try {
+        // 1. Load children
         const list = await api('/api/children');
-
-        fetch(`${API_BASE_URL}/api/school`)
-          .then(r => r.json())
-          .then(sc => { if (sc?.session) $('sessionBadge').textContent = `Session ${sc.session}`; })
-          .catch(() => {});
-
         children = Array.isArray(list) ? list : [];
 
+        // 2. Load school session (non-blocking)
+        fetch(`${API_BASE_URL}/api/school`)
+          .then(r => r.json())
+          .then(sc => {
+            if (sc?.session) $('sessionBadge').textContent = `Session ${sc.session}`;
+          })
+          .catch(() => {});
+
+        // 3. Load academics for every child (with proper error visibility)
         const perChild = await Promise.all(
-          children.map(c =>
-            api(`/api/children/${c.id}/academics`)
-              .then(r => ({ student: c, payload: r }))
-              .catch(() => ({ student: c, payload: null }))
-          )
+          children.map(async (c) => {
+            try {
+              const payload = await api(`/api/children/${c.id}/academics`);
+              return { student: c, payload };
+            } catch (err) {
+              console.error(`Failed to load academics for ${c.full_name} (${c.id}):`, err.message);
+              toast(`Could not load results for ${c.full_name}: ${err.message}`);
+              return { student: c, payload: null };
+            }
+          })
         );
 
+        // 4. Flatten into allResults
         allResults = [];
         perChild.forEach(({ student, payload }) => {
           const grouped = payload?.grouped || [];
@@ -1099,6 +1116,7 @@
           });
         });
 
+        // 5. Update stats + table
         countUp($('statStudents'), children.length);
         countUp($('statResults'), allResults.length);
 
@@ -1107,10 +1125,16 @@
 
         main.classList.add('loaded');
         firstLoad = false;
+
+        if (allResults.length === 0 && children.length > 0) {
+          toast('No published results found. Check term filter or contact the school.');
+        }
       } catch (err) {
-        resultsTableBody.innerHTML = `<tr class="empty-row"><td colspan="7">Unable to load academic records right now.</td></tr>`;
+        console.error('loadRecords failed:', err);
+        resultsTableBody.innerHTML = `<tr class="empty-row"><td colspan="7">Unable to load academic records: ${esc(err.message)}</td></tr>`;
         resultsMeta.textContent = '0 records';
         main.classList.add('loaded');
+        toast(err.message || 'Failed to load records');
       }
     }
 
@@ -1162,7 +1186,8 @@
             <td><span class="badge grade-badge ${gradeClass(grade)}">${esc(grade)}</span></td>
             <td><span class="badge t-reviewed">Published</span></td>
             <td style="text-align:right;">
-              <button class="view-link" type="button" onclick="openReportCard(&quot;${escAttr(r.student.id)}&quot;,&quot;${escAttr(r.session)}&quot;,&quot;${escAttr(r.term)}&quot;)">
+              <button class="view-link" type="button"
+                onclick="openReportCard(&quot;${escAttr(r.student.id)}&quot;,&quot;${escAttr(r.session)}&quot;,&quot;${escAttr(r.term)}&quot;)">
                 View report card <i class="fa-solid fa-arrow-right"></i>
               </button>
             </td>
@@ -1174,6 +1199,7 @@
     filterStudent.addEventListener('change', renderResults);
     filterTerm.addEventListener('change', renderResults);
 
+    // ── Report card drawer ───────────────────────────────────
     const drawerOverlay = $('drawerOverlay');
     const drawerBody = $('drawerBody');
 
@@ -1306,6 +1332,7 @@
       if (e.target === drawerOverlay) closeDrawer();
     });
 
+    // ── Sign out ─────────────────────────────────────────────
     const signOutModal = $('signOutModal');
     const modalConfirm = $('modalConfirm');
 
@@ -1346,6 +1373,7 @@
       else if (sidebar.classList.contains('open')) closeSidebar();
     });
 
+    // ── Start ────────────────────────────────────────────────
     loadRecords();
   </script>
 </body>
