@@ -1158,17 +1158,31 @@
       document.body.style.overflow = 'hidden';
     }
 
-    function confirmOTP(newEmail, newPhone) {
+    async function confirmOTP(newEmail, newPhone) {
       const code = $('otpInput')?.value.trim() || '';
       if (code.length !== 6 || !/^\d{6}$/.test(code)) {
         toast('Please enter a valid 6-digit verification code.');
         return;
       }
-      profile = { ...profile, email: newEmail, primary_phone: newPhone };
-      renderSummary();
-      renderContact();
-      closeModal();
-      toast('Contact information verified and updated.');
+
+      const payload = {};
+      if (newEmail && newEmail !== profile.email) payload.email = newEmail;
+      if (newPhone && newPhone !== profile.primary_phone) payload.primary_phone = newPhone;
+      if (Object.keys(payload).length === 0) { closeModal(); return; }
+
+      try {
+        const updated = await api('/api/me', {
+          method: 'PATCH',
+          body: JSON.stringify(payload),
+        });
+        profile = updated || { ...profile, ...payload };
+        renderSummary();
+        renderContact();
+        closeModal();
+        toast('Contact information verified and updated.');
+      } catch (err) {
+        toast('Unable to save: ' + err.message);
+      }
     }
 
     /* Password check */
@@ -1196,21 +1210,59 @@
       [cur, nw, cf].forEach(el => el.addEventListener('input', update));
     }
 
-    function requestPasswordChange() {
+    async function requestPasswordChange() {
       const btn = $('updatePwdBtn');
       if (btn && btn.disabled) return;
-      closeModal();
-      toast('Password change is a placeholder — no backend endpoint is wired yet.');
+
+      const current_password = $('currentPassword').value;
+      const new_password = $('newPassword').value;
+
+      btn.disabled = true;
+      const original = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Updating…';
+
+      try {
+        await api('/api/me/password', {
+          method: 'POST',
+          body: JSON.stringify({ current_password, new_password }),
+        });
+        closeModal();
+        toast('Password updated. You remain signed in on this device.');
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerHTML = original;
+        toast('Unable to update password: ' + err.message);
+      }
     }
 
-    function submitPhoto() {
+    async function submitPhoto() {
       const input = $('photoInput');
       if (!input || !input.files[0]) {
         toast('Please choose a photo first.');
         return;
       }
-      closeModal();
-      toast('Photo upload is a placeholder — no backend endpoint is wired yet.');
+      const file = input.files[0];
+      if (file.size > 2 * 1024 * 1024) {
+        toast('Photo must be 2 MB or smaller.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const res = await api('/api/me/photo', {
+            method: 'POST',
+            body: JSON.stringify({ data_url: reader.result }),
+          });
+          profile.photo_url = res.photo_url;
+          closeModal();
+          toast('Profile photo updated.');
+          // If you display the photo anywhere, re-render here.
+        } catch (err) {
+          toast('Unable to upload photo: ' + err.message);
+        }
+      };
+      reader.readAsDataURL(file);
     }
 
     /* Sign out */

@@ -1162,7 +1162,7 @@
     </div>
   </div>
 
-  <script type="module">
+<script type="module">
     const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
     const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
@@ -1315,6 +1315,20 @@
         $('accountsList').innerHTML = `<div class="acct-empty">We couldn't load fee records. Refresh the page to try again.</div>`;
         $('ledgerBody').innerHTML = `<div class="ledger-empty"><i class="fa-regular fa-face-frown"></i>Couldn't load transactions.</div>`;
         main.classList.add('loaded');
+      }
+    }
+
+    /* Reload a single student's fee accounts after a payment is initiated */
+    async function reloadStudentFees(studentId) {
+      try {
+        const accounts = await api(`/api/children/${studentId}/fees`);
+        const byKey = {};
+        (accounts || []).forEach(acc => { byKey[`${acc.session}-${acc.term}`] = acc; });
+        feeData[studentId] = { accounts: accounts || [], byKey };
+        return true;
+      } catch (err) {
+        console.error('reloadStudentFees failed:', err);
+        return false;
       }
     }
 
@@ -1505,7 +1519,7 @@
       setTimeout(() => window.print(), 100);
     };
 
-    /* Fee statement — Bursar signature only, no Note */
+    /* Fee statement */
     function openStatement(id) {
       const st = children.find(c => sameId(c.id, id));
       if (!st) return;
@@ -1613,7 +1627,7 @@
       `);
     }
 
-    /* Payment receipt — Bursar signature only */
+    /* Payment receipt */
     function openReceipt(studentId, reference) {
       const st = children.find(c => sameId(c.id, studentId));
       const acc = st && accOf(st.id);
@@ -1687,7 +1701,7 @@
       `);
     }
 
-    /* Payment drawer */
+    /* Payment drawer — now actually creates a Pending transaction via the server */
     function openPayment(studentId) {
       const st = children.find(c => sameId(c.id, studentId));
       if (!st) return;
@@ -1760,16 +1774,37 @@
         });
       });
 
-      proceedBtn.addEventListener('click', () => {
+      proceedBtn.addEventListener('click', async () => {
         const amt = Number(payAmount.value) || 0;
         if (!amt || amt > owed) return;
+
         proceedBtn.disabled = true;
-        proceedBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Connecting to secure checkout…';
-        setTimeout(() => {
-          proceedBtn.innerHTML = '<i class="fa-solid fa-lock"></i> Proceed to secure payment';
-          update();
-          toast(`${formatNaira(amt)} for ${st.full_name} is ready to send to the payment provider.`);
-        }, 1300);
+        const original = proceedBtn.innerHTML;
+        proceedBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Creating payment reference…';
+
+        try {
+          const res = await api(`/api/children/${st.id}/fees/pay`, {
+            method: 'POST',
+            body: JSON.stringify({
+              category: payCat.value,
+              amount: amt,
+              session: acc.session || state.session,
+              term: acc.term || state.term,
+            }),
+          });
+
+          /* Refresh the student's fee data so the new Pending row appears */
+          await reloadStudentFees(st.id);
+          populateFilters();
+          renderAll();
+
+          toast(`Payment reference ${res.reference} created. Complete payment via the school payment channel.`);
+          closeDrawer();
+        } catch (err) {
+          proceedBtn.disabled = false;
+          proceedBtn.innerHTML = original;
+          toast('Unable to create payment: ' + err.message);
+        }
       });
 
       update();
