@@ -1875,6 +1875,263 @@ app.get('/api/staff/classes/:classId/timetable', requireStaffAuth, async (req, r
 });
 
 // ============================================================
+// STAFF — SUBJECTS / TEACHING WORKSPACE
+// ============================================================
+
+/**
+ * Build the subjects + assigned classes structure used by the
+ * Teaching Workspace page.
+ */
+async function getStaffSubjectsWorkspace(staffId) {
+  const { data: assignments, error } = await supabase
+    .from('staff_assignments')
+    .select(`
+      id,
+      class_id,
+      subject,
+      subject_id,
+      assignment_type,
+      classes:class_id (
+        id, class_code, class_name, level, arm
+      )
+    `)
+    .eq('staff_id', staffId);
+
+  if (error) throw error;
+
+  const list = assignments || [];
+  const bySubject = new Map();
+
+  for (const row of list) {
+    const subjectKey = String(row.subject_id || row.subject || 'general').toLowerCase();
+    const subjectName = row.subject || 'General';
+    const subjectId = row.subject_id || subjectKey;
+
+    if (!bySubject.has(subjectKey)) {
+      bySubject.set(subjectKey, {
+        id: subjectId,
+        name: subjectName,
+        code: null,
+        level: row.classes?.level || null,
+        classes: [],
+        permissions: {
+          can_create_assignments: true,
+          can_record_assessments: true,
+          can_view_performance: true,
+          can_manage_records: true
+        }
+      });
+    }
+
+    const entry = bySubject.get(subjectKey);
+    if (row.classes?.id) {
+      // Count students in this class
+      let studentCount = 0;
+      if (row.classes.class_code) {
+        const { count } = await supabase
+          .from('students')
+          .select('id', { count: 'exact', head: true })
+          .eq('class', row.classes.class_code);
+        studentCount = count || 0;
+      }
+
+      // Avoid duplicate class entries
+      if (!entry.classes.some(c => String(c.class_id) === String(row.classes.id))) {
+        entry.classes.push({
+          class_id: row.classes.id,
+          class_code: row.classes.class_code,
+          class_name: row.classes.class_name,
+          level: row.classes.level,
+          arm: row.classes.arm,
+          student_count: studentCount
+        });
+      }
+
+      // Prefer a concrete level if available
+      if (!entry.level && row.classes.level) entry.level = row.classes.level;
+    }
+  }
+
+  // Optionally enrich with real subject rows if you have a subjects table
+  const subjectIds = [...bySubject.values()]
+    .map(s => s.id)
+    .filter(id => /^[0-9a-f-]{36}$/i.test(String(id)));
+
+  if (subjectIds.length) {
+    const { data: subjectRows } = await supabase
+      .from('subjects')
+      .select('id, name, code, level')
+      .in('id', subjectIds);
+
+    (subjectRows || []).forEach(s => {
+      const key = String(s.id).toLowerCase();
+      const entry = bySubject.get(key);
+      if (entry) {
+        entry.name = s.name || entry.name;
+        entry.code = s.code || null;
+        entry.level = s.level || entry.level;
+      }
+    });
+  }
+
+  return [...bySubject.values()].sort((a, b) =>
+    String(a.name || '').localeCompare(String(b.name || ''))
+  );
+}
+
+// List all subjects + classes for the logged-in staff member
+app.get('/api/staff/subjects', requireStaffAuth, async (req, res, next) => {
+  try {
+    const subjects = await getStaffSubjectsWorkspace(req.staff.id);
+    res.json({ subjects, count: subjects.length });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Single subject detail
+app.get('/api/staff/subjects/:subjectId', requireStaffAuth, async (req, res, next) => {
+  try {
+    const subjects = await getStaffSubjectsWorkspace(req.staff.id);
+    const subject = subjects.find(
+      s => String(s.id) === String(req.params.subjectId)
+    );
+    if (!subject) throw notFound('Subject not found in your assignments');
+
+    res.json({
+      ...subject,
+      permissions: subject.permissions || {
+        can_create_assignments: true,
+        can_record_assessments: true,
+        can_view_performance: true,
+        can_manage_records: true
+      }
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Class detail under a subject (what the drawer calls)
+app.get(
+  '/api/staff/subjects/:subjectId/classes/:classId',
+  requireStaffAuth,
+  async (req, res, next) => {
+    try {
+      const cls = await assertStaffOwnsClass(req.staff.id, req.params.classId);
+
+      // Students in the class
+      const { data: students, error: sErr } = await supabase
+        .from('students')
+        .select('id, full_name, admission_no, class, status')
+        .eq('class', cls.class_code)
+        .order('full_name', { ascending: true });
+      if (sErr) throw sErr;
+
+      const studentIds = (students || []).map(s => s.id);
+
+      // Recent attendance summaries (last 10 distinct dates)
+      let attendance_records = [];
+      if (studentIds.length) {
+        const { data: attRows } = await supabase
+          .from('attendance')
+          .select('date, status')
+          .in('student_id', studentIds)
+          .order('date', { ascending: false })
+          .limit(400);
+
+        const byDate = {};
+        (attRows || []).forEach(r => {
+          if (!byDate[r.date]) {
+            byDate[r.date] = { date: r.date, present: 0, absent: 0, late: 0 };
+          }
+          if (r.status === 'Present') byDate[r.date].present += 1;
+          else if (r.status === 'Absent') byDate[r.date].absent += 1;
+          else if (r.status === 'Late') byDate[r.date].late += 1;
+        });
+        attendance_records = Object.values(byDate).slice(0, 10);
+      }
+
+      // Assignments for students in this class
+      let assignments = [];
+      if (studentIds.length) {
+        const { data: asg } = await supabase
+          .from('assignments')
+          .select('id, title, due_date, status, subject')
+          .in('student_id', studentIds)
+          .neq('status', 'archived')
+          .order('due_date', { ascending: false })
+          .limit(30);
+        // de-dupe by title+due_date for class-level view
+        const seen = new Set();
+        assignments = (asg || []).filter(a => {
+          const key = `${a.title}|${a.due_date}`;
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+      }
+
+      // Assessments / results summary
+      let assessments = [];
+      if (studentIds.length) {
+        const { data: resRows } = await supabase
+          .from('academic_results')
+          .select(`
+            id, total_score, published, created_at,
+            subjects:subject_id ( name )
+          `)
+          .in('student_id', studentIds)
+          .order('created_at', { ascending: false })
+          .limit(50);
+
+        const bySubject = {};
+        (resRows || []).forEach(r => {
+          const name = r.subjects?.name || 'Assessment';
+          if (!bySubject[name]) {
+            bySubject[name] = { title: name, scores: [], recorded_at: r.created_at };
+          }
+          if (r.total_score != null) bySubject[name].scores.push(Number(r.total_score));
+        });
+        assessments = Object.values(bySubject).map(a => ({
+          title: a.title,
+          average: a.scores.length
+            ? Math.round(a.scores.reduce((x, y) => x + y, 0) / a.scores.length)
+            : null,
+          recorded_at: a.recorded_at
+            ? new Date(a.recorded_at).toLocaleDateString('en-GB')
+            : null
+        }));
+      }
+
+      res.json({
+        class: cls,
+        class_teacher_name: req.staff.full_name,
+        students: students || [],
+        stats: {
+          students_count: (students || []).length,
+          assignments_count: assignments.length,
+          assessments_count: assessments.length,
+          average_score: assessments.length
+            ? Math.round(
+                assessments
+                  .filter(a => a.average != null)
+                  .reduce((s, a) => s + a.average, 0) /
+                  Math.max(1, assessments.filter(a => a.average != null).length)
+              )
+            : null
+        },
+        attendance_records,
+        assignments,
+        assessments
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+// ============================================================
 // 404 + ERROR HANDLER
 // ============================================================
 app.use((req, res) => {
