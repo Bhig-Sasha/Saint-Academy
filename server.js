@@ -463,6 +463,55 @@ app.post('/api/auth/login', loginLimiter, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
+// ============================================================
+// AUTH — MANAGEMENT LOGIN (Owner / Principal / Bursar only)
+// ============================================================
+app.post('/api/auth/admin/login', loginLimiter, async (req, res, next) => {
+  try {
+    const email = String(req.body?.email || '').trim().toLowerCase();
+    const password = String(req.body?.password || '');
+    if (!email || !password) throw badRequest('Email and password are required');
+
+    const identity = await findIdentityByEmail(email);
+    if (!identity) throw unauthorized('Invalid email or password');
+
+    if (identity.status && identity.status.toLowerCase() !== 'active') {
+      throw forbidden(`Account is currently ${identity.status}. Contact school administration.`);
+    }
+
+    // Only management roles may use this endpoint
+    if (!isManagementRole(identity.role)) {
+      throw forbidden(
+        'This login is for Owner, Principal or Bursar only. Please use the staff portal instead.'
+      );
+    }
+
+    const ok = await verifyDbPassword(password, identity.password_hash);
+    if (!ok) throw unauthorized('Invalid email or password');
+
+    const { portal, redirect_to } = resolvePortalRedirect(identity.role);
+
+    const accessToken = signPortalToken({
+      portal: identity.portal, // typically 'staff'
+      sub: identity.id,
+      role: identity.role || 'admin',
+      source: identity.source
+    });
+
+    res.json({
+      access_token: accessToken,
+      portal,                 // 'admin' | 'bursary'
+      staff_portal: identity.portal,
+      role: identity.role,
+      source: identity.source,
+      redirect_to,            // /admin/ad-dashboard or /bursary/dashboard
+      user: identity.profile
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
 app.post('/api/auth/parent/login', loginLimiter, async (req, res, next) => {
   try {
     const email = String(req.body?.email || '').trim().toLowerCase();
