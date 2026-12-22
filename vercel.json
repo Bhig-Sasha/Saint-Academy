@@ -10,6 +10,8 @@
   "trailingSlash": false,
 
   "rewrites": [
+    { "source": "/Management/Login", "destination": "Ad-login.html" },
+
     { "source": "/parent/home", "destination": "/parent/home.html" },
     { "source": "/parent/login", "destination": "/parent/login.html" },
     { "source": "/parent/student", "destination": "/parent/student.html" },

@@ -13,6 +13,7 @@ export default defineConfig({
       input: {
         // Main
         index: resolve(__dirname, 'public/index.html'),
+        ManagementLogin:         resolve(__dirname, 'public/Ad-login.html'),
 
         // Parent Portal
         parentLogin:         resolve(__dirname, 'public/parent/login.html'),
