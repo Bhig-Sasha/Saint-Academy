@@ -137,8 +137,8 @@ function normalizeRole(role) { return String(role || '').trim().toLowerCase(); }
 
 function resolvePortalRedirect(role) {
   const r = normalizeRole(role);
-  if (r === 'bursar' || r === 'bursary') return { portal: 'bursary', redirect_to: '/bursary/dashboard' };
-  return { portal: 'admin', redirect_to: '/admin/dashboard' };
+  if (r === 'bursar' || r === 'bursary') return { portal: 'bursary', redirect_to: '#' };
+  return { portal: 'admin', redirect_to: '/admin/ad-dashboard' };
 }
 function isAdminRole(role) {
   const r = normalizeRole(role);
@@ -492,7 +492,7 @@ app.post('/api/auth/admin/login', loginLimiter, async (req, res, next) => {
     res.json({
       access_token: accessToken, token_type: 'bearer', expires_in: 86400,
       role: identity.role, user: identity.profile,
-      redirect_to: '/admin/dashboard'
+      redirect_to: '/admin/ad-dashboard'
     });
   } catch (err) { next(err); }
 });
@@ -587,7 +587,6 @@ app.get('/api/admin/search', requireAdminAuth, async (req, res, next) => {
 // ADMIN — DASHBOARD (2)
 // ============================================================
 
-// GET /api/admin/dashboard?session_id=&date=&section=
 app.get('/api/admin/dashboard', requireAdminAuth, async (req, res, next) => {
   try {
     const sessionId = String(req.query?.session_id || '').trim() || null;
