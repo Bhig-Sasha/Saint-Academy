@@ -32,7 +32,21 @@
     { "source": "/staff/assessment", "destination": "/staff/st-assessment.html" },
     { "source": "/staff/timetable", "destination": "/staff/st-timetable.html" },
     { "source": "/staff/announcements", "destination": "/staff/st-announcements.html" },
-    { "source": "/staff/profile", "destination": "/staff/st-profile.html" }
+    { "source": "/staff/profile", "destination": "/staff/st-profile.html" },
+
+    { "source": "/admin/dashboard", "destination": "/admin/dashboard.html" },
+    { "source": "/admin/students", "destination": "/admin/students.html" },
+    { "source": "/admin/classes", "destination": "/admin/classes.html" },
+    { "source": "/admin/staff", "destination": "/admin/staff.html" },
+    { "source": "/admin/subjects", "destination": "/admin/subjects.html" },
+    { "source": "/admin/attendance", "destination": "/admin/attendance.html" },
+    { "source": "/admin/results", "destination": "/admin/results.html" },
+    { "source": "/admin/timetable", "destination": "/admin/timetable.html" },
+    { "source": "/admin/announcements", "destination": "/admin/announcements.html" },
+    { "source": "/admin/calendar", "destination": "/admin/calendar.html" },
+    { "source": "/admin/reports", "destination": "/admin/reports.html" },
+    { "source": "/admin/users", "destination": "/admin/users.html" },
+    { "source": "/admin/profile", "destination": "/admin/profile.html" }    
   ],
 
   "redirects": [],
@@ -55,6 +69,18 @@
     },
     {
       "source": "/staff/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, max-age=0" }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, max-age=0" }
+      ]
+    },
+    {
+      "source": "/bursary/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "no-store, max-age=0" }
       ]

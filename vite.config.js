@@ -37,7 +37,22 @@ export default defineConfig({
         staffAssessment:     resolve(__dirname, 'public/staff/st-assessment.html'),
         staffTimetable:      resolve(__dirname, 'public/staff/st-timetable.html'),
         staffAnnouncements:  resolve(__dirname, 'public/staff/st-announcements.html'),
-        staffProfile:        resolve(__dirname, 'public/staff/st-profile.html')
+        staffProfile:        resolve(__dirname, 'public/staff/st-profile.html'),
+
+        // Admin Portal
+        adminDashboard:      resolve(__dirname, 'public/admin/dashboard.html'),
+        adminStudents:       resolve(__dirname, 'public/admin/students.html'),
+        adminClasses:        resolve(__dirname, 'public/admin/classes.html'),
+        adminStaff:          resolve(__dirname, 'public/admin/staff.html'),
+        adminSubjects:       resolve(__dirname, 'public/admin/subjects.html'),
+        adminAttendance:     resolve(__dirname, 'public/admin/attendance.html'),
+        adminResults:        resolve(__dirname, 'public/admin/results.html'),
+        adminTimetable:      resolve(__dirname, 'public/admin/timetable.html'),
+        adminAnnouncements:  resolve(__dirname, 'public/admin/announcements.html'),
+        adminCalendar:       resolve(__dirname, 'public/admin/calendar.html'),
+        adminReports:        resolve(__dirname, 'public/admin/reports.html'),
+        adminUsers:          resolve(__dirname, 'public/admin/users.html'),
+        adminProfile:        resolve(__dirname, 'public/admin/profile.html')
       }
     }
   }

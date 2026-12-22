@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Saint Academy · Classes Management</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #142b4a;
+        --deep: #0b1b31;
+        --blue: #3478c8;
+        --teal: #35b9c5;
+        --bg: #f2f6fb;
+        --text: #18283d;
+        --muted: #5f718a;
+        --line: #e2e8f0;
+        --red: #b33a3a;
+        --green: #2f7d5b;
+        --side: 250px;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font:
+          14px/1.5 Inter,
+          system-ui,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      :focus-visible {
+        outline: 2px solid var(--teal);
+        outline-offset: 2px;
+      }
+      svg.lucide {
+        width: 18px;
+        height: 18px;
+        stroke-width: 1.6;
+        flex: none;
+      }
+      .side {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: var(--side);
+        background: linear-gradient(var(--navy), var(--deep));
+        color: #b9c8dc;
+        padding: 18px 12px;
+        overflow-y: auto;
+        z-index: 30;
+        transition: 0.3s;
+      }
+      .brand {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        color: #fff;
+        font-weight: 700;
+        padding: 0 8px 14px;
+      }
+      .brand small {
+        display: block;
+        color: #7eb8e8;
+        font-weight: 500;
+      }
+      .side h2 {
+        font-size: 12px;
+        color: #7a8ca6;
+        padding: 14px 10px 5px;
+        font-weight: 600;
+      }
+      .side a {
+        display: flex;
+        gap: 11px;
+        align-items: center;
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-weight: 500;
+      }
+      .side a:hover,
+      .side a[aria-current] {
+        background: rgba(53, 185, 197, 0.16);
+        color: #fff;
+      }
+      .page {
+        margin-left: var(--side);
+        transition: 0.3s;
+      }
+      .mini {
+        --side: 68px;
+      }
+      .mini .side h2,
+      .mini .side span,
+      .mini .brand div {
+        display: none;
+      }
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 24px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+      }
+      .top h1 {
+        font-size: 17px;
+        font-weight: 600;
+        margin-right: auto;
+      }
+      .ctl {
+        height: 38px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+        padding: 0 11px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+      }
+      .btn {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #fff;
+        font-weight: 600;
+        justify-content: center;
+      }
+      .btn:disabled {
+        opacity: 0.6;
+      }
+      main {
+        max-width: 1280px;
+        margin: auto;
+        padding: 24px;
+      }
+      .hero {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 18px;
+      }
+      .hero h2 {
+        font-size: 25px;
+        color: var(--navy);
+        font-weight: 600;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 4px 14px -12px #142b4a55;
+      }
+      .card h3 {
+        font-size: 15px;
+        color: var(--navy);
+        margin-bottom: 12px;
+      }
+      .big {
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--navy);
+        line-height: 1.2;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+        margin-bottom: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .att {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .ring {
+        width: 130px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: conic-gradient(var(--teal) calc(var(--p) * 1%), #e8eef7 0);
+      }
+      .ring b {
+        width: 102px;
+        height: 102px;
+        background: #fff;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+      }
+      .bar {
+        display: grid;
+        grid-template-columns: 90px 1fr 50px;
+        gap: 10px;
+        align-items: center;
+        margin: 12px 0;
+      }
+      .bar i {
+        height: 10px;
+        border-radius: 9px;
+        background: #e8eef7;
+        overflow: hidden;
+      }
+      .bar s {
+        display: block;
+        height: 100%;
+        background: var(--blue);
+      }
+      .row {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 10px 0;
+        border: 0;
+        border-top: 1px solid var(--line);
+        background: none;
+      }
+      .quick {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .quick .ctl {
+        height: 48px;
+      }
+      .quick svg {
+        color: var(--blue);
+      }
+      .note {
+        padding: 28px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .error {
+        border-color: #f0d0d0;
+        color: var(--red);
+      }
+      .shade {
+        position: fixed;
+        inset: 0;
+        background: #0b1b3188;
+        z-index: 25;
+      }
+      dialog {
+        margin: 0 0 0 auto;
+        height: 100%;
+        max-height: none;
+        width: min(420px, 100%);
+        border: 0;
+        padding: 22px;
+        color: var(--text);
+      }
+      dialog[open] {
+        animation: in 0.25s ease;
+      }
+      dialog::backdrop {
+        background: #0b1b3188;
+      }
+      @keyframes in {
+        from {
+          transform: translateX(100%);
+        }
+      }
+      .dh {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+      form label {
+        display: block;
+        font-weight: 500;
+        margin-bottom: 12px;
+      }
+      form .ctl {
+        width: 100%;
+        margin-top: 4px;
+      }
+      footer {
+        color: var(--muted);
+        font-size: 12px;
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+      }
+      @media (max-width: 1100px) {
+        .stats {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (min-width: 821px) {
+        #menuClose {
+          display: none;
+        }
+      }
+      @media (max-width: 820px) {
+        .side {
+          transform: translateX(-100%);
+        }
+        .side.open {
+          transform: none;
+        }
+        .page {
+          margin: 0;
+        }
+        .grid:not(.stats) {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .top {
+          padding: 10px 12px;
+          flex-wrap: wrap;
+        }
+        main {
+          padding: 16px;
+        }
+        #searchForm {
+          order: 5;
+          width: 100%;
+        }
+        #searchForm input {
+          width: 100%;
+        }
+      }
+      @media (max-width: 480px) {
+        .stats {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      dialog {
+        width: min(560px, 100%);
+      }
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      .head > div {
+        margin-right: auto;
+      }
+      .head h2 {
+        color: var(--navy);
+        font-size: 24px;
+      }
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .tools input {
+        flex: 1;
+        min-width: 200px;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 560px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 12px 8px;
+        border-top: 1px solid var(--line);
+      }
+      th {
+        font-weight: 500;
+        color: var(--muted);
+      }
+      tbody tr {
+        cursor: pointer;
+      }
+      tbody tr:hover {
+        background: var(--bg);
+      }
+      td button {
+        border: 0;
+        background: none;
+        font-weight: 600;
+        color: var(--navy);
+      }
+      .pager {
+        display: flex;
+        gap: 8px;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      .tag {
+        padding: 2px 10px;
+        border-radius: 99px;
+        background: #e8f4ee;
+        color: var(--green);
+        font-size: 12px;
+      }
+      .tag.off {
+        background: #fdf2f2;
+        color: var(--red);
+      }
+      dl {
+        display: grid;
+        grid-template-columns: 130px 1fr;
+        gap: 6px;
+        margin: 8px 0 20px;
+        overflow-wrap: anywhere;
+      }
+      dt {
+        color: var(--muted);
+      }
+      .photo {
+        width: 76px;
+        height: 76px;
+        border-radius: 14px;
+        object-fit: cover;
+      }
+      .acts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      fieldset {
+        border: 0;
+      }
+      legend {
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+
+      main {
+        padding: 36px 40px;
+      }
+      .grid {
+        gap: 24px;
+        margin-bottom: 24px;
+      }
+      .card {
+        padding: 26px;
+      }
+      .card h3 {
+        margin-bottom: 18px;
+      }
+      .hero,
+      .head {
+        margin-bottom: 28px;
+      }
+      .side a {
+        padding: 11px 12px;
+        margin-bottom: 3px;
+      }
+      .side h2 {
+        padding-top: 22px;
+      }
+      th,
+      td {
+        padding: 17px 12px;
+      }
+      .row {
+        padding: 15px 0;
+      }
+      @media (max-width: 820px) {
+        main {
+          padding: 20px 16px;
+        }
+        .card {
+          padding: 20px;
+        }
+      }
+
+      .sections {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .pick {
+        text-align: left;
+        font: inherit;
+      }
+      .pick[aria-pressed="true"] {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 2px var(--blue);
+      }
+      .pick span {
+        display: block;
+      }
+      @media (max-width: 820px) {
+        .sections {
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="side" id="side" aria-label="Admin navigation"></aside>
+    <div class="shade" id="shade" hidden></div>
+
+    <div class="page">
+      <header class="top">
+        <button class="ctl" id="menu" aria-label="Toggle menu">
+          <i data-lucide="menu"></i>
+        </button>
+        <h1>Classes</h1>
+        <form id="searchForm" role="search">
+          <input
+            class="ctl"
+            id="q"
+            type="search"
+            minlength="2"
+            required
+            placeholder="Search students, staff, parents"
+            aria-label="Global search"
+          />
+        </form>
+        <select class="ctl" id="session" aria-label="Academic session"></select>
+        <button class="ctl" id="bell" aria-label="Notifications">
+          <i data-lucide="bell"></i>
+        </button>
+        <a class="ctl" href="../admin/ad-profile.html" aria-label="My profile"
+          ><i data-lucide="circle-user"></i
+        ></a>
+        <button class="ctl" id="signOut" aria-label="Sign out">
+          <i data-lucide="log-out"></i>
+        </button>
+      </header>
+
+      <main>
+        <div class="head">
+          <div>
+            <h2>Classes Management</h2>
+            <p class="muted">
+              Organise school sections, classes, class teachers and student placements.
+            </p>
+          </div>
+          <button class="ctl btn" id="create">Create new class</button>
+        </div>
+        <div class="card note error" id="error" role="alert" hidden>
+          <p id="errorText"></p>
+          <button class="ctl" id="retry">Try again</button>
+        </div>
+        <section class="grid stats" id="stats"></section>
+        <section
+          class="grid sections"
+          id="sections"
+          aria-label="School sections"
+        ></section>
+        <section class="card">
+          <h3 id="directoryTitle">Class directory</h3>
+          <div id="list" aria-live="polite"></div>
+        </section>
+        <footer>© 2026 Saint Academy, Administration Portal</footer>
+      </main>
+    </div>
+    <dialog id="drawer" aria-labelledby="drawerTitle">
+      <div class="dh">
+        <h3 id="drawerTitle"></h3>
+        <button class="ctl" id="drawerClose" aria-label="Close">Close</button>
+      </div>
+      <div id="drawerBody"></div>
+    </dialog>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script type="module">
+      const env = import.meta.env;
+      const API = (env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+      const TOKEN_KEY = "saintAcademy_admin_token";
+      const token = sessionStorage.getItem(TOKEN_KEY);
+      const toLogin = () => {
+        sessionStorage.removeItem(TOKEN_KEY);
+        sessionStorage.removeItem("saintAcademy_admin_refresh");
+        location.replace("/admin/ad-login");
+      };
+      if (!token) toLogin();
+
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+      const icons = () => lucide.createIcons();
+      const num = (v) => {
+        if (!Number.isFinite(v))
+          throw new Error("The server sent incomplete dashboard data.");
+        return v.toLocaleString("en-GB");
+      };
+      const list = (v) => {
+        if (!Array.isArray(v)) throw new Error("The server sent incomplete data.");
+        return v;
+      };
+      const text = (v) => {
+        if (!v) throw new Error("The server sent an incomplete record.");
+        return esc(v);
+      };
+      const empty = (m) => `<p class="muted">${m}</p>`;
+
+      async function api(path, options = {}) {
+        if (!API) throw new Error("VITE_API_BASE_URL is not configured.");
+        const res = await fetch(API + path, {
+          ...options,
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        if (res.status === 401) {
+          toLogin();
+          throw new Error("Your session has expired.");
+        }
+        const body = await res.json().catch(() => null);
+        if (!res.ok || body === null)
+          throw new Error(body?.error || `Request failed (${res.status}).`);
+        return body;
+      }
+
+      /* Navigation */
+      const nav = [
+        ["Overview", [["Dashboard", "layout-dashboard", "home"]]],
+        [
+          "School management",
+          [
+            ["Students", "graduation-cap", "students"],
+            ["Classes", "shapes", "classes"],
+            ["Staff & Assignments", "briefcase", "staff"],
+            ["Subjects", "book-open", "subjects"],
+            ["Attendance", "calendar-check", "attendance"],
+          ],
+        ],
+        [
+          "Academic management",
+          [
+            ["Results & Performance", "chart-column", "results"],
+            ["Timetable", "calendar-days", "timetable"],
+          ],
+        ],
+        [
+          "School operations",
+          [
+            ["Announcements", "megaphone", "announcements"],
+            ["School Calendar", "calendar-range", "calendar"],
+            ["Reports", "file-text", "reports"],
+          ],
+        ],
+        [
+          "System management",
+          [
+            ["Users", "user-cog", "users"],
+            ["Profile", "circle-user", "profile"],
+          ],
+        ],
+      ];
+      $("side").innerHTML =
+        `<div class="brand">
+<i data-lucide="school">
+</i>
+<div>SAINT ACADEMY<small>Administration Portal</small>
+</div>
+</div>
+<button class="ctl" id="menuClose" aria-label="Close menu">
+<i data-lucide="x">
+</i>
+</button>` +
+        nav
+          .map(
+            ([group, items]) => `<h2>${group}</h2>
+<nav>${items
+              .map(
+                ([label, icon, page]) =>
+                  `<a href="../admin/ad-${page}.html" title="${label}" ${page === "classes" ? 'aria-current="page"' : ""}>
+<i data-lucide="${icon}">
+</i>
+<span>${label}</span>
+</a>`,
+              )
+              .join("")}</nav>`,
+          )
+          .join("");
+
+      const mobile = matchMedia("(max-width:820px)");
+      const setMenu = (open) => {
+        $("side").classList.toggle("open", open);
+        $("shade").hidden = !open;
+      };
+      $("menu").onclick = () =>
+        mobile.matches ? setMenu(true) : document.body.classList.toggle("mini");
+      $("menuClose").onclick = $("shade").onclick = () => setMenu(false);
+      mobile.addEventListener("change", () => {
+        setMenu(false);
+        document.body.classList.remove("mini");
+      });
+
+      const qs = (o) => new URLSearchParams(o).toString();
+      const sid = () => $("session").value;
+      const post = (path, data, method = "POST") =>
+        api(path, { method, body: JSON.stringify(data) });
+      const opts = (items) =>
+        '<option value="">Select</option>' +
+        items
+          .map((i) => `<option value="${text(i.id)}">${text(i.name)}</option>`)
+          .join("");
+      const field = (
+        name,
+        label,
+        type = "text",
+        value = "",
+        required = true,
+      ) => `<label>${label}<input class="ctl" name="${name}" type="${type}" value="${esc(value ?? "")}" ${required ? "required" : ""}>
+</label>`;
+      const choose = (
+        name,
+        label,
+        options,
+      ) => `<label>${label}<select class="ctl" name="${name}" required>${options}</select>
+</label>`;
+      const plain = (values) =>
+        '<option value="">Select</option>' +
+        values.map((v) => `<option>${v}</option>`).join("");
+      const tag = (s) =>
+        `<span class="tag ${s === "Active" ? "" : "off"}">${text(s)}</span>`;
+      const info = (rows) =>
+        `<dl>${rows
+          .map(
+            ([k, v]) => `<dt>${k}</dt>
+<dd>${v ? esc(v) : "Not recorded"}</dd>`,
+          )
+          .join("")}</dl>`;
+      const fail = (e) => {
+        $("errorText").textContent = e.message;
+        $("error").hidden = false;
+      };
+
+      /* A small form inside the drawer */
+      function panel(title, fields, save, label = "Save") {
+        view++;
+        $("drawerTitle").textContent = title;
+        $("drawerBody").innerHTML =
+          `<form>${fields}<p role="alert" style="color:var(--red)">
+</p>
+<button class="ctl btn">${label}</button>
+</form>`;
+        const form = $("drawerBody").firstChild;
+        form.onsubmit = async (e) => {
+          e.preventDefault();
+          const button = form.querySelector(".btn");
+          button.disabled = true;
+          try {
+            await save(Object.fromEntries(new FormData(form)));
+          } catch (err) {
+            form.querySelector("[role=alert]").textContent = err.message;
+            button.disabled = false;
+          }
+        };
+        return form;
+      }
+
+      const SECTIONS = ["Nursery", "Primary", "Secondary"];
+      let classes = [],
+        section = "Nursery",
+        request = 0;
+      const inSection = (c, s) => String(c.section).toLowerCase() === s.toLowerCase();
+      const url = (id) => "/api/admin/classes/" + encodeURIComponent(id);
+
+      function renderList() {
+        $("sections").innerHTML = SECTIONS.map((s) => {
+          const own = classes.filter((c) => inSection(c, s));
+          return `<button class="card pick" data-section="${s}" aria-pressed="${s === section}">
+<h3>${s}</h3>
+<span class="muted">${own.map((c) => text(c.name)).join(", ") || "No classes yet"}</span>
+<b>${own.length} ${own.length === 1 ? "class" : "classes"}</b>
+</button>`;
+        }).join("");
+        const rows = classes.filter((c) => inSection(c, section));
+        $("directoryTitle").textContent = `${section} class directory`;
+        $("list").innerHTML = !rows.length
+          ? empty("No classes in this section. Use “Create new class” to add one.")
+          : `<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Code</th>
+<th>Students</th>
+<th>Class teacher</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>${rows
+              .map(
+                (c) => `<tr data-id="${text(c.id)}">
+<td>
+<button>${text(c.name)}</button>
+</td>
+<td>${text(c.code)}</td>
+<td>${num(c.student_count)} of ${num(c.capacity)}</td>
+<td>${c.teacher_name ? esc(c.teacher_name) : '<span class="tag off">Unassigned</span>'}</td>
+<td>${tag(c.status)}</td>
+</tr>`,
+              )
+              .join("")}</tbody>
+</table>
+</div>`;
+      }
+
+      async function load() {
+        const mine = ++request;
+        $("error").hidden = true;
+        $("list").innerHTML = empty("Loading classes…");
+        try {
+          const data = list(await api("/api/admin/classes?" + qs({ session_id: sid() })));
+          if (mine !== request) return;
+          classes = data;
+          const active = classes.filter((c) => c.status === "Active");
+          $("stats").innerHTML = [
+            ["Total classes", classes.length],
+            ["Total students", classes.reduce((n, c) => n + c.student_count, 0)],
+            ["School sections", new Set(classes.map((c) => c.section)).size],
+            ["Assigned class teachers", active.filter((c) => c.teacher_id).length],
+          ]
+            .map(
+              ([label, value]) => `<article class="card">
+<b>${label}</b>
+<div class="big">${num(value)}</div>
+</article>`,
+            )
+            .join("");
+          renderList();
+        } catch (e) {
+          if (mine !== request) return;
+          classes = [];
+          $("stats").innerHTML = $("sections").innerHTML = $("list").innerHTML = "";
+          fail(e);
+        }
+      }
+
+      /* Create and edit */
+      async function classForm(current) {
+        const session_id = sid();
+        let teachers;
+        const ok = await openDrawer(
+          current ? "Edit class" : "Create new class",
+          async () => {
+            teachers = list(
+              (await api("/api/admin/assignment-options?" + qs({ session_id }))).teachers,
+            );
+            return "";
+          },
+        );
+        if (!ok) return;
+        const c = current || {};
+        const form = panel(
+          current ? "Edit class" : "Create new class",
+          field("name", "Class name", "text", c.name) +
+            choose("section", "School section", plain(SECTIONS)) +
+            field("code", "Class code", "text", c.code) +
+            field("room", "Classroom", "text", c.room) +
+            field("capacity", "Class capacity", "number", c.capacity) +
+            `<label>Class teacher<select class="ctl" name="teacher_id">${opts(teachers).replace(">Select<", ">Unassigned<")}</select>
+</label>` +
+            `<p class="muted">Academic session: ${esc($("session").selectedOptions[0].text)}</p>` +
+            choose(
+              "status",
+              "Status",
+              "<option>Active</option><option>Inactive</option>",
+            ),
+          async (data) => {
+            const body = {
+              ...data,
+              capacity: Number(data.capacity),
+              teacher_id: data.teacher_id || null,
+              session_id,
+            };
+            await post(
+              current ? url(current.id) : "/api/admin/classes",
+              body,
+              current ? "PATCH" : "POST",
+            );
+            section = data.section;
+            drawer.close();
+            await load();
+          },
+          current ? "Save changes" : "Create class",
+        );
+        const { capacity, status } = form.elements;
+        capacity.min = Math.max(1, c.student_count || 0);
+        form.elements.section.value = current
+          ? SECTIONS.find((s) => inSection(c, s))
+          : section;
+        form.elements.teacher_id.value = c.teacher_id || "";
+        status.value = c.status || "Active";
+        if (c.student_count) status.options[1].disabled = true;
+      }
+
+      /* Class details */
+      async function details(id) {
+        const c = classes.find((x) => String(x.id) === id);
+        if (!c) return;
+        const session_id = sid();
+        let students;
+        const ok = await openDrawer(c.name, async () => {
+          students = list(await api(url(id) + "/students?" + qs({ session_id })));
+          const free = c.capacity - students.length;
+          return (
+            info([
+              ["Section", c.section],
+              ["Class code", c.code],
+              ["Classroom", c.room],
+              ["Class teacher", c.teacher_name || "Unassigned"],
+              ["Session", $("session").selectedOptions[0].text],
+              ["Students", String(students.length)],
+              ["Capacity", String(c.capacity)],
+              [
+                free < 0 ? "Over capacity by" : "Available spaces",
+                String(Math.abs(free)),
+              ],
+            ]) +
+            `<div class="acts">
+<button class="ctl btn" id="edit">Edit class</button>${c.status === "Active" ? '<button class="ctl" id="deactivate">Deactivate class</button>' : ""}<a class="ctl" href="../admin/ad-staff.html">Staff &amp; Assignments</a>
+</div>` +
+            `<h3 style="margin-top:28px">Students in this class</h3>` +
+            (students.length
+              ? students
+                  .map(
+                    (s) => `<div class="row">
+<a href="../admin/ad-students.html?id=${encodeURIComponent(s.id)}">
+<b>${text(s.full_name)}</b>
+</a>
+<p class="muted">${text(s.admission_no)}</p>
+<button class="ctl" data-move="${text(s.id)}">Transfer</button>
+</div>`,
+                  )
+                  .join("")
+              : empty("No students are placed in this class."))
+          );
+        });
+        if (!ok) return;
+        $("edit").onclick = () => classForm(c);
+        if ($("deactivate"))
+          $("deactivate").onclick = () => {
+            if (students.length)
+              return alert(
+                `Transfer the ${students.length} students in this class before deactivating it.`,
+              );
+            panel(
+              "Deactivate class",
+              `<p>${text(c.name)} will no longer accept students. Its records are kept.</p>`,
+              async () => {
+                await post(url(id) + "/deactivate", { session_id });
+                drawer.close();
+                await load();
+              },
+              "Deactivate class",
+            );
+          };
+        $("drawerBody")
+          .querySelectorAll("[data-move]")
+          .forEach((button) => {
+            button.onclick = () => {
+              const student = students.find((s) => String(s.id) === button.dataset.move);
+              const targets = classes.filter(
+                (x) =>
+                  x.id !== c.id && x.status === "Active" && x.student_count < x.capacity,
+              );
+              panel(
+                "Transfer student",
+                `<p>Move ${text(student.full_name)} from ${text(c.name)}.</p>` +
+                  choose("class_id", "New class (with available space)", opts(targets)),
+                async (data) => {
+                  await post(
+                    `/api/admin/students/${encodeURIComponent(student.id)}/class`,
+                    { ...data, session_id },
+                  );
+                  await load();
+                  details(id);
+                },
+                "Transfer student",
+              );
+            };
+          });
+      }
+
+      async function start() {
+        $("error").hidden = true;
+        try {
+          if (!sid()) {
+            const sessions = list(await api("/api/admin/sessions"));
+            const active = sessions.find((s) => s.current);
+            if (!active)
+              throw new Error(
+                "No current academic session is set. Ask a system administrator to set one.",
+              );
+            $("session").innerHTML = sessions
+              .map((s) => `<option value="${text(s.id)}">${text(s.name)}</option>`)
+              .join("");
+            $("session").value = active.id;
+          }
+          await load();
+          if (new URLSearchParams(location.search).get("action") === "new") classForm();
+        } catch (e) {
+          fail(e);
+        }
+      }
+
+      $("create").onclick = () => sid() && classForm();
+      $("retry").onclick = () => (sid() ? load() : start());
+      $("session").onchange = () => {
+        drawer.close();
+        load();
+      };
+      $("sections").onclick = (e) => {
+        const card = e.target.closest("[data-section]");
+        if (card) {
+          section = card.dataset.section;
+          renderList();
+        }
+      };
+      $("list").onclick = (e) => {
+        const row = e.target.closest("[data-id]");
+        if (row) details(row.dataset.id);
+      };
+
+      /* Drawer */
+      const drawer = $("drawer");
+      let view = 0;
+      async function openDrawer(title, build) {
+        const mine = ++view;
+        $("drawerTitle").textContent = title;
+        $("drawerBody").innerHTML = empty("Loading…");
+        if (!drawer.open) drawer.showModal();
+        try {
+          const content = await build();
+          if (mine !== view) return false;
+          $("drawerBody").innerHTML = content;
+          return true;
+        } catch (e) {
+          if (mine === view)
+            $("drawerBody").innerHTML =
+              `<p role="alert" style="color:var(--red)">${esc(e.message)}</p>`;
+          return false;
+        }
+      }
+      $("drawerClose").onclick = () => drawer.close();
+
+      const links = (items, none) =>
+        list(items).length
+          ? items
+              .map(
+                (i) =>
+                  `<a class="row" href="${text(i.url).startsWith("/") ? esc(i.url) : "#"}">
+<b>${text(i.title)}</b>
+<p class="muted">${text(i.description)}</p>
+</a>`,
+              )
+              .join("")
+          : empty(none);
+
+      $("bell").onclick = () =>
+        openDrawer("Notifications", async () =>
+          links(await api("/api/admin/notifications"), "You have no notifications."),
+        );
+      $("searchForm").onsubmit = (e) => {
+        e.preventDefault();
+        openDrawer("Search results", async () =>
+          links(
+            await api("/api/admin/search?q=" + encodeURIComponent($("q").value.trim())),
+            "No matching records. Check the spelling or try another name.",
+          ),
+        );
+      };
+
+      $("signOut").onclick = async () => {
+        if (!confirm("Sign out of the Administration Portal?")) return;
+        try {
+          await fetch(`${env.VITE_SUPABASE_URL}/auth/v1/logout`, {
+            method: "POST",
+            headers: {
+              apikey: env.VITE_SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${token}`,
+            },
+          });
+        } catch (e) {
+          console.error("Server sign-out failed:", e);
+        }
+        toLogin();
+      };
+
+      icons();
+      if (token) start();
+    </script>
+  </body>
+</html>

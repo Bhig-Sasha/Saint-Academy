@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saint Academy · Central Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --navy: #142B4A;
+      --navy-deep: #0B1B31;
+      --blue: #3478C8;
+      --blue-hover: #2B66AE;
+      --cyan: #35B9C5;
+      --cyan-bg: #E6F7F9;
+      --cyan-border: #B8E5EA;
+      --bg: #F3F6FA;
+      --card: #fff;
+      --text: #18283D;
+      --muted: #718096;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E0;
+      --danger: #B33A3A;
+      --danger-bg: #FDF2F2;
+      --danger-border: #F0D0D0;
+      --info: #2B5C8A;
+      --info-bg: #E8F0FB;
+      --info-border: #C3D6E8;
+      --ok: #1E7A83;
+      --ease: cubic-bezier(.22,1,.36,1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    button, input { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+    /* ── Split layout ─────────────────────────────────────── */
+    .split {
+      display: grid;
+      grid-template-columns: 42% 58%;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    /* ── Left panel — school identity ─────────────────────── */
+    .brand-panel {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+      color: #fff;
+      padding: 3rem 3rem 2.25rem;
+      display: flex; flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      min-width: 0;
+    }
+    .brand-panel::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .brand-panel::after {
+      content: "";
+      position: absolute;
+      width: 460px; height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(52,120,200,.28) 0%, rgba(52,120,200,0) 70%);
+      bottom: -220px; right: -180px;
+      pointer-events: none;
+      filter: blur(60px);
+      z-index: 0;
+    }
+
+    .brand-content {
+      position: relative;
+      z-index: 1;
+      display: flex; flex-direction: column;
+      height: 100%;
+      min-width: 0;
+    }
+
+    .brand-top {
+      display: flex; align-items: center; gap: .9rem;
+      animation: fadeSlideIn .7s var(--ease) both;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      display: grid; place-items: center;
+      font-size: 1.05rem;
+      box-shadow: 0 8px 20px rgba(53,185,197,.32);
+      flex-shrink: 0;
+    }
+    .brand-top > div:last-child { min-width: 0; }
+    .brand-school {
+      font-weight: 800; font-size: 1.15rem; letter-spacing: -.01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-portal { font-size: .76rem; color: #7EB8E8; font-weight: 500; }
+
+    .brand-pitch {
+      margin: auto 0;
+      padding: 3rem 0 2rem;
+      max-width: 440px;
+    }
+    .brand-pitch h1 {
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -.025em;
+      margin-bottom: 1.1rem;
+      animation: fadeSlideIn .8s var(--ease) .08s both;
+    }
+    .brand-pitch p {
+      font-size: .95rem;
+      color: #C2D3E8;
+      line-height: 1.7;
+      animation: fadeSlideIn .8s var(--ease) .16s both;
+    }
+
+    .brand-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .brand-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: .85rem;
+      font-size: .9rem;
+      color: #D2E0F2;
+      line-height: 1.55;
+      opacity: 0; transform: translateY(8px);
+      animation: featureIn .55s var(--ease) forwards;
+      min-width: 0;
+    }
+    .brand-feature:nth-child(1) { animation-delay: .28s; }
+    .brand-feature:nth-child(2) { animation-delay: .38s; }
+    .brand-feature:nth-child(3) { animation-delay: .48s; }
+
+    @keyframes featureIn { to { opacity: 1; transform: none; } }
+
+    .brand-feature-icon {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: rgba(53,185,197,.16);
+      border: 1px solid rgba(53,185,197,.35);
+      color: var(--cyan);
+      display: grid; place-items: center;
+      font-size: .74rem;
+      flex-shrink: 0;
+      margin-top: .05rem;
+    }
+    .brand-feature > div { min-width: 0; }
+    .brand-feature b {
+      display: block; color: #fff; font-weight: 600;
+      margin-bottom: .15rem;
+      font-size: .92rem;
+    }
+    .brand-feature small {
+      display: block; color: #A9BED6;
+      font-size: .82rem; line-height: 1.5;
+    }
+
+    .brand-footer {
+      position: relative; z-index: 1;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,.1);
+      font-size: .76rem;
+      color: #849EBF;
+      letter-spacing: .01em;
+      animation: fadeSlideIn .9s var(--ease) .55s both;
+    }
+    .brand-footer b { color: #C9DCEF; font-weight: 600; }
+
+    /* ── Right panel — login form ─────────────────────────── */
+    .form-panel {
+      display: flex; align-items: center; justify-content: center;
+      padding: 2.5rem 3rem;
+      background: var(--bg);
+      position: relative;
+      min-width: 0;
+    }
+    .form-panel::before {
+      content: "";
+      position: absolute;
+      width: 560px; height: 560px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(52,120,200,.06) 0%, rgba(52,120,200,0) 70%);
+      top: -240px; right: -200px;
+      pointer-events: none;
+      filter: blur(30px);
+    }
+
+    .form-wrap {
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      z-index: 1;
+      animation: rise .65s var(--ease) both;
+    }
+
+    /* Mobile-only identity (hidden on desktop) */
+    .mobile-brand {
+      display: none;
+      align-items: center; gap: .75rem;
+      margin-bottom: 1.5rem;
+    }
+    .mobile-brand-mark {
+      width: 40px; height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      display: grid; place-items: center;
+      color: #fff;
+      font-size: 1rem;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(53,185,197,.28);
+    }
+    .mobile-brand-text { min-width: 0; }
+    .mobile-brand-school {
+      font-weight: 800; font-size: 1rem; color: var(--navy);
+      line-height: 1.15;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .mobile-brand-portal {
+      font-size: .74rem; color: var(--muted); font-weight: 500;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .form-heading h2 {
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -.025em;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      animation: fadeSlideIn .7s var(--ease) .05s both;
+    }
+
+    .form-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem 1.9rem 1.9rem;
+      box-shadow: 0 14px 32px -18px rgba(20,43,74,.22);
+      animation: rise .8s var(--ease) .12s both;
+      transition: box-shadow .35s var(--ease);
+    }
+    .form-card:hover { box-shadow: 0 20px 44px -20px rgba(20,43,74,.28); }
+
+    .form-card::before {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+
+    .notice {
+      display: none;
+      font-size: .82rem;
+      padding: .75rem .95rem;
+      border-radius: 10px;
+      margin-bottom: 1.15rem;
+      line-height: 1.45;
+      border: 1px solid transparent;
+      animation: noticeIn .35s var(--ease) both;
+    }
+    .notice.show { display: block; }
+    .notice.error   { color: var(--danger); background: var(--danger-bg); border-color: var(--danger-border); }
+    .notice.success { color: var(--ok);     background: var(--cyan-bg);   border-color: var(--cyan-border); }
+    .notice.info    { color: var(--info);   background: var(--info-bg);   border-color: var(--info-border); }
+    @keyframes noticeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .field { margin-bottom: 1.2rem; }
+    .field-label {
+      display: block;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: .4rem;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex; align-items: center;
+    }
+    .input-wrap .input-icon {
+      position: absolute;
+      left: .9rem; top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: .82rem;
+      pointer-events: none;
+    }
+    .input-wrap input {
+      width: 100%;
+      padding: .78rem .9rem;
+      padding-left: 2.4rem;
+      padding-right: 2.75rem;
+      font-size: .92rem;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    .input-wrap input::placeholder { color: #9AA9BD; }
+    .input-wrap input:hover  { border-color: var(--blue); }
+    .input-wrap input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(52,120,200,.15);
+      background: #fcfdff;
+    }
+    .input-wrap input:disabled {
+      background: var(--bg);
+      cursor: not-allowed;
+      opacity: .75;
+    }
+
+    .toggle-eye {
+      position: absolute;
+      right: .45rem;
+      background: none; border: none;
+      width: 2.2rem; height: 2.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--muted);
+      display: grid; place-items: center;
+      font-size: .88rem;
+      transition: color .2s, background .2s;
+    }
+    .toggle-eye:hover { color: var(--blue); background: var(--info-bg); }
+
+    .options-row {
+      display: flex; align-items: center; justify-content: flex-start;
+      gap: .75rem;
+      margin: .3rem 0 1.35rem;
+      flex-wrap: wrap;
+    }
+    .remember-label {
+      display: flex; align-items: center; gap: .45rem;
+      font-size: .84rem; color: var(--text);
+      cursor: pointer; user-select: none;
+    }
+    .remember-label:hover { color: var(--navy); }
+    .remember-label input[type="checkbox"] {
+      width: 15px; height: 15px;
+      accent-color: var(--blue);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      width: 100%;
+      padding: .88rem 1.2rem;
+      font-size: .92rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background .2s, border-color .2s, color .2s, transform .15s var(--ease), box-shadow .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary {
+      color: #fff;
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+    .btn-primary:hover {
+      background: var(--navy-deep);
+      box-shadow: 0 10px 22px -10px rgba(20,43,74,.55);
+      transform: translateY(-1px);
+    }
+    .btn-primary:active { transform: scale(.99); }
+    .btn-primary:disabled {
+      background: #A0B8D4;
+      border-color: #A0B8D4;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .field-hint {
+      font-size: .76rem; color: var(--muted);
+      margin-top: .45rem; line-height: 1.5;
+    }
+
+    /* ── Shared keyframes ─────────────────────────────────── */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px) scale(.99); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateX(-12px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ── Responsive ───────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .split { grid-template-columns: 46% 54%; }
+      .brand-panel { padding: 2.5rem 2.25rem 2rem; }
+      .form-panel { padding: 2.5rem 2rem; }
+      .brand-pitch h1 { font-size: 1.95rem; }
+    }
+
+    @media (max-width: 900px) {
+      .split { grid-template-columns: 1fr; }
+      .brand-panel { display: none; }
+      .form-panel {
+        padding: 2rem 1.5rem;
+        align-items: flex-start;
+        padding-top: 2.5rem;
+      }
+      .form-panel::before { display: none; }
+      .mobile-brand { display: flex; }
+      .form-wrap {
+        max-width: 440px;
+        margin: 0 auto;
+      }
+      .form-heading h2 {
+        font-size: 1.85rem;
+        margin-bottom: 1.25rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .form-panel {
+        padding: 1.75rem 1.15rem 1.5rem;
+      }
+      .form-wrap { max-width: 100%; }
+      .mobile-brand { margin-bottom: 1.25rem; }
+      .form-heading h2 {
+        font-size: 1.65rem;
+        margin-bottom: 1.1rem;
+      }
+      .form-card {
+        padding: 1.75rem 1.35rem 1.6rem;
+        border-radius: 16px;
+      }
+      .field { margin-bottom: 1.05rem; }
+      .options-row { margin: .3rem 0 1.2rem; }
+    }
+
+    @media (max-width: 520px) {
+      .form-panel {
+        padding: 1.4rem 1rem 1.25rem;
+      }
+      .form-heading h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+      .form-card {
+        padding: 1.5rem 1.15rem 1.35rem;
+        border-radius: 14px;
+        box-shadow: 0 10px 24px -16px rgba(20,43,74,.24);
+      }
+      .input-wrap input {
+        font-size: 16px;
+        padding: .85rem .9rem;
+        padding-left: 2.4rem;
+        padding-right: 2.75rem;
+      }
+      .field-label { font-size: .78rem; }
+      .btn { padding: .9rem 1.1rem; font-size: .92rem; }
+      .mobile-brand-mark { width: 36px; height: 36px; font-size: .92rem; }
+      .mobile-brand-school { font-size: .95rem; }
+      .mobile-brand-portal { font-size: .7rem; }
+      .remember-label { font-size: .8rem; }
+    }
+
+    @media (max-width: 380px) {
+      .form-panel { padding: 1.1rem .85rem 1rem; }
+      .form-heading h2 { font-size: 1.35rem; margin-bottom: .9rem; }
+      .form-card { padding: 1.25rem 1rem 1.2rem; border-radius: 12px; }
+      .field { margin-bottom: .95rem; }
+      .field-label { font-size: .74rem; margin-bottom: .35rem; }
+      .input-wrap input {
+        padding-top: .8rem; padding-bottom: .8rem;
+        padding-left: 2.25rem; padding-right: 2.5rem;
+      }
+      .input-wrap .input-icon { left: .8rem; font-size: .78rem; }
+      .toggle-eye { width: 2rem; height: 2rem; font-size: .82rem; }
+      .btn { padding: .85rem 1rem; font-size: .88rem; }
+      .mobile-brand { gap: .6rem; margin-bottom: 1rem; }
+      .mobile-brand-mark { width: 34px; height: 34px; font-size: .85rem; border-radius: 10px; }
+      .mobile-brand-school { font-size: .9rem; }
+      .mobile-brand-portal { font-size: .68rem; }
+    }
+
+    @media (max-height: 480px) and (orientation: landscape) {
+      .form-panel {
+        align-items: flex-start;
+        padding-top: 1.25rem;
+        padding-bottom: 1.25rem;
+        overflow-y: auto;
+      }
+      .form-heading h2 { font-size: 1.4rem; margin-bottom: .85rem; }
+      .mobile-brand { margin-bottom: .85rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: .001ms !important;
+        transition-delay: 0s !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="split">
+    <!-- LEFT: School identity (hidden on mobile/tablet ≤900px) -->
+    <aside class="brand-panel">
+      <div class="brand-content">
+        <div class="brand-top">
+          <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div>
+            <div class="brand-school" id="brandSchoolName">Saint Academy</div>
+            <div class="brand-portal">Official school portal · Administration</div>
+          </div>
+        </div>
+
+        <div class="brand-pitch">
+          <h1>Manage your school with confidence.</h1>
+          <p>
+            Access all administrative tools — from student records and staff
+            management to academics, attendance, finance and school-wide
+            announcements — in one secure, unified dashboard.
+          </p>
+
+          <div class="brand-features">
+            <div class="brand-feature">
+              <span class="brand-feature-icon"><i class="fa-solid fa-users"></i></span>
+              <div>
+                <b>Student &amp; staff management</b>
+                <small>Complete records, admissions and personnel oversight.</small>
+              </div>
+            </div>
+            <div class="brand-feature">
+              <span class="brand-feature-icon"><i class="fa-solid fa-calendar-check"></i></span>
+              <div>
+                <b>Academics &amp; attendance</b>
+                <small>Classes, subjects, timetables and daily attendance.</small>
+              </div>
+            </div>
+            <div class="brand-feature">
+              <span class="brand-feature-icon"><i class="fa-solid fa-chart-pie"></i></span>
+              <div>
+                <b>Finance &amp; reporting</b>
+                <small>Fee tracking, expenses, receipts and financial reports.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="brand-footer">
+          <b>Official school portal</b> · Saint Academy Administration<br>
+          © 2026 Saint Academy
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT: Sign-in -->
+    <main class="form-panel">
+      <div class="form-wrap">
+
+        <!-- Mobile-only branding -->
+        <div class="mobile-brand">
+          <div class="mobile-brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="mobile-brand-text">
+            <div class="mobile-brand-school" id="mobileBrandSchoolName">Saint Academy</div>
+            <div class="mobile-brand-portal">Official school portal · Administration</div>
+          </div>
+        </div>
+
+        <div class="form-heading">
+          <h2>Sign in</h2>
+        </div>
+
+        <div class="form-card">
+          <div class="notice error" id="loginNotice" role="alert"></div>
+
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label class="field-label" for="loginId">Email address</label>
+              <div class="input-wrap">
+                <i class="fa-regular fa-envelope input-icon" aria-hidden="true"></i>
+                <input
+                  type="text"
+                  id="loginId"
+                  name="loginId"
+                  placeholder="Enter your registered email address"
+                  autocomplete="username"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="password">Password</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-lock input-icon" aria-hidden="true"></i>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-eye"
+                  id="togglePassword"
+                  aria-label="Show password"
+                ><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+
+            <div class="options-row">
+              <label class="remember-label">
+                <input type="checkbox" id="rememberMe" />
+                Remember my email
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="signInBtn">
+              Sign in
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    // CONFIG
+    const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+
+    const STORAGE_KEY = 'saintAcademy_rememberedId';
+    const ACCESS_TOKEN_KEY = 'saintAcademy_access_token';
+    const USER_PROFILE_KEY = 'saintAcademy_user_profile';
+
+    // DOM REFS
+    const $ = (id) => document.getElementById(id);
+
+    const loginForm = $('loginForm');
+    const loginId = $('loginId');
+    const password = $('password');
+    const togglePassword = $('togglePassword');
+    const rememberMe = $('rememberMe');
+    const signInBtn = $('signInBtn');
+    const loginNotice = $('loginNotice');
+
+    function showNotice(el, msg, tone = 'error') {
+      el.textContent = msg;
+      el.classList.remove('error', 'success', 'info');
+      el.classList.add(tone, 'show');
+    }
+    function clearNotice(el) {
+      el.textContent = '';
+      el.classList.remove('show', 'error', 'success', 'info');
+    }
+    function looksLikeEmail(v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    }
+    function clearSession() {
+      try {
+        sessionStorage.removeItem(ACCESS_TOKEN_KEY);
+        sessionStorage.removeItem(USER_PROFILE_KEY);
+      } catch (_) {}
+    }
+    function setSubmitLoading(isLoading) {
+      signInBtn.disabled = isLoading;
+      signInBtn.textContent = isLoading ? 'Signing in…' : 'Sign in';
+    }
+
+    // LOAD SCHOOL IDENTITY
+    async function loadSchoolIdentity() {
+      if (!API_BASE_URL) return;
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/school`);
+        if (!res.ok) return;
+        const s = await res.json();
+        if (s.name) {
+          $('brandSchoolName').textContent = s.name;
+          $('mobileBrandSchoolName').textContent = s.name;
+          document.title = `${s.name} · Central Login`;
+        }
+      } catch (_) {}
+    }
+
+    // PASSWORD TOGGLE
+    togglePassword.addEventListener('click', () => {
+      const isPwd = password.type === 'password';
+      password.type = isPwd ? 'text' : 'password';
+      togglePassword.innerHTML = isPwd
+        ? '<i class="fa-regular fa-eye-slash"></i>'
+        : '<i class="fa-regular fa-eye"></i>';
+      togglePassword.setAttribute('aria-label', isPwd ? 'Hide password' : 'Show password');
+    });
+
+    // REMEMBER ME (identifier only)
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        loginId.value = saved;
+        rememberMe.checked = true;
+      }
+    } catch (_) {}
+
+    // SIGN IN
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearNotice(loginNotice);
+      clearSession();
+
+      const idValue = loginId.value.trim();
+      const passValue = password.value;
+
+      if (!idValue) {
+        showNotice(loginNotice, 'Please enter your registered email address.', 'error');
+        loginId.focus();
+        return;
+      }
+      if (!passValue) {
+        showNotice(loginNotice, 'Please enter your password.', 'error');
+        password.focus();
+        return;
+      }
+      if (!looksLikeEmail(idValue)) {
+        showNotice(loginNotice, 'Please enter a valid registered email address.', 'error');
+        loginId.focus();
+        return;
+      }
+
+      try {
+        if (rememberMe.checked) localStorage.setItem(STORAGE_KEY, idValue);
+        else localStorage.removeItem(STORAGE_KEY);
+      } catch (_) {}
+
+      if (!API_BASE_URL) {
+        showNotice(loginNotice, 'Sign-in is not configured. Please contact the school administration.', 'error');
+        return;
+      }
+
+      setSubmitLoading(true);
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: idValue, password: passValue }),
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok || !data?.access_token) {
+          showNotice(
+            loginNotice,
+            data?.error || 'Incorrect email or password. Please try again.',
+            'error'
+          );
+          setSubmitLoading(false);
+          return;
+        }
+
+        sessionStorage.setItem(ACCESS_TOKEN_KEY, data.access_token);
+        if (data.user) {
+          sessionStorage.setItem(USER_PROFILE_KEY, JSON.stringify(data.user));
+        }
+
+        window.location.href = data.redirect_to;      
+        } catch (err) {
+        console.error('Sign-in error:', err);
+        clearSession();
+        showNotice(loginNotice, 'Unable to reach the server right now. Please try again.', 'error');
+        setSubmitLoading(false);
+      }
+    });
+
+    // INIT
+    loadSchoolIdentity();
+  </script>
+</body>
+</html>
