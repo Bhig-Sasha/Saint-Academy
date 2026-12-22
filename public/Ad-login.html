@@ -666,154 +666,147 @@
     </main>
   </div>
 
-  <script type="module">
-    // CONFIG
-    const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+<script type="module">
+  const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 
-    const STORAGE_KEY = 'saintAcademy_rememberedId';
-    const ACCESS_TOKEN_KEY = 'saintAcademy_access_token';
-    const USER_PROFILE_KEY = 'saintAcademy_user_profile';
+  const STORAGE_KEY = 'saintAcademy_rememberedId';
+  const ACCESS_TOKEN_KEY = 'saintAcademy_access_token';
+  const USER_PROFILE_KEY = 'saintAcademy_user_profile';
 
-    // DOM REFS
-    const $ = (id) => document.getElementById(id);
+  const $ = (id) => document.getElementById(id);
 
-    const loginForm = $('loginForm');
-    const loginId = $('loginId');
-    const password = $('password');
-    const togglePassword = $('togglePassword');
-    const rememberMe = $('rememberMe');
-    const signInBtn = $('signInBtn');
-    const loginNotice = $('loginNotice');
+  const loginForm = $('loginForm');
+  const loginId = $('loginId');
+  const password = $('password');
+  const togglePassword = $('togglePassword');
+  const rememberMe = $('rememberMe');
+  const signInBtn = $('signInBtn');
+  const loginNotice = $('loginNotice');
 
-    function showNotice(el, msg, tone = 'error') {
-      el.textContent = msg;
-      el.classList.remove('error', 'success', 'info');
-      el.classList.add(tone, 'show');
-    }
-    function clearNotice(el) {
-      el.textContent = '';
-      el.classList.remove('show', 'error', 'success', 'info');
-    }
-    function looksLikeEmail(v) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-    }
-    function clearSession() {
-      try {
-        sessionStorage.removeItem(ACCESS_TOKEN_KEY);
-        sessionStorage.removeItem(USER_PROFILE_KEY);
-      } catch (_) {}
-    }
-    function setSubmitLoading(isLoading) {
-      signInBtn.disabled = isLoading;
-      signInBtn.textContent = isLoading ? 'Signing in…' : 'Sign in';
-    }
-
-    // LOAD SCHOOL IDENTITY
-    async function loadSchoolIdentity() {
-      if (!API_BASE_URL) return;
-      try {
-        const res = await fetch(`${API_BASE_URL}/api/school`);
-        if (!res.ok) return;
-        const s = await res.json();
-        if (s.name) {
-          $('brandSchoolName').textContent = s.name;
-          $('mobileBrandSchoolName').textContent = s.name;
-          document.title = `${s.name} · Central Login`;
-        }
-      } catch (_) {}
-    }
-
-    // PASSWORD TOGGLE
-    togglePassword.addEventListener('click', () => {
-      const isPwd = password.type === 'password';
-      password.type = isPwd ? 'text' : 'password';
-      togglePassword.innerHTML = isPwd
-        ? '<i class="fa-regular fa-eye-slash"></i>'
-        : '<i class="fa-regular fa-eye"></i>';
-      togglePassword.setAttribute('aria-label', isPwd ? 'Hide password' : 'Show password');
-    });
-
-    // REMEMBER ME (identifier only)
+  function showNotice(el, msg, tone = 'error') {
+    el.textContent = msg;
+    el.classList.remove('error', 'success', 'info');
+    el.classList.add(tone, 'show');
+  }
+  function clearNotice(el) {
+    el.textContent = '';
+    el.classList.remove('show', 'error', 'success', 'info');
+  }
+  function looksLikeEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  }
+  function clearSession() {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        loginId.value = saved;
-        rememberMe.checked = true;
+      sessionStorage.removeItem(ACCESS_TOKEN_KEY);
+      sessionStorage.removeItem(USER_PROFILE_KEY);
+    } catch (_) {}
+  }
+  function setSubmitLoading(isLoading) {
+    signInBtn.disabled = isLoading;
+    signInBtn.textContent = isLoading ? 'Signing in…' : 'Sign in';
+  }
+
+  async function loadSchoolIdentity() {
+    if (!API_BASE_URL) return;
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/school`);
+      if (!res.ok) return;
+      const s = await res.json();
+      if (s.name) {
+        $('brandSchoolName').textContent = s.name;
+        $('mobileBrandSchoolName').textContent = s.name;
+        document.title = `${s.name} · Central Login`;
       }
     } catch (_) {}
+  }
 
-    // SIGN IN
-    loginForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      clearNotice(loginNotice);
-      clearSession();
+  togglePassword.addEventListener('click', () => {
+    const isPwd = password.type === 'password';
+    password.type = isPwd ? 'text' : 'password';
+    togglePassword.innerHTML = isPwd
+      ? '<i class="fa-regular fa-eye-slash"></i>'
+      : '<i class="fa-regular fa-eye"></i>';
+    togglePassword.setAttribute('aria-label', isPwd ? 'Hide password' : 'Show password');
+  });
 
-      const idValue = loginId.value.trim();
-      const passValue = password.value;
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      loginId.value = saved;
+      rememberMe.checked = true;
+    }
+  } catch (_) {}
 
-      if (!idValue) {
-        showNotice(loginNotice, 'Please enter your registered email address.', 'error');
-        loginId.focus();
-        return;
-      }
-      if (!passValue) {
-        showNotice(loginNotice, 'Please enter your password.', 'error');
-        password.focus();
-        return;
-      }
-      if (!looksLikeEmail(idValue)) {
-        showNotice(loginNotice, 'Please enter a valid registered email address.', 'error');
-        loginId.focus();
-        return;
-      }
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearNotice(loginNotice);
+    clearSession();
 
-      try {
-        if (rememberMe.checked) localStorage.setItem(STORAGE_KEY, idValue);
-        else localStorage.removeItem(STORAGE_KEY);
-      } catch (_) {}
+    const idValue = loginId.value.trim();
+    const passValue = password.value;
 
-      if (!API_BASE_URL) {
-        showNotice(loginNotice, 'Sign-in is not configured. Please contact the school administration.', 'error');
-        return;
-      }
+    if (!idValue) {
+      showNotice(loginNotice, 'Please enter your registered email address.', 'error');
+      loginId.focus();
+      return;
+    }
+    if (!passValue) {
+      showNotice(loginNotice, 'Please enter your password.', 'error');
+      password.focus();
+      return;
+    }
+    if (!looksLikeEmail(idValue)) {
+      showNotice(loginNotice, 'Please enter a valid registered email address.', 'error');
+      loginId.focus();
+      return;
+    }
 
-      setSubmitLoading(true);
+    try {
+      if (rememberMe.checked) localStorage.setItem(STORAGE_KEY, idValue);
+      else localStorage.removeItem(STORAGE_KEY);
+    } catch (_) {}
 
-      try {
-        const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: idValue, password: passValue }),
-        });
+    if (!API_BASE_URL) {
+      showNotice(loginNotice, 'Sign-in is not configured. Please contact the school administration.', 'error');
+      return;
+    }
 
-        const data = await res.json().catch(() => ({}));
+    setSubmitLoading(true);
 
-        if (!res.ok || !data?.access_token) {
-          showNotice(
-            loginNotice,
-            data?.error || 'Incorrect email or password. Please try again.',
-            'error'
-          );
-          setSubmitLoading(false);
-          return;
-        }
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: idValue, password: passValue }),
+      });
 
-        sessionStorage.setItem(ACCESS_TOKEN_KEY, data.access_token);
-        if (data.user) {
-          sessionStorage.setItem(USER_PROFILE_KEY, JSON.stringify(data.user));
-        }
+      const data = await res.json().catch(() => ({}));
 
-        window.location.href = data.redirect_to;      
-        } catch (err) {
-        console.error('Sign-in error:', err);
-        clearSession();
-        showNotice(loginNotice, 'Unable to reach the server right now. Please try again.', 'error');
+      if (!res.ok || !data?.access_token) {
+        showNotice(
+          loginNotice,
+          data?.error || 'Incorrect email or password. Please try again.',
+          'error'
+        );
         setSubmitLoading(false);
+        return;
       }
-    });
 
-    // INIT
-    loadSchoolIdentity();
-  </script>
+      sessionStorage.setItem(ACCESS_TOKEN_KEY, data.access_token);
+      if (data.user) {
+        sessionStorage.setItem(USER_PROFILE_KEY, JSON.stringify(data.user));
+      }
+
+      window.location.href = data.redirect_to || '/admin/ad-dashboard';
+    } catch (err) {
+      console.error('Sign-in error:', err);
+      clearSession();
+      showNotice(loginNotice, 'Unable to reach the server right now. Please try again.', 'error');
+      setSubmitLoading(false);
+    }
+  });
+
+  loadSchoolIdentity();
+</script>
 </body>
 </html>
