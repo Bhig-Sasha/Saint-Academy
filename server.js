@@ -135,14 +135,27 @@ const sanitizeUser   = stripPassword;
 // ============================================================
 function normalizeRole(role) { return String(role || '').trim().toLowerCase(); }
 
+// Single source of truth for role → portal destination.
 function resolvePortalRedirect(role) {
   const r = normalizeRole(role);
-  if (r === 'bursar' || r === 'bursary') return { portal: 'bursary', redirect_to: '#' };
+  if (r === 'bursar' || r === 'bursary') {
+    return { portal: 'bursary', redirect_to: '/bursary/dashboard' };
+  }
   return { portal: 'admin', redirect_to: '/admin/ad-dashboard' };
 }
+
 function isAdminRole(role) {
   const r = normalizeRole(role);
   return r === 'admin' || r === 'principal' || r === 'owner';
+}
+
+function isBursarRole(role) {
+  const r = normalizeRole(role);
+  return r === 'bursar' || r === 'bursary';
+}
+
+function isManagementRole(role) {
+  return isAdminRole(role) || isBursarRole(role);
 }
 
 // ============================================================
@@ -221,6 +234,15 @@ function requireAdminAuth(req, res, next) {
   requireStaffAuth(req, res, (err) => {
     if (err) return next(err);
     if (!isAdminRole(req.staffRole)) return next(forbidden('Only the School Owner and Principal can access the Admin API'));
+    next();
+  });
+}
+
+// Bursary-only: Bursar
+function requireBursaryAuth(req, res, next) {
+  requireStaffAuth(req, res, (err) => {
+    if (err) return next(err);
+    if (!isBursarRole(req.staffRole)) return next(forbidden('Only the Bursar can access the Bursary API'));
     next();
   });
 }
@@ -308,7 +330,6 @@ function normalizeSection(s) {
   return null;
 }
 
-// Case-insensitive section filter for queries — translates to class codes
 async function classCodesForSection(section) {
   const norm = normalizeSection(section);
   if (!norm) return null;
@@ -320,7 +341,6 @@ async function classCodesForSection(section) {
     .filter(Boolean);
 }
 
-// Auto-generators
 async function generateAdmissionNo() {
   const { count } = await supabase.from('students').select('id', { count: 'exact', head: true });
   const seq = String((count || 0) + 1).padStart(5, '0');
@@ -335,7 +355,6 @@ async function generateStaffNo() {
   return 'STF-' + String((count || 0) + 1).padStart(4, '0');
 }
 
-// Resolve session
 async function resolveSession(sessionId) {
   if (sessionId) {
     const { data, error } = await supabase.from('sessions').select('id, name, current').eq('id', sessionId).maybeSingle();
@@ -349,7 +368,6 @@ async function resolveSession(sessionId) {
   return latest || null;
 }
 
-// Signed URL helper (short-lived)
 async function signedUrlFor(bucket, path, expiresIn = 3600) {
   if (!path) return null;
   try {
@@ -359,7 +377,6 @@ async function signedUrlFor(bucket, path, expiresIn = 3600) {
   } catch { return null; }
 }
 
-// Extract storage path from a public URL if needed
 function extractStoragePath(url, bucket) {
   if (!url) return null;
   const marker = `/storage/v1/object/public/${bucket}/`;
@@ -368,18 +385,16 @@ function extractStoragePath(url, bucket) {
   return null;
 }
 
-// Create a signing URL from a stored URL/path
 async function toSignedUrl(urlOrPath, bucket) {
   if (!urlOrPath) return null;
   if (String(urlOrPath).startsWith('http')) {
     const path = extractStoragePath(urlOrPath, bucket);
     if (path) return await signedUrlFor(bucket, path);
-    return urlOrPath; // already public / external
+    return urlOrPath;
   }
   return await signedUrlFor(bucket, urlOrPath);
 }
 
-// Rate limiter
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, max: 10,
   standardHeaders: true, legacyHeaders: false,
@@ -409,7 +424,7 @@ app.get('/api/school', (req, res) => {
 });
 
 // ============================================================
-// AUTH — LOGIN
+// AUTH — CENTRAL LOGIN
 // ============================================================
 app.post('/api/auth/login', loginLimiter, async (req, res, next) => {
   try {
@@ -472,7 +487,13 @@ app.post('/api/auth/staff/login', loginLimiter, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// Admin login page endpoint — returns token for /admin/ad-login
+// ============================================================
+// AUTH — MANAGEMENT LOGIN (Owner + Principal + Bursar)
+// ============================================================
+// Used by /admin/ad-login.
+//   Owner / Principal / Admin  → /admin/ad-dashboard
+//   Bursar / Bursary           → /bursary/dashboard
+// Any other role (e.g. Teacher) is rejected.
 app.post('/api/auth/admin/login', loginLimiter, async (req, res, next) => {
   try {
     const email = String(req.body?.email || '').trim().toLowerCase();
@@ -481,18 +502,40 @@ app.post('/api/auth/admin/login', loginLimiter, async (req, res, next) => {
 
     const identity = await findIdentityByEmail(email);
     if (!identity) throw unauthorized('Invalid email or password');
-    if (identity.status && identity.status.toLowerCase() !== 'active') throw forbidden(`Account is currently ${identity.status}. Contact school administration.`);
+
+    // Only management roles may use this page.
+    if (!isManagementRole(identity.role)) {
+      throw forbidden(
+        'This login is for school management only (Owner, Principal or Bursar). ' +
+        'Please use the staff portal to sign in.'
+      );
+    }
+
+    if (identity.status && identity.status.toLowerCase() !== 'active') {
+      throw forbidden(`Account is currently ${identity.status}. Contact school administration.`);
+    }
 
     const ok = await verifyDbPassword(password, identity.password_hash);
     if (!ok) throw unauthorized('Invalid email or password');
 
-    if (!isAdminRole(identity.role)) throw forbidden('Only the School Owner and Principal can use the Admin login');
+    const { portal, redirect_to } = resolvePortalRedirect(identity.role);
 
-    const accessToken = signPortalToken({ portal: 'staff', sub: identity.id, role: identity.role, source: identity.source });
+    const accessToken = signPortalToken({
+      portal: 'staff',
+      sub: identity.id,
+      role: identity.role,
+      source: identity.source
+    });
+
     res.json({
-      access_token: accessToken, token_type: 'bearer', expires_in: 86400,
-      role: identity.role, user: identity.profile,
-      redirect_to: '/admin/ad-dashboard'
+      access_token: accessToken,
+      token_type: 'bearer',
+      expires_in: 86400,
+      portal,
+      role: identity.role,
+      source: identity.source,
+      user: identity.profile,
+      redirect_to
     });
   } catch (err) { next(err); }
 });
@@ -512,13 +555,11 @@ app.post('/api/staff/resolve', async (req, res, next) => {
 // ADMIN — SHARED (4)
 // ============================================================
 
-// GET /api/admin/me
 app.get('/api/admin/me', requireAdminAuth, (req, res) => {
   const s = req.staff || {};
   res.json({ full_name: s.full_name || 'Administrator', role: s.role || 'Admin' });
 });
 
-// GET /api/admin/sessions
 app.get('/api/admin/sessions', requireAdminAuth, async (req, res, next) => {
   try {
     const { data, error } = await supabase.from('sessions').select('id, name, current').order('name', { ascending: false });
@@ -527,7 +568,6 @@ app.get('/api/admin/sessions', requireAdminAuth, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// GET /api/admin/notifications
 app.get('/api/admin/notifications', requireAdminAuth, async (req, res, next) => {
   try {
     const notifications = [];
@@ -553,7 +593,6 @@ app.get('/api/admin/notifications', requireAdminAuth, async (req, res, next) => 
   } catch (err) { next(err); }
 });
 
-// GET /api/admin/search?q=
 app.get('/api/admin/search', requireAdminAuth, async (req, res, next) => {
   try {
     const q = String(req.query?.q || '').trim();
@@ -584,9 +623,8 @@ app.get('/api/admin/search', requireAdminAuth, async (req, res, next) => {
 });
 
 // ============================================================
-// ADMIN — DASHBOARD (2)
+// ADMIN — DASHBOARD
 // ============================================================
-
 app.get('/api/admin/dashboard', requireAdminAuth, async (req, res, next) => {
   try {
     const sessionId = String(req.query?.session_id || '').trim() || null;
@@ -599,7 +637,6 @@ app.get('/api/admin/dashboard', requireAdminAuth, async (req, res, next) => {
     const { count: staffCount } = await supabase.from('staff').select('id', { count: 'exact', head: true });
     const { count: classesCount } = await supabase.from('classes').select('id', { count: 'exact', head: true });
 
-    // Attendance
     const { data: attRows } = await supabase.from('attendance').select('status').eq('date', date).limit(5000);
     let attendance = null;
     if (attRows && attRows.length > 0) {
@@ -609,7 +646,6 @@ app.get('/api/admin/dashboard', requireAdminAuth, async (req, res, next) => {
       attendance = { rate: total > 0 ? Math.round((present / total) * 100) : 0, present, absent };
     }
 
-    // Distribution by section
     const { data: classRows } = await supabase.from('classes').select('id, class_code, level');
     const { data: studentRows } = await supabase.from('students').select('class');
     const classByCode = {};
@@ -629,11 +665,9 @@ app.get('/api/admin/dashboard', requireAdminAuth, async (req, res, next) => {
       distribution = distribution.filter(d => d.section.toLowerCase() === (norm || '').toLowerCase());
     }
 
-    // Assignments summary
     const { count: assignedCount } = await supabase.from('assignments').select('id', { count: 'exact', head: true }).not('status', 'eq', 'archived');
     const { count: pendingReviews } = await supabase.from('assignments').select('id', { count: 'exact', head: true }).eq('status', 'Submitted');
 
-    // Activities
     const activities = [];
     const { data: recentStudents } = await supabase.from('students').select('full_name, created_at').order('created_at', { ascending: false }).limit(3);
     for (const s of recentStudents || []) {
@@ -658,7 +692,6 @@ app.get('/api/admin/dashboard', requireAdminAuth, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// GET /api/admin/assignment-options?session_id=
 app.get('/api/admin/assignment-options', requireAdminAuth, async (req, res, next) => {
   try {
     const [{ data: staffRows }, { data: classRows }, { data: subjectRows }] = await Promise.all([
@@ -675,11 +708,8 @@ app.get('/api/admin/assignment-options', requireAdminAuth, async (req, res, next
 });
 
 // ============================================================
-// ADMIN — STAFF ASSIGNMENTS (POST + GET + DELETE)
+// ADMIN — STAFF ASSIGNMENTS
 // ============================================================
-
-// POST /api/admin/staff-assignments
-// Body: { teacher_id, type, class_id, subject_ids?, all_subjects?, session_id? }
 app.post('/api/admin/staff-assignments', requireAdminAuth, async (req, res, next) => {
   try {
     const b = req.body || {};
@@ -711,12 +741,10 @@ app.post('/api/admin/staff-assignments', requireAdminAuth, async (req, res, next
       await supabase.from('staff').update({ form_class: classRow.class_code }).eq('id', teacher_id);
     }
 
-    // Which subject rows to insert
     const rowsToInsert = [];
     if (type === 'form_teacher') {
       rowsToInsert.push({ staff_id: teacher_id, class_id, subject_id: null, assignment_type: 'form_teacher', session_id });
     } else if (all_subjects) {
-      // Insert one row with NULL subject_id → "all subjects" marker
       rowsToInsert.push({ staff_id: teacher_id, class_id, subject_id: null, assignment_type: 'subject_teacher', session_id });
     } else {
       for (const sid of subject_ids) {
@@ -724,7 +752,6 @@ app.post('/api/admin/staff-assignments', requireAdminAuth, async (req, res, next
       }
     }
 
-    // Duplicate check per row
     const inserted = [];
     for (const r of rowsToInsert) {
       let dupQuery = supabase.from('staff_assignments').select('id')
@@ -752,7 +779,6 @@ app.post('/api/admin/staff-assignments', requireAdminAuth, async (req, res, next
   } catch (err) { next(err); }
 });
 
-// GET /api/admin/staff-assignments?session_id=
 app.get('/api/admin/staff-assignments', requireAdminAuth, async (req, res, next) => {
   try {
     const sessionId = String(req.query?.session_id || '').trim() || null;
@@ -780,7 +806,6 @@ app.get('/api/admin/staff-assignments', requireAdminAuth, async (req, res, next)
   } catch (err) { next(err); }
 });
 
-// DELETE /api/admin/staff-assignments/:id
 app.delete('/api/admin/staff-assignments/:id', requireAdminAuth, async (req, res, next) => {
   try {
     const { data: row } = await supabase.from('staff_assignments').select('*').eq('id', req.params.id).maybeSingle();
@@ -797,10 +822,8 @@ app.delete('/api/admin/staff-assignments/:id', requireAdminAuth, async (req, res
 });
 
 // ============================================================
-// ADMIN — STUDENTS (11)
+// ADMIN — STUDENTS
 // ============================================================
-
-// GET /api/admin/students/summary?session_id=
 app.get('/api/admin/students/summary', requireAdminAuth, async (req, res, next) => {
   try {
     const sessionId = String(req.query?.session_id || '').trim() || null;
@@ -824,7 +847,6 @@ app.get('/api/admin/students/summary', requireAdminAuth, async (req, res, next) 
   } catch (err) { next(err); }
 });
 
-// GET /api/admin/students?...
 app.get('/api/admin/students', requireAdminAuth, async (req, res, next) => {
   try {
     const q = String(req.query?.q || '').trim();
@@ -872,7 +894,6 @@ app.get('/api/admin/students', requireAdminAuth, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// GET /api/admin/students/export?...
 app.get('/api/admin/students/export', requireAdminAuth, async (req, res, next) => {
   try {
     const q = String(req.query?.q || '').trim();
@@ -922,7 +943,6 @@ app.get('/api/admin/students/export', requireAdminAuth, async (req, res, next) =
   } catch (err) { next(err); }
 });
 
-// GET /api/admin/students/:id
 app.get('/api/admin/students/:id', requireAdminAuth, async (req, res, next) => {
   try {
     const { data: student, error } = await supabase.from('students').select('*').eq('id', req.params.id).maybeSingle();
@@ -984,7 +1004,6 @@ app.get('/api/admin/students/:id', requireAdminAuth, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// POST /api/admin/students
 app.post('/api/admin/students', requireAdminAuth, async (req, res, next) => {
   try {
     const b = req.body || {};
@@ -1001,7 +1020,6 @@ app.post('/api/admin/students', requireAdminAuth, async (req, res, next) => {
     if (cErr) throw cErr;
     if (!cls) throw notFound('Class not found');
 
-    // Capacity check
     if (cls.capacity) {
       const { count: existing } = await supabase.from('students')
         .select('id', { count: 'exact', head: true }).eq('class', cls.class_code).eq('status', 'Active');
@@ -1071,7 +1089,6 @@ app.post('/api/admin/students', requireAdminAuth, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// PATCH /api/admin/students/:id
 app.patch('/api/admin/students/:id', requireAdminAuth, async (req, res, next) => {
   try {
     const b = req.body || {};
@@ -1094,7 +1111,6 @@ app.patch('/api/admin/students/:id', requireAdminAuth, async (req, res, next) =>
   } catch (err) { next(err); }
 });
 
-// POST /api/admin/students/:id/class
 app.post('/api/admin/students/:id/class', requireAdminAuth, async (req, res, next) => {
   try {
     const b = req.body || {};
@@ -1132,7 +1148,6 @@ app.post('/api/admin/students/:id/class', requireAdminAuth, async (req, res, nex
   } catch (err) { next(err); }
 });
 
-// POST /api/admin/students/:id/parent
 app.post('/api/admin/students/:id/parent', requireAdminAuth, async (req, res, next) => {
   try {
     const b = req.body || {};
@@ -1156,7 +1171,6 @@ app.post('/api/admin/students/:id/parent', requireAdminAuth, async (req, res, ne
   } catch (err) { next(err); }
 });
 
-// POST /api/admin/students/:id/deactivate
 app.post('/api/admin/students/:id/deactivate', requireAdminAuth, async (req, res, next) => {
   try {
     const reason = String(req.body?.reason || '').trim();
@@ -1166,7 +1180,6 @@ app.post('/api/admin/students/:id/deactivate', requireAdminAuth, async (req, res
   } catch (err) { next(err); }
 });
 
-// GET /api/admin/students/:id/academic-records
 app.get('/api/admin/students/:id/academic-records', requireAdminAuth, async (req, res, next) => {
   try {
     const { data: results, error } = await supabase.from('academic_results')
@@ -1192,7 +1205,6 @@ app.get('/api/admin/students/:id/academic-records', requireAdminAuth, async (req
   } catch (err) { next(err); }
 });
 
-// GET /api/admin/parents?q=
 app.get('/api/admin/parents', requireAdminAuth, async (req, res, next) => {
   try {
     const q = String(req.query?.q || '').trim();
@@ -1204,7 +1216,6 @@ app.get('/api/admin/parents', requireAdminAuth, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// POST /api/admin/parents — create a parent (Admin only)
 app.post('/api/admin/parents', requireAdminAuth, async (req, res, next) => {
   try {
     const b = req.body || {};
@@ -1234,10 +1245,8 @@ app.post('/api/admin/parents', requireAdminAuth, async (req, res, next) => {
 });
 
 // ============================================================
-// ADMIN — CLASSES (5)
+// ADMIN — CLASSES
 // ============================================================
-
-// GET /api/admin/classes?session_id=
 app.get('/api/admin/classes', requireAdminAuth, async (req, res, next) => {
   try {
     const { data: classRows, error } = await supabase.from('classes')
@@ -1245,12 +1254,10 @@ app.get('/api/admin/classes', requireAdminAuth, async (req, res, next) => {
       .order('level').order('class_name');
     if (error) throw error;
 
-    // Student counts
     const { data: studentRows } = await supabase.from('students').select('class').eq('status', 'Active');
     const countByCode = {};
     for (const s of studentRows || []) if (s.class) countByCode[s.class] = (countByCode[s.class] || 0) + 1;
 
-    // Teacher names (from staff_assignments → form_teacher fallback to teacher_id on classes)
     const { data: teacherRows } = await supabase.from('staff').select('id, full_name');
     const teacherNameById = {};
     for (const t of teacherRows || []) teacherNameById[t.id] = t.full_name;
@@ -1280,7 +1287,6 @@ app.get('/api/admin/classes', requireAdminAuth, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// POST /api/admin/classes
 app.post('/api/admin/classes', requireAdminAuth, async (req, res, next) => {
   try {
     const b = req.body || {};
@@ -1294,11 +1300,9 @@ app.post('/api/admin/classes', requireAdminAuth, async (req, res, next) => {
     const capacity = b.capacity !== undefined && b.capacity !== null ? Number(b.capacity) : null;
     if (capacity !== null && (Number.isNaN(capacity) || capacity < 0)) throw badRequest('capacity must be a non-negative number');
 
-    // Unique code
     const { data: dupCode } = await supabase.from('classes').select('id').ilike('class_code', b.code).maybeSingle();
     if (dupCode) throw badRequest('Class code already exists');
 
-    // Unique name+level
     const { data: dupName } = await supabase.from('classes').select('id')
       .ilike('class_name', b.name).ilike('level', sectionNorm).maybeSingle();
     if (dupName) throw badRequest('A class with that name already exists in this section');
@@ -1323,7 +1327,6 @@ app.post('/api/admin/classes', requireAdminAuth, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// PATCH /api/admin/classes/:id
 app.patch('/api/admin/classes/:id', requireAdminAuth, async (req, res, next) => {
   try {
     const b = req.body || {};
@@ -1362,7 +1365,6 @@ app.patch('/api/admin/classes/:id', requireAdminAuth, async (req, res, next) => 
   } catch (err) { next(err); }
 });
 
-// GET /api/admin/classes/:id/students?session_id=
 app.get('/api/admin/classes/:id/students', requireAdminAuth, async (req, res, next) => {
   try {
     const { data: cls } = await supabase.from('classes').select('id, class_code, class_name, level').eq('id', req.params.id).maybeSingle();
@@ -1375,7 +1377,6 @@ app.get('/api/admin/classes/:id/students', requireAdminAuth, async (req, res, ne
   } catch (err) { next(err); }
 });
 
-// POST /api/admin/classes/:id/deactivate
 app.post('/api/admin/classes/:id/deactivate', requireAdminAuth, async (req, res, next) => {
   try {
     const { data: cls } = await supabase.from('classes').select('id, class_code, class_name').eq('id', req.params.id).maybeSingle();
@@ -1392,10 +1393,8 @@ app.post('/api/admin/classes/:id/deactivate', requireAdminAuth, async (req, res,
 });
 
 // ============================================================
-// ADMIN — STAFF (7)
+// ADMIN — STAFF
 // ============================================================
-
-// GET /api/admin/staff?session_id=
 app.get('/api/admin/staff', requireAdminAuth, async (req, res, next) => {
   try {
     const { data, error } = await supabase.from('staff')
@@ -1415,14 +1414,12 @@ app.get('/api/admin/staff', requireAdminAuth, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// GET /api/admin/staff/:id
 app.get('/api/admin/staff/:id', requireAdminAuth, async (req, res, next) => {
   try {
     const { data: s, error } = await supabase.from('staff').select('*').eq('id', req.params.id).maybeSingle();
     if (error) throw error;
     if (!s) throw notFound('Staff not found');
 
-    // Documents (if a `staff_documents` table exists)
     let documents = [];
     try {
       const { data: docs } = await supabase.from('staff_documents').select('name, url').eq('staff_id', s.id);
@@ -1446,7 +1443,6 @@ app.get('/api/admin/staff/:id', requireAdminAuth, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// POST /api/admin/staff  (multipart/form-data)
 app.post('/api/admin/staff', requireAdminAuth, upload.fields([{ name: 'photo', maxCount: 1 }, { name: 'documents' }]), async (req, res, next) => {
   try {
     const b = req.body || {};
@@ -1464,7 +1460,6 @@ app.post('/api/admin/staff', requireAdminAuth, upload.fields([{ name: 'photo', m
       password_hash = await hashDbPassword(String(b.password));
     }
 
-    // Photo upload
     let photo_url = null;
     const photoFile = req.files?.photo?.[0];
     if (photoFile) {
@@ -1496,7 +1491,6 @@ app.post('/api/admin/staff', requireAdminAuth, upload.fields([{ name: 'photo', m
     const { data: created, error } = await supabase.from('staff').insert(payload).select().single();
     if (error) throw error;
 
-    // Documents
     const docFiles = req.files?.documents || [];
     for (const f of docFiles) {
       const path = `${staff_no}/docs/${Date.now()}-${f.originalname}`;
@@ -1513,7 +1507,6 @@ app.post('/api/admin/staff', requireAdminAuth, upload.fields([{ name: 'photo', m
   } catch (err) { next(err); }
 });
 
-// PATCH /api/admin/staff/:id  (multipart/form-data)
 app.patch('/api/admin/staff/:id', requireAdminAuth, upload.fields([{ name: 'photo', maxCount: 1 }, { name: 'documents' }]), async (req, res, next) => {
   try {
     const b = req.body || {};
@@ -1534,7 +1527,6 @@ app.patch('/api/admin/staff/:id', requireAdminAuth, upload.fields([{ name: 'phot
     if (b.category !== undefined) updates.category = b.category;
     if (b.department !== undefined) updates.department = b.department || null;
 
-    // Photo: only replace if a new file is uploaded
     const photoFile = req.files?.photo?.[0];
     if (photoFile) {
       const ext = (photoFile.originalname.split('.').pop() || 'jpg').toLowerCase();
@@ -1555,7 +1547,6 @@ app.patch('/api/admin/staff/:id', requireAdminAuth, upload.fields([{ name: 'phot
     const { data, error } = await supabase.from('staff').update(updates).eq('id', req.params.id).select().single();
     if (error) throw error;
 
-    // Append new documents
     const docFiles = req.files?.documents || [];
     for (const f of docFiles) {
       const path = `${existing.staff_id}/docs/${Date.now()}-${f.originalname}`;
@@ -1572,7 +1563,6 @@ app.patch('/api/admin/staff/:id', requireAdminAuth, upload.fields([{ name: 'phot
   } catch (err) { next(err); }
 });
 
-// POST /api/admin/staff/:id/deactivate
 app.post('/api/admin/staff/:id/deactivate', requireAdminAuth, async (req, res, next) => {
   try {
     const reason = String(req.body?.reason || '').trim();
@@ -1583,10 +1573,8 @@ app.post('/api/admin/staff/:id/deactivate', requireAdminAuth, async (req, res, n
 });
 
 // ============================================================
-// ADMIN — SUBJECTS (5)
+// ADMIN — SUBJECTS
 // ============================================================
-
-// GET /api/admin/subjects?session_id=
 app.get('/api/admin/subjects', requireAdminAuth, async (req, res, next) => {
   try {
     const { data: subjects, error } = await supabase.from('subjects')
@@ -1594,7 +1582,6 @@ app.get('/api/admin/subjects', requireAdminAuth, async (req, res, next) => {
       .order('name');
     if (error) throw error;
 
-    // Class links (if a subject_classes table exists)
     let linksBySubject = {};
     try {
       const { data: links } = await supabase.from('subject_classes').select('subject_id, class_id');
@@ -1616,7 +1603,6 @@ app.get('/api/admin/subjects', requireAdminAuth, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// POST /api/admin/subjects
 app.post('/api/admin/subjects', requireAdminAuth, async (req, res, next) => {
   try {
     const b = req.body || {};
@@ -1644,7 +1630,6 @@ app.post('/api/admin/subjects', requireAdminAuth, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// PATCH /api/admin/subjects/:id
 app.patch('/api/admin/subjects/:id', requireAdminAuth, async (req, res, next) => {
   try {
     const b = req.body || {};
@@ -1668,14 +1653,12 @@ app.patch('/api/admin/subjects/:id', requireAdminAuth, async (req, res, next) =>
   } catch (err) { next(err); }
 });
 
-// PUT /api/admin/subjects/:id/classes
 app.put('/api/admin/subjects/:id/classes', requireAdminAuth, async (req, res, next) => {
   try {
     const class_ids = Array.isArray(req.body?.class_ids) ? req.body.class_ids.map(String) : [];
     const { data: subject } = await supabase.from('subjects').select('id, name').eq('id', req.params.id).maybeSingle();
     if (!subject) throw notFound('Subject not found');
 
-    // Replace links
     try {
       await supabase.from('subject_classes').delete().eq('subject_id', req.params.id);
       if (class_ids.length > 0) {
@@ -1688,7 +1671,6 @@ app.put('/api/admin/subjects/:id/classes', requireAdminAuth, async (req, res, ne
   } catch (err) { next(err); }
 });
 
-// POST /api/admin/subjects/:id/deactivate
 app.post('/api/admin/subjects/:id/deactivate', requireAdminAuth, async (req, res, next) => {
   try {
     const { data, error } = await supabase.from('subjects').update({ status: 'Inactive' }).eq('id', req.params.id).select().single();
@@ -1698,7 +1680,7 @@ app.post('/api/admin/subjects/:id/deactivate', requireAdminAuth, async (req, res
 });
 
 // ============================================================
-// ADMIN — PEOPLE DIRECTORY (kept for the People page)
+// ADMIN — PEOPLE DIRECTORY
 // ============================================================
 app.get('/api/admin/people', requireAdminAuth, async (req, res, next) => {
   try {
@@ -1755,7 +1737,7 @@ app.get('/api/admin/people', requireAdminAuth, async (req, res, next) => {
 });
 
 // ============================================================
-// PARENT — endpoints (kept)
+// PARENT — endpoints
 // ============================================================
 app.get('/api/me', requireParentAuth, (req, res) => res.json(req.parent));
 
@@ -1908,7 +1890,7 @@ app.get('/api/summary', requireParentAuth, async (req, res, next) => {
 });
 
 // ============================================================
-// STAFF — endpoints (kept from previous version)
+// STAFF — endpoints
 // ============================================================
 app.get('/api/staff/me', requireStaffAuth, (req, res) => res.json(req.staff));
 

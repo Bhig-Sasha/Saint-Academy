@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Saint Academy · Central Login</title>
+  <title>Saint Academy · Management Login</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -13,7 +13,6 @@
       --navy: #142B4A;
       --navy-deep: #0B1B31;
       --blue: #3478C8;
-      --blue-hover: #2B66AE;
       --cyan: #35B9C5;
       --cyan-bg: #E6F7F9;
       --cyan-border: #B8E5EA;
@@ -30,6 +29,9 @@
       --info-bg: #E8F0FB;
       --info-border: #C3D6E8;
       --ok: #1E7A83;
+      --warn: #7A5A00;
+      --warn-bg: #FFF8E1;
+      --warn-border: #F6C343;
       --ease: cubic-bezier(.22,1,.36,1);
     }
 
@@ -43,15 +45,12 @@
       line-height: 1.5;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
       overflow-x: hidden;
     }
 
     button, input { font-family: inherit; }
     :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
-    /* ── Split layout ─────────────────────────────────────── */
     .split {
       display: grid;
       grid-template-columns: 42% 58%;
@@ -59,7 +58,7 @@
       min-height: 100dvh;
     }
 
-    /* ── Left panel — school identity ─────────────────────── */
+    /* ── Left brand panel ─────────────────────────────────── */
     .brand-panel {
       background: linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
       color: #fff;
@@ -93,8 +92,7 @@
     }
 
     .brand-content {
-      position: relative;
-      z-index: 1;
+      position: relative; z-index: 1;
       display: flex; flex-direction: column;
       height: 100%;
       min-width: 0;
@@ -102,7 +100,6 @@
 
     .brand-top {
       display: flex; align-items: center; gap: .9rem;
-      animation: fadeSlideIn .7s var(--ease) both;
       min-width: 0;
     }
     .brand-mark {
@@ -126,79 +123,80 @@
       padding: 3rem 0 2rem;
       max-width: 440px;
     }
+    .brand-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .45rem .85rem;
+      background: rgba(246, 195, 67, .15);
+      border: 1px solid rgba(246, 195, 67, .4);
+      color: #F6C343;
+      border-radius: 30px;
+      font-size: .78rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      letter-spacing: .3px;
+    }
     .brand-pitch h1 {
       font-family: 'DM Sans', 'Inter', sans-serif;
-      font-size: 2.15rem;
-      font-weight: 700;
-      line-height: 1.22;
-      letter-spacing: -.025em;
+      font-size: 2.15rem; font-weight: 700;
+      line-height: 1.22; letter-spacing: -.025em;
       margin-bottom: 1.1rem;
-      animation: fadeSlideIn .8s var(--ease) .08s both;
     }
     .brand-pitch p {
-      font-size: .95rem;
-      color: #C2D3E8;
-      line-height: 1.7;
-      animation: fadeSlideIn .8s var(--ease) .16s both;
+      font-size: .95rem; color: #C2D3E8; line-height: 1.7;
     }
 
     .brand-features {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
+      display: flex; flex-direction: column; gap: 1rem;
       margin-top: 2rem;
     }
     .brand-feature {
-      display: flex;
-      align-items: flex-start;
-      gap: .85rem;
-      font-size: .9rem;
-      color: #D2E0F2;
-      line-height: 1.55;
-      opacity: 0; transform: translateY(8px);
-      animation: featureIn .55s var(--ease) forwards;
+      display: flex; align-items: flex-start; gap: .85rem;
+      font-size: .9rem; color: #D2E0F2; line-height: 1.55;
       min-width: 0;
     }
-    .brand-feature:nth-child(1) { animation-delay: .28s; }
-    .brand-feature:nth-child(2) { animation-delay: .38s; }
-    .brand-feature:nth-child(3) { animation-delay: .48s; }
-
-    @keyframes featureIn { to { opacity: 1; transform: none; } }
-
     .brand-feature-icon {
-      width: 28px; height: 28px;
-      border-radius: 8px;
+      width: 28px; height: 28px; border-radius: 8px;
       background: rgba(53,185,197,.16);
       border: 1px solid rgba(53,185,197,.35);
       color: var(--cyan);
       display: grid; place-items: center;
-      font-size: .74rem;
-      flex-shrink: 0;
+      font-size: .74rem; flex-shrink: 0;
       margin-top: .05rem;
     }
     .brand-feature > div { min-width: 0; }
     .brand-feature b {
       display: block; color: #fff; font-weight: 600;
-      margin-bottom: .15rem;
-      font-size: .92rem;
+      margin-bottom: .15rem; font-size: .92rem;
     }
     .brand-feature small {
-      display: block; color: #A9BED6;
-      font-size: .82rem; line-height: 1.5;
+      display: block; color: #A9BED6; font-size: .82rem; line-height: 1.5;
     }
+
+    .brand-roles {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+      margin-top: 1.5rem;
+    }
+    .role-chip {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .35rem .75rem;
+      border-radius: 30px;
+      font-size: .74rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .15);
+      color: #D2E0F2;
+    }
+    .role-chip i { color: var(--cyan); font-size: .72rem; }
 
     .brand-footer {
       position: relative; z-index: 1;
       padding-top: 1.5rem;
       border-top: 1px solid rgba(255,255,255,.1);
-      font-size: .76rem;
-      color: #849EBF;
-      letter-spacing: .01em;
-      animation: fadeSlideIn .9s var(--ease) .55s both;
+      font-size: .76rem; color: #849EBF; letter-spacing: .01em;
     }
     .brand-footer b { color: #C9DCEF; font-weight: 600; }
 
-    /* ── Right panel — login form ─────────────────────────── */
+    /* ── Right form panel ─────────────────────────────────── */
     .form-panel {
       display: flex; align-items: center; justify-content: center;
       padding: 2.5rem 3rem;
@@ -206,40 +204,19 @@
       position: relative;
       min-width: 0;
     }
-    .form-panel::before {
-      content: "";
-      position: absolute;
-      width: 560px; height: 560px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(52,120,200,.06) 0%, rgba(52,120,200,0) 70%);
-      top: -240px; right: -200px;
-      pointer-events: none;
-      filter: blur(30px);
-    }
 
-    .form-wrap {
-      width: 100%;
-      max-width: 460px;
-      position: relative;
-      z-index: 1;
-      animation: rise .65s var(--ease) both;
-    }
+    .form-wrap { width: 100%; max-width: 440px; position: relative; z-index: 1; }
 
-    /* Mobile-only identity (hidden on desktop) */
     .mobile-brand {
       display: none;
       align-items: center; gap: .75rem;
       margin-bottom: 1.5rem;
     }
     .mobile-brand-mark {
-      width: 40px; height: 40px;
-      border-radius: 11px;
+      width: 40px; height: 40px; border-radius: 11px;
       background: linear-gradient(135deg, var(--blue), var(--cyan));
       display: grid; place-items: center;
-      color: #fff;
-      font-size: 1rem;
-      flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(53,185,197,.28);
+      color: #fff; font-size: 1rem; flex-shrink: 0;
     }
     .mobile-brand-text { min-width: 0; }
     .mobile-brand-school {
@@ -249,33 +226,29 @@
     }
     .mobile-brand-portal {
       font-size: .74rem; color: var(--muted); font-weight: 500;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     .form-heading h2 {
       font-family: 'DM Sans', 'Inter', sans-serif;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -.025em;
-      line-height: 1.15;
-      margin-bottom: 1.5rem;
-      animation: fadeSlideIn .7s var(--ease) .05s both;
+      font-size: 2rem; font-weight: 700; color: var(--navy);
+      letter-spacing: -.025em; line-height: 1.15;
+      margin-bottom: .35rem;
     }
+    .form-heading .sub {
+      font-size: .88rem; color: var(--muted);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: .45rem;
+    }
+    .form-heading .sub i { color: var(--cyan); }
 
     .form-card {
-      position: relative;
-      overflow: hidden;
+      position: relative; overflow: hidden;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 2rem 1.9rem 1.9rem;
       box-shadow: 0 14px 32px -18px rgba(20,43,74,.22);
-      animation: rise .8s var(--ease) .12s both;
-      transition: box-shadow .35s var(--ease);
     }
-    .form-card:hover { box-shadow: 0 20px 44px -20px rgba(20,43,74,.28); }
-
     .form-card::before {
       content: "";
       position: absolute; top: 0; left: 0; right: 0;
@@ -291,42 +264,29 @@
       margin-bottom: 1.15rem;
       line-height: 1.45;
       border: 1px solid transparent;
-      animation: noticeIn .35s var(--ease) both;
     }
     .notice.show { display: block; }
     .notice.error   { color: var(--danger); background: var(--danger-bg); border-color: var(--danger-border); }
     .notice.success { color: var(--ok);     background: var(--cyan-bg);   border-color: var(--cyan-border); }
     .notice.info    { color: var(--info);   background: var(--info-bg);   border-color: var(--info-border); }
-    @keyframes noticeIn {
-      from { opacity: 0; transform: translateY(-6px); }
-      to   { opacity: 1; transform: none; }
-    }
+    .notice.warn    { color: var(--warn);   background: var(--warn-bg);   border-color: var(--warn-border); }
 
     .field { margin-bottom: 1.2rem; }
     .field-label {
       display: block;
-      font-size: .78rem;
-      font-weight: 600;
-      color: var(--navy);
-      margin-bottom: .4rem;
+      font-size: .78rem; font-weight: 600;
+      color: var(--navy); margin-bottom: .4rem;
     }
-
-    .input-wrap {
-      position: relative;
-      display: flex; align-items: center;
-    }
+    .input-wrap { position: relative; display: flex; align-items: center; }
     .input-wrap .input-icon {
-      position: absolute;
-      left: .9rem; top: 50%;
+      position: absolute; left: .9rem; top: 50%;
       transform: translateY(-50%);
-      color: var(--muted);
-      font-size: .82rem;
+      color: var(--muted); font-size: .82rem;
       pointer-events: none;
     }
     .input-wrap input {
       width: 100%;
-      padding: .78rem .9rem;
-      padding-left: 2.4rem;
+      padding: .78rem .9rem .78rem 2.4rem;
       padding-right: 2.75rem;
       font-size: .92rem;
       color: var(--text);
@@ -344,18 +304,14 @@
       background: #fcfdff;
     }
     .input-wrap input:disabled {
-      background: var(--bg);
-      cursor: not-allowed;
-      opacity: .75;
+      background: var(--bg); cursor: not-allowed; opacity: .75;
     }
 
     .toggle-eye {
-      position: absolute;
-      right: .45rem;
+      position: absolute; right: .45rem;
       background: none; border: none;
       width: 2.2rem; height: 2.2rem;
-      border-radius: 8px;
-      cursor: pointer;
+      border-radius: 8px; cursor: pointer;
       color: var(--muted);
       display: grid; place-items: center;
       font-size: .88rem;
@@ -364,7 +320,7 @@
     .toggle-eye:hover { color: var(--blue); background: var(--info-bg); }
 
     .options-row {
-      display: flex; align-items: center; justify-content: flex-start;
+      display: flex; align-items: center; justify-content: space-between;
       gap: .75rem;
       margin: .3rem 0 1.35rem;
       flex-wrap: wrap;
@@ -374,61 +330,68 @@
       font-size: .84rem; color: var(--text);
       cursor: pointer; user-select: none;
     }
-    .remember-label:hover { color: var(--navy); }
     .remember-label input[type="checkbox"] {
       width: 15px; height: 15px;
       accent-color: var(--blue);
-      cursor: pointer;
-      flex-shrink: 0;
+      cursor: pointer; flex-shrink: 0;
     }
+    .forgot-link {
+      font-size: .84rem; color: var(--blue);
+      text-decoration: none; font-weight: 500;
+      transition: color .2s;
+    }
+    .forgot-link:hover { color: var(--navy); text-decoration: underline; }
 
     .btn {
       width: 100%;
       padding: .88rem 1.2rem;
-      font-size: .92rem;
-      font-weight: 600;
-      border-radius: 10px;
-      cursor: pointer;
+      font-size: .92rem; font-weight: 600;
+      border-radius: 10px; cursor: pointer;
       border: 1px solid transparent;
-      transition: background .2s, border-color .2s, color .2s, transform .15s var(--ease), box-shadow .2s;
-      position: relative;
-      overflow: hidden;
+      transition: background .2s, border-color .2s, color .2s, transform .15s, box-shadow .2s;
     }
     .btn-primary {
-      color: #fff;
-      background: var(--navy);
-      border-color: var(--navy);
+      color: #fff; background: var(--navy); border-color: var(--navy);
     }
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--navy-deep);
       box-shadow: 0 10px 22px -10px rgba(20,43,74,.55);
       transform: translateY(-1px);
     }
-    .btn-primary:active { transform: scale(.99); }
+    .btn-primary:active:not(:disabled) { transform: scale(.99); }
     .btn-primary:disabled {
-      background: #A0B8D4;
-      border-color: #A0B8D4;
-      cursor: not-allowed;
-      box-shadow: none;
-      transform: none;
+      background: #A0B8D4; border-color: #A0B8D4;
+      cursor: not-allowed; box-shadow: none; transform: none;
     }
 
-    .field-hint {
-      font-size: .76rem; color: var(--muted);
-      margin-top: .45rem; line-height: 1.5;
+    .redirect-hint {
+      display: flex; align-items: center; gap: .5rem;
+      margin-top: 1rem;
+      font-size: .76rem;
+      color: var(--muted);
+      padding: .55rem .75rem;
+      background: var(--bg);
+      border-radius: 8px;
+      border: 1px dashed var(--border-strong);
+    }
+    .redirect-hint i {
+      color: var(--cyan);
+      font-size: .78rem;
     }
 
-    /* ── Shared keyframes ─────────────────────────────────── */
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(14px) scale(.99); }
-      to   { opacity: 1; transform: none; }
+    .back-link {
+      display: flex; align-items: center; justify-content: center;
+      gap: .45rem;
+      margin-top: 1.25rem;
+      font-size: .82rem; color: var(--muted);
     }
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateX(-12px); }
-      to   { opacity: 1; transform: none; }
+    .back-link a {
+      color: var(--blue); font-weight: 500; text-decoration: none;
+      display: inline-flex; align-items: center; gap: .35rem;
     }
+    .back-link a:hover { color: var(--navy); text-decoration: underline; }
 
-    /* ── Responsive ───────────────────────────────────────── */
+    /* ── Responsive ─────────────────────────────────────── */
     @media (max-width: 1024px) {
       .split { grid-template-columns: 46% 54%; }
       .brand-panel { padding: 2.5rem 2.25rem 2rem; }
@@ -444,170 +407,113 @@
         align-items: flex-start;
         padding-top: 2.5rem;
       }
-      .form-panel::before { display: none; }
       .mobile-brand { display: flex; }
-      .form-wrap {
-        max-width: 440px;
-        margin: 0 auto;
-      }
-      .form-heading h2 {
-        font-size: 1.85rem;
-        margin-bottom: 1.25rem;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .form-panel {
-        padding: 1.75rem 1.15rem 1.5rem;
-      }
-      .form-wrap { max-width: 100%; }
-      .mobile-brand { margin-bottom: 1.25rem; }
-      .form-heading h2 {
-        font-size: 1.65rem;
-        margin-bottom: 1.1rem;
-      }
-      .form-card {
-        padding: 1.75rem 1.35rem 1.6rem;
-        border-radius: 16px;
-      }
-      .field { margin-bottom: 1.05rem; }
-      .options-row { margin: .3rem 0 1.2rem; }
+      .form-wrap { max-width: 440px; margin: 0 auto; }
+      .form-heading h2 { font-size: 1.85rem; }
     }
 
     @media (max-width: 520px) {
-      .form-panel {
-        padding: 1.4rem 1rem 1.25rem;
-      }
-      .form-heading h2 {
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
-      }
-      .form-card {
-        padding: 1.5rem 1.15rem 1.35rem;
-        border-radius: 14px;
-        box-shadow: 0 10px 24px -16px rgba(20,43,74,.24);
-      }
+      .form-panel { padding: 1.4rem 1rem 1.25rem; }
+      .form-heading h2 { font-size: 1.5rem; }
+      .form-card { padding: 1.5rem 1.15rem 1.35rem; border-radius: 14px; }
       .input-wrap input {
         font-size: 16px;
-        padding: .85rem .9rem;
-        padding-left: 2.4rem;
+        padding: .85rem .9rem .85rem 2.4rem;
         padding-right: 2.75rem;
       }
-      .field-label { font-size: .78rem; }
-      .btn { padding: .9rem 1.1rem; font-size: .92rem; }
-      .mobile-brand-mark { width: 36px; height: 36px; font-size: .92rem; }
-      .mobile-brand-school { font-size: .95rem; }
-      .mobile-brand-portal { font-size: .7rem; }
-      .remember-label { font-size: .8rem; }
+      .btn { padding: .9rem 1.1rem; }
     }
 
     @media (max-width: 380px) {
       .form-panel { padding: 1.1rem .85rem 1rem; }
-      .form-heading h2 { font-size: 1.35rem; margin-bottom: .9rem; }
+      .form-heading h2 { font-size: 1.35rem; }
       .form-card { padding: 1.25rem 1rem 1.2rem; border-radius: 12px; }
-      .field { margin-bottom: .95rem; }
-      .field-label { font-size: .74rem; margin-bottom: .35rem; }
-      .input-wrap input {
-        padding-top: .8rem; padding-bottom: .8rem;
-        padding-left: 2.25rem; padding-right: 2.5rem;
-      }
-      .input-wrap .input-icon { left: .8rem; font-size: .78rem; }
-      .toggle-eye { width: 2rem; height: 2rem; font-size: .82rem; }
       .btn { padding: .85rem 1rem; font-size: .88rem; }
-      .mobile-brand { gap: .6rem; margin-bottom: 1rem; }
-      .mobile-brand-mark { width: 34px; height: 34px; font-size: .85rem; border-radius: 10px; }
-      .mobile-brand-school { font-size: .9rem; }
-      .mobile-brand-portal { font-size: .68rem; }
-    }
-
-    @media (max-height: 480px) and (orientation: landscape) {
-      .form-panel {
-        align-items: flex-start;
-        padding-top: 1.25rem;
-        padding-bottom: 1.25rem;
-        overflow-y: auto;
-      }
-      .form-heading h2 { font-size: 1.4rem; margin-bottom: .85rem; }
-      .mobile-brand { margin-bottom: .85rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition-duration: .001ms !important;
-        transition-delay: 0s !important;
-      }
+      * { animation: none !important; transition-duration: .001ms !important; }
     }
   </style>
 </head>
 <body>
   <div class="split">
-    <!-- LEFT: School identity (hidden on mobile/tablet ≤900px) -->
     <aside class="brand-panel">
       <div class="brand-content">
         <div class="brand-top">
           <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
           <div>
             <div class="brand-school" id="brandSchoolName">Saint Academy</div>
-            <div class="brand-portal">Official school portal · Administration</div>
+            <div class="brand-portal">Management &amp; Bursary Console</div>
           </div>
         </div>
 
         <div class="brand-pitch">
-          <h1>Manage your school with confidence.</h1>
+          <div class="brand-badge">
+            <i class="fa-solid fa-shield-halved"></i>
+            Management Access
+          </div>
+          <h1>One sign-in for the school's management team.</h1>
           <p>
-            Access all administrative tools — from student records and staff
-            management to academics, attendance, finance and school-wide
-            announcements — in one secure, unified dashboard.
+            The Owner, Principal and Bursar share a single secure login.
+            After signing in, you'll be taken to the portal that matches
+            your role automatically.
           </p>
 
           <div class="brand-features">
             <div class="brand-feature">
-              <span class="brand-feature-icon"><i class="fa-solid fa-users"></i></span>
+              <span class="brand-feature-icon"><i class="fa-solid fa-user-tie"></i></span>
               <div>
-                <b>Student &amp; staff management</b>
-                <small>Complete records, admissions and personnel oversight.</small>
+                <b>Owner &amp; Principal</b>
+                <small>Students, staff, classes, subjects, assignments and academics.</small>
               </div>
             </div>
             <div class="brand-feature">
-              <span class="brand-feature-icon"><i class="fa-solid fa-calendar-check"></i></span>
+              <span class="brand-feature-icon"><i class="fa-solid fa-coins"></i></span>
               <div>
-                <b>Academics &amp; attendance</b>
-                <small>Classes, subjects, timetables and daily attendance.</small>
+                <b>Bursary</b>
+                <small>Student fees, payments, outstanding balances and financial reports.</small>
               </div>
             </div>
             <div class="brand-feature">
-              <span class="brand-feature-icon"><i class="fa-solid fa-chart-pie"></i></span>
+              <span class="brand-feature-icon"><i class="fa-solid fa-lock"></i></span>
               <div>
-                <b>Finance &amp; reporting</b>
-                <small>Fee tracking, expenses, receipts and financial reports.</small>
+                <b>One secure entry</b>
+                <small>Role-based redirect — no need to remember which portal to use.</small>
               </div>
             </div>
+          </div>
+
+          <div class="brand-roles" aria-label="Supported roles">
+            <span class="role-chip"><i class="fa-solid fa-user-tie"></i> Owner</span>
+            <span class="role-chip"><i class="fa-solid fa-user-graduate"></i> Principal</span>
+            <span class="role-chip"><i class="fa-solid fa-coins"></i> Bursar</span>
           </div>
         </div>
 
         <div class="brand-footer">
-          <b>Official school portal</b> · Saint Academy Administration<br>
+          <b>Management Console</b> · Saint Academy<br>
           © 2026 Saint Academy
         </div>
       </div>
     </aside>
 
-    <!-- RIGHT: Sign-in -->
     <main class="form-panel">
       <div class="form-wrap">
-
-        <!-- Mobile-only branding -->
         <div class="mobile-brand">
           <div class="mobile-brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
           <div class="mobile-brand-text">
             <div class="mobile-brand-school" id="mobileBrandSchoolName">Saint Academy</div>
-            <div class="mobile-brand-portal">Official school portal · Administration</div>
+            <div class="mobile-brand-portal">Management &amp; Bursary Console</div>
           </div>
         </div>
 
         <div class="form-heading">
-          <h2>Sign in</h2>
+          <h2>Management Sign in</h2>
+          <div class="sub">
+            <i class="fa-solid fa-shield-halved"></i>
+            For Owner, Principal &amp; Bursar
+          </div>
         </div>
 
         <div class="form-card">
@@ -615,14 +521,14 @@
 
           <form id="loginForm" novalidate>
             <div class="field">
-              <label class="field-label" for="loginId">Email address</label>
+              <label class="field-label" for="email">Email address</label>
               <div class="input-wrap">
                 <i class="fa-regular fa-envelope input-icon" aria-hidden="true"></i>
                 <input
-                  type="text"
-                  id="loginId"
-                  name="loginId"
-                  placeholder="Enter your registered email address"
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="name@saintacademy.edu.ng"
                   autocomplete="username"
                   required
                 />
@@ -655,158 +561,218 @@
                 <input type="checkbox" id="rememberMe" />
                 Remember my email
               </label>
+              <a href="/auth/reset-password" class="forgot-link">Forgot password?</a>
             </div>
 
             <button type="submit" class="btn btn-primary" id="signInBtn">
-              Sign in
+              Sign in to Management Console
             </button>
+
+            <div class="redirect-hint">
+              <i class="fa-solid fa-arrow-right"></i>
+              You'll be redirected automatically to the portal for your role.
+            </div>
           </form>
+        </div>
+
+        <div class="back-link">
+          <i class="fa-solid fa-arrow-left"></i>
+          <a href="/">Back to central login</a>
         </div>
       </div>
     </main>
   </div>
 
-<script type="module">
-  const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://saint-academy.onrender.com').replace(/\/$/, '');
+  <script type="module">
+    // ============================================================
+    // Saint Academy · Management Login
+    // Used by Owner, Principal & Bursar.
+    // POSTs to /api/auth/admin/login — server decides where you go:
+    //   Owner / Principal → /admin/ad-dashboard
+    //   Bursar            → /bursary/dashboard
+    // ============================================================
+    const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://saint-academy.onrender.com').replace(/\/$/, '');
 
-  const STORAGE_KEY = 'saintAcademy_rememberedId';
-  const ACCESS_TOKEN_KEY = 'saintAcademy_access_token';
-  const USER_PROFILE_KEY = 'saintAcademy_user_profile';
+    const REMEMBER_EMAIL_KEY = 'saintAcademy_admin_rememberedEmail';
+    const ADMIN_TOKEN_KEY = 'saintAcademy_admin_token';
+    const ADMIN_PROFILE_KEY = 'saintAcademy_admin_profile';
 
-  const $ = (id) => document.getElementById(id);
+    const $ = (id) => document.getElementById(id);
+    const loginForm = $('loginForm');
+    const emailInput = $('email');
+    const passwordInput = $('password');
+    const togglePassword = $('togglePassword');
+    const rememberMe = $('rememberMe');
+    const signInBtn = $('signInBtn');
+    const loginNotice = $('loginNotice');
 
-  const loginForm = $('loginForm');
-  const loginId = $('loginId');
-  const password = $('password');
-  const togglePassword = $('togglePassword');
-  const rememberMe = $('rememberMe');
-  const signInBtn = $('signInBtn');
-  const loginNotice = $('loginNotice');
-
-  function showNotice(el, msg, tone = 'error') {
-    el.textContent = msg;
-    el.classList.remove('error', 'success', 'info');
-    el.classList.add(tone, 'show');
-  }
-  function clearNotice(el) {
-    el.textContent = '';
-    el.classList.remove('show', 'error', 'success', 'info');
-  }
-  function looksLikeEmail(v) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-  }
-  function clearSession() {
-    try {
-      sessionStorage.removeItem(ACCESS_TOKEN_KEY);
-      sessionStorage.removeItem(USER_PROFILE_KEY);
-    } catch (_) {}
-  }
-  function setSubmitLoading(isLoading) {
-    signInBtn.disabled = isLoading;
-    signInBtn.textContent = isLoading ? 'Signing in…' : 'Sign in';
-  }
-
-  async function loadSchoolIdentity() {
-    if (!API_BASE_URL) return;
-    try {
-      const res = await fetch(`${API_BASE_URL}/api/school`);
-      if (!res.ok) return;
-      const s = await res.json();
-      if (s.name) {
-        $('brandSchoolName').textContent = s.name;
-        $('mobileBrandSchoolName').textContent = s.name;
-        document.title = `${s.name} · Central Login`;
+    // ── Storage with graceful fallback ───────────────────────────
+    // If localStorage throws (Edge Tracking Prevention, private mode),
+    // silently fall back to sessionStorage then to in-memory so login
+    // still completes.
+    const memoryStore = new Map();
+    const safeStorage = {
+      get(key) {
+        try { const v = localStorage.getItem(key); if (v !== null) return v; } catch (_) {}
+        try { const v = sessionStorage.getItem(key); if (v !== null) return v; } catch (_) {}
+        return memoryStore.has(key) ? memoryStore.get(key) : null;
+      },
+      set(key, value) {
+        memoryStore.set(key, value);
+        try { localStorage.setItem(key, value); } catch (_) {}
+        try { sessionStorage.setItem(key, value); } catch (_) {}
+      },
+      remove(key) {
+        memoryStore.delete(key);
+        try { localStorage.removeItem(key); } catch (_) {}
+        try { sessionStorage.removeItem(key); } catch (_) {}
       }
-    } catch (_) {}
-  }
+    };
 
-  togglePassword.addEventListener('click', () => {
-    const isPwd = password.type === 'password';
-    password.type = isPwd ? 'text' : 'password';
-    togglePassword.innerHTML = isPwd
-      ? '<i class="fa-regular fa-eye-slash"></i>'
-      : '<i class="fa-regular fa-eye"></i>';
-    togglePassword.setAttribute('aria-label', isPwd ? 'Hide password' : 'Show password');
-  });
+    function showNotice(el, msg, tone = 'error') {
+      el.textContent = msg;
+      el.classList.remove('error', 'success', 'info', 'warn');
+      el.classList.add(tone, 'show');
+    }
+    function clearNotice(el) {
+      el.textContent = '';
+      el.classList.remove('show', 'error', 'success', 'info', 'warn');
+    }
+    function looksLikeEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+    function setLoading(isLoading) {
+      signInBtn.disabled = isLoading;
+      signInBtn.textContent = isLoading ? 'Signing in…' : 'Sign in to Management Console';
+    }
 
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      loginId.value = saved;
+    async function loadSchoolIdentity() {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/school`);
+        if (!res.ok) return;
+        const s = await res.json();
+        if (s.name) {
+          $('brandSchoolName').textContent = s.name;
+          $('mobileBrandSchoolName').textContent = s.name;
+          document.title = `${s.name} · Management Login`;
+        }
+      } catch (_) {}
+    }
+
+    // Password visibility toggle
+    togglePassword.addEventListener('click', () => {
+      const isPwd = passwordInput.type === 'password';
+      passwordInput.type = isPwd ? 'text' : 'password';
+      togglePassword.innerHTML = isPwd
+        ? '<i class="fa-regular fa-eye-slash"></i>'
+        : '<i class="fa-regular fa-eye"></i>';
+      togglePassword.setAttribute('aria-label', isPwd ? 'Hide password' : 'Show password');
+    });
+
+    // Restore remembered email
+    const savedEmail = safeStorage.get(REMEMBER_EMAIL_KEY);
+    if (savedEmail) {
+      emailInput.value = savedEmail;
       rememberMe.checked = true;
     }
-  } catch (_) {}
 
-  loginForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    clearNotice(loginNotice);
-    clearSession();
+    // ── Submit ─────────────────────────────────────────────────
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearNotice(loginNotice);
 
-    const idValue = loginId.value.trim();
-    const passValue = password.value;
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
 
-    if (!idValue) {
-      showNotice(loginNotice, 'Please enter your registered email address.', 'error');
-      loginId.focus();
-      return;
-    }
-    if (!passValue) {
-      showNotice(loginNotice, 'Please enter your password.', 'error');
-      password.focus();
-      return;
-    }
-    if (!looksLikeEmail(idValue)) {
-      showNotice(loginNotice, 'Please enter a valid registered email address.', 'error');
-      loginId.focus();
-      return;
-    }
-
-    try {
-      if (rememberMe.checked) localStorage.setItem(STORAGE_KEY, idValue);
-      else localStorage.removeItem(STORAGE_KEY);
-    } catch (_) {}
-
-    if (!API_BASE_URL) {
-      showNotice(loginNotice, 'Sign-in is not configured. Please contact the school administration.', 'error');
-      return;
-    }
-
-    setSubmitLoading(true);
-
-    try {
-      const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: idValue, password: passValue }),
-      });
-
-      const data = await res.json().catch(() => ({}));
-
-      if (!res.ok || !data?.access_token) {
-        showNotice(
-          loginNotice,
-          data?.error || 'Incorrect email or password. Please try again.',
-          'error'
-        );
-        setSubmitLoading(false);
-        return;
+      if (!email) {
+        showNotice(loginNotice, 'Please enter your email address.', 'error');
+        emailInput.focus(); return;
+      }
+      if (!looksLikeEmail(email)) {
+        showNotice(loginNotice, 'Please enter a valid email address.', 'error');
+        emailInput.focus(); return;
+      }
+      if (!password) {
+        showNotice(loginNotice, 'Please enter your password.', 'error');
+        passwordInput.focus(); return;
       }
 
-      sessionStorage.setItem(ACCESS_TOKEN_KEY, data.access_token);
-      if (data.user) {
-        sessionStorage.setItem(USER_PROFILE_KEY, JSON.stringify(data.user));
+      // Remember email (best effort)
+      if (rememberMe.checked) safeStorage.set(REMEMBER_EMAIL_KEY, email);
+      else safeStorage.remove(REMEMBER_EMAIL_KEY);
+
+      setLoading(true);
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 20000);
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/auth/admin/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password }),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        let data = {};
+        try { data = await res.json(); } catch (_) {}
+
+        // ── Specific error handling ──────────────────────────
+        if (res.status === 404) {
+          showNotice(
+            loginNotice,
+            'Login endpoint not found on the server. Please ask the school IT administrator to redeploy the API.',
+            'error'
+          );
+          setLoading(false);
+          return;
+        }
+        if (res.status === 429) {
+          showNotice(loginNotice, data?.error || 'Too many attempts. Please wait 15 minutes before trying again.', 'warn');
+          setLoading(false);
+          return;
+        }
+        if (res.status === 403) {
+          // A non-management role (e.g. teacher) tried to use this page.
+          showNotice(
+            loginNotice,
+            data?.error || 'This login is for Owner, Principal or Bursar only. Please use the staff portal instead.',
+            'warn'
+          );
+          setLoading(false);
+          return;
+        }
+        if (res.status === 401 || !res.ok || !data?.access_token) {
+          showNotice(loginNotice, data?.error || 'Incorrect email or password. Please try again.', 'error');
+          setLoading(false);
+          return;
+        }
+
+        // ── Success ─────────────────────────────────────────
+        safeStorage.set(ADMIN_TOKEN_KEY, data.access_token);
+        if (data.user) safeStorage.set(ADMIN_PROFILE_KEY, JSON.stringify(data.user));
+
+        // Server decides destination based on role
+        const portal = (data.portal || 'admin').toLowerCase();
+        const dest = data.redirect_to
+          || (portal === 'bursary' ? '/bursary/dashboard' : '/admin/ad-dashboard');
+
+        const roleLabel = portal === 'bursary' ? 'Bursary portal' : 'Administration portal';
+        showNotice(loginNotice, `Welcome — redirecting to the ${roleLabel}…`, 'success');
+
+        window.location.href = dest;
+      } catch (err) {
+        clearTimeout(timeoutId);
+        console.error('Management sign-in error:', err);
+        if (err?.name === 'AbortError') {
+          showNotice(loginNotice, 'The server is taking too long to respond. Please try again.', 'warn');
+        } else {
+          showNotice(loginNotice, 'Unable to reach the server right now. Please check your connection and try again.', 'error');
+        }
+        setLoading(false);
       }
+    });
 
-      window.location.href = data.redirect_to || '/admin/ad-dashboard';
-    } catch (err) {
-      console.error('Sign-in error:', err);
-      clearSession();
-      showNotice(loginNotice, 'Unable to reach the server right now. Please try again.', 'error');
-      setSubmitLoading(false);
-    }
-  });
-
-  loadSchoolIdentity();
-</script>
+    loadSchoolIdentity();
+  </script>
 </body>
 </html>
