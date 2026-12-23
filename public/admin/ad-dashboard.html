@@ -249,19 +249,6 @@
       border-color: var(--danger-border);
       color: var(--danger);
     }
-    .icon-btn .badge {
-      position: absolute;
-      top: -4px; right: -4px;
-      min-width: 18px; height: 18px;
-      border-radius: 99px;
-      background: var(--danger);
-      color: #fff;
-      font-size: .62rem;
-      font-weight: 700;
-      display: grid; place-items: center;
-      padding: 0 .3rem;
-      border: 2px solid #fff;
-    }
 
     /* ── Main content ────────────────────────────────── */
     .main {
@@ -279,38 +266,6 @@
     }
     .loaded .reveal { opacity: 1; transform: none; }
 
-    /* ── Welcome header ──────────────────────────────── */
-    .welcome-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.25rem;
-    }
-    .welcome-title {
-      font-size: clamp(1.55rem, 2.5vw, 2rem);
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -.02em;
-      line-height: 1.2;
-    }
-    .welcome-sub {
-      color: var(--muted);
-      font-size: .95rem;
-      margin-top: .2rem;
-    }
-    .welcome-date {
-      font-size: .85rem;
-      font-weight: 600;
-      color: var(--navy);
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 99px;
-      padding: .42rem .9rem;
-      white-space: nowrap;
-    }
-
     /* ── Stats ────────────────────────────────────────── */
     .stats {
       display: grid;
@@ -322,7 +277,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.2rem 1.3rem;
+      padding: 1.15rem 1.3rem;
       display: flex; gap: 1rem; align-items: center;
       min-width: 0;
       transition: transform .35s var(--ease), box-shadow .35s var(--ease);
@@ -343,11 +298,10 @@
     .stat-body { flex: 1; min-width: 0; }
     .stat-label { font-size: .82rem; color: var(--muted); font-weight: 500; }
     .stat-value {
-      font-size: 1.85rem; font-weight: 800;
-      color: var(--navy); line-height: 1.15;
+      font-size: 1.7rem; font-weight: 700;
+      color: var(--navy); line-height: 1.2;
       letter-spacing: -.02em;
       font-variant-numeric: tabular-nums;
-      margin-top: .15rem;
     }
 
     /* ── Panels ───────────────────────────────────────── */
@@ -377,7 +331,7 @@
     .panel-action {
       background: none; border: 0;
       color: var(--blue);
-      font-weight: 600; font-size: .84rem;
+      font-weight: 600; font-size: .82rem;
       cursor: pointer;
       padding: .2rem .1rem;
       text-decoration: none;
@@ -403,9 +357,9 @@
       grid-template-columns: 98px 1fr 52px;
       gap: .75rem;
       align-items: center;
-      margin: .95rem 0;
+      margin: .85rem 0;
     }
-    .bar-row span { font-size: .88rem; color: var(--text); font-weight: 500; }
+    .bar-row span { font-size: .84rem; color: var(--muted); font-weight: 500; }
     .bar-row i {
       display: block;
       height: 10px;
@@ -422,7 +376,7 @@
       transition: width 1.2s var(--ease);
     }
     .bar-row b {
-      font-size: .9rem;
+      font-size: .84rem;
       color: var(--navy);
       font-weight: 700;
       text-align: right;
@@ -434,20 +388,18 @@
     table.data-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: .88rem;
+      font-size: .86rem;
     }
     table.data-table th {
       text-align: left;
       font-size: .76rem;
-      text-transform: uppercase;
-      letter-spacing: .04em;
       color: var(--muted);
       font-weight: 600;
-      padding: .55rem .75rem;
+      padding: .5rem .7rem;
       border-bottom: 1px solid var(--border);
     }
     table.data-table td {
-      padding: .72rem .75rem;
+      padding: .68rem .7rem;
       border-bottom: 1px solid #EEF2F7;
       color: var(--text);
       font-variant-numeric: tabular-nums;
@@ -456,9 +408,9 @@
     .pill {
       display: inline-flex;
       align-items: center;
-      padding: .18rem .55rem;
+      padding: .15rem .5rem;
       border-radius: 99px;
-      font-size: .76rem;
+      font-size: .75rem;
       font-weight: 600;
       background: var(--ok-bg);
       color: var(--ok);
@@ -470,7 +422,7 @@
       border-color: var(--warn-border);
     }
     .table-footer-link {
-      margin-top: .85rem;
+      margin-top: .8rem;
       display: flex;
       justify-content: flex-end;
     }
@@ -484,10 +436,10 @@
     .info-card {
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.1rem 1.2rem;
+      padding: 1.05rem 1.15rem;
       background: #FAFBFD;
       display: flex;
-      gap: .9rem;
+      gap: .85rem;
       align-items: flex-start;
     }
     .info-icon {
@@ -499,29 +451,29 @@
       flex-shrink: 0;
     }
     .info-card h3 {
-      font-size: .95rem;
+      font-size: .92rem;
       font-weight: 700;
       color: var(--navy);
-      margin-bottom: .2rem;
+      margin-bottom: .15rem;
     }
     .info-card p {
-      font-size: .85rem;
+      font-size: .83rem;
       color: var(--muted);
     }
     .info-list {
       list-style: none;
-      margin-top: .65rem;
+      margin-top: .6rem;
       display: flex;
       flex-direction: column;
-      gap: .45rem;
+      gap: .4rem;
     }
     .info-list li {
-      font-size: .84rem;
+      font-size: .83rem;
       color: var(--text);
       display: flex;
       justify-content: space-between;
       gap: .75rem;
-      padding-top: .45rem;
+      padding-top: .4rem;
       border-top: 1px dashed var(--border);
     }
     .info-list li span:last-child {
@@ -530,49 +482,9 @@
       white-space: nowrap;
     }
     .disclaimer {
-      margin-top: .9rem;
+      margin-top: .85rem;
       font-size: .78rem;
       color: var(--muted);
-    }
-
-    /* Activity / drawer items */
-    .row-item {
-      display: flex;
-      gap: .85rem;
-      padding: .8rem .7rem;
-      border-radius: 12px;
-      transition: background .25s, transform .3s var(--ease);
-      cursor: pointer;
-      min-width: 0;
-    }
-    .row-item:hover { background: var(--bg); transform: translateX(4px); }
-    .row-item > div:last-child { min-width: 0; flex: 1; }
-    .row-dot {
-      width: 38px; height: 38px;
-      border-radius: 11px;
-      display: grid; place-items: center;
-      flex-shrink: 0;
-      background: #E8F0FB;
-      color: var(--blue);
-      font-size: .9rem;
-    }
-    .row-dot.cyan { background: var(--cyan-bg); color: var(--ok); }
-    .row-title {
-      font-weight: 600; font-size: .92rem;
-      display: flex; gap: .5rem; align-items: center; flex-wrap: wrap;
-      overflow-wrap: anywhere;
-    }
-    .row-desc {
-      font-size: .83rem; color: var(--muted);
-      margin-top: .1rem;
-      overflow-wrap: anywhere;
-    }
-
-    .empty-state {
-      padding: 1.5rem .5rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: .86rem;
     }
 
     /* Footer */
@@ -592,12 +504,11 @@
       border-radius: 14px;
     }
     @keyframes shimmer { to { background-position: -200% 0; } }
-    .sk-head { height: 68px; border-radius: 16px; }
     .sk-stats {
       display: grid;
       grid-template-columns: repeat(4,1fr);
       gap: 1.1rem;
-      margin: 1.25rem 0;
+      margin-bottom: 1.25rem;
     }
     .sk-stats .sk { height: 92px; }
     .sk-panels {
@@ -634,7 +545,7 @@
     }
     .retry-btn:hover { background: var(--danger); color: #fff; }
 
-    /* ── Drawer / dialog ─────────────────────────────── */
+    /* ── Sign-out modal ──────────────────────────────── */
     .modal-overlay {
       position: fixed; inset: 0;
       background: rgba(11,27,49,.55);
@@ -682,39 +593,6 @@
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-danger:hover { background: #9A2F2F; }
 
-    /* ── Notification drawer (right side) ────────────── */
-    .drawer-overlay {
-      position: fixed; inset: 0;
-      background: rgba(11,27,49,.55);
-      backdrop-filter: blur(4px);
-      opacity: 0; visibility: hidden;
-      transition: .25s;
-      z-index: 1500;
-    }
-    .drawer-overlay.open { opacity: 1; visibility: visible; }
-    .drawer {
-      position: fixed; top: 0; right: 0; bottom: 0;
-      width: min(420px, 100%);
-      background: #fff;
-      box-shadow: -20px 0 40px rgba(11,27,49,.25);
-      display: flex; flex-direction: column;
-      transform: translateX(100%);
-      transition: transform .35s var(--ease);
-      z-index: 1501;
-    }
-    .drawer.open { transform: none; }
-    .drawer-head {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1.1rem 1.25rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .drawer-head h3 { font-size: 1rem; font-weight: 700; color: var(--navy); }
-    .drawer-body {
-      padding: 1rem 1.25rem 1.5rem;
-      overflow-y: auto;
-      flex: 1;
-    }
-
     /* ── Responsive ──────────────────────────────────── */
     @media (max-width: 1100px) {
       .topbar { padding: .8rem 1.5rem; }
@@ -755,8 +633,8 @@
       .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
       .stat { padding: .9rem; gap: .65rem; align-items: flex-start; border-radius: 14px; }
       .stat-icon { width: 38px; height: 38px; border-radius: 11px; font-size: .9rem; }
-      .stat-label { font-size: .72rem; }
-      .stat-value { font-size: 1.45rem; }
+      .stat-label { font-size: .7rem; line-height: 1.4; }
+      .stat-value { font-size: 1.4rem; margin-top: .15rem; }
       .panel { padding: 1rem; border-radius: 15px; }
       .footer { margin-top: 1.3rem; padding-top: 1rem; font-size: .72rem; text-align: center; }
     }
@@ -864,20 +742,13 @@
       </div>
     </div>
     <div class="topbar-right">
-      <span class="session" id="sessionBadge">Session —</span>
-      <button class="icon-btn" id="searchBtn" aria-label="Search" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
-      <button class="icon-btn" id="bellBtn" aria-label="Notifications" title="Notifications">
-        <i class="fa-solid fa-bell"></i>
-        <span class="badge" id="bellBadge" hidden>0</span>
-      </button>
-      <a class="icon-btn" href="/admin/ad-profile.html" aria-label="My profile" title="My profile"><i class="fa-solid fa-circle-user"></i></a>
+      <span class="session" id="sessionBadge">Session 2026/2027 · 1st Term</span>
       <button class="icon-btn signout" id="topbarSignOut" aria-label="Sign out" title="Sign out"><i class="fa-solid fa-right-from-bracket"></i></button>
     </div>
   </header>
 
   <main class="main" id="main">
     <div class="page-skeleton">
-      <div class="sk sk-head"></div>
       <div class="sk-stats"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
       <div class="sk-panels"><div class="sk"></div><div class="sk"></div></div>
     </div>
@@ -889,39 +760,30 @@
     </div>
 
     <div class="page-content">
-      <!-- 2. Welcome heading -->
-      <section class="welcome-header reveal" style="--i:0">
-        <div>
-          <h1 class="welcome-title">Dashboard</h1>
-          <p class="welcome-sub" id="welcomeMessage">Welcome back, Administrator.</p>
-        </div>
-        <div class="welcome-date" id="currentDateLabel">—</div>
-      </section>
-
-      <!-- 3. Statistics cards -->
+      <!-- Statistics cards -->
       <section class="stats" aria-label="Key school statistics">
-        <div class="stat reveal" style="--i:1">
+        <div class="stat reveal" style="--i:0">
           <div class="stat-icon i-blue"><i class="fa-solid fa-graduation-cap"></i></div>
           <div class="stat-body">
             <div class="stat-label">Total Students</div>
             <div class="stat-value" id="statStudents">1,248</div>
           </div>
         </div>
-        <div class="stat reveal" style="--i:2">
+        <div class="stat reveal" style="--i:1">
           <div class="stat-icon i-amber"><i class="fa-solid fa-briefcase"></i></div>
           <div class="stat-body">
             <div class="stat-label">Total Staff</div>
             <div class="stat-value" id="statStaff">86</div>
           </div>
         </div>
-        <div class="stat reveal" style="--i:3">
+        <div class="stat reveal" style="--i:2">
           <div class="stat-icon i-rose"><i class="fa-solid fa-shapes"></i></div>
           <div class="stat-body">
             <div class="stat-label">Active Classes</div>
             <div class="stat-value" id="statClasses">32</div>
           </div>
         </div>
-        <div class="stat reveal" style="--i:4">
+        <div class="stat reveal" style="--i:3">
           <div class="stat-icon i-cyan"><i class="fa-solid fa-users"></i></div>
           <div class="stat-body">
             <div class="stat-label">Parent Accounts</div>
@@ -930,17 +792,17 @@
         </div>
       </section>
 
-      <!-- 4 & 5. Student Distribution + Class Overview -->
+      <!-- Student Distribution + Class Overview -->
       <section class="grid">
-        <div class="panel reveal" style="--i:5">
+        <div class="panel reveal" style="--i:4">
           <div class="panel-header">
             <span class="panel-title">Student Distribution</span>
-            <a class="panel-action" href="/admin/ad-students.html">Students</a>
+            <a class="panel-action" href="/admin/ad-students.html">View students</a>
           </div>
           <div id="distribution"></div>
         </div>
 
-        <div class="panel reveal" style="--i:6">
+        <div class="panel reveal" style="--i:5">
           <div class="panel-header">
             <span class="panel-title">Class Overview</span>
           </div>
@@ -962,8 +824,8 @@
         </div>
       </section>
 
-      <!-- 6. School Information -->
-      <section class="panel reveal" style="--i:7">
+      <!-- School Information -->
+      <section class="panel reveal" style="--i:6">
         <div class="panel-header">
           <span class="panel-title">School Information</span>
           <a class="panel-action" href="/admin/ad-calendar.html">School Calendar</a>
@@ -1013,16 +875,6 @@
   </div>
 </div>
 
-<!-- Notification drawer -->
-<div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
-<aside class="drawer" id="drawer" aria-label="Notifications" aria-hidden="true">
-  <div class="drawer-head">
-    <h3 id="drawerTitle">Notifications</h3>
-    <button class="icon-btn" id="drawerClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-  </div>
-  <div class="drawer-body" id="drawerBody"></div>
-</aside>
-
 <script type="module">
   const env = import.meta.env;
   const API = (env.VITE_API_BASE_URL || '').replace(/\/$/, '');
@@ -1042,10 +894,6 @@
     location.replace('/admin/ad-login');
   };
   if (!token) toLogin();
-
-  $('currentDateLabel').textContent = new Date().toLocaleDateString('en-GB', {
-    weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
-  });
 
   function animateValue(el, to, format = (v) => String(v), duration = 900) {
     to = Number(to) || 0;
@@ -1088,9 +936,7 @@
   const burger = $('hamburgerBtn');
 
   function syncBodyScrollLock() {
-    const locked = sidebar.classList.contains('open') ||
-      $('signOutModal').classList.contains('open') ||
-      $('drawer').classList.contains('open');
+    const locked = sidebar.classList.contains('open') || $('signOutModal').classList.contains('open');
     document.body.style.overflow = locked ? 'hidden' : '';
   }
   function openSidebar() { sidebar.classList.add('open'); overlay.classList.add('active'); burger.setAttribute('aria-expanded', 'true'); syncBodyScrollLock(); }
@@ -1099,27 +945,6 @@
   $('sidebarClose').addEventListener('click', closeSidebar);
   overlay.addEventListener('click', closeSidebar);
   window.addEventListener('resize', () => { if (innerWidth > 820) closeSidebar(); });
-
-  // Notification drawer
-  const drawer = $('drawer');
-  const drawerOverlay = $('drawerOverlay');
-  const drawerBody = $('drawerBody');
-  const drawerTitle = $('drawerTitle');
-
-  function openDrawer(title, html) {
-    drawerTitle.textContent = title;
-    drawerBody.innerHTML = html;
-    drawer.classList.add('open');
-    drawerOverlay.classList.add('open');
-    syncBodyScrollLock();
-  }
-  function closeDrawer() {
-    drawer.classList.remove('open');
-    drawerOverlay.classList.remove('open');
-    syncBodyScrollLock();
-  }
-  $('drawerClose').addEventListener('click', closeDrawer);
-  drawerOverlay.addEventListener('click', closeDrawer);
 
   // Sign-out modal
   const modal = $('signOutModal');
@@ -1132,7 +957,6 @@
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (modal.classList.contains('open')) closeModal();
-    else if (drawer.classList.contains('open')) closeDrawer();
     else if (sidebar.classList.contains('open')) closeSidebar();
   });
 
@@ -1149,67 +973,23 @@
     toLogin();
   });
 
-  async function loadNotifications() {
-    try {
-      const items = await api('/api/admin/notifications');
-      const count = (items || []).length;
-      const badge = $('bellBadge');
-      if (count > 0) {
-        badge.textContent = count > 9 ? '9+' : String(count);
-        badge.hidden = false;
-      } else {
-        badge.hidden = true;
-      }
-    } catch (_) {}
+  function formatTermLabel(term) {
+    const raw = String(term ?? '').trim();
+    if (!raw) return '1st Term';
+    if (/^1(st)?$/i.test(raw) || /first/i.test(raw)) return '1st Term';
+    if (/^2(nd)?$/i.test(raw) || /second/i.test(raw)) return '2nd Term';
+    if (/^3(rd)?$/i.test(raw) || /third/i.test(raw)) return '3rd Term';
+    return raw;
   }
 
-  $('bellBtn').addEventListener('click', async () => {
-    openDrawer('Notifications', `<div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><br>Loading…</div>`);
-    try {
-      const items = await api('/api/admin/notifications');
-      drawerBody.innerHTML = items.length === 0
-        ? `<div class="empty-state">You're all caught up. No notifications right now.</div>`
-        : items.map(n => `
-          <div class="row-item" onclick="if('${esc(n.url || '')}'.startsWith('/')) location.href='${esc(n.url)}'; else document.getElementById('drawerClose').click();">
-            <div class="row-dot cyan"><i class="fa-solid fa-bell"></i></div>
-            <div>
-              <div class="row-title">${esc(n.title)}</div>
-              <div class="row-desc">${esc(n.description)}</div>
-            </div>
-          </div>`).join('');
-    } catch (e) {
-      drawerBody.innerHTML = `<div class="empty-state">Couldn't load notifications: ${esc(e.message)}</div>`;
-    }
-  });
-
-  $('searchBtn').addEventListener('click', async () => {
-    const q = prompt('Search students, staff, or parents:');
-    if (!q || q.trim().length < 2) return;
-    openDrawer('Search', `<div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><br>Searching…</div>`);
-    try {
-      const results = await api(`/api/admin/search?q=${encodeURIComponent(q.trim())}`);
-      drawerBody.innerHTML = results.length === 0
-        ? `<div class="empty-state">No matches for "${esc(q)}".</div>`
-        : results.map(r => `
-          <div class="row-item" onclick="if('${esc(r.url || '')}'.startsWith('/')) location.href='${esc(r.url)}';">
-            <div class="row-dot"><i class="fa-solid fa-magnifying-glass"></i></div>
-            <div>
-              <div class="row-title">${esc(r.title)}</div>
-              <div class="row-desc">${esc(r.description)}</div>
-            </div>
-          </div>`).join('');
-    } catch (e) {
-      drawerBody.innerHTML = `<div class="empty-state">Search failed: ${esc(e.message)}</div>`;
-    }
-  });
-
   let currentSessionId = null;
+  let currentTerm = '1st Term';
   const currentDate = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   let loadedOnce = false;
 
   async function bootstrap() {
     try {
-      const [me, sessions] = await Promise.all([
+      const [, sessions] = await Promise.all([
         api('/api/admin/me'),
         api('/api/admin/sessions')
       ]);
@@ -1220,8 +1000,8 @@
           : 'No academic sessions exist yet.');
       }
       currentSessionId = active.id;
-      $('sessionBadge').textContent = `Session ${active.name}`;
-      $('welcomeMessage').textContent = `Welcome back, ${me.full_name || 'Administrator'}.`;
+      currentTerm = formatTermLabel(active.term || active.current_term || active.term_name);
+      $('sessionBadge').textContent = `Session ${active.name} · ${currentTerm}`;
       loadedOnce = true;
       return true;
     } catch (e) {
@@ -1248,19 +1028,23 @@
       }));
       render(d);
       $('main').classList.add('loaded');
-      loadNotifications();
     } catch (e) {
       showError(e.message);
     }
   }
 
   function render(d) {
+    if (d.term || d.current_term) {
+      currentTerm = formatTermLabel(d.term || d.current_term);
+      const sessionText = $('sessionBadge').textContent.split('·')[0].trim();
+      $('sessionBadge').textContent = `${sessionText} · ${currentTerm}`;
+    }
+
     animateValue($('statStudents'), d.students ?? 1248, fmt);
     animateValue($('statStaff'), d.staff ?? 86, fmt);
     animateValue($('statClasses'), d.classes ?? 32, fmt);
     animateValue($('statParents'), d.parents ?? 920, fmt);
 
-    // Student distribution (Nursery, Primary, Secondary)
     const sections = ['Nursery', 'Primary', 'Secondary'];
     const rawDist = Array.isArray(d.distribution) ? d.distribution : [];
     const bySection = Object.fromEntries(rawDist.map(x => [String(x.section || '').toLowerCase(), Number(x.count) || 0]));
@@ -1282,7 +1066,6 @@
       });
     }));
 
-    // Class overview table
     const rows = Array.isArray(d.classes_overview) && d.classes_overview.length
       ? d.classes_overview
       : [
@@ -1300,7 +1083,6 @@
         </tr>`;
     }).join('');
 
-    // Optional dynamic school info lists if backend provides them
     if (Array.isArray(d.upcoming_events) && d.upcoming_events.length) {
       $('upcomingEventsList').innerHTML = d.upcoming_events.slice(0, 3).map(ev =>
         `<li><span>${esc(ev.title)}</span><span>${esc(ev.date || '')}</span></li>`
