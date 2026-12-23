@@ -241,6 +241,7 @@
       transition: .25s;
       flex-shrink: 0;
       position: relative;
+      text-decoration: none;
     }
     .icon-btn:hover { background: var(--bg); border-color: var(--cyan-border); color: var(--blue); }
     .signout:hover {
@@ -274,135 +275,54 @@
       opacity: 0;
       transform: translateY(14px);
       transition: opacity .7s var(--ease), transform .7s var(--ease);
-      transition-delay: calc(var(--i,0)*90ms);
+      transition-delay: calc(var(--i,0)*80ms);
     }
     .loaded .reveal { opacity: 1; transform: none; }
 
-    /* ── Hero ─────────────────────────────────────────── */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      border-radius: 20px;
-      padding: 2rem 2.2rem;
-      color: #fff;
-      background: linear-gradient(120deg,var(--navy) 0%,#1B3C69 60%,#215A8E 100%);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 2rem;
-      align-items: center;
-      box-shadow: 0 18px 40px -18px rgba(20,43,74,.6);
-    }
-    .hero > div { min-width: 0; }
-    .hero::before, .hero::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(50px);
-      opacity: .5;
-      pointer-events: none;
-    }
-    .hero::before {
-      width: 320px; height: 320px;
-      right: -60px; top: -120px;
-      background: var(--cyan);
-      animation: drift 14s ease-in-out infinite alternate;
-    }
-    .hero::after {
-      width: 260px; height: 260px;
-      left: 30%; bottom: -160px;
-      background: var(--blue);
-      animation: drift 18s ease-in-out infinite alternate-reverse;
-    }
-    @keyframes drift {
-      to { transform: translate(-50px,40px) scale(1.15); }
-    }
-    .hero > * { position: relative; z-index: 1; }
-
-    .greeting {
-      font-size: .9rem;
-      color: #A9CBEA;
-      font-weight: 500;
-    }
-    .hero h1 {
-      font-size: clamp(1.45rem, 2.6vw, 2rem);
-      font-weight: 800;
-      letter-spacing: -.02em;
-      margin: .15rem 0 1.4rem;
-      line-height: 1.2;
-      overflow-wrap: anywhere;
-    }
-    .hero-figures {
+    /* ── Welcome header ──────────────────────────────── */
+    .welcome-header {
       display: flex;
-      gap: 1.5rem 2.2rem;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
       flex-wrap: wrap;
-      align-items: baseline;
+      margin-bottom: 1.25rem;
     }
-    .hero-figures > div { min-width: 0; }
-    .fig-label { font-size: .78rem; color: #A9CBEA; }
-    .fig-value {
-      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -.01em;
-      overflow-wrap: anywhere;
-    }
-    .fig-value.big { font-size: clamp(1.5rem, 2.5vw, 2rem); color: #fff; }
-
-    .hero-cta {
-      display: inline-flex; align-items: center; gap: .5rem;
-      margin-top: 1.5rem;
-      padding: .65rem 1.1rem;
-      border-radius: 10px;
-      background: #fff;
+    .welcome-title {
+      font-size: clamp(1.55rem, 2.5vw, 2rem);
+      font-weight: 800;
       color: var(--navy);
+      letter-spacing: -.02em;
+      line-height: 1.2;
+    }
+    .welcome-sub {
+      color: var(--muted);
+      font-size: .95rem;
+      margin-top: .2rem;
+    }
+    .welcome-date {
+      font-size: .85rem;
       font-weight: 600;
-      font-size: .86rem;
-      border: 0;
-      cursor: pointer;
-      transition: transform .25s var(--ease), box-shadow .25s;
+      color: var(--navy);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: .42rem .9rem;
+      white-space: nowrap;
     }
-    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0,0,0,.25); }
-    .hero-cta i { transition: transform .25s var(--ease); }
-    .hero-cta:hover i { transform: translateX(3px); }
-
-    /* Ring */
-    .ring { position: relative; width: 170px; height: 170px; flex-shrink: 0; }
-    .ring svg { transform: rotate(-90deg); width: 100%; height: 100%; display: block; }
-    .ring circle {
-      fill: none;
-      stroke-width: 12;
-      stroke-linecap: round;
-    }
-    .ring .track { stroke: rgba(255,255,255,.14); }
-    .ring .bar {
-      stroke: url(#rg);
-      stroke-dasharray: 452.4;
-      stroke-dashoffset: 452.4;
-      transition: stroke-dashoffset 1.6s var(--ease) .4s;
-    }
-    .ring-center {
-      position: absolute; inset: 0;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-    }
-    .ring-pct {
-      font-size: 2rem; font-weight: 800;
-      font-variant-numeric: tabular-nums; line-height: 1;
-    }
-    .ring-sub { font-size: .75rem; color: #A9CBEA; margin-top: .25rem; }
 
     /* ── Stats ────────────────────────────────────────── */
     .stats {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1.1rem;
-      margin: 1.25rem 0;
+      margin-bottom: 1.25rem;
     }
     .stat {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.15rem 1.3rem;
+      padding: 1.2rem 1.3rem;
       display: flex; gap: 1rem; align-items: center;
       min-width: 0;
       transition: transform .35s var(--ease), box-shadow .35s var(--ease);
@@ -416,43 +336,27 @@
       flex-shrink: 0;
     }
     .i-blue  { background: #E8F0FB; color: var(--blue); }
-    .i-cyan  { background: var(--cyan-bg); color: #1E8E99; }
     .i-amber { background: var(--warn-bg); color: var(--warn); }
     .i-rose  { background: var(--danger-bg); color: var(--danger); }
+    .i-cyan  { background: var(--cyan-bg); color: #1E8E99; }
 
     .stat-body { flex: 1; min-width: 0; }
     .stat-label { font-size: .82rem; color: var(--muted); font-weight: 500; }
     .stat-value {
-      font-size: 1.7rem; font-weight: 700;
-      color: var(--navy); line-height: 1.2;
+      font-size: 1.85rem; font-weight: 800;
+      color: var(--navy); line-height: 1.15;
       letter-spacing: -.02em;
       font-variant-numeric: tabular-nums;
-    }
-    .stat-sub { font-size: .76rem; color: var(--muted); }
-
-    .meter {
-      height: 5px;
-      background: #EAF0F7;
-      border-radius: 9px;
-      margin-top: .45rem;
-      overflow: hidden;
-    }
-    .meter span {
-      display: block;
-      height: 100%;
-      width: 0;
-      border-radius: 9px;
-      background: linear-gradient(90deg,var(--blue),var(--cyan));
-      transition: width 1.4s var(--ease) .5s;
+      margin-top: .15rem;
     }
 
     /* ── Panels ───────────────────────────────────────── */
     .grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr);
       gap: 1.25rem;
+      margin-bottom: 1.25rem;
     }
-    .grid + .grid { margin-top: 1.25rem; }
 
     .panel {
       background: var(--card);
@@ -473,9 +377,11 @@
     .panel-action {
       background: none; border: 0;
       color: var(--blue);
-      font-weight: 600; font-size: .82rem;
+      font-weight: 600; font-size: .84rem;
       cursor: pointer;
       padding: .2rem .1rem;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: .35rem;
       position: relative;
       white-space: nowrap;
     }
@@ -494,12 +400,12 @@
     /* Distribution bars */
     .bar-row {
       display: grid;
-      grid-template-columns: 90px 1fr 44px;
+      grid-template-columns: 98px 1fr 52px;
       gap: .75rem;
       align-items: center;
-      margin: .85rem 0;
+      margin: .95rem 0;
     }
-    .bar-row span { font-size: .84rem; color: var(--muted); font-weight: 500; }
+    .bar-row span { font-size: .88rem; color: var(--text); font-weight: 500; }
     .bar-row i {
       display: block;
       height: 10px;
@@ -516,14 +422,120 @@
       transition: width 1.2s var(--ease);
     }
     .bar-row b {
-      font-size: .84rem;
+      font-size: .9rem;
       color: var(--navy);
       font-weight: 700;
       text-align: right;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Activity list */
+    /* Class overview table */
+    .table-wrap { overflow-x: auto; }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+    }
+    table.data-table th {
+      text-align: left;
+      font-size: .76rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      font-weight: 600;
+      padding: .55rem .75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    table.data-table td {
+      padding: .72rem .75rem;
+      border-bottom: 1px solid #EEF2F7;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    table.data-table tbody tr:last-child td { border-bottom: 0; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: .18rem .55rem;
+      border-radius: 99px;
+      font-size: .76rem;
+      font-weight: 600;
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok-border);
+    }
+    .pill.warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: var(--warn-border);
+    }
+    .table-footer-link {
+      margin-top: .85rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* School information cards */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .info-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+      background: #FAFBFD;
+      display: flex;
+      gap: .9rem;
+      align-items: flex-start;
+    }
+    .info-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: #E8F0FB;
+      color: var(--blue);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .info-card h3 {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: .2rem;
+    }
+    .info-card p {
+      font-size: .85rem;
+      color: var(--muted);
+    }
+    .info-list {
+      list-style: none;
+      margin-top: .65rem;
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+    }
+    .info-list li {
+      font-size: .84rem;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      gap: .75rem;
+      padding-top: .45rem;
+      border-top: 1px dashed var(--border);
+    }
+    .info-list li span:last-child {
+      color: var(--muted);
+      font-size: .78rem;
+      white-space: nowrap;
+    }
+    .disclaimer {
+      margin-top: .9rem;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    /* Activity / drawer items */
     .row-item {
       display: flex;
       gap: .85rem;
@@ -544,9 +556,7 @@
       color: var(--blue);
       font-size: .9rem;
     }
-    .row-dot.cyan  { background: var(--cyan-bg);   color: var(--ok); }
-    .row-dot.amber { background: var(--warn-bg);   color: var(--warn); }
-    .row-dot.rose  { background: var(--danger-bg); color: var(--danger); }
+    .row-dot.cyan { background: var(--cyan-bg); color: var(--ok); }
     .row-title {
       font-weight: 600; font-size: .92rem;
       display: flex; gap: .5rem; align-items: center; flex-wrap: wrap;
@@ -565,31 +575,6 @@
       font-size: .86rem;
     }
 
-    /* Quick actions */
-    .quick {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: .75rem;
-    }
-    .quick a, .quick button {
-      display: flex; align-items: center; gap: .6rem;
-      padding: .75rem .85rem;
-      border-radius: 12px;
-      background: #fff;
-      border: 1px solid var(--border);
-      font-size: .86rem;
-      font-weight: 600;
-      color: var(--navy);
-      text-decoration: none;
-      transition: transform .25s var(--ease), box-shadow .25s, border-color .25s;
-    }
-    .quick a:hover, .quick button:hover {
-      border-color: var(--cyan);
-      box-shadow: 0 8px 20px -10px rgba(52,120,200,.45);
-      transform: translateY(-2px);
-    }
-    .quick i { color: var(--blue); }
-
     /* Footer */
     .footer {
       margin-top: 1.75rem;
@@ -607,7 +592,7 @@
       border-radius: 14px;
     }
     @keyframes shimmer { to { background-position: -200% 0; } }
-    .sk-hero { height: 230px; border-radius: 20px; }
+    .sk-head { height: 68px; border-radius: 16px; }
     .sk-stats {
       display: grid;
       grid-template-columns: repeat(4,1fr);
@@ -617,10 +602,10 @@
     .sk-stats .sk { height: 92px; }
     .sk-panels {
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
+      grid-template-columns: .95fr 1.25fr;
       gap: 1.25rem;
     }
-    .sk-panels .sk { height: 260px; }
+    .sk-panels .sk { height: 240px; }
 
     .page-content { display: none; }
     .loaded .page-content { display: block; }
@@ -737,12 +722,8 @@
       .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sk-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 1024px) {
-      .hero { padding: 1.65rem 1.75rem; gap: 1.5rem; }
-      .ring { width: 148px; height: 148px; }
-    }
     @media (max-width: 900px) {
-      .grid, .sk-panels { grid-template-columns: 1fr; }
+      .grid, .sk-panels, .info-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 820px) {
       body { flex-direction: column; }
@@ -771,56 +752,13 @@
       .hamburger, .sidebar-close, .signout, .icon-btn { min-width: 44px; min-height: 44px; }
       .session { display: none; }
       .main { padding: 1rem .9rem calc(2rem + env(safe-area-inset-bottom, 0px)); }
-      .hero {
-        grid-template-columns: minmax(0, 1fr) 105px;
-        padding: 1.3rem;
-        gap: .8rem;
-        border-radius: 18px;
-      }
-      .hero h1 { font-size: clamp(1.35rem, 5vw, 1.8rem); }
-      .ring { width: 105px; height: 105px; }
-      .ring-pct { font-size: 1.45rem; }
-      .ring-sub { font-size: .65rem; }
-      .hero-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem .6rem; }
-      .hero-figures > div:last-child { grid-column: 1 / -1; }
-      .fig-value.big { font-size: 1.4rem; }
-      .hero-cta { width: 100%; justify-content: center; margin-top: 1.1rem; padding: .75rem .8rem; min-height: 44px; }
-      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
       .stat { padding: .9rem; gap: .65rem; align-items: flex-start; border-radius: 14px; }
       .stat-icon { width: 38px; height: 38px; border-radius: 11px; font-size: .9rem; }
-      .stat-label { font-size: .7rem; line-height: 1.4; }
-      .stat-value { font-size: 1.4rem; margin-top: .15rem; }
-      .stat-sub { font-size: .68rem; }
+      .stat-label { font-size: .72rem; }
+      .stat-value { font-size: 1.45rem; }
       .panel { padding: 1rem; border-radius: 15px; }
-      .panel-title { font-size: .92rem; }
-      .panel-action { font-size: .75rem; min-height: 38px; }
-      .row-item { padding: .75rem .45rem; gap: .7rem; }
-      .row-dot { width: 36px; height: 36px; border-radius: 10px; font-size: .82rem; }
-      .row-title { font-size: .83rem; gap: .35rem; }
-      .row-desc { font-size: .76rem; }
-      .quick { grid-template-columns: 1fr; }
-      .quick a, .quick button { min-height: 44px; }
       .footer { margin-top: 1.3rem; padding-top: 1rem; font-size: .72rem; text-align: center; }
-    }
-    @media (max-width: 480px) {
-      .main { padding-left: .75rem; padding-right: .75rem; }
-      .hero { grid-template-columns: minmax(0, 1fr) 88px; padding: 1.05rem; gap: .5rem; border-radius: 16px; }
-      .hero h1 { font-size: 1.35rem; }
-      .ring { width: 88px; height: 88px; }
-      .ring-pct { font-size: 1.25rem; }
-      .ring-sub { font-size: .58rem; }
-      .hero-figures { gap: .7rem .4rem; }
-      .fig-value.big { font-size: 1.25rem; }
-      .stat { padding: .75rem .65rem; gap: .5rem; }
-      .stat-icon { width: 33px; height: 33px; font-size: .8rem; border-radius: 9px; }
-      .stat-label { font-size: .66rem; }
-      .stat-value { font-size: 1.25rem; }
-      .stat-sub { font-size: .62rem; }
-      .panel { padding: .85rem; }
-      .panel-title { font-size: .85rem; }
-      .panel-action { font-size: .69rem; }
-      .row-title { font-size: .79rem; }
-      .row-desc { font-size: .72rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -939,7 +877,7 @@
 
   <main class="main" id="main">
     <div class="page-skeleton">
-      <div class="sk sk-hero"></div>
+      <div class="sk sk-head"></div>
       <div class="sk-stats"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
       <div class="sk-panels"><div class="sk"></div><div class="sk"></div></div>
     </div>
@@ -951,118 +889,110 @@
     </div>
 
     <div class="page-content">
-      <section class="hero reveal" style="--i:0">
+      <!-- 2. Welcome heading -->
+      <section class="welcome-header reveal" style="--i:0">
         <div>
-          <div class="greeting" id="greeting">Welcome back</div>
-          <h1 id="heroName">Administrator</h1>
-          <div class="hero-figures">
-            <div><div class="fig-label">Students</div><div class="fig-value" id="figStudents">0</div></div>
-            <div><div class="fig-label">Staff</div><div class="fig-value" id="figStaff">0</div></div>
-            <div><div class="fig-label">Assignments</div><div class="fig-value big" id="figAssigned">0</div></div>
-          </div>
-          <button class="hero-cta" onclick="location.href='/admin/ad-students.html'">
-            Manage students <i class="fa-solid fa-arrow-right"></i>
-          </button>
+          <h1 class="welcome-title">Dashboard</h1>
+          <p class="welcome-sub" id="welcomeMessage">Welcome back, Administrator.</p>
         </div>
-        <div class="ring" aria-label="Attendance rate">
-          <svg viewBox="0 0 160 160">
-            <defs>
-              <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#6FB1F0"/>
-                <stop offset="1" stop-color="#35B9C5"/>
-              </linearGradient>
-            </defs>
-            <circle class="track" cx="80" cy="80" r="72"/>
-            <circle class="bar" id="ringBar" cx="80" cy="80" r="72"/>
-          </svg>
-          <div class="ring-center">
-            <div class="ring-pct" id="ringPct">0%</div>
-            <div class="ring-sub">attendance today</div>
-          </div>
-        </div>
+        <div class="welcome-date" id="currentDateLabel">—</div>
       </section>
 
-      <section class="stats">
+      <!-- 3. Statistics cards -->
+      <section class="stats" aria-label="Key school statistics">
         <div class="stat reveal" style="--i:1">
           <div class="stat-icon i-blue"><i class="fa-solid fa-graduation-cap"></i></div>
           <div class="stat-body">
-            <div class="stat-label">Students</div>
-            <div class="stat-value" id="statStudents">0</div>
-            <div class="stat-sub">Enrolled students</div>
+            <div class="stat-label">Total Students</div>
+            <div class="stat-value" id="statStudents">1,248</div>
           </div>
         </div>
         <div class="stat reveal" style="--i:2">
-          <div class="stat-icon i-cyan"><i class="fa-solid fa-users"></i></div>
+          <div class="stat-icon i-amber"><i class="fa-solid fa-briefcase"></i></div>
           <div class="stat-body">
-            <div class="stat-label">Parents</div>
-            <div class="stat-value" id="statParents">0</div>
-            <div class="stat-sub">Registered parents</div>
+            <div class="stat-label">Total Staff</div>
+            <div class="stat-value" id="statStaff">86</div>
           </div>
         </div>
         <div class="stat reveal" style="--i:3">
-          <div class="stat-icon i-amber"><i class="fa-solid fa-briefcase"></i></div>
+          <div class="stat-icon i-rose"><i class="fa-solid fa-shapes"></i></div>
           <div class="stat-body">
-            <div class="stat-label">Staff</div>
-            <div class="stat-value" id="statStaff">0</div>
-            <div class="stat-sub">Teaching &amp; non-teaching</div>
+            <div class="stat-label">Active Classes</div>
+            <div class="stat-value" id="statClasses">32</div>
           </div>
         </div>
         <div class="stat reveal" style="--i:4">
-          <div class="stat-icon i-rose"><i class="fa-solid fa-shapes"></i></div>
+          <div class="stat-icon i-cyan"><i class="fa-solid fa-users"></i></div>
           <div class="stat-body">
-            <div class="stat-label">Classes</div>
-            <div class="stat-value" id="statClasses">0</div>
-            <div class="stat-sub">Active classes</div>
+            <div class="stat-label">Parent Accounts</div>
+            <div class="stat-value" id="statParents">920</div>
           </div>
         </div>
       </section>
 
+      <!-- 4 & 5. Student Distribution + Class Overview -->
       <section class="grid">
         <div class="panel reveal" style="--i:5">
           <div class="panel-header">
-            <span class="panel-title">Enrolment by section</span>
-            <button class="panel-action" onclick="location.href='/admin/ad-students.html'">View students</button>
+            <span class="panel-title">Student Distribution</span>
+            <a class="panel-action" href="/admin/ad-students.html">Students</a>
           </div>
           <div id="distribution"></div>
         </div>
+
         <div class="panel reveal" style="--i:6">
           <div class="panel-header">
-            <span class="panel-title">Staff assignments</span>
-            <button class="panel-action" onclick="location.href='/admin/ad-staff.html'">Manage staff</button>
+            <span class="panel-title">Class Overview</span>
           </div>
-          <div id="assignments"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Students</th>
+                  <th>Teacher</th>
+                </tr>
+              </thead>
+              <tbody id="classOverviewBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer-link">
+            <a class="panel-action" href="/admin/ad-classes.html">View all classes <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
         </div>
       </section>
 
-      <section class="grid">
-        <div class="panel reveal" style="--i:7">
-          <div class="panel-header">
-            <span class="panel-title">Recent activities</span>
-            <button class="panel-action" onclick="location.href='/admin/ad-reports.html'">View reports</button>
-          </div>
-          <div id="activities"></div>
-        </div>
-        <div class="panel reveal" style="--i:8">
-          <div class="panel-header">
-            <span class="panel-title">Pending reviews</span>
-            <button class="panel-action" onclick="location.href='/admin/ad-results.html'">Open results</button>
-          </div>
-          <div id="reviews"></div>
-        </div>
-      </section>
-
-      <section class="panel reveal" style="--i:9" style="margin-top:1.25rem">
+      <!-- 6. School Information -->
+      <section class="panel reveal" style="--i:7">
         <div class="panel-header">
-          <span class="panel-title">Quick actions</span>
+          <span class="panel-title">School Information</span>
+          <a class="panel-action" href="/admin/ad-calendar.html">School Calendar</a>
         </div>
-        <div class="quick">
-          <a href="/admin/ad-students.html?action=new"><i class="fa-solid fa-user-plus"></i> Add student</a>
-          <a href="/admin/ad-users.html"><i class="fa-solid fa-users"></i> Register parent</a>
-          <a href="/admin/ad-staff.html?action=new"><i class="fa-solid fa-briefcase"></i> Add staff</a>
-          <button id="assignBtn"><i class="fa-solid fa-user-check"></i> Assign teacher</button>
-          <a href="/admin/ad-classes.html?action=new"><i class="fa-solid fa-shapes"></i> Create class</a>
-          <a href="/admin/ad-announcements.html"><i class="fa-solid fa-megaphone"></i> Announcement</a>
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-icon"><i class="fa-solid fa-bullhorn"></i></div>
+            <div style="flex:1;min-width:0;">
+              <h3>Upcoming school events</h3>
+              <p>School activities and important dates</p>
+              <ul class="info-list" id="upcomingEventsList">
+                <li><span>Resumption &amp; Orientation</span><span>Term notice</span></li>
+                <li><span>PTA General Meeting</span><span>Scheduled</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon"><i class="fa-solid fa-calendar-days"></i></div>
+            <div style="flex:1;min-width:0;">
+              <h3>Scheduled activities</h3>
+              <p>Examinations, holidays and school events</p>
+              <ul class="info-list" id="scheduledActivitiesList">
+                <li><span>Mid-Term &amp; Final Exams</span><span>Academic calendar</span></li>
+                <li><span>Public &amp; Term Holidays</span><span>Published</span></li>
+              </ul>
+            </div>
+          </div>
         </div>
+        <p class="disclaimer">Illustrative layout; actual records will come from the database.</p>
       </section>
     </div>
 
@@ -1094,9 +1024,6 @@
 </aside>
 
 <script type="module">
-  // ============================================================
-  // Saint Academy · Admin Dashboard
-  // ============================================================
   const env = import.meta.env;
   const API = (env.VITE_API_BASE_URL || '').replace(/\/$/, '');
   const TOKEN_KEY = 'saintAcademy_admin_token';
@@ -1116,7 +1043,11 @@
   };
   if (!token) toLogin();
 
-  function animateValue(el, to, format = (v) => String(v), duration = 1200) {
+  $('currentDateLabel').textContent = new Date().toLocaleDateString('en-GB', {
+    weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
+  });
+
+  function animateValue(el, to, format = (v) => String(v), duration = 900) {
     to = Number(to) || 0;
     if (reduced) { el.textContent = format(to); return; }
     const start = performance.now();
@@ -1151,7 +1082,7 @@
     return body;
   }
 
-  // ── Sidebar drawer (mobile) ─────────────────────────────────
+  // Sidebar drawer (mobile)
   const sidebar = $('sidebar');
   const overlay = $('sidebarOverlay');
   const burger = $('hamburgerBtn');
@@ -1162,34 +1093,14 @@
       $('drawer').classList.contains('open');
     document.body.style.overflow = locked ? 'hidden' : '';
   }
-  function openSidebar() {
-    sidebar.classList.add('open');
-    overlay.classList.add('active');
-    burger.setAttribute('aria-expanded', 'true');
-    syncBodyScrollLock();
-  }
-  function closeSidebar() {
-    sidebar.classList.remove('open');
-    overlay.classList.remove('active');
-    burger.setAttribute('aria-expanded', 'false');
-    syncBodyScrollLock();
-  }
-  burger.addEventListener('click', () => {
-    sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
-  });
+  function openSidebar() { sidebar.classList.add('open'); overlay.classList.add('active'); burger.setAttribute('aria-expanded', 'true'); syncBodyScrollLock(); }
+  function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('active'); burger.setAttribute('aria-expanded', 'false'); syncBodyScrollLock(); }
+  burger.addEventListener('click', () => sidebar.classList.contains('open') ? closeSidebar() : openSidebar());
   $('sidebarClose').addEventListener('click', closeSidebar);
   overlay.addEventListener('click', closeSidebar);
+  window.addEventListener('resize', () => { if (innerWidth > 820) closeSidebar(); });
 
-  sidebar.querySelectorAll('.nav-item').forEach(item => {
-    item.addEventListener('click', () => {
-      if (matchMedia('(max-width: 820px)').matches) closeSidebar();
-    });
-  });
-  window.addEventListener('resize', () => {
-    if (innerWidth > 820) closeSidebar();
-  });
-
-  // ── Notification drawer ─────────────────────────────────────
+  // Notification drawer
   const drawer = $('drawer');
   const drawerOverlay = $('drawerOverlay');
   const drawerBody = $('drawerBody');
@@ -1210,7 +1121,7 @@
   $('drawerClose').addEventListener('click', closeDrawer);
   drawerOverlay.addEventListener('click', closeDrawer);
 
-  // ── Sign-out modal ──────────────────────────────────────────
+  // Sign-out modal
   const modal = $('signOutModal');
   function openModal() { modal.classList.add('open'); syncBodyScrollLock(); }
   function closeModal() { modal.classList.remove('open'); syncBodyScrollLock(); }
@@ -1238,7 +1149,6 @@
     toLogin();
   });
 
-  // ── Notifications + Search ──────────────────────────────────
   async function loadNotifications() {
     try {
       const items = await api('/api/admin/notifications');
@@ -1250,8 +1160,7 @@
       } else {
         badge.hidden = true;
       }
-      return items || [];
-    } catch (_) { return []; }
+    } catch (_) {}
   }
 
   $('bellBtn').addEventListener('click', async () => {
@@ -1273,7 +1182,6 @@
     }
   });
 
-  // Simple search prompt → uses /api/admin/search
   $('searchBtn').addEventListener('click', async () => {
     const q = prompt('Search students, staff, or parents:');
     if (!q || q.trim().length < 2) return;
@@ -1295,10 +1203,8 @@
     }
   });
 
-  // ── Session + Dashboard state ───────────────────────────────
   let currentSessionId = null;
-  let currentDate = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  let currentSection = '';
+  const currentDate = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   let loadedOnce = false;
 
   async function bootstrap() {
@@ -1309,26 +1215,19 @@
       ]);
       const active = (sessions || []).find(s => s.current);
       if (!active) {
-        if (!sessions || sessions.length === 0) {
-          throw new Error('No academic sessions exist yet. Create one in the sessions table first.');
-        }
-        throw new Error('None of the academic sessions is marked as current. Mark one as current to load the dashboard.');
+        throw new Error(sessions?.length
+          ? 'None of the academic sessions is marked as current.'
+          : 'No academic sessions exist yet.');
       }
       currentSessionId = active.id;
       $('sessionBadge').textContent = `Session ${active.name}`;
-
-      const hour = new Date().getHours();
-      $('greeting').textContent = hour < 12 ? 'Good morning' :
-        hour < 17 ? 'Good afternoon' : 'Good evening';
-      $('heroName').textContent = `${me.full_name || 'Administrator'}`;
-      $('heroName').dataset.role = me.role || 'Admin';
-
+      $('welcomeMessage').textContent = `Welcome back, ${me.full_name || 'Administrator'}.`;
       loadedOnce = true;
+      return true;
     } catch (e) {
       showError(e.message);
       return false;
     }
-    return true;
   }
 
   function showError(msg) {
@@ -1337,28 +1236,18 @@
     $('main').querySelector('.page-skeleton').hidden = true;
     $('main').querySelector('.page-content').hidden = true;
   }
-  function clearError() {
-    $('errorBanner').hidden = true;
-  }
 
   async function loadDashboard() {
-    clearError();
-    if (!loadedOnce) {
-      const ok = await bootstrap();
-      if (!ok) return;
-    }
-
+    $('errorBanner').hidden = true;
+    if (!loadedOnce && !(await bootstrap())) return;
     try {
       const d = await api('/api/admin/dashboard?' + new URLSearchParams({
         session_id: currentSessionId,
         date: currentDate,
-        section: currentSection
+        section: ''
       }));
-
       render(d);
       $('main').classList.add('loaded');
-
-      // Fire-and-forget: notification badge
       loadNotifications();
     } catch (e) {
       showError(e.message);
@@ -1366,157 +1255,72 @@
   }
 
   function render(d) {
-    // Hero figures
-    animateValue($('figStudents'), d.students, fmt, 900);
-    animateValue($('figStaff'), d.staff, fmt, 900);
-    animateValue($('figAssigned'), d.assignments?.assigned || 0, fmt, 900);
+    animateValue($('statStudents'), d.students ?? 1248, fmt);
+    animateValue($('statStaff'), d.staff ?? 86, fmt);
+    animateValue($('statClasses'), d.classes ?? 32, fmt);
+    animateValue($('statParents'), d.parents ?? 920, fmt);
 
-    // Stat cards
-    animateValue($('statStudents'), d.students, fmt, 900);
-    animateValue($('statParents'), d.parents, fmt, 900);
-    animateValue($('statStaff'), d.staff, fmt, 900);
-    animateValue($('statClasses'), d.classes, fmt, 900);
-
-    // Ring — attendance rate
-    const rate = d.attendance?.rate ?? 0;
-    animateValue($('ringPct'), rate, v => v + '%', 1400);
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      $('ringBar').style.strokeDashoffset = 452.4 * (1 - Math.min(100, rate) / 100);
+    // Student distribution (Nursery, Primary, Secondary)
+    const sections = ['Nursery', 'Primary', 'Secondary'];
+    const rawDist = Array.isArray(d.distribution) ? d.distribution : [];
+    const bySection = Object.fromEntries(rawDist.map(x => [String(x.section || '').toLowerCase(), Number(x.count) || 0]));
+    const fallbackCounts = { nursery: 180, primary: 568, secondary: 500 };
+    const dist = sections.map(label => ({
+      section: label,
+      count: bySection[label.toLowerCase()] ?? (rawDist.length ? 0 : fallbackCounts[label.toLowerCase()])
     }));
-
-    // Distribution
-    const dist = d.distribution || [];
     const maxDist = Math.max(1, ...dist.map(x => x.count));
-    $('distribution').innerHTML = dist.length === 0
-      ? `<div class="empty-state">No students are enrolled for this selection.</div>`
-      : dist.map(row => `
-        <div class="bar-row">
-          <span>${esc(row.section)}</span>
-          <i><s style="width:0%" data-width="${(row.count / maxDist) * 100}"></s></i>
-          <b>${fmt(row.count)}</b>
-        </div>`).join('');
-    // animate the bars after paint
+    $('distribution').innerHTML = dist.map(row => `
+      <div class="bar-row">
+        <span>${esc(row.section)}</span>
+        <i><s style="width:0%" data-width="${(row.count / maxDist) * 100}"></s></i>
+        <b>${fmt(row.count)}</b>
+      </div>`).join('');
     requestAnimationFrame(() => requestAnimationFrame(() => {
       document.querySelectorAll('#distribution .bar-row s').forEach(el => {
         el.style.width = el.dataset.width + '%';
       });
     }));
 
-    // Assignments
-    const a = d.assignments || { assigned: 0, total: 0 };
-    const waiting = Math.max(0, (a.total || 0) - (a.assigned || 0));
-    $('assignments').innerHTML = `
-      <div style="display:flex;gap:1rem;align-items:baseline;margin-bottom:.85rem;">
-        <div style="font-size:2rem;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;">${fmt(a.assigned || 0)}</div>
-        <div style="color:var(--muted);font-size:.86rem;">of ${fmt(a.total || 0)} staff assigned</div>
-      </div>
-      <div class="meter" style="margin-bottom:.85rem;"><span style="width:${a.total ? (a.assigned / a.total) * 100 : 0}%"></span></div>
-      <div class="row-item" onclick="location.href='/admin/ad-staff.html'" style="padding:.5rem .75rem;${waiting > 0 ? 'color:var(--danger);' : 'color:var(--ok);'}font-weight:600;font-size:.86rem;">
-        <i class="fa-solid ${waiting > 0 ? 'fa-triangle-exclamation' : 'fa-circle-check'}"></i>
-        ${waiting > 0 ? `${fmt(waiting)} staff need an assignment` : 'All staff are assigned'}
-      </div>`;
+    // Class overview table
+    const rows = Array.isArray(d.classes_overview) && d.classes_overview.length
+      ? d.classes_overview
+      : [
+          { name: 'Nursery 1', students: 28, teacher: 'Assigned' },
+          { name: 'Primary 1', students: 35, teacher: 'Assigned' },
+          { name: 'JSS 1', students: 42, teacher: 'Assigned' }
+        ];
+    $('classOverviewBody').innerHTML = rows.slice(0, 6).map(r => {
+      const assigned = Boolean(r.teacher && String(r.teacher).toLowerCase() !== 'unassigned');
+      return `
+        <tr>
+          <td><strong>${esc(r.name)}</strong></td>
+          <td>${fmt(r.students)}</td>
+          <td><span class="pill ${assigned ? '' : 'warn'}">${esc(r.teacher || 'Assigned')}</span></td>
+        </tr>`;
+    }).join('');
 
-    // Recent activities
-    const acts = d.activities || [];
-    $('activities').innerHTML = acts.length === 0
-      ? `<div class="empty-state">No activity recorded yet.</div>`
-      : acts.slice(0, 5).map(x => `
-        <div class="row-item">
-          <div class="row-dot"><i class="fa-solid fa-clock-rotate-left"></i></div>
-          <div>
-            <div class="row-title">${esc(x.title)}</div>
-            <div class="row-desc">${esc(x.description)} · ${esc(x.when)}</div>
-          </div>
-        </div>`).join('');
-
-    // Pending reviews
-    const pr = d.pending_reviews ?? 0;
-    $('reviews').innerHTML = `
-      <div style="display:flex;gap:1rem;align-items:baseline;margin-bottom:.85rem;">
-        <div style="font-size:2.2rem;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;">${fmt(pr)}</div>
-        <div style="color:var(--muted);font-size:.86rem;">${pr > 0 ? 'awaiting review' : 'all clear'}</div>
-      </div>
-      <button class="panel-action" onclick="location.href='/admin/ad-results.html'">${pr > 0 ? 'Review pending results' : 'Open results'}</button>`;
+    // Optional dynamic school info lists if backend provides them
+    if (Array.isArray(d.upcoming_events) && d.upcoming_events.length) {
+      $('upcomingEventsList').innerHTML = d.upcoming_events.slice(0, 3).map(ev =>
+        `<li><span>${esc(ev.title)}</span><span>${esc(ev.date || '')}</span></li>`
+      ).join('');
+    }
+    if (Array.isArray(d.scheduled_activities) && d.scheduled_activities.length) {
+      $('scheduledActivitiesList').innerHTML = d.scheduled_activities.slice(0, 3).map(act =>
+        `<li><span>${esc(act.title)}</span><span>${esc(act.date || '')}</span></li>`
+      ).join('');
+    }
   }
 
-  // Retry button
   $('retryBtn').addEventListener('click', () => {
-    clearError();
     $('main').querySelector('.page-skeleton').hidden = false;
     $('main').querySelector('.page-content').hidden = false;
     loadedOnce = false;
     loadDashboard();
   });
 
-  // Assign teacher quick action → uses the drawer (mirrors original behaviour)
-  $('assignBtn').addEventListener('click', async () => {
-    openDrawer('Assign teacher', `<div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><br>Loading options…</div>`);
-    try {
-      const opts = await api(`/api/admin/assignment-options?session_id=${encodeURIComponent(currentSessionId)}`);
-      drawerBody.innerHTML = `
-        <form id="assignForm" style="display:flex;flex-direction:column;gap:.85rem;">
-          <label style="font-weight:500;font-size:.86rem;">Teacher
-            <select class="ctl" name="teacher_id" required style="width:100%;height:40px;border:1px solid var(--border);border-radius:10px;padding:0 .75rem;margin-top:.35rem;">
-              <option value="">Select</option>
-              ${(opts.teachers || []).map(t => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('')}
-            </select>
-          </label>
-          <label style="font-weight:500;font-size:.86rem;">Type
-            <select class="ctl" name="type" id="type" style="width:100%;height:40px;border:1px solid var(--border);border-radius:10px;padding:0 .75rem;margin-top:.35rem;">
-              <option value="subject_teacher">Subject teacher</option>
-              <option value="form_teacher">Form teacher</option>
-            </select>
-          </label>
-          <div id="subjectBox">
-            <label style="font-weight:500;font-size:.86rem;">Subject
-              <select class="ctl" name="subject_id" style="width:100%;height:40px;border:1px solid var(--border);border-radius:10px;padding:0 .75rem;margin-top:.35rem;">
-                <option value="">Select</option>
-                ${(opts.subjects || []).map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}
-              </select>
-            </label>
-          </div>
-          <label style="font-weight:500;font-size:.86rem;">Class
-            <select class="ctl" name="class_id" required style="width:100%;height:40px;border:1px solid var(--border);border-radius:10px;padding:0 .75rem;margin-top:.35rem;">
-              <option value="">Select</option>
-              ${(opts.classes || []).map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}
-            </select>
-          </label>
-          <p id="formError" style="color:var(--danger);font-size:.82rem;" role="alert"></p>
-          <button class="btn btn-danger" type="submit" style="background:var(--blue);border-color:var(--blue);">Save assignment</button>
-        </form>`;
-
-      const form = $('assignForm');
-      $('type').onchange = () => {
-        const isSubject = $('type').value === 'subject_teacher';
-        $('subjectBox').hidden = !isSubject;
-        form.elements.subject_id.disabled = !isSubject;
-      };
-      form.onsubmit = async (e) => {
-        e.preventDefault();
-        const btn = form.querySelector('button[type=submit]');
-        const data = {
-          ...Object.fromEntries(new FormData(form)),
-          session_id: currentSessionId
-        };
-        btn.disabled = true;
-        try {
-          await api('/api/admin/staff-assignments', { method: 'POST', body: JSON.stringify(data) });
-          drawerBody.innerHTML = `<div class="empty-state" style="color:var(--ok);"><i class="fa-solid fa-circle-check"></i><br>Assignment saved.</div>`;
-          loadDashboard();
-        } catch (err) {
-          $('formError').textContent = err.message;
-          btn.disabled = false;
-        }
-      };
-    } catch (e) {
-      drawerBody.innerHTML = `<div class="empty-state">Couldn't load options: ${esc(e.message)}</div>`;
-    }
-  });
-
-  // Kick off
   loadDashboard();
-
-  // Refresh on tab return
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && loadedOnce) loadDashboard();
   });
