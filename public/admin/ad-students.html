@@ -942,7 +942,6 @@
       <div class="page-head reveal" style="--i:0">
         <div>
           <h1>Student Management</h1>
-          <p>Manage student records across Saint Academy. <b id="sessionName"></b></p>
         </div>
         <div class="page-head-actions">
           <button class="btn-icon" id="exportBtn">
@@ -1285,8 +1284,7 @@
       sessionId = active.id;
       const term = formatTermLabel(active.term || active.current_term || active.term_name);
       $('sessionBadge').textContent = `Session ${active.name} · ${term}`;
-      $('sessionName').textContent = `${active.name} session`;
-
+      
       const q = new URLSearchParams(location.search);
       if (q.get('action') === 'new') setTimeout(register, 300);
       else if (q.get('id')) setTimeout(() => profile(q.get('id')), 300);
