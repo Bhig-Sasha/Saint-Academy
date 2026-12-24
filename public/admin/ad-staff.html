@@ -654,7 +654,7 @@
       const toLogin = () => {
         sessionStorage.removeItem(TOKEN_KEY);
         sessionStorage.removeItem("saintAcademy_admin_refresh");
-        location.replace("/admin/ad-login");
+        location.replace("/public/Ad-login.html");
       };
       if (!token) toLogin();
 
