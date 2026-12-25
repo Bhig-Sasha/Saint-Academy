@@ -1743,11 +1743,26 @@ app.get('/api/admin/timetable/live', requireAdminAuth, async (req, res, next) =>
     const todayDay = dayNames[now.getDay()];
     const nowMinutes = now.getHours() * 60 + now.getMinutes();
 
+    // timetable has no staff_id column — do not join or select it
     const { data: rows, error } = await supabase.from('timetable')
-      .select('id, class_id, day_of_week, start_time, end_time, subject, room, classes:class_id ( class_name ), staff:staff_id ( full_name )')
+      .select('id, class_id, day_of_week, start_time, end_time, subject, room, classes:class_id ( class_name )')
       .ilike('day_of_week', todayDay)
       .order('start_time', { ascending: true });
     if (error) throw error;
+
+    // Optional: map subject → teacher via staff_assignments for today's classes
+    const classIds = [...new Set((rows || []).map(r => r.class_id).filter(Boolean))];
+    const teacherByClassSubject = {};
+    if (classIds.length > 0) {
+      const { data: assignments } = await supabase
+        .from('staff_assignments')
+        .select('class_id, subject, staff:staff_id ( full_name )')
+        .in('class_id', classIds);
+      for (const a of assignments || []) {
+        const key = `${a.class_id}||${String(a.subject || '').toLowerCase()}`;
+        if (a.staff?.full_name) teacherByClassSubject[key] = a.staff.full_name;
+      }
+    }
 
     const toMinutes = (t) => {
       if (!t) return 0;
@@ -1761,12 +1776,15 @@ app.get('/api/admin/timetable/live', requireAdminAuth, async (req, res, next) =>
       const end = toMinutes(r.end_time);
       const isOngoing = nowMinutes >= start && nowMinutes < end;
       const isUpcoming = start > nowMinutes;
+      const teacherKey = `${r.class_id}||${String(r.subject || '').toLowerCase()}`;
+      const teacher = teacherByClassSubject[teacherKey] || '—';
+
       if (isOngoing) {
         items.push({
           status: 'ongoing',
           class_name: r.classes?.class_name || '—',
           subject: r.subject || '—',
-          teacher: r.staff?.full_name || '—',
+          teacher,
           start_time: r.start_time,
           end_time: r.end_time
         });
@@ -1775,7 +1793,7 @@ app.get('/api/admin/timetable/live', requireAdminAuth, async (req, res, next) =>
           status: 'upcoming',
           class_name: r.classes?.class_name || '—',
           subject: r.subject || '—',
-          teacher: r.staff?.full_name || '—',
+          teacher,
           start_time: r.start_time,
           end_time: r.end_time
         });
@@ -1799,17 +1817,28 @@ app.get('/api/admin/timetable', requireAdminAuth, async (req, res, next) => {
     const todayDay = dayNames[now.getDay()];
 
     const { data: rows, error } = await supabase.from('timetable')
-      .select('id, day_of_week, start_time, end_time, subject, room, staff:staff_id ( full_name ), is_break')
+      .select('id, day_of_week, start_time, end_time, subject, room, is_break')
       .eq('class_id', cls.id)
       .ilike('day_of_week', todayDay)
       .order('start_time', { ascending: true });
     if (error) throw error;
 
+    // Resolve teachers from staff_assignments for this class
+    const { data: assignments } = await supabase
+      .from('staff_assignments')
+      .select('subject, staff:staff_id ( full_name )')
+      .eq('class_id', cls.id);
+    const teacherBySubject = {};
+    for (const a of assignments || []) {
+      const key = String(a.subject || '').toLowerCase();
+      if (key && a.staff?.full_name) teacherBySubject[key] = a.staff.full_name;
+    }
+
     const periods = (rows || []).map(r => ({
       start_time: r.start_time,
       end_time: r.end_time,
       subject: r.subject,
-      teacher: r.staff?.full_name || '—',
+      teacher: teacherBySubject[String(r.subject || '').toLowerCase()] || '—',
       is_break: !!r.is_break
     }));
 
@@ -1831,8 +1860,11 @@ app.get('/api/admin/announcements', requireAdminAuth, async (req, res, next) => 
     const category = String(req.query?.category || '').trim().toLowerCase();
     const q = String(req.query?.q || '').trim();
 
+    // announcements has no created_at — order by published_at (nulls last for drafts)
     const { data: rows, error } = await supabase.from('announcements')
-      .select('*').order('created_at', { ascending: false }).limit(200);
+      .select('*')
+      .order('published_at', { ascending: false, nullsFirst: false })
+      .limit(200);
     if (error) throw error;
 
     let items = (rows || []).map(r => ({
@@ -1846,7 +1878,7 @@ app.get('/api/admin/announcements', requireAdminAuth, async (req, res, next) => 
       status: r.status || (r.published_at ? 'published' : (r.scheduled_for ? 'scheduled' : 'draft')),
       published_at: r.published_at || null,
       scheduled_for: r.scheduled_for || null,
-      created_at: r.created_at || null
+      created_at: r.published_at || r.scheduled_for || null
     }));
 
     if (status && status !== 'all') items = items.filter(i => i.status === status);
@@ -1857,21 +1889,19 @@ app.get('/api/admin/announcements', requireAdminAuth, async (req, res, next) => 
       items = items.filter(i => (i.title || '').toLowerCase().includes(lower) || (i.message || '').toLowerCase().includes(lower));
     }
 
-    // Stats
     const allRows = rows || [];
     const total = allRows.length;
     const published = allRows.filter(r => r.published_at).length;
     const scheduled = allRows.filter(r => r.scheduled_for && !r.published_at).length;
     const drafts = allRows.filter(r => !r.published_at && !r.scheduled_for).length;
 
-    // Audience counts
     const parentsCount = allRows.filter(r => {
       const a = Array.isArray(r.audience) ? r.audience : (r.audience ? [r.audience] : []);
-      return a.includes('parents');
+      return a.includes('parents') || a.includes('all') || a.includes('everyone');
     }).length;
     const staffCount = allRows.filter(r => {
       const a = Array.isArray(r.audience) ? r.audience : (r.audience ? [r.audience] : []);
-      return a.includes('staff');
+      return a.includes('staff') || a.includes('all') || a.includes('everyone');
     }).length;
     const everyoneCount = allRows.filter(r => {
       const a = Array.isArray(r.audience) ? r.audience : (r.audience ? [r.audience] : []);
@@ -1888,16 +1918,19 @@ app.get('/api/admin/announcements', requireAdminAuth, async (req, res, next) => 
         scheduled_for: r.scheduled_for
       }));
 
-    const recent = allRows.filter(r => r.published_at).slice(0, 3).map(r => ({
-      title: r.title,
-      message: r.body || r.message || r.excerpt || '',
-      category: r.category || 'general',
-      priority: r.priority || 'normal',
-      audience: Array.isArray(r.audience) ? r.audience : (r.audience ? [r.audience] : ['parents']),
-      sections: Array.isArray(r.sections) ? r.sections : (r.section ? [r.section] : ['all']),
-      status: 'published',
-      published_at: r.published_at
-    }));
+    const recent = allRows
+      .filter(r => r.published_at)
+      .slice(0, 3)
+      .map(r => ({
+        title: r.title,
+        message: r.body || r.message || r.excerpt || '',
+        category: r.category || 'general',
+        priority: r.priority || 'normal',
+        audience: Array.isArray(r.audience) ? r.audience : (r.audience ? [r.audience] : ['parents']),
+        sections: Array.isArray(r.sections) ? r.sections : (r.section ? [r.section] : ['all']),
+        status: 'published',
+        published_at: r.published_at
+      }));
 
     const { data: sessions } = await supabase.from('sessions').select('name').eq('current', true).limit(1);
     const currentSession = sessions?.[0]?.name || '2026/2027';
@@ -1924,15 +1957,13 @@ app.post('/api/admin/announcements', requireAdminAuth, async (req, res, next) =>
     const publication = String(b.publication || 'now').toLowerCase();
     const payload = {
       title: b.title,
-      body: b.message,
-      message: b.message,
+      body: b.message,           // or `message` if that’s the real column
       category: b.category || 'general',
       priority: b.priority || 'normal',
       audience: b.audience,
       sections: b.sections,
       published_at: publication === 'now' ? new Date().toISOString() : null,
-      scheduled_for: publication === 'schedule' ? b.scheduled_for : null,
-      created_by: req.staff?.full_name || 'Admin'
+      scheduled_for: publication === 'schedule' ? b.scheduled_for : null
     };
 
     const { data, error } = await supabase.from('announcements').insert(payload).select().single();
