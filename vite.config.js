@@ -26,7 +26,6 @@ export default defineConfig({
         parentCalendar:      resolve(__dirname, 'public/parent/calendar.html'),
         parentAnnouncements: resolve(__dirname, 'public/parent/inform.html'),
         parentProfile:       resolve(__dirname, 'public/parent/profile.html'),
-        parentTimetable:     resolve(__dirname, 'public/parent/timetable.html'),
 
         // Staff Portal
         staffLogin:          resolve(__dirname, 'public/staff/st-login.html'),
