@@ -46,12 +46,14 @@ export default defineConfig({
         adminClasses:        resolve(__dirname, 'public/admin/ad-classes.html'),
         adminStaff:          resolve(__dirname, 'public/admin/ad-staff.html'),
         adminSubjects:       resolve(__dirname, 'public/admin/ad-subjects.html'),
-        adminAttendance:    resolve(__dirname, 'public/admin/ad-attendance.html'),
-        adminResults:       resolve(__dirname, 'public/admin/ad-results.html'),
-        adminTimetable:     resolve(__dirname, 'public/admin/ad-timetable.html'),
-        adminAnnouncements: resolve(__dirname, 'public/admin/ad-announcements.html'),
-        adminCalendar:      resolve(__dirname, 'public/admin/ad-calendar.html'),
-        adminReports:       resolve(__dirname, 'public/admin/ad-reports.html')
+        adminAttendance:     resolve(__dirname, 'public/admin/ad-attendance.html'),
+        adminResults:        resolve(__dirname, 'public/admin/ad-results.html'),
+        adminTimetable:      resolve(__dirname, 'public/admin/ad-timetable.html'),
+        adminAnnouncements:  resolve(__dirname, 'public/admin/ad-announcements.html'),
+        adminCalendar:       resolve(__dirname, 'public/admin/ad-calendar.html'),
+        adminReports:        resolve(__dirname, 'public/admin/ad-reports.html'),
+        adminUsers:          resolve(__dirname, 'public/admin/ad-users.html'),
+        adminProfile:        resolve(__dirname, 'public/admin/ad-profile.html')
       }
     }
   }
