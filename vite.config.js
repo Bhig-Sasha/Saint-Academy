@@ -13,7 +13,7 @@ export default defineConfig({
       input: {
         // Main
         index: resolve(__dirname, 'public/index.html'),
-        ManagementLogin:         resolve(__dirname, 'public/Ad-login.html'),
+        ManagementLogin: resolve(__dirname, 'public/Ad-login.html'),
 
         // Parent Portal
         parentLogin:         resolve(__dirname, 'public/parent/login.html'),
@@ -26,6 +26,7 @@ export default defineConfig({
         parentCalendar:      resolve(__dirname, 'public/parent/calendar.html'),
         parentAnnouncements: resolve(__dirname, 'public/parent/inform.html'),
         parentProfile:       resolve(__dirname, 'public/parent/profile.html'),
+        parentTimetable:     resolve(__dirname, 'public/parent/timetable.html'),
 
         // Staff Portal
         staffLogin:          resolve(__dirname, 'public/staff/st-login.html'),
@@ -45,7 +46,13 @@ export default defineConfig({
         adminStudents:       resolve(__dirname, 'public/admin/ad-students.html'),
         adminClasses:        resolve(__dirname, 'public/admin/ad-classes.html'),
         adminStaff:          resolve(__dirname, 'public/admin/ad-staff.html'),
-        adminSubjects:       resolve(__dirname, 'public/admin/ad-subjects.html')
+        adminSubjects:       resolve(__dirname, 'public/admin/ad-subjects.html'),
+        adminAttendance:    resolve(__dirname, 'public/admin/ad-attendance.html'),
+        adminResults:       resolve(__dirname, 'public/admin/ad-results.html'),
+        adminTimetable:     resolve(__dirname, 'public/admin/ad-timetable.html'),
+        adminAnnouncements: resolve(__dirname, 'public/admin/ad-announcements.html'),
+        adminCalendar:      resolve(__dirname, 'public/admin/ad-calendar.html'),
+        adminReports:       resolve(__dirname, 'public/admin/ad-reports.html')
       }
     }
   }
