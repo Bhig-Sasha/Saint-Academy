@@ -1415,23 +1415,67 @@ app.get('/api/admin/attendance/overview', requireAdminAuth, async (req, res, nex
     else if (range === 'month') dateFrom.setDate(dateFrom.getDate() - 30);
     const dateFromISO = dateFrom.toISOString().slice(0, 10);
 
-    const { count: totalStudents } = await supabase.from('students').select('id', { count: 'exact', head: true }).eq('status', 'Active');
+    // Total active students
+    const { count: totalStudents } = await supabase
+      .from('students')
+      .select('id', { count: 'exact', head: true })
+      .eq('status', 'Active');
 
-    let attQuery = supabase.from('attendance').select('status, date, student_id, students:student_id ( class, level )');
+    // Attendance rows — no embedded join (avoids missing FK / schema-cache errors)
+    let attQuery = supabase
+      .from('attendance')
+      .select('status, date, student_id');
     if (range === 'today') attQuery = attQuery.eq('date', date);
     else attQuery = attQuery.gte('date', dateFromISO).lte('date', date);
-
-    if (classFilter) {
-      attQuery = attQuery.eq('students.class', classFilter);
-    } else if (section) {
-      const codes = await classCodesForSection(section);
-      if (codes && codes.length > 0) attQuery = attQuery.in('students.class', codes);
-    }
 
     const { data: attRows, error: attErr } = await attQuery.limit(10000);
     if (attErr) throw attErr;
 
-    const rows = attRows || [];
+    // Map student_id → class
+    const studentIds = [...new Set((attRows || []).map(r => r.student_id).filter(Boolean))];
+    const studentClassById = {};
+    if (studentIds.length > 0) {
+      // chunk in case of many IDs
+      for (let i = 0; i < studentIds.length; i += 500) {
+        const chunk = studentIds.slice(i, i + 500);
+        const { data: stuRows } = await supabase
+          .from('students')
+          .select('id, class')
+          .in('id', chunk);
+        for (const s of stuRows || []) studentClassById[s.id] = s.class;
+      }
+    }
+
+    // Classes lookup (code → level / id)
+    const { data: classRows } = await supabase
+      .from('classes')
+      .select('id, class_code, class_name, level');
+    const classByCode = {};
+    for (const c of classRows || []) {
+      if (c.class_code) classByCode[c.class_code] = c;
+    }
+
+    // Optional section / class filters applied in memory
+    let sectionCodes = null;
+    if (section && !classFilter) {
+      sectionCodes = await classCodesForSection(section);
+    }
+
+    const rows = (attRows || []).filter(r => {
+      const code = studentClassById[r.student_id];
+      if (!code) return true; // keep if unknown; stats still work
+      if (classFilter) {
+        // allow match by class_code or class id
+        const cls = classByCode[code];
+        return code === classFilter || cls?.id === classFilter || cls?.class_name === classFilter;
+      }
+      if (sectionCodes) return sectionCodes.includes(code);
+      return true;
+    }).map(r => ({
+      ...r,
+      class_code: studentClassById[r.student_id] || null
+    }));
+
     const present = rows.filter(r => r.status === 'Present' || r.status === 'Late').length;
     const absent = rows.filter(r => r.status === 'Absent').length;
     const recordedStudentIds = new Set(rows.map(r => r.student_id).filter(Boolean));
@@ -1444,13 +1488,17 @@ app.get('/api/admin/attendance/overview', requireAdminAuth, async (req, res, nex
       not_recorded: notRecorded
     };
 
-    // Sections breakdown
-    const { data: classRows } = await supabase.from('classes').select('id, class_code, level');
-    const { data: studentRows } = await supabase.from('students').select('class').eq('status', 'Active');
-    const classByCode = {};
-    for (const c of classRows || []) if (c.class_code) classByCode[c.class_code] = c;
+    // Section totals (from all active students)
+    const { data: studentRows } = await supabase
+      .from('students')
+      .select('class')
+      .eq('status', 'Active');
 
-    const sectionTotals = { nursery: { total: 0, present: 0 }, primary: { total: 0, present: 0 }, secondary: { total: 0, present: 0 } };
+    const sectionTotals = {
+      nursery: { total: 0, present: 0 },
+      primary: { total: 0, present: 0 },
+      secondary: { total: 0, present: 0 }
+    };
     for (const s of studentRows || []) {
       const cls = classByCode[s.class] || null;
       const bucket = cls ? levelToSection(cls.level) : 'other';
@@ -1458,37 +1506,40 @@ app.get('/api/admin/attendance/overview', requireAdminAuth, async (req, res, nex
     }
     for (const r of rows) {
       if (r.status === 'Present' || r.status === 'Late') {
-        const cls = classByCode[r.students?.class] || null;
+        const cls = classByCode[r.class_code] || null;
         const bucket = cls ? levelToSection(cls.level) : 'other';
         if (sectionTotals[bucket]) sectionTotals[bucket].present += 1;
       }
     }
 
-    // Class records
+    // Per-class record status
     const recordsByClass = {};
     for (const c of classRows || []) {
-      if (classFilter && c.class_code !== classFilter) continue;
+      if (classFilter) {
+        if (c.class_code !== classFilter && c.id !== classFilter && c.class_name !== classFilter) continue;
+      }
       if (section) {
         const norm = normalizeSection(section);
         if (levelToSection(c.level) !== (norm || '').toLowerCase()) continue;
       }
-      recordsByClass[c.class_code] = { class_id: c.id, class_name: c.class_code, status: 'pending' };
+      recordsByClass[c.class_code] = {
+        class_id: c.id,
+        class_name: c.class_name || c.class_code,
+        status: 'pending'
+      };
     }
     for (const r of rows) {
-      const code = r.students?.class;
-      if (!code) continue;
-      if (recordsByClass[code]) {
-        recordsByClass[code].status = 'recorded';
-      }
+      const code = r.class_code;
+      if (code && recordsByClass[code]) recordsByClass[code].status = 'recorded';
     }
     const records = Object.values(recordsByClass).slice(0, 12);
 
-    // Trends Mon–Fri (avg attendance)
+    // Trends Mon–Fri
     const trends = { mon: 0, tue: 0, wed: 0, thu: 0, fri: 0 };
     const dayMap = { 1: 'mon', 2: 'tue', 3: 'wed', 4: 'thu', 5: 'fri' };
     const dayTotals = {};
     for (const r of rows) {
-      const d = new Date(r.date);
+      const d = new Date(r.date + 'T12:00:00');
       const key = dayMap[d.getDay()];
       if (!key) continue;
       if (!dayTotals[key]) dayTotals[key] = { total: 0, present: 0 };
@@ -1496,15 +1547,15 @@ app.get('/api/admin/attendance/overview', requireAdminAuth, async (req, res, nex
       if (r.status === 'Present' || r.status === 'Late') dayTotals[key].present += 1;
     }
     for (const [k, v] of Object.entries(dayTotals)) {
-      trends[k] = v.total > 0 ? (v.present / v.total) * 100 : 0;
+      trends[k] = v.total > 0 ? Math.round((v.present / v.total) * 1000) / 10 : 0;
     }
 
     res.json({
       stats,
       sections: {
-        nursery: { total: sectionTotals.nursery.total, present: sectionTotals.nursery.present },
-        primary: { total: sectionTotals.primary.total, present: sectionTotals.primary.present },
-        secondary: { total: sectionTotals.secondary.total, present: sectionTotals.secondary.present }
+        nursery: sectionTotals.nursery,
+        primary: sectionTotals.primary,
+        secondary: sectionTotals.secondary
       },
       records,
       trends
