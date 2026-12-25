@@ -153,7 +153,6 @@ const sanitizeUser   = stripPassword;
 // ============================================================
 function normalizeRole(role) { return String(role || '').trim().toLowerCase(); }
 
-// Single source of truth for role → portal destination.
 function resolvePortalRedirect(role) {
   const r = normalizeRole(role);
   if (r === 'bursar' || r === 'bursary') {
@@ -247,7 +246,6 @@ async function requireStaffAuth(req, res, next) {
   } catch (err) { next(err instanceof AppError ? err : unauthorized(err.message)); }
 }
 
-// Admin-only: Owner / Principal / Admin
 function requireAdminAuth(req, res, next) {
   requireStaffAuth(req, res, (err) => {
     if (err) return next(err);
@@ -256,7 +254,6 @@ function requireAdminAuth(req, res, next) {
   });
 }
 
-// Bursary-only: Bursar
 function requireBursaryAuth(req, res, next) {
   requireStaffAuth(req, res, (err) => {
     if (err) return next(err);
@@ -464,7 +461,7 @@ app.post('/api/auth/login', loginLimiter, async (req, res, next) => {
 });
 
 // ============================================================
-// AUTH — MANAGEMENT LOGIN (Owner / Principal / Bursar only)
+// AUTH — MANAGEMENT LOGIN
 // ============================================================
 app.post('/api/auth/admin/login', loginLimiter, async (req, res, next) => {
   try {
@@ -475,41 +472,31 @@ app.post('/api/auth/admin/login', loginLimiter, async (req, res, next) => {
     const identity = await findIdentityByEmail(email);
     if (!identity) throw unauthorized('Invalid email or password');
 
-    if (identity.status && identity.status.toLowerCase() !== 'active') {
-      throw forbidden(`Account is currently ${identity.status}. Contact school administration.`);
+    if (!isManagementRole(identity.role)) {
+      throw forbidden('This login is for school management only (Owner, Principal or Bursar). Please use the staff portal to sign in.');
     }
 
-    // Only management roles may use this endpoint
-    if (!isManagementRole(identity.role)) {
-      throw forbidden(
-        'This login is for Owner, Principal or Bursar only. Please use the staff portal instead.'
-      );
+    if (identity.status && identity.status.toLowerCase() !== 'active') {
+      throw forbidden(`Account is currently ${identity.status}. Contact school administration.`);
     }
 
     const ok = await verifyDbPassword(password, identity.password_hash);
     if (!ok) throw unauthorized('Invalid email or password');
 
     const { portal, redirect_to } = resolvePortalRedirect(identity.role);
-
-    const accessToken = signPortalToken({
-      portal: identity.portal, // typically 'staff'
-      sub: identity.id,
-      role: identity.role || 'admin',
-      source: identity.source
-    });
+    const accessToken = signPortalToken({ portal: 'staff', sub: identity.id, role: identity.role, source: identity.source });
 
     res.json({
       access_token: accessToken,
-      portal,                 // 'admin' | 'bursary'
-      staff_portal: identity.portal,
+      token_type: 'bearer',
+      expires_in: 86400,
+      portal,
       role: identity.role,
       source: identity.source,
-      redirect_to,            // /admin/ad-dashboard or /bursary/dashboard
-      user: identity.profile
+      user: identity.profile,
+      redirect_to
     });
-  } catch (err) {
-    next(err);
-  }
+  } catch (err) { next(err); }
 });
 
 app.post('/api/auth/parent/login', loginLimiter, async (req, res, next) => {
@@ -554,59 +541,6 @@ app.post('/api/auth/staff/login', loginLimiter, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// ============================================================
-// AUTH — MANAGEMENT LOGIN (Owner + Principal + Bursar)
-// ============================================================
-// Used by /admin/ad-login.
-//   Owner / Principal / Admin  → /admin/ad-dashboard
-//   Bursar / Bursary           → /bursary/dashboard
-// Any other role (e.g. Teacher) is rejected.
-app.post('/api/auth/admin/login', loginLimiter, async (req, res, next) => {
-  try {
-    const email = String(req.body?.email || '').trim().toLowerCase();
-    const password = String(req.body?.password || '');
-    if (!email || !password) throw badRequest('Email and password are required');
-
-    const identity = await findIdentityByEmail(email);
-    if (!identity) throw unauthorized('Invalid email or password');
-
-    // Only management roles may use this page.
-    if (!isManagementRole(identity.role)) {
-      throw forbidden(
-        'This login is for school management only (Owner, Principal or Bursar). ' +
-        'Please use the staff portal to sign in.'
-      );
-    }
-
-    if (identity.status && identity.status.toLowerCase() !== 'active') {
-      throw forbidden(`Account is currently ${identity.status}. Contact school administration.`);
-    }
-
-    const ok = await verifyDbPassword(password, identity.password_hash);
-    if (!ok) throw unauthorized('Invalid email or password');
-
-    const { portal, redirect_to } = resolvePortalRedirect(identity.role);
-
-    const accessToken = signPortalToken({
-      portal: 'staff',
-      sub: identity.id,
-      role: identity.role,
-      source: identity.source
-    });
-
-    res.json({
-      access_token: accessToken,
-      token_type: 'bearer',
-      expires_in: 86400,
-      portal,
-      role: identity.role,
-      source: identity.source,
-      user: identity.profile,
-      redirect_to
-    });
-  } catch (err) { next(err); }
-});
-
 app.post('/api/staff/resolve', async (req, res, next) => {
   try {
     const staffId = String(req.body?.staff_id || '').trim();
@@ -619,9 +553,8 @@ app.post('/api/staff/resolve', async (req, res, next) => {
 });
 
 // ============================================================
-// ADMIN — SHARED (4)
+// ADMIN — SHARED
 // ============================================================
-
 app.get('/api/admin/me', requireAdminAuth, (req, res) => {
   const s = req.staff || {};
   res.json({ full_name: s.full_name || 'Administrator', role: s.role || 'Admin' });
@@ -1316,10 +1249,18 @@ app.post('/api/admin/parents', requireAdminAuth, async (req, res, next) => {
 // ============================================================
 app.get('/api/admin/classes', requireAdminAuth, async (req, res, next) => {
   try {
+    const section = String(req.query?.section || '').trim().toLowerCase();
+
     const { data: classRows, error } = await supabase.from('classes')
       .select('id, class_code, class_name, level, arm, room, capacity, teacher_id, status')
       .order('level').order('class_name');
     if (error) throw error;
+
+    let filtered = classRows || [];
+    if (section) {
+      const norm = normalizeSection(section);
+      filtered = filtered.filter(c => levelToSection(c.level) === (norm || '').toLowerCase());
+    }
 
     const { data: studentRows } = await supabase.from('students').select('class').eq('status', 'Active');
     const countByCode = {};
@@ -1334,7 +1275,7 @@ app.get('/api/admin/classes', requireAdminAuth, async (req, res, next) => {
     const formTeacherByClass = {};
     for (const ft of formTeacherRows || []) formTeacherByClass[ft.class_id] = ft.staff || null;
 
-    res.json((classRows || []).map(c => {
+    res.json(filtered.map(c => {
       const ft = formTeacherByClass[c.id] || null;
       const teacherId = c.teacher_id || ft?.id || null;
       const teacherName = ft?.full_name || teacherNameById[teacherId] || null;
@@ -1460,7 +1401,943 @@ app.post('/api/admin/classes/:id/deactivate', requireAdminAuth, async (req, res,
 });
 
 // ============================================================
-// ADMIN — STAFF
+// ADMIN — ATTENDANCE (Admin Dashboard)
+// ============================================================
+app.get('/api/admin/attendance/overview', requireAdminAuth, async (req, res, next) => {
+  try {
+    const range = String(req.query?.range || 'today').trim();
+    const section = String(req.query?.section || '').trim().toLowerCase();
+    const classFilter = String(req.query?.class || '').trim();
+
+    const date = todayISO();
+    const dateFrom = new Date();
+    if (range === 'week') dateFrom.setDate(dateFrom.getDate() - 7);
+    else if (range === 'month') dateFrom.setDate(dateFrom.getDate() - 30);
+    const dateFromISO = dateFrom.toISOString().slice(0, 10);
+
+    const { count: totalStudents } = await supabase.from('students').select('id', { count: 'exact', head: true }).eq('status', 'Active');
+
+    let attQuery = supabase.from('attendance').select('status, date, student_id, students:student_id ( class, level )');
+    if (range === 'today') attQuery = attQuery.eq('date', date);
+    else attQuery = attQuery.gte('date', dateFromISO).lte('date', date);
+
+    if (classFilter) {
+      attQuery = attQuery.eq('students.class', classFilter);
+    } else if (section) {
+      const codes = await classCodesForSection(section);
+      if (codes && codes.length > 0) attQuery = attQuery.in('students.class', codes);
+    }
+
+    const { data: attRows, error: attErr } = await attQuery.limit(10000);
+    if (attErr) throw attErr;
+
+    const rows = attRows || [];
+    const present = rows.filter(r => r.status === 'Present' || r.status === 'Late').length;
+    const absent = rows.filter(r => r.status === 'Absent').length;
+    const recordedStudentIds = new Set(rows.map(r => r.student_id).filter(Boolean));
+    const notRecorded = Math.max(0, (totalStudents || 0) - recordedStudentIds.size);
+
+    const stats = {
+      total_students: totalStudents || 0,
+      present_today: present,
+      absent_today: absent,
+      not_recorded: notRecorded
+    };
+
+    // Sections breakdown
+    const { data: classRows } = await supabase.from('classes').select('id, class_code, level');
+    const { data: studentRows } = await supabase.from('students').select('class').eq('status', 'Active');
+    const classByCode = {};
+    for (const c of classRows || []) if (c.class_code) classByCode[c.class_code] = c;
+
+    const sectionTotals = { nursery: { total: 0, present: 0 }, primary: { total: 0, present: 0 }, secondary: { total: 0, present: 0 } };
+    for (const s of studentRows || []) {
+      const cls = classByCode[s.class] || null;
+      const bucket = cls ? levelToSection(cls.level) : 'other';
+      if (sectionTotals[bucket]) sectionTotals[bucket].total += 1;
+    }
+    for (const r of rows) {
+      if (r.status === 'Present' || r.status === 'Late') {
+        const cls = classByCode[r.students?.class] || null;
+        const bucket = cls ? levelToSection(cls.level) : 'other';
+        if (sectionTotals[bucket]) sectionTotals[bucket].present += 1;
+      }
+    }
+
+    // Class records
+    const recordsByClass = {};
+    for (const c of classRows || []) {
+      if (classFilter && c.class_code !== classFilter) continue;
+      if (section) {
+        const norm = normalizeSection(section);
+        if (levelToSection(c.level) !== (norm || '').toLowerCase()) continue;
+      }
+      recordsByClass[c.class_code] = { class_id: c.id, class_name: c.class_code, status: 'pending' };
+    }
+    for (const r of rows) {
+      const code = r.students?.class;
+      if (!code) continue;
+      if (recordsByClass[code]) {
+        recordsByClass[code].status = 'recorded';
+      }
+    }
+    const records = Object.values(recordsByClass).slice(0, 12);
+
+    // Trends Mon–Fri (avg attendance)
+    const trends = { mon: 0, tue: 0, wed: 0, thu: 0, fri: 0 };
+    const dayMap = { 1: 'mon', 2: 'tue', 3: 'wed', 4: 'thu', 5: 'fri' };
+    const dayTotals = {};
+    for (const r of rows) {
+      const d = new Date(r.date);
+      const key = dayMap[d.getDay()];
+      if (!key) continue;
+      if (!dayTotals[key]) dayTotals[key] = { total: 0, present: 0 };
+      dayTotals[key].total += 1;
+      if (r.status === 'Present' || r.status === 'Late') dayTotals[key].present += 1;
+    }
+    for (const [k, v] of Object.entries(dayTotals)) {
+      trends[k] = v.total > 0 ? (v.present / v.total) * 100 : 0;
+    }
+
+    res.json({
+      stats,
+      sections: {
+        nursery: { total: sectionTotals.nursery.total, present: sectionTotals.nursery.present },
+        primary: { total: sectionTotals.primary.total, present: sectionTotals.primary.present },
+        secondary: { total: sectionTotals.secondary.total, present: sectionTotals.secondary.present }
+      },
+      records,
+      trends
+    });
+  } catch (err) { next(err); }
+});
+
+app.get('/api/admin/attendance/export', requireAdminAuth, async (req, res, next) => {
+  try {
+    const range = String(req.query?.range || 'today').trim();
+    const date = todayISO();
+    const dateFrom = new Date();
+    if (range === 'week') dateFrom.setDate(dateFrom.getDate() - 7);
+    else if (range === 'month') dateFrom.setDate(dateFrom.getDate() - 30);
+    const dateFromISO = dateFrom.toISOString().slice(0, 10);
+
+    let query = supabase.from('attendance').select('date, status, student_id, students:student_id ( full_name, admission_no, class )').order('date', { ascending: false });
+    if (range === 'today') query = query.eq('date', date);
+    else query = query.gte('date', dateFromISO).lte('date', date);
+
+    const { data, error } = await query.limit(5000);
+    if (error) throw error;
+
+    const header = ['Date', 'Student', 'Admission No', 'Class', 'Status'];
+    const rows = (data || []).map(r => [
+      r.date || '', r.students?.full_name || '', r.students?.admission_no || '',
+      r.students?.class || '', r.status || ''
+    ]);
+    const esc = (v) => { const str = String(v ?? ''); return /[",\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str; };
+    const csv = [header, ...rows].map(r => r.map(esc).join(',')).join('\r\n');
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="saint-academy-attendance.csv"');
+    res.status(200).send(csv);
+  } catch (err) { next(err); }
+});
+
+// ============================================================
+// ADMIN — RESULTS & PERFORMANCE
+// ============================================================
+app.get('/api/admin/results/overview', requireAdminAuth, async (req, res, next) => {
+  try {
+    const section = String(req.query?.section || '').trim().toLowerCase();
+    const classFilter = String(req.query?.class || '').trim();
+    const band = String(req.query?.band || '').trim().toLowerCase();
+
+    const { count: totalStudents } = await supabase.from('students').select('id', { count: 'exact', head: true }).eq('status', 'Active');
+
+    let query = supabase.from('academic_results')
+      .select('student_id, subject_id, total_score, grade, published, students:student_id ( class, full_name )');
+    if (classFilter) query = query.eq('students.class', classFilter);
+    else if (section) {
+      const codes = await classCodesForSection(section);
+      if (codes && codes.length > 0) query = query.in('students.class', codes);
+    }
+
+    const { data: resultRows, error } = await query.limit(20000);
+    if (error) throw error;
+
+    const rows = resultRows || [];
+    const assessedStudentIds = new Set(rows.map(r => r.student_id).filter(Boolean));
+    const studentsAssessed = assessedStudentIds.size;
+
+    const totalScores = rows.map(r => Number(r.total_score) || 0);
+    const avg = totalScores.length > 0 ? totalScores.reduce((a, b) => a + b, 0) / totalScores.length : 0;
+
+    const passing = rows.filter(r => (Number(r.total_score) || 0) >= 50).length;
+    const passRate = rows.length > 0 ? (passing / rows.length) * 100 : 0;
+
+    const pendingResults = rows.filter(r => r.published === false).length;
+
+    // Grade distribution
+    let excellent = 0, good = 0, average = 0, below = 0;
+    for (const r of rows) {
+      const s = Number(r.total_score) || 0;
+      if (s >= 70) excellent++;
+      else if (s >= 60) good++;
+      else if (s >= 50) average++;
+      else below++;
+    }
+    const totalGrades = excellent + good + average + below || 1;
+
+    const submissionProgress = rows.length > 0 ? ((rows.length - pendingResults) / rows.length) * 100 : 0;
+
+    // Section averages
+    const { data: classRows } = await supabase.from('classes').select('id, class_code, level');
+    const classByCode = {};
+    for (const c of classRows || []) if (c.class_code) classByCode[c.class_code] = c;
+
+    const sectionScores = { nursery: [], primary: [], secondary: [] };
+    for (const r of rows) {
+      const cls = classByCode[r.students?.class] || null;
+      const bucket = cls ? levelToSection(cls.level) : 'other';
+      if (sectionScores[bucket]) sectionScores[bucket].push(Number(r.total_score) || 0);
+    }
+    const avgOf = (arr) => arr.length > 0 ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+
+    // Class performance
+    const classScores = {};
+    for (const r of rows) {
+      const code = r.students?.class;
+      if (!code) continue;
+      if (!classScores[code]) classScores[code] = [];
+      classScores[code].push(Number(r.total_score) || 0);
+    }
+    let classList = Object.entries(classScores).map(([code, scores]) => ({
+      class_id: classByCode[code]?.id || null,
+      class_name: classByCode[code]?.class_name || code,
+      average: avgOf(scores)
+    }));
+    if (band) {
+      classList = classList.filter(c => {
+        if (band === 'excellent') return c.average >= 70;
+        if (band === 'good') return c.average >= 60 && c.average < 70;
+        if (band === 'review') return c.average < 60;
+        return true;
+      });
+    }
+    classList.sort((a, b) => b.average - a.average);
+
+    // Trends by term (current session)
+    const { data: sessions } = await supabase.from('sessions').select('id, name, current').eq('current', true).limit(1);
+    const currentSession = sessions?.[0]?.name || '2026/2027';
+    const termScores = { term1: [], term2: [], term3: [] };
+    for (const r of rows) {
+      const t = String(r.term || '').toLowerCase();
+      if (t.includes('1') || t.includes('first')) termScores.term1.push(Number(r.total_score) || 0);
+      else if (t.includes('2') || t.includes('second')) termScores.term2.push(Number(r.total_score) || 0);
+      else if (t.includes('3') || t.includes('third')) termScores.term3.push(Number(r.total_score) || 0);
+    }
+
+    res.json({
+      stats: {
+        students_assessed: studentsAssessed,
+        total_students: totalStudents || 0,
+        school_average: avg,
+        pass_rate: passRate,
+        pending_results: pendingResults
+      },
+      grades: {
+        excellent, good, average, below_average: below,
+        submission_progress: submissionProgress
+      },
+      sections: {
+        nursery: avgOf(sectionScores.nursery),
+        primary: avgOf(sectionScores.primary),
+        secondary: avgOf(sectionScores.secondary)
+      },
+      classes: classList.slice(0, 12),
+      trends: {
+        term1: avgOf(termScores.term1),
+        term2: avgOf(termScores.term2),
+        term3: avgOf(termScores.term3)
+      },
+      result_management: {
+        first_term: { last_updated: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) },
+        second_term: { last_updated: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) }
+      }
+    });
+  } catch (err) { next(err); }
+});
+
+app.get('/api/admin/results/export', requireAdminAuth, async (req, res, next) => {
+  try {
+    const section = String(req.query?.section || '').trim().toLowerCase();
+    const classFilter = String(req.query?.class || '').trim();
+
+    let query = supabase.from('academic_results')
+      .select('session, term, ca_score, exam_score, total_score, grade, published, students:student_id ( full_name, admission_no, class ), subjects:subject_id ( name )')
+      .order('session', { ascending: false }).order('term', { ascending: true });
+    if (classFilter) query = query.eq('students.class', classFilter);
+    else if (section) {
+      const codes = await classCodesForSection(section);
+      if (codes && codes.length > 0) query = query.in('students.class', codes);
+    }
+
+    const { data, error } = await query.limit(5000);
+    if (error) throw error;
+
+    const header = ['Session', 'Term', 'Student', 'Admission No', 'Class', 'Subject', 'CA', 'Exam', 'Total', 'Grade', 'Published'];
+    const rows = (data || []).map(r => [
+      r.session || '', r.term || '', r.students?.full_name || '', r.students?.admission_no || '',
+      r.students?.class || '', r.subjects?.name || '', r.ca_score ?? '', r.exam_score ?? '',
+      r.total_score ?? '', r.grade || '', r.published ? 'Yes' : 'No'
+    ]);
+    const esc = (v) => { const str = String(v ?? ''); return /[",\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str; };
+    const csv = [header, ...rows].map(r => r.map(esc).join(',')).join('\r\n');
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="saint-academy-results.csv"');
+    res.status(200).send(csv);
+  } catch (err) { next(err); }
+});
+
+// ============================================================
+// ADMIN — TIMETABLE MANAGEMENT
+// ============================================================
+app.get('/api/admin/timetable/overview', requireAdminAuth, async (req, res, next) => {
+  try {
+    const { data: classes, error } = await supabase.from('classes').select('id, class_code, class_name, level').order('class_name');
+    if (error) throw error;
+    const classList = classes || [];
+    const totalClasses = classList.length;
+
+    const { data: timetableRows, error: ttErr } = await supabase.from('timetable').select('id, class_id, day_of_week, start_time, end_time, subject');
+    if (ttErr) throw ttErr;
+
+    const classIdsWithTimetable = new Set((timetableRows || []).map(r => r.class_id));
+    const published = classIdsWithTimetable.size;
+    const pending = Math.max(0, totalClasses - published);
+
+    // scheduled lessons this week
+    const scheduledLessons = (timetableRows || []).length;
+
+    const { data: sessions } = await supabase.from('sessions').select('name, term, current').eq('current', true).limit(1);
+    const currentSession = sessions?.[0]?.name || '2026/2027';
+    const currentTerm = sessions?.[0]?.term || '1st Term';
+
+    res.json({
+      stats: {
+        total_classes: totalClasses,
+        published,
+        pending,
+        scheduled_lessons: scheduledLessons
+      },
+      session: currentSession,
+      term: currentTerm
+    });
+  } catch (err) { next(err); }
+});
+
+app.get('/api/admin/timetable/live', requireAdminAuth, async (req, res, next) => {
+  try {
+    const now = new Date();
+    const dayNames = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+    const todayDay = dayNames[now.getDay()];
+    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+
+    const { data: rows, error } = await supabase.from('timetable')
+      .select('id, class_id, day_of_week, start_time, end_time, subject, room, classes:class_id ( class_name ), staff:staff_id ( full_name )')
+      .ilike('day_of_week', todayDay)
+      .order('start_time', { ascending: true });
+    if (error) throw error;
+
+    const toMinutes = (t) => {
+      if (!t) return 0;
+      const [h, m] = String(t).split(':').map(Number);
+      return (h || 0) * 60 + (m || 0);
+    };
+
+    const items = [];
+    for (const r of rows || []) {
+      const start = toMinutes(r.start_time);
+      const end = toMinutes(r.end_time);
+      const isOngoing = nowMinutes >= start && nowMinutes < end;
+      const isUpcoming = start > nowMinutes;
+      if (isOngoing) {
+        items.push({
+          status: 'ongoing',
+          class_name: r.classes?.class_name || '—',
+          subject: r.subject || '—',
+          teacher: r.staff?.full_name || '—',
+          start_time: r.start_time,
+          end_time: r.end_time
+        });
+      } else if (isUpcoming && items.length < 6) {
+        items.push({
+          status: 'upcoming',
+          class_name: r.classes?.class_name || '—',
+          subject: r.subject || '—',
+          teacher: r.staff?.full_name || '—',
+          start_time: r.start_time,
+          end_time: r.end_time
+        });
+      }
+    }
+
+    res.json({ items: items.slice(0, 4) });
+  } catch (err) { next(err); }
+});
+
+app.get('/api/admin/timetable', requireAdminAuth, async (req, res, next) => {
+  try {
+    const classId = String(req.query?.class_id || '').trim();
+    if (!classId) throw badRequest('class_id is required');
+
+    const cls = await resolveClassByIdOrCode(classId);
+    if (!cls) throw notFound('Class not found');
+
+    const now = new Date();
+    const dayNames = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+    const todayDay = dayNames[now.getDay()];
+
+    const { data: rows, error } = await supabase.from('timetable')
+      .select('id, day_of_week, start_time, end_time, subject, room, staff:staff_id ( full_name ), is_break')
+      .eq('class_id', cls.id)
+      .ilike('day_of_week', todayDay)
+      .order('start_time', { ascending: true });
+    if (error) throw error;
+
+    const periods = (rows || []).map(r => ({
+      start_time: r.start_time,
+      end_time: r.end_time,
+      subject: r.subject,
+      teacher: r.staff?.full_name || '—',
+      is_break: !!r.is_break
+    }));
+
+    res.json({
+      class: cls,
+      published: periods.length > 0,
+      periods
+    });
+  } catch (err) { next(err); }
+});
+
+// ============================================================
+// ADMIN — ANNOUNCEMENTS
+// ============================================================
+app.get('/api/admin/announcements', requireAdminAuth, async (req, res, next) => {
+  try {
+    const status = String(req.query?.status || 'all').trim().toLowerCase();
+    const audience = String(req.query?.audience || '').trim().toLowerCase();
+    const category = String(req.query?.category || '').trim().toLowerCase();
+    const q = String(req.query?.q || '').trim();
+
+    const { data: rows, error } = await supabase.from('announcements')
+      .select('*').order('created_at', { ascending: false }).limit(200);
+    if (error) throw error;
+
+    let items = (rows || []).map(r => ({
+      id: r.id,
+      title: r.title,
+      message: r.body || r.message || r.excerpt || '',
+      category: r.category || 'general',
+      priority: r.priority || 'normal',
+      audience: Array.isArray(r.audience) ? r.audience : (r.audience ? [r.audience] : ['parents']),
+      sections: Array.isArray(r.sections) ? r.sections : (r.section ? [r.section] : ['all']),
+      status: r.status || (r.published_at ? 'published' : (r.scheduled_for ? 'scheduled' : 'draft')),
+      published_at: r.published_at || null,
+      scheduled_for: r.scheduled_for || null,
+      created_at: r.created_at || null
+    }));
+
+    if (status && status !== 'all') items = items.filter(i => i.status === status);
+    if (audience) items = items.filter(i => i.audience.some(a => String(a).toLowerCase().includes(audience)));
+    if (category) items = items.filter(i => String(i.category).toLowerCase() === category);
+    if (q) {
+      const lower = q.toLowerCase();
+      items = items.filter(i => (i.title || '').toLowerCase().includes(lower) || (i.message || '').toLowerCase().includes(lower));
+    }
+
+    // Stats
+    const allRows = rows || [];
+    const total = allRows.length;
+    const published = allRows.filter(r => r.published_at).length;
+    const scheduled = allRows.filter(r => r.scheduled_for && !r.published_at).length;
+    const drafts = allRows.filter(r => !r.published_at && !r.scheduled_for).length;
+
+    // Audience counts
+    const parentsCount = allRows.filter(r => {
+      const a = Array.isArray(r.audience) ? r.audience : (r.audience ? [r.audience] : []);
+      return a.includes('parents');
+    }).length;
+    const staffCount = allRows.filter(r => {
+      const a = Array.isArray(r.audience) ? r.audience : (r.audience ? [r.audience] : []);
+      return a.includes('staff');
+    }).length;
+    const everyoneCount = allRows.filter(r => {
+      const a = Array.isArray(r.audience) ? r.audience : (r.audience ? [r.audience] : []);
+      return a.includes('everyone') || a.includes('all');
+    }).length;
+
+    const scheduledItems = allRows
+      .filter(r => r.scheduled_for && !r.published_at)
+      .sort((a, b) => new Date(a.scheduled_for) - new Date(b.scheduled_for))
+      .map(r => ({
+        title: r.title,
+        audience: Array.isArray(r.audience) ? r.audience : (r.audience ? [r.audience] : []),
+        sections: Array.isArray(r.sections) ? r.sections : (r.section ? [r.section] : ['all']),
+        scheduled_for: r.scheduled_for
+      }));
+
+    const recent = allRows.filter(r => r.published_at).slice(0, 3).map(r => ({
+      title: r.title,
+      message: r.body || r.message || r.excerpt || '',
+      category: r.category || 'general',
+      priority: r.priority || 'normal',
+      audience: Array.isArray(r.audience) ? r.audience : (r.audience ? [r.audience] : ['parents']),
+      sections: Array.isArray(r.sections) ? r.sections : (r.section ? [r.section] : ['all']),
+      status: 'published',
+      published_at: r.published_at
+    }));
+
+    const { data: sessions } = await supabase.from('sessions').select('name').eq('current', true).limit(1);
+    const currentSession = sessions?.[0]?.name || '2026/2027';
+
+    res.json({
+      items,
+      recent,
+      scheduled: scheduledItems,
+      stats: { total, published, scheduled, drafts },
+      audience: { parents: parentsCount, staff: staffCount, everyone: everyoneCount },
+      session: currentSession
+    });
+  } catch (err) { next(err); }
+});
+
+app.post('/api/admin/announcements', requireAdminAuth, async (req, res, next) => {
+  try {
+    const b = req.body || {};
+    if (!b.title) throw badRequest('title is required');
+    if (!b.message) throw badRequest('message is required');
+    if (!Array.isArray(b.audience) || b.audience.length === 0) throw badRequest('audience must contain at least one value');
+    if (!Array.isArray(b.sections) || b.sections.length === 0) throw badRequest('sections must contain at least one value');
+
+    const publication = String(b.publication || 'now').toLowerCase();
+    const payload = {
+      title: b.title,
+      body: b.message,
+      message: b.message,
+      category: b.category || 'general',
+      priority: b.priority || 'normal',
+      audience: b.audience,
+      sections: b.sections,
+      published_at: publication === 'now' ? new Date().toISOString() : null,
+      scheduled_for: publication === 'schedule' ? b.scheduled_for : null,
+      created_by: req.staff?.full_name || 'Admin'
+    };
+
+    const { data, error } = await supabase.from('announcements').insert(payload).select().single();
+    if (error) throw error;
+
+    res.status(201).json({ ok: true, message: 'Announcement created', announcement: data });
+  } catch (err) { next(err); }
+});
+
+app.patch('/api/admin/announcements/:id', requireAdminAuth, async (req, res, next) => {
+  try {
+    const b = req.body || {};
+    const updates = {};
+    if (b.title !== undefined) updates.title = b.title;
+    if (b.message !== undefined) updates.body = b.message;
+    if (b.category !== undefined) updates.category = b.category;
+    if (b.priority !== undefined) updates.priority = b.priority;
+    if (b.audience !== undefined) updates.audience = b.audience;
+    if (b.sections !== undefined) updates.sections = b.sections;
+    if (b.status !== undefined) {
+      updates.status = b.status;
+      if (b.status === 'published') updates.published_at = new Date().toISOString();
+    }
+    if (Object.keys(updates).length === 0) throw badRequest('No valid fields provided');
+
+    const { data, error } = await supabase.from('announcements').update(updates).eq('id', req.params.id).select().single();
+    if (error) throw error;
+
+    res.json({ ok: true, message: 'Announcement updated', announcement: data });
+  } catch (err) { next(err); }
+});
+
+app.delete('/api/admin/announcements/:id', requireAdminAuth, async (req, res, next) => {
+  try {
+    const { error } = await supabase.from('announcements').delete().eq('id', req.params.id);
+    if (error) throw error;
+    res.json({ ok: true, message: 'Announcement deleted' });
+  } catch (err) { next(err); }
+});
+
+// ============================================================
+// ADMIN — SCHOOL CALENDAR
+// ============================================================
+app.get('/api/admin/calendar', requireAdminAuth, async (req, res, next) => {
+  try {
+    const status = String(req.query?.status || 'all').trim().toLowerCase();
+    const category = String(req.query?.category || '').trim().toLowerCase();
+    const audience = String(req.query?.audience || '').trim().toLowerCase();
+
+    const { data: rows, error } = await supabase.from('school_events')
+      .select('*').order('event_date', { ascending: true }).limit(500);
+    if (error) throw error;
+
+    const allRows = rows || [];
+    const now = new Date();
+
+    let events = allRows.map(r => ({
+      id: r.id,
+      title: r.title,
+      description: r.description || '',
+      category: r.category || 'event',
+      start_date: r.event_date || r.start_date || r.date || null,
+      end_date: r.end_date || r.event_date || null,
+      location: r.location || '',
+      audience: Array.isArray(r.audience) ? r.audience : (r.audience ? [r.audience] : ['everyone']),
+      sections: Array.isArray(r.sections) ? r.sections : (r.section ? [r.section] : ['all']),
+      status: r.status || (r.published_at ? 'published' : 'draft')
+    }));
+
+    if (status && status !== 'all') events = events.filter(e => e.status === status);
+    if (category) events = events.filter(e => String(e.category).toLowerCase() === category);
+    if (audience) events = events.filter(e => e.audience.some(a => String(a).toLowerCase().includes(audience)));
+
+    // Stats
+    const total = allRows.length;
+    const upcoming = allRows.filter(r => {
+      const d = r.event_date || r.start_date || r.date;
+      return d && new Date(d) >= now;
+    }).length;
+    const completed = allRows.filter(r => {
+      const d = r.event_date || r.start_date || r.date;
+      return d && new Date(d) < now;
+    }).length;
+    const holidays = allRows.filter(r => String(r.category || '').toLowerCase() === 'holiday').length;
+
+    // Categories
+    const categories = {
+      academic: allRows.filter(r => String(r.category || '').toLowerCase() === 'academic').length,
+      event: allRows.filter(r => String(r.category || '').toLowerCase() === 'event').length,
+      holiday: holidays,
+      exam: allRows.filter(r => String(r.category || '').toLowerCase() === 'exam' || String(r.category || '').toLowerCase() === 'examination').length,
+      meeting: allRows.filter(r => String(r.category || '').toLowerCase() === 'meeting').length,
+      deadline: allRows.filter(r => String(r.category || '').toLowerCase() === 'deadline').length
+    };
+
+    // Upcoming events list
+    const upcomingItems = allRows
+      .filter(r => {
+        const d = r.event_date || r.start_date || r.date;
+        return d && new Date(d) >= now;
+      })
+      .sort((a, b) => new Date(a.event_date || a.start_date || a.date) - new Date(b.event_date || b.start_date || b.date))
+      .slice(0, 6)
+      .map(r => ({
+        title: r.title,
+        category: r.category || 'event',
+        start_date: r.event_date || r.start_date || r.date
+      }));
+
+    // Terms
+    const { data: sessions } = await supabase.from('sessions').select('name, term, current').eq('current', true).limit(1);
+    const currentSession = sessions?.[0]?.name || '2026/2027';
+
+    const terms = [];
+    try {
+      const { data: termRows } = await supabase.from('terms').select('name, start_date, end_date, status').order('start_date');
+      if (termRows && termRows.length > 0) {
+        for (const t of termRows) {
+          terms.push({
+            name: t.name,
+            start_date: t.start_date,
+            end_date: t.end_date,
+            status: t.status || (new Date(t.end_date) < now ? 'completed' : new Date(t.start_date) > now ? 'upcoming' : 'upcoming')
+          });
+        }
+      }
+    } catch (_) {}
+
+    res.json({
+      events,
+      upcoming: upcomingItems,
+      terms,
+      stats: { total, upcoming, completed, holidays },
+      categories,
+      session: currentSession
+    });
+  } catch (err) { next(err); }
+});
+
+app.post('/api/admin/calendar', requireAdminAuth, async (req, res, next) => {
+  try {
+    const b = req.body || {};
+    if (!b.title) throw badRequest('title is required');
+    if (!b.start_date) throw badRequest('start_date is required');
+    if (!Array.isArray(b.audience) || b.audience.length === 0) throw badRequest('audience must contain at least one value');
+    if (!Array.isArray(b.sections) || b.sections.length === 0) throw badRequest('sections must contain at least one value');
+
+    const payload = {
+      title: b.title,
+      description: b.description || '',
+      category: b.category || 'event',
+      event_date: b.start_date,
+      start_date: b.start_date,
+      end_date: b.end_date || b.start_date,
+      location: b.location || '',
+      audience: b.audience,
+      sections: b.sections,
+      status: b.status || 'published',
+      published_at: (b.status || 'published') === 'published' ? new Date().toISOString() : null,
+      created_by: req.staff?.full_name || 'Admin'
+    };
+
+    const { data, error } = await supabase.from('school_events').insert(payload).select().single();
+    if (error) throw error;
+
+    res.status(201).json({ ok: true, message: 'Event created', event: data });
+  } catch (err) { next(err); }
+});
+
+app.patch('/api/admin/calendar/:id', requireAdminAuth, async (req, res, next) => {
+  try {
+    const b = req.body || {};
+    const updates = {};
+    if (b.title !== undefined) updates.title = b.title;
+    if (b.description !== undefined) updates.description = b.description;
+    if (b.category !== undefined) updates.category = b.category;
+    if (b.start_date !== undefined) { updates.event_date = b.start_date; updates.start_date = b.start_date; }
+    if (b.end_date !== undefined) updates.end_date = b.end_date;
+    if (b.location !== undefined) updates.location = b.location;
+    if (b.audience !== undefined) updates.audience = b.audience;
+    if (b.sections !== undefined) updates.sections = b.sections;
+    if (b.status !== undefined) {
+      updates.status = b.status;
+      if (b.status === 'published') updates.published_at = new Date().toISOString();
+    }
+    if (Object.keys(updates).length === 0) throw badRequest('No valid fields provided');
+
+    const { data, error } = await supabase.from('school_events').update(updates).eq('id', req.params.id).select().single();
+    if (error) throw error;
+
+    res.json({ ok: true, message: 'Event updated', event: data });
+  } catch (err) { next(err); }
+});
+
+app.delete('/api/admin/calendar/:id', requireAdminAuth, async (req, res, next) => {
+  try {
+    const { error } = await supabase.from('school_events').delete().eq('id', req.params.id);
+    if (error) throw error;
+    res.json({ ok: true, message: 'Event deleted' });
+  } catch (err) { next(err); }
+});
+
+app.get('/api/admin/calendar/export', requireAdminAuth, async (req, res, next) => {
+  try {
+    const status = String(req.query?.status || 'all').trim().toLowerCase();
+    const category = String(req.query?.category || '').trim().toLowerCase();
+    const audience = String(req.query?.audience || '').trim().toLowerCase();
+
+    let query = supabase.from('school_events').select('*').order('event_date', { ascending: true });
+    const { data, error } = await query.limit(5000);
+    if (error) throw error;
+
+    let rows = data || [];
+    if (status && status !== 'all') rows = rows.filter(r => (r.status || 'published') === status);
+    if (category) rows = rows.filter(r => String(r.category || '').toLowerCase() === category);
+    if (audience) rows = rows.filter(r => {
+      const a = Array.isArray(r.audience) ? r.audience : (r.audience ? [r.audience] : []);
+      return a.some(x => String(x).toLowerCase().includes(audience));
+    });
+
+    const header = ['Title', 'Category', 'Start Date', 'End Date', 'Location', 'Audience', 'Status'];
+    const csvRows = rows.map(r => {
+      const aud = Array.isArray(r.audience) ? r.audience.join('; ') : (r.audience || '');
+      return [
+        r.title || '', r.category || 'event',
+        r.event_date || r.start_date || '', r.end_date || '',
+        r.location || '', aud, r.status || 'published'
+      ];
+    });
+    const esc = (v) => { const str = String(v ?? ''); return /[",\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str; };
+    const csv = [header, ...csvRows].map(r => r.map(esc).join(',')).join('\r\n');
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="saint-academy-calendar.csv"');
+    res.status(200).send(csv);
+  } catch (err) { next(err); }
+});
+
+// ============================================================
+// ADMIN — REPORTS & ANALYTICS
+// ============================================================
+app.get('/api/admin/reports/overview', requireAdminAuth, async (req, res, next) => {
+  try {
+    const { count: studentCount } = await supabase.from('students').select('id', { count: 'exact', head: true }).eq('status', 'Active');
+    const { count: staffCount } = await supabase.from('staff').select('id', { count: 'exact', head: true }).eq('status', 'Active');
+
+    const REPORT_TEMPLATES = {
+      students: 6,
+      staff: 4,
+      attendance: 4,
+      academic: 5,
+      classes: 3,
+      school: 2
+    };
+    const available = Object.values(REPORT_TEMPLATES).reduce((a, b) => a + b, 0);
+
+    // Generated reports history (stored in a `generated_reports` table)
+    let recent = [];
+    let generated = 0;
+    try {
+      const { data: rows, count } = await supabase.from('generated_reports')
+        .select('*', { count: 'exact' })
+        .order('created_at', { ascending: false })
+        .limit(10);
+      generated = count || 0;
+      recent = (rows || []).map(r => ({
+        name: r.name || r.title,
+        format: r.format || 'pdf',
+        created_at: r.created_at,
+        download_url: r.download_url || null
+      }));
+    } catch (_) {}
+
+    const { data: sessions } = await supabase.from('sessions').select('name').order('name', { ascending: false });
+    const { data: currentSession } = await supabase.from('sessions').select('name').eq('current', true).limit(1);
+
+    res.json({
+      stats: {
+        available,
+        generated,
+        students: studentCount || 0,
+        staff: staffCount || 0
+      },
+      categories: REPORT_TEMPLATES,
+      recent,
+      sessions: (sessions || []).map(s => s.name),
+      session: currentSession?.[0]?.name || '2026/2027'
+    });
+  } catch (err) { next(err); }
+});
+
+app.get('/api/admin/reports/generate', requireAdminAuth, async (req, res, next) => {
+  try {
+    const category = String(req.query?.category || '').trim();
+    const type = String(req.query?.type || '').trim();
+    const section = String(req.query?.section || '').trim().toLowerCase();
+    const session = String(req.query?.session || '').trim();
+    const format = String(req.query?.format || 'csv').trim().toLowerCase();
+    const dateRange = String(req.query?.date_range || '').trim();
+
+    if (!category || !type) throw badRequest('category and type are required');
+
+    // Build report data based on category
+    let headers = [];
+    let rows = [];
+    let reportName = type;
+
+    if (category === 'students') {
+      let query = supabase.from('students').select('full_name, admission_no, class, level, status, gender, dob, admission_date').eq('status', 'Active').order('full_name');
+      if (section) {
+        const codes = await classCodesForSection(section);
+        if (codes && codes.length > 0) query = query.in('class', codes);
+      }
+      const { data } = await query.limit(5000);
+      headers = ['Full Name', 'Admission No', 'Class', 'Level', 'Status', 'Gender', 'Date of Birth', 'Admission Date'];
+      rows = (data || []).map(s => [
+        s.full_name || '', s.admission_no || '', s.class || '', s.level || '',
+        s.status || '', s.gender || '', s.dob ? String(s.dob).slice(0, 10) : '',
+        s.admission_date ? String(s.admission_date).slice(0, 10) : ''
+      ]);
+      reportName = `Student ${type.replace(/_/g, ' ')}`;
+    } else if (category === 'staff') {
+      const { data } = await supabase.from('staff').select('full_name, staff_id, role, department, status, email, primary_phone, employment_date').order('full_name').limit(5000);
+      headers = ['Full Name', 'Staff No', 'Role', 'Department', 'Status', 'Email', 'Phone', 'Employment Date'];
+      rows = (data || []).map(s => [
+        s.full_name || '', s.staff_id || '', s.role || '', s.department || '',
+        s.status || '', s.email || '', s.primary_phone || '',
+        s.employment_date ? String(s.employment_date).slice(0, 10) : ''
+      ]);
+      reportName = `Staff ${type.replace(/_/g, ' ')}`;
+    } else if (category === 'attendance') {
+      let query = supabase.from('attendance').select('date, status, students:student_id ( full_name, admission_no, class )').order('date', { ascending: false });
+      if (dateRange) {
+        const parts = dateRange.split(' to ').map(p => p.trim());
+        if (parts.length === 2 && isValidDateString(parts[0]) && isValidDateString(parts[1])) {
+          query = query.gte('date', parts[0]).lte('date', parts[1]);
+        }
+      }
+      const { data } = await query.limit(5000);
+      headers = ['Date', 'Student', 'Admission No', 'Class', 'Status'];
+      rows = (data || []).map(r => [
+        r.date || '', r.students?.full_name || '', r.students?.admission_no || '',
+        r.students?.class || '', r.status || ''
+      ]);
+      reportName = `Attendance ${type.replace(/_/g, ' ')}`;
+    } else if (category === 'academic') {
+      let query = supabase.from('academic_results')
+        .select('session, term, ca_score, exam_score, total_score, grade, published, students:student_id ( full_name, admission_no, class ), subjects:subject_id ( name )')
+        .order('session', { ascending: false }).order('term', { ascending: true });
+      if (section) {
+        const codes = await classCodesForSection(section);
+        if (codes && codes.length > 0) query = query.in('students.class', codes);
+      }
+      const { data } = await query.limit(5000);
+      headers = ['Session', 'Term', 'Student', 'Admission No', 'Class', 'Subject', 'CA', 'Exam', 'Total', 'Grade', 'Published'];
+      rows = (data || []).map(r => [
+        r.session || '', r.term || '', r.students?.full_name || '', r.students?.admission_no || '',
+        r.students?.class || '', r.subjects?.name || '', r.ca_score ?? '', r.exam_score ?? '',
+        r.total_score ?? '', r.grade || '', r.published ? 'Yes' : 'No'
+      ]);
+      reportName = `Academic ${type.replace(/_/g, ' ')}`;
+    } else if (category === 'classes') {
+      const { data } = await supabase.from('classes').select('class_code, class_name, level, arm, room, capacity, status').order('class_name').limit(500);
+      headers = ['Class Code', 'Class Name', 'Level', 'Arm', 'Room', 'Capacity', 'Status'];
+      rows = (data || []).map(c => [
+        c.class_code || '', c.class_name || '', c.level || '', c.arm || '',
+        c.room || '', c.capacity ?? '', c.status || 'Active'
+      ]);
+      reportName = `Class ${type.replace(/_/g, ' ')}`;
+    } else if (category === 'school') {
+      const { data } = await supabase.from('school_events').select('title, category, event_date, end_date, location, status').order('event_date', { ascending: false }).limit(500);
+      headers = ['Title', 'Category', 'Start Date', 'End Date', 'Location', 'Status'];
+      rows = (data || []).map(e => [
+        e.title || '', e.category || '', e.event_date || '', e.end_date || '',
+        e.location || '', e.status || ''
+      ]);
+      reportName = `School ${type.replace(/_/g, ' ')}`;
+    }
+
+    // Generate CSV (for xlsx and pdf, return CSV or use a library)
+    const esc = (v) => { const str = String(v ?? ''); return /[",\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str; };
+    const csv = [headers, ...rows].map(r => r.map(esc).join(',')).join('\r\n');
+
+    // Record in history
+    try {
+      await supabase.from('generated_reports').insert({
+        name: reportName,
+        category,
+        type,
+        section: section || null,
+        session: session || null,
+        format,
+        created_by: req.staff?.full_name || 'Admin'
+      });
+    } catch (_) {}
+
+    const filename = `${reportName.replace(/\s+/g, '_')}_${new Date().toISOString().slice(0, 10)}.csv`;
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    res.status(200).send(csv);
+  } catch (err) { next(err); }
+});
+
+// ============================================================
+// ADMIN — STAFF (continued)
 // ============================================================
 app.get('/api/admin/staff', requireAdminAuth, async (req, res, next) => {
   try {
