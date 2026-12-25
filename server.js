@@ -716,52 +716,112 @@ app.post('/api/admin/staff-assignments', requireAdminAuth, async (req, res, next
     const teacher_id = b.teacher_id || b.staff_id;
     const type = String(b.type || b.assignment_type || 'subject_teacher').toLowerCase();
     const class_id = b.class_id;
-    const session_id = b.session_id || null;
     const all_subjects = b.all_subjects === true || b.all_subjects === 'true';
     const subject_ids = Array.isArray(b.subject_ids) ? b.subject_ids
       : (b.subject_id ? [b.subject_id] : []);
 
     if (!teacher_id || !class_id) throw badRequest('teacher_id and class_id are required');
-    if (!['subject_teacher', 'form_teacher'].includes(type)) throw badRequest('type must be subject_teacher or form_teacher');
-    if (type === 'subject_teacher' && !all_subjects && subject_ids.length === 0) throw badRequest('subject_ids is required for subject_teacher (or set all_subjects=true)');
-    if (type === 'form_teacher' && subject_ids.length > 0) throw badRequest('subject_ids must not be provided for form_teacher');
+    if (!['subject_teacher', 'form_teacher'].includes(type)) {
+      throw badRequest('type must be subject_teacher or form_teacher');
+    }
+    if (type === 'subject_teacher' && !all_subjects && subject_ids.length === 0) {
+      throw badRequest('subject_ids is required for subject_teacher (or set all_subjects=true)');
+    }
+    if (type === 'form_teacher' && subject_ids.length > 0) {
+      throw badRequest('subject_ids must not be provided for form_teacher');
+    }
 
-    const { data: staffRow, error: sErr } = await supabase.from('staff').select('id, full_name').eq('id', teacher_id).maybeSingle();
+    const { data: staffRow, error: sErr } = await supabase
+      .from('staff')
+      .select('id, full_name')
+      .eq('id', teacher_id)
+      .maybeSingle();
     if (sErr) throw sErr;
     if (!staffRow) throw notFound('Teacher not found');
 
-    const { data: classRow, error: cErr } = await supabase.from('classes').select('id, class_code, class_name').eq('id', class_id).maybeSingle();
+    const { data: classRow, error: cErr } = await supabase
+      .from('classes')
+      .select('id, class_code, class_name')
+      .eq('id', class_id)
+      .maybeSingle();
     if (cErr) throw cErr;
     if (!classRow) throw notFound('Class not found');
 
     if (type === 'form_teacher') {
-      const { data: existingForm } = await supabase.from('staff_assignments')
-        .select('id, staff_id').eq('class_id', class_id).eq('assignment_type', 'form_teacher').maybeSingle();
-      if (existingForm) throw badRequest('This class already has a form teacher. Unassign the current one first.');
-      await supabase.from('staff').update({ form_class: classRow.class_code }).eq('id', teacher_id);
+      const { data: existingForm } = await supabase
+        .from('staff_assignments')
+        .select('id, staff_id')
+        .eq('class_id', class_id)
+        .eq('assignment_type', 'form_teacher')
+        .maybeSingle();
+      if (existingForm) {
+        throw badRequest('This class already has a form teacher. Unassign the current one first.');
+      }
+      await supabase
+        .from('staff')
+        .update({ form_class: classRow.class_code })
+        .eq('id', teacher_id);
+    }
+
+    // Resolve subject names — table stores subject as text, not subject_id
+    const subjectNamesById = {};
+    if (type === 'subject_teacher' && !all_subjects && subject_ids.length > 0) {
+      const { data: subjRows, error: subErr } = await supabase
+        .from('subjects')
+        .select('id, name')
+        .in('id', subject_ids);
+      if (subErr) throw subErr;
+      for (const s of subjRows || []) subjectNamesById[s.id] = s.name;
     }
 
     const rowsToInsert = [];
     if (type === 'form_teacher') {
-      rowsToInsert.push({ staff_id: teacher_id, class_id, subject_id: null, assignment_type: 'form_teacher', session_id });
+      rowsToInsert.push({
+        staff_id: teacher_id,
+        class_id,
+        subject: null,
+        assignment_type: 'form_teacher'
+      });
     } else if (all_subjects) {
-      rowsToInsert.push({ staff_id: teacher_id, class_id, subject_id: null, assignment_type: 'subject_teacher', session_id });
+      rowsToInsert.push({
+        staff_id: teacher_id,
+        class_id,
+        subject: null, // null = all subjects for this class
+        assignment_type: 'subject_teacher'
+      });
     } else {
       for (const sid of subject_ids) {
-        rowsToInsert.push({ staff_id: teacher_id, class_id, subject_id: sid, assignment_type: 'subject_teacher', session_id });
+        const name = subjectNamesById[sid];
+        if (!name) throw badRequest(`Subject not found: ${sid}`);
+        rowsToInsert.push({
+          staff_id: teacher_id,
+          class_id,
+          subject: name,
+          assignment_type: 'subject_teacher'
+        });
       }
     }
 
     const inserted = [];
     for (const r of rowsToInsert) {
-      let dupQuery = supabase.from('staff_assignments').select('id')
-        .eq('staff_id', r.staff_id).eq('class_id', r.class_id).eq('assignment_type', r.assignment_type);
-      if (r.subject_id) dupQuery = dupQuery.eq('subject_id', r.subject_id);
-      else dupQuery = dupQuery.is('subject_id', null);
+      let dupQuery = supabase
+        .from('staff_assignments')
+        .select('id')
+        .eq('staff_id', r.staff_id)
+        .eq('class_id', r.class_id)
+        .eq('assignment_type', r.assignment_type);
+
+      if (r.subject) dupQuery = dupQuery.eq('subject', r.subject);
+      else dupQuery = dupQuery.is('subject', null);
+
       const { data: dup } = await dupQuery.maybeSingle();
       if (dup) continue;
 
-      const { data, error } = await supabase.from('staff_assignments').insert(r).select().single();
+      const { data, error } = await supabase
+        .from('staff_assignments')
+        .insert(r)
+        .select()
+        .single();
       if (error) throw error;
       inserted.push(data);
     }
@@ -781,49 +841,27 @@ app.post('/api/admin/staff-assignments', requireAdminAuth, async (req, res, next
 
 app.get('/api/admin/staff-assignments', requireAdminAuth, async (req, res, next) => {
   try {
-    const sessionId = String(req.query?.session_id || '').trim() || null;
-
-    // No embedded joins — resolve related rows manually (avoids schema-cache FK errors)
-    let query = supabase
+    // Real schema: no subject_id, no session_id
+    const { data, error } = await supabase
       .from('staff_assignments')
-      .select('id, staff_id, class_id, subject_id, subject, assignment_type, session_id');
-    if (sessionId) query = query.eq('session_id', sessionId);
-
-    const { data, error } = await query;
+      .select('id, staff_id, class_id, subject, assignment_type, created_at')
+      .order('created_at', { ascending: false });
     if (error) throw error;
 
     const rows = data || [];
-
-    // Bulk-load related entities
     const staffIds = [...new Set(rows.map(r => r.staff_id).filter(Boolean))];
     const classIds = [...new Set(rows.map(r => r.class_id).filter(Boolean))];
-    const subjectIds = [...new Set(rows.map(r => r.subject_id).filter(Boolean))];
 
     const staffNameById = {};
     if (staffIds.length > 0) {
-      const { data: staffRows } = await supabase
-        .from('staff')
-        .select('id, full_name')
-        .in('id', staffIds);
+      const { data: staffRows } = await supabase.from('staff').select('id, full_name').in('id', staffIds);
       for (const s of staffRows || []) staffNameById[s.id] = s.full_name;
     }
 
     const classNameById = {};
     if (classIds.length > 0) {
-      const { data: classRows } = await supabase
-        .from('classes')
-        .select('id, class_name, class_code')
-        .in('id', classIds);
+      const { data: classRows } = await supabase.from('classes').select('id, class_name, class_code').in('id', classIds);
       for (const c of classRows || []) classNameById[c.id] = c.class_name || c.class_code;
-    }
-
-    const subjectNameById = {};
-    if (subjectIds.length > 0) {
-      const { data: subjectRows } = await supabase
-        .from('subjects')
-        .select('id, name')
-        .in('id', subjectIds);
-      for (const s of subjectRows || []) subjectNameById[s.id] = s.name;
     }
 
     res.json(rows.map(a => ({
@@ -833,9 +871,8 @@ app.get('/api/admin/staff-assignments', requireAdminAuth, async (req, res, next)
       class_id: a.class_id,
       class_name: classNameById[a.class_id] || null,
       type: a.assignment_type || 'subject_teacher',
-      subject_id: a.subject_id || null,
-      // fall back to text "subject" column if subject_id is null / table has no FK
-      subject_name: subjectNameById[a.subject_id] || a.subject || null
+      subject_id: null,
+      subject_name: a.subject || null
     })));
   } catch (err) { next(err); }
 });
