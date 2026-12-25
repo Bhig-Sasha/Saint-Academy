@@ -2419,7 +2419,387 @@ app.get('/api/admin/reports/generate', requireAdminAuth, async (req, res, next) 
 });
 
 // ============================================================
-// ADMIN — STAFF (continued)
+// ADMIN — USERS & ACCOUNTS
+// ============================================================
+
+// Permanent owner email or ID — configure in .env as OWNER_EMAIL
+const OWNER_EMAIL = (process.env.OWNER_EMAIL || 'owner@saintacademy.edu.ng').trim().toLowerCase();
+
+function isOwnerIdentity(user) {
+  if (!user) return false;
+  if (user.is_owner === true) return true;
+  const role = String(user.role || '').trim().toLowerCase();
+  if (role === 'owner') return true;
+  const email = String(user.email || '').trim().toLowerCase();
+  if (email === OWNER_EMAIL) return true;
+  return false;
+}
+
+app.get('/api/admin/users', requireAdminAuth, async (req, res, next) => {
+  try {
+    const filter = String(req.query?.filter || 'all').trim().toLowerCase();
+    const status = String(req.query?.status || '').trim();
+    const q = String(req.query?.q || '').trim().toLowerCase();
+
+    // Pull users, staff, parents
+    const { data: users } = await supabase.from('users').select('id, full_name, email, role, status, is_owner');
+    const { data: staffRows } = await supabase.from('staff').select('id, full_name, email, role, status');
+    const { data: parentRows } = await supabase.from('parents').select('id, full_name, email, status');
+
+    const allUsers = [];
+
+    // Owner + admins from users table
+    for (const u of users || []) {
+      const owner = isOwnerIdentity(u) || isOwnerIdentity({ role: u.role, email: u.email });
+      allUsers.push({
+        id: u.id,
+        full_name: u.full_name,
+        email: u.email,
+        role: owner ? 'Owner' : (u.role || 'Administrator'),
+        status: u.status || 'Active',
+        is_owner: owner,
+        is_admin: !owner && ['principal', 'administrator', 'admin'].includes(String(u.role || '').toLowerCase()),
+        account_type: owner || ['principal', 'administrator', 'admin'].includes(String(u.role || '').toLowerCase()) ? 'admin' : 'staff',
+        source: 'users'
+      });
+    }
+
+    // Staff
+    for (const s of staffRows || []) {
+      const owner = isOwnerIdentity(s);
+      allUsers.push({
+        id: s.id,
+        full_name: s.full_name,
+        email: s.email,
+        role: owner ? 'Owner' : (s.role || 'Teaching Staff'),
+        status: s.status || 'Active',
+        is_owner: owner,
+        is_admin: false,
+        account_type: 'staff',
+        source: 'staff'
+      });
+    }
+
+    // Parents
+    for (const p of parentRows || []) {
+      allUsers.push({
+        id: p.id,
+        full_name: p.full_name,
+        email: p.email,
+        role: 'Parent',
+        status: p.status || 'Active',
+        is_owner: false,
+        is_admin: false,
+        is_parent: true,
+        account_type: 'parent',
+        source: 'parents'
+      });
+    }
+
+    // Apply filters
+    let filtered = allUsers;
+    if (filter === 'staff') filtered = filtered.filter(u => u.account_type === 'staff');
+    else if (filter === 'parents') filtered = filtered.filter(u => u.account_type === 'parent');
+    else if (filter === 'admins') filtered = filtered.filter(u => u.account_type === 'admin' || u.is_owner);
+
+    if (status) filtered = filtered.filter(u => String(u.status || '').toLowerCase() === status.toLowerCase());
+
+    if (q) {
+      filtered = filtered.filter(u =>
+        String(u.full_name || '').toLowerCase().includes(q) ||
+        String(u.email || '').toLowerCase().includes(q)
+      );
+    }
+
+    // Owner is always first
+    filtered.sort((a, b) => (b.is_owner ? 1 : 0) - (a.is_owner ? 1 : 0));
+
+    // Stats (from full list, not filtered)
+    const total = allUsers.length;
+    const active = allUsers.filter(u => String(u.status || '').toLowerCase() === 'active').length;
+    const staff = allUsers.filter(u => u.account_type === 'staff').length;
+    const parents = allUsers.filter(u => u.account_type === 'parent').length;
+
+    // Owner record
+    const ownerRecord = allUsers.find(u => u.is_owner) || null;
+
+    res.json({
+      owner: ownerRecord ? { id: ownerRecord.id, full_name: ownerRecord.full_name, email: ownerRecord.email } : null,
+      users: filtered,
+      stats: { total, active, staff, parents }
+    });
+  } catch (err) { next(err); }
+});
+
+// Create user (staff or parent)
+app.post('/api/admin/users', requireAdminAuth, async (req, res, next) => {
+  try {
+    const b = req.body || {};
+    const accountType = String(b.account_type || 'staff').toLowerCase();
+    const fullName = String(b.full_name || '').trim();
+    const email = String(b.email || '').trim().toLowerCase();
+
+    if (!fullName) throw badRequest('full_name is required');
+    if (!email) throw badRequest('email is required');
+
+    // Ensure email is not already used
+    const { data: dupUser } = await supabase.from('users').select('id').ilike('email', email).maybeSingle();
+    if (dupUser) throw badRequest('A user with that email already exists');
+    const { data: dupStaff } = await supabase.from('staff').select('id').ilike('email', email).maybeSingle();
+    if (dupStaff) throw badRequest('A staff member with that email already exists');
+    const { data: dupParent } = await supabase.from('parents').select('id').ilike('email', email).maybeSingle();
+    if (dupParent) throw badRequest('A parent with that email already exists');
+
+    if (accountType === 'staff') {
+      const staffNo = await generateStaffNo();
+      const tempPassword = 'ChangeMe123!';
+      const password_hash = await hashDbPassword(tempPassword);
+      const { data, error } = await supabase.from('staff').insert({
+        staff_id: staffNo,
+        full_name: fullName,
+        email,
+        primary_phone: b.phone || null,
+        role: b.role || 'Teacher',
+        status: 'Active',
+        password_hash
+      }).select().single();
+      if (error) throw error;
+      return res.status(201).json({ ok: true, message: 'Staff user created', user: { id: data.id, full_name: data.full_name, email: data.email } });
+    }
+
+    if (accountType === 'parent') {
+      const parentCode = await generateParentCode();
+      const tempPassword = 'ChangeMe123!';
+      const password_hash = await hashDbPassword(tempPassword);
+      const { data, error } = await supabase.from('parents').insert({
+        parent_id: parentCode,
+        full_name: fullName,
+        email,
+        primary_phone: b.phone || null,
+        relationship: b.relationship || 'Parent',
+        status: 'Active',
+        password_hash
+      }).select().single();
+      if (error) throw error;
+
+      if (b.student_id) {
+        await supabase.from('students').update({ parent_id: data.id }).eq('id', b.student_id);
+      }
+      return res.status(201).json({ ok: true, message: 'Parent user created', user: { id: data.id, full_name: data.full_name, email: data.email } });
+    }
+
+    throw badRequest('account_type must be staff or parent');
+  } catch (err) { next(err); }
+});
+
+// Deactivate user — OWNER IS PROTECTED
+app.post('/api/admin/users/:id/deactivate', requireAdminAuth, async (req, res, next) => {
+  try {
+    const id = req.params.id;
+    const source = String(req.query?.source || req.body?.source || '').trim();
+
+    // Check across all tables and reject owner
+    const [{ data: u }, { data: s }, { data: p }] = await Promise.all([
+      supabase.from('users').select('id, full_name, email, role, is_owner').eq('id', id).maybeSingle(),
+      supabase.from('staff').select('id, full_name, email, role').eq('id', id).maybeSingle(),
+      supabase.from('parents').select('id, full_name, email').eq('id', id).maybeSingle()
+    ]);
+
+    if (u && isOwnerIdentity(u)) throw forbidden('The School Owner account is permanently protected and cannot be deactivated.');
+    if (s && isOwnerIdentity(s)) throw forbidden('The School Owner account is permanently protected and cannot be deactivated.');
+
+    if (u) {
+      const { error } = await supabase.from('users').update({ status: 'Inactive' }).eq('id', id);
+      if (error) throw error;
+      return res.json({ ok: true, message: 'User deactivated' });
+    }
+    if (s) {
+      const { error } = await supabase.from('staff').update({ status: 'Inactive' }).eq('id', id);
+      if (error) throw error;
+      return res.json({ ok: true, message: 'Staff deactivated' });
+    }
+    if (p) {
+      const { error } = await supabase.from('parents').update({ status: 'Inactive' }).eq('id', id);
+      if (error) throw error;
+      return res.json({ ok: true, message: 'Parent deactivated' });
+    }
+    throw notFound('User not found');
+  } catch (err) { next(err); }
+});
+
+// Activate user
+app.post('/api/admin/users/:id/activate', requireAdminAuth, async (req, res, next) => {
+  try {
+    const id = req.params.id;
+    const [{ data: u }, { data: s }, { data: p }] = await Promise.all([
+      supabase.from('users').select('id, is_owner').eq('id', id).maybeSingle(),
+      supabase.from('staff').select('id').eq('id', id).maybeSingle(),
+      supabase.from('parents').select('id').eq('id', id).maybeSingle()
+    ]);
+
+    if (u && isOwnerIdentity(u)) throw forbidden('The School Owner account cannot be modified.');
+
+    if (u) {
+      const { error } = await supabase.from('users').update({ status: 'Active' }).eq('id', id);
+      if (error) throw error;
+      return res.json({ ok: true, message: 'User activated' });
+    }
+    if (s) {
+      const { error } = await supabase.from('staff').update({ status: 'Active' }).eq('id', id);
+      if (error) throw error;
+      return res.json({ ok: true, message: 'Staff activated' });
+    }
+    if (p) {
+      const { error } = await supabase.from('parents').update({ status: 'Active' }).eq('id', id);
+      if (error) throw error;
+      return res.json({ ok: true, message: 'Parent activated' });
+    }
+    throw notFound('User not found');
+  } catch (err) { next(err); }
+});
+
+// ============================================================
+// ADMIN — PROFILE
+// ============================================================
+
+// Helper: get the current admin's identity (from staff or users)
+async function getAdminProfileRecord(req) {
+  const id = req.staff?.id;
+  const source = req.staffSource || 'staff';
+  if (!id) return null;
+  const table = source === 'users' ? 'users' : 'staff';
+  const { data } = await supabase.from(table).select('*').eq('id', id).maybeSingle();
+  return data ? { ...data, _source: source } : null;
+}
+
+app.get('/api/admin/profile', requireAdminAuth, async (req, res, next) => {
+  try {
+    const record = await getAdminProfileRecord(req);
+    if (!record) throw notFound('Profile not found');
+
+    res.json({
+      id: record.id,
+      full_name: record.full_name,
+      first_name: record.first_name || null,
+      last_name: record.last_name || null,
+      email: record.email || null,
+      phone: record.primary_phone || null,
+      role: record.role || 'Admin',
+      job_title: record.role === 'owner' ? 'School Owner' : record.role === 'principal' ? 'Principal' : (record.department || 'Administrator'),
+      admin_id: record.user_code || record.staff_id || `SA-ADMIN-${String(record.id).slice(0, 3).toUpperCase()}`,
+      verified: !!record.email,
+      status: record.status || 'Active',
+      two_factor_enabled: !!record.two_factor_enabled,
+      last_login: record.last_login || null,
+      created_at: record.created_at || null,
+      last_password_change: record.password_changed_at || null
+    });
+  } catch (err) { next(err); }
+});
+
+app.patch('/api/admin/profile', requireAdminAuth, async (req, res, next) => {
+  try {
+    const b = req.body || {};
+    const updates = {};
+    if (b.first_name !== undefined) updates.first_name = b.first_name || null;
+    if (b.last_name !== undefined) updates.last_name = b.last_name || null;
+    if (b.full_name !== undefined) updates.full_name = b.full_name;
+    if (b.email !== undefined) {
+      const email = String(b.email || '').trim().toLowerCase();
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw badRequest('Invalid email address');
+      updates.email = email || null;
+    }
+    if (b.phone !== undefined) updates.primary_phone = b.phone || null;
+
+    if (Object.keys(updates).length === 0) throw badRequest('No valid fields provided');
+    updates.updated_at = new Date().toISOString();
+
+    const table = req.staffSource === 'users' ? 'users' : 'staff';
+    const { data, error } = await supabase.from(table).update(updates).eq('id', req.staff.id).select().single();
+    if (error) throw error;
+
+    res.json({ ok: true, message: 'Profile updated', profile: { id: data.id, full_name: data.full_name, email: data.email } });
+  } catch (err) { next(err); }
+});
+
+app.post('/api/admin/profile/password', requireAdminAuth, async (req, res, next) => {
+  try {
+    const { current_password, new_password } = req.body || {};
+    if (!current_password || !new_password) throw badRequest('current_password and new_password are required');
+    if (String(new_password).length < 8) throw badRequest('New password must be at least 8 characters');
+
+    const record = await getAdminProfileRecord(req);
+    if (!record) throw notFound('Profile not found');
+
+    const ok = await verifyDbPassword(current_password, record.password_hash);
+    if (!ok) throw unauthorized('Current password is incorrect');
+
+    const password_hash = await hashDbPassword(new_password);
+    const table = req.staffSource === 'users' ? 'users' : 'staff';
+    const { error } = await supabase.from(table).update({
+      password_hash,
+      password_changed_at: new Date().toISOString()
+    }).eq('id', req.staff.id);
+    if (error) throw error;
+
+    res.json({ ok: true, message: 'Password updated successfully' });
+  } catch (err) { next(err); }
+});
+
+app.post('/api/admin/profile/2fa', requireAdminAuth, async (req, res, next) => {
+  try {
+    const enabled = req.body?.enabled !== false;
+    const table = req.staffSource === 'users' ? 'users' : 'staff';
+    const { error } = await supabase.from(table).update({ two_factor_enabled: enabled }).eq('id', req.staff.id);
+    if (error) throw error;
+    res.json({ ok: true, message: enabled ? 'Two-factor authentication enabled' : 'Two-factor authentication disabled', enabled });
+  } catch (err) { next(err); }
+});
+
+app.get('/api/admin/profile/sessions', requireAdminAuth, async (req, res, next) => {
+  try {
+    // If you have a sessions table, query it. Otherwise return a single current session.
+    let sessions = [];
+    try {
+      const { data } = await supabase.from('admin_sessions')
+        .select('*').eq('staff_id', req.staff.id)
+        .order('last_active', { ascending: false }).limit(20);
+      sessions = (data || []).map(s => ({
+        device: s.device || s.user_agent || 'Unknown device',
+        location: s.location || s.ip_address || '—',
+        last_active: s.last_active || s.created_at,
+        is_current: s.session_id === req.headers['x-session-id'],
+        is_mobile: /mobile|android|iphone/i.test(s.device || '')
+      }));
+    } catch (_) {
+      // Fallback: single current session
+      sessions = [{
+        device: 'This device',
+        location: 'Current session',
+        last_active: new Date().toISOString(),
+        is_current: true,
+        is_mobile: false
+      }];
+    }
+    res.json({ sessions });
+  } catch (err) { next(err); }
+});
+
+app.post('/api/admin/profile/sessions/sign-out-others', requireAdminAuth, async (req, res, next) => {
+  try {
+    // Delete all sessions except the current one
+    try {
+      await supabase.from('admin_sessions')
+        .delete()
+        .eq('staff_id', req.staff.id)
+        .neq('session_id', req.headers['x-session-id'] || '');
+    } catch (_) {}
+    res.json({ ok: true, message: 'Other sessions signed out' });
+  } catch (err) { next(err); }
+});
+
+// ============================================================
+// ADMIN — STAFF
 // ============================================================
 app.get('/api/admin/staff', requireAdminAuth, async (req, res, next) => {
   try {
