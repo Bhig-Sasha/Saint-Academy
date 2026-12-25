@@ -118,22 +118,11 @@
     }
     .brand-portal { font-size: .76rem; color: #7EB8E8; font-weight: 500; }
 
+    /* Simplified brand pitch — only the heading */
     .brand-pitch {
       margin: auto 0;
       padding: 3rem 0 2rem;
       max-width: 440px;
-    }
-    .brand-badge {
-      display: inline-flex; align-items: center; gap: .5rem;
-      padding: .45rem .85rem;
-      background: rgba(246, 195, 67, .15);
-      border: 1px solid rgba(246, 195, 67, .4);
-      color: #F6C343;
-      border-radius: 30px;
-      font-size: .78rem;
-      font-weight: 600;
-      margin-bottom: 1.25rem;
-      letter-spacing: .3px;
     }
     .brand-pitch h1 {
       font-family: 'DM Sans', 'Inter', sans-serif;
@@ -141,60 +130,11 @@
       line-height: 1.22; letter-spacing: -.025em;
       margin-bottom: 1.1rem;
     }
-    .brand-pitch p {
-      font-size: .95rem; color: #C2D3E8; line-height: 1.7;
-    }
 
-    .brand-features {
-      display: flex; flex-direction: column; gap: 1rem;
-      margin-top: 2rem;
-    }
-    .brand-feature {
-      display: flex; align-items: flex-start; gap: .85rem;
-      font-size: .9rem; color: #D2E0F2; line-height: 1.55;
-      min-width: 0;
-    }
-    .brand-feature-icon {
-      width: 28px; height: 28px; border-radius: 8px;
-      background: rgba(53,185,197,.16);
-      border: 1px solid rgba(53,185,197,.35);
-      color: var(--cyan);
-      display: grid; place-items: center;
-      font-size: .74rem; flex-shrink: 0;
-      margin-top: .05rem;
-    }
-    .brand-feature > div { min-width: 0; }
-    .brand-feature b {
-      display: block; color: #fff; font-weight: 600;
-      margin-bottom: .15rem; font-size: .92rem;
-    }
-    .brand-feature small {
-      display: block; color: #A9BED6; font-size: .82rem; line-height: 1.5;
-    }
-
-    .brand-roles {
-      display: flex; flex-wrap: wrap; gap: .5rem;
-      margin-top: 1.5rem;
-    }
-    .role-chip {
-      display: inline-flex; align-items: center; gap: .4rem;
-      padding: .35rem .75rem;
-      border-radius: 30px;
-      font-size: .74rem;
-      font-weight: 500;
-      background: rgba(255, 255, 255, .08);
-      border: 1px solid rgba(255, 255, 255, .15);
-      color: #D2E0F2;
-    }
-    .role-chip i { color: var(--cyan); font-size: .72rem; }
-
+    /* No brand features, no role chips, no footer */
     .brand-footer {
-      position: relative; z-index: 1;
-      padding-top: 1.5rem;
-      border-top: 1px solid rgba(255,255,255,.1);
-      font-size: .76rem; color: #849EBF; letter-spacing: .01em;
+      display: none;
     }
-    .brand-footer b { color: #C9DCEF; font-weight: 600; }
 
     /* ── Right form panel ─────────────────────────────────── */
     .form-panel {
@@ -320,7 +260,7 @@
     .toggle-eye:hover { color: var(--blue); background: var(--info-bg); }
 
     .options-row {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: flex-start;
       gap: .75rem;
       margin: .3rem 0 1.35rem;
       flex-wrap: wrap;
@@ -335,12 +275,6 @@
       accent-color: var(--blue);
       cursor: pointer; flex-shrink: 0;
     }
-    .forgot-link {
-      font-size: .84rem; color: var(--blue);
-      text-decoration: none; font-weight: 500;
-      transition: color .2s;
-    }
-    .forgot-link:hover { color: var(--navy); text-decoration: underline; }
 
     .btn {
       width: 100%;
@@ -364,32 +298,7 @@
       cursor: not-allowed; box-shadow: none; transform: none;
     }
 
-    .redirect-hint {
-      display: flex; align-items: center; gap: .5rem;
-      margin-top: 1rem;
-      font-size: .76rem;
-      color: var(--muted);
-      padding: .55rem .75rem;
-      background: var(--bg);
-      border-radius: 8px;
-      border: 1px dashed var(--border-strong);
-    }
-    .redirect-hint i {
-      color: var(--cyan);
-      font-size: .78rem;
-    }
-
-    .back-link {
-      display: flex; align-items: center; justify-content: center;
-      gap: .45rem;
-      margin-top: 1.25rem;
-      font-size: .82rem; color: var(--muted);
-    }
-    .back-link a {
-      color: var(--blue); font-weight: 500; text-decoration: none;
-      display: inline-flex; align-items: center; gap: .35rem;
-    }
-    .back-link a:hover { color: var(--navy); text-decoration: underline; }
+    /* No redirect hint, no back link */
 
     /* ── Responsive ─────────────────────────────────────── */
     @media (max-width: 1024px) {
@@ -444,56 +353,12 @@
           <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
           <div>
             <div class="brand-school" id="brandSchoolName">Saint Academy</div>
-            <div class="brand-portal">Management &amp; Bursary Console</div>
+            <div class="brand-portal">Management Access</div>
           </div>
         </div>
 
         <div class="brand-pitch">
-          <div class="brand-badge">
-            <i class="fa-solid fa-shield-halved"></i>
-            Management Access
-          </div>
           <h1>One sign-in for the school's management team.</h1>
-          <p>
-            The Owner, Principal and Bursar share a single secure login.
-            After signing in, you'll be taken to the portal that matches
-            your role automatically.
-          </p>
-
-          <div class="brand-features">
-            <div class="brand-feature">
-              <span class="brand-feature-icon"><i class="fa-solid fa-user-tie"></i></span>
-              <div>
-                <b>Owner &amp; Principal</b>
-                <small>Students, staff, classes, subjects, assignments and academics.</small>
-              </div>
-            </div>
-            <div class="brand-feature">
-              <span class="brand-feature-icon"><i class="fa-solid fa-coins"></i></span>
-              <div>
-                <b>Bursary</b>
-                <small>Student fees, payments, outstanding balances and financial reports.</small>
-              </div>
-            </div>
-            <div class="brand-feature">
-              <span class="brand-feature-icon"><i class="fa-solid fa-lock"></i></span>
-              <div>
-                <b>One secure entry</b>
-                <small>Role-based redirect — no need to remember which portal to use.</small>
-              </div>
-            </div>
-          </div>
-
-          <div class="brand-roles" aria-label="Supported roles">
-            <span class="role-chip"><i class="fa-solid fa-user-tie"></i> Owner</span>
-            <span class="role-chip"><i class="fa-solid fa-user-graduate"></i> Principal</span>
-            <span class="role-chip"><i class="fa-solid fa-coins"></i> Bursar</span>
-          </div>
-        </div>
-
-        <div class="brand-footer">
-          <b>Management Console</b> · Saint Academy<br>
-          © 2026 Saint Academy
         </div>
       </div>
     </aside>
@@ -504,7 +369,7 @@
           <div class="mobile-brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
           <div class="mobile-brand-text">
             <div class="mobile-brand-school" id="mobileBrandSchoolName">Saint Academy</div>
-            <div class="mobile-brand-portal">Management &amp; Bursary Console</div>
+            <div class="mobile-brand-portal">Management Access</div>
           </div>
         </div>
 
@@ -512,7 +377,7 @@
           <h2>Management Sign in</h2>
           <div class="sub">
             <i class="fa-solid fa-shield-halved"></i>
-            For Owner, Principal &amp; Bursar
+            Authorized personnel only
           </div>
         </div>
 
@@ -559,25 +424,14 @@
             <div class="options-row">
               <label class="remember-label">
                 <input type="checkbox" id="rememberMe" />
-                Remember my email
+                Remember me
               </label>
-              <a href="/auth/reset-password" class="forgot-link">Forgot password?</a>
             </div>
 
             <button type="submit" class="btn btn-primary" id="signInBtn">
-              Sign in to Management Console
+              Sign in
             </button>
-
-            <div class="redirect-hint">
-              <i class="fa-solid fa-arrow-right"></i>
-              You'll be redirected automatically to the portal for your role.
-            </div>
           </form>
-        </div>
-
-        <div class="back-link">
-          <i class="fa-solid fa-arrow-left"></i>
-          <a href="/">Back to central login</a>
         </div>
       </div>
     </main>
@@ -586,14 +440,13 @@
   <script type="module">
     // ============================================================
     // Saint Academy · Management Login
-    // Used by Owner, Principal & Bursar.
     // POSTs to /api/auth/admin/login — server decides where you go:
     //   Owner / Principal → /admin/ad-dashboard
     //   Bursar            → /bursary/dashboard
     // ============================================================
     const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://saint-academy.onrender.com').replace(/\/$/, '');
 
-    const REMEMBER_EMAIL_KEY = 'saintAcademy_admin_rememberedEmail';
+    const REMEMBER_CREDS_KEY = 'saintAcademy_admin_rememberedCreds';
     const ADMIN_TOKEN_KEY = 'saintAcademy_admin_token';
     const ADMIN_PROFILE_KEY = 'saintAcademy_admin_profile';
 
@@ -607,9 +460,6 @@
     const loginNotice = $('loginNotice');
 
     // ── Storage with graceful fallback ───────────────────────────
-    // If localStorage throws (Edge Tracking Prevention, private mode),
-    // silently fall back to sessionStorage then to in-memory so login
-    // still completes.
     const memoryStore = new Map();
     const safeStorage = {
       get(key) {
@@ -641,7 +491,7 @@
     function looksLikeEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
     function setLoading(isLoading) {
       signInBtn.disabled = isLoading;
-      signInBtn.textContent = isLoading ? 'Signing in…' : 'Sign in to Management Console';
+      signInBtn.textContent = isLoading ? 'Signing in…' : 'Sign in';
     }
 
     async function loadSchoolIdentity() {
@@ -667,11 +517,15 @@
       togglePassword.setAttribute('aria-label', isPwd ? 'Hide password' : 'Show password');
     });
 
-    // Restore remembered email
-    const savedEmail = safeStorage.get(REMEMBER_EMAIL_KEY);
-    if (savedEmail) {
-      emailInput.value = savedEmail;
-      rememberMe.checked = true;
+    // Restore remembered credentials (both email and password)
+    const savedCredsRaw = safeStorage.get(REMEMBER_CREDS_KEY);
+    if (savedCredsRaw) {
+      try {
+        const saved = JSON.parse(savedCredsRaw);
+        if (saved.email) emailInput.value = saved.email;
+        if (saved.password) passwordInput.value = saved.password;
+        rememberMe.checked = true;
+      } catch (_) {}
     }
 
     // ── Submit ─────────────────────────────────────────────────
@@ -695,9 +549,12 @@
         passwordInput.focus(); return;
       }
 
-      // Remember email (best effort)
-      if (rememberMe.checked) safeStorage.set(REMEMBER_EMAIL_KEY, email);
-      else safeStorage.remove(REMEMBER_EMAIL_KEY);
+      // Remember both email and password (best effort)
+      if (rememberMe.checked) {
+        safeStorage.set(REMEMBER_CREDS_KEY, JSON.stringify({ email, password }));
+      } else {
+        safeStorage.remove(REMEMBER_CREDS_KEY);
+      }
 
       setLoading(true);
 
@@ -716,7 +573,6 @@
         let data = {};
         try { data = await res.json(); } catch (_) {}
 
-        // ── Specific error handling ──────────────────────────
         if (res.status === 404) {
           showNotice(
             loginNotice,
@@ -732,7 +588,6 @@
           return;
         }
         if (res.status === 403) {
-          // A non-management role (e.g. teacher) tried to use this page.
           showNotice(
             loginNotice,
             data?.error || 'This login is for Owner, Principal or Bursar only. Please use the staff portal instead.',
@@ -751,18 +606,13 @@
         safeStorage.set(ADMIN_TOKEN_KEY, data.access_token);
         if (data.user) safeStorage.set(ADMIN_PROFILE_KEY, JSON.stringify(data.user));
 
-        // Server decides destination based on role
         const portal = (data.portal || 'admin').toLowerCase();
         const dest = data.redirect_to
           || (portal === 'bursary' ? '/bursary/dashboard' : '/admin/ad-dashboard');
 
-        const roleLabel = portal === 'bursary' ? 'Bursary portal' : 'Administration portal';
-        showNotice(loginNotice, `Welcome — redirecting to the ${roleLabel}…`, 'success');
-
         window.location.href = dest;
       } catch (err) {
         clearTimeout(timeoutId);
-        console.error('Management sign-in error:', err);
         if (err?.name === 'AbortError') {
           showNotice(loginNotice, 'The server is taking too long to respond. Please try again.', 'warn');
         } else {
