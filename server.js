@@ -782,26 +782,60 @@ app.post('/api/admin/staff-assignments', requireAdminAuth, async (req, res, next
 app.get('/api/admin/staff-assignments', requireAdminAuth, async (req, res, next) => {
   try {
     const sessionId = String(req.query?.session_id || '').trim() || null;
-    let query = supabase.from('staff_assignments').select(`
-      id, staff_id, class_id, subject_id, assignment_type, session_id,
-      staff:staff_id ( id, full_name ),
-      classes:class_id ( id, class_name ),
-      subjects:subject_id ( id, name )
-    `).order('created_at', { ascending: false });
+
+    // No embedded joins — resolve related rows manually (avoids schema-cache FK errors)
+    let query = supabase
+      .from('staff_assignments')
+      .select('id, staff_id, class_id, subject_id, subject, assignment_type, session_id');
     if (sessionId) query = query.eq('session_id', sessionId);
 
     const { data, error } = await query;
     if (error) throw error;
 
-    res.json((data || []).map(a => ({
+    const rows = data || [];
+
+    // Bulk-load related entities
+    const staffIds = [...new Set(rows.map(r => r.staff_id).filter(Boolean))];
+    const classIds = [...new Set(rows.map(r => r.class_id).filter(Boolean))];
+    const subjectIds = [...new Set(rows.map(r => r.subject_id).filter(Boolean))];
+
+    const staffNameById = {};
+    if (staffIds.length > 0) {
+      const { data: staffRows } = await supabase
+        .from('staff')
+        .select('id, full_name')
+        .in('id', staffIds);
+      for (const s of staffRows || []) staffNameById[s.id] = s.full_name;
+    }
+
+    const classNameById = {};
+    if (classIds.length > 0) {
+      const { data: classRows } = await supabase
+        .from('classes')
+        .select('id, class_name, class_code')
+        .in('id', classIds);
+      for (const c of classRows || []) classNameById[c.id] = c.class_name || c.class_code;
+    }
+
+    const subjectNameById = {};
+    if (subjectIds.length > 0) {
+      const { data: subjectRows } = await supabase
+        .from('subjects')
+        .select('id, name')
+        .in('id', subjectIds);
+      for (const s of subjectRows || []) subjectNameById[s.id] = s.name;
+    }
+
+    res.json(rows.map(a => ({
       id: a.id,
       teacher_id: a.staff_id,
-      teacher_name: a.staff?.full_name || null,
+      teacher_name: staffNameById[a.staff_id] || null,
       class_id: a.class_id,
-      class_name: a.classes?.class_name || null,
+      class_name: classNameById[a.class_id] || null,
       type: a.assignment_type || 'subject_teacher',
       subject_id: a.subject_id || null,
-      subject_name: a.subjects?.name || null
+      // fall back to text "subject" column if subject_id is null / table has no FK
+      subject_name: subjectNameById[a.subject_id] || a.subject || null
     })));
   } catch (err) { next(err); }
 });
