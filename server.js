@@ -156,7 +156,7 @@ function normalizeRole(role) { return String(role || '').trim().toLowerCase(); }
 function resolvePortalRedirect(role) {
   const r = normalizeRole(role);
   if (r === 'bursar' || r === 'bursary') {
-    return { portal: 'bursary', redirect_to: '/bursary/dashboard' };
+    return { portal: 'bursary', redirect_to: '/auth/au-home' };
   }
   return { portal: 'admin', redirect_to: '/admin/ad-dashboard' };
 }
