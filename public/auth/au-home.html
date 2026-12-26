@@ -723,12 +723,12 @@
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <div class="overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
-<aside class="sidebar" id="sidebar" aria-label="Bursary portal navigation">
+<aside class="sidebar" id="sidebar" aria-label="Account portal navigation">
   <div class="brand">
     <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
     <div class="brand-text">
       <div class="school-name">Saint Academy</div>
-      <div class="portal-label">Bursary Portal</div>
+      <div class="portal-label">Account Portal</div>
     </div>
     <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
       <i class="fa-solid fa-xmark"></i>
@@ -737,19 +737,23 @@
 
   <div class="nav-title">Overview</div>
   <ul class="nav-list">
-    <li class="nav-item active">
+    <li class="nav-item active" onclick="location.href='/auth/au-home'">
       <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
       Dashboard
     </li>
-    <li class="nav-item" onclick="location.href='/bursary/fees'">
+  </ul>
+
+  <div class="nav-title">Financial operations</div>
+  <ul class="nav-list">
+    <li class="nav-item" onclick="location.href='/auth/au-payment'">
       <span class="nav-icon"><i class="fa-solid fa-coins"></i></span>
       Fees &amp; Payments
     </li>
-    <li class="nav-item" onclick="location.href='/bursary/students'">
+    <li class="nav-item" onclick="location.href='/auth/au-student'">
       <span class="nav-icon"><i class="fa-solid fa-user-group"></i></span>
       Students' Accounts
     </li>
-    <li class="nav-item" onclick="location.href='/bursary/records'">
+    <li class="nav-item" onclick="location.href='/auth/au-record'">
       <span class="nav-icon"><i class="fa-solid fa-folder-open"></i></span>
       Financial Records
     </li>
@@ -758,7 +762,7 @@
   <div class="account">
     <div class="nav-title">Account</div>
     <ul class="nav-list">
-      <li class="nav-item" onclick="location.href='/bursary/profile'">
+      <li class="nav-item" onclick="location.href='/auth/au-profile'">
         <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span>
         My Profile
       </li>
