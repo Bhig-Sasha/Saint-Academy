@@ -4692,6 +4692,79 @@ app.get('/api/staff/classes/:classId/timetable', requireStaffAuth, async (req, r
 });
 
 // ============================================================
+// BURSARY — PROFILE
+// ============================================================
+app.get('/api/bursary/profile', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const id = req.staff?.id;
+    if (!id) throw notFound('Profile not found');
+
+    const { data: user, error } = await supabase.from('users').select('*').eq('id', id).maybeSingle();
+    if (error) throw error;
+    if (!user) throw notFound('Profile not found');
+
+    res.json({
+      id: user.id,
+      full_name: user.full_name,
+      email: user.email,
+      phone: user.primary_phone || null,
+      department: user.department || 'Bursary',
+      role: user.role || 'bursar',
+      staff_id: user.user_code || 'SA-BUR-001',
+      status: user.status || 'Active',
+      last_login: user.last_login || null,
+      created_at: user.created_at || null
+    });
+  } catch (err) { next(err); }
+});
+
+app.patch('/api/bursary/profile', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const b = req.body || {};
+    const updates = {};
+    if (b.full_name !== undefined) updates.full_name = b.full_name;
+    if (b.email !== undefined) {
+      const email = String(b.email || '').trim().toLowerCase();
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw badRequest('Invalid email address');
+      updates.email = email || null;
+    }
+    if (b.phone !== undefined) updates.primary_phone = b.phone || null;
+    if (b.department !== undefined) updates.department = b.department || 'Bursary';
+
+    if (Object.keys(updates).length === 0) throw badRequest('No valid fields provided');
+    updates.updated_at = new Date().toISOString();
+
+    const { data, error } = await supabase.from('users').update(updates).eq('id', req.staff.id).select().single();
+    if (error) throw error;
+
+    res.json({ ok: true, message: 'Profile updated', profile: { id: data.id, full_name: data.full_name, email: data.email } });
+  } catch (err) { next(err); }
+});
+
+app.post('/api/bursary/profile/password', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const { current_password, new_password } = req.body || {};
+    if (!current_password || !new_password) throw badRequest('current_password and new_password are required');
+    if (String(new_password).length < 8) throw badRequest('New password must be at least 8 characters');
+
+    const { data: user } = await supabase.from('users').select('*').eq('id', req.staff.id).maybeSingle();
+    if (!user) throw notFound('Profile not found');
+
+    const ok = await verifyDbPassword(current_password, user.password_hash);
+    if (!ok) throw unauthorized('Current password is incorrect');
+
+    const password_hash = await hashDbPassword(new_password);
+    const { error } = await supabase.from('users').update({
+      password_hash,
+      password_changed_at: new Date().toISOString()
+    }).eq('id', req.staff.id);
+    if (error) throw error;
+
+    res.json({ ok: true, message: 'Password updated successfully' });
+  } catch (err) { next(err); }
+});
+
+// ============================================================
 // 404 + ERROR HANDLER
 // ============================================================
 app.use((req, res) => res.status(404).json({ error: 'Endpoint not found', code: 'NOT_FOUND' }));
