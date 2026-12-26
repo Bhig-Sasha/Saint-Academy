@@ -1229,12 +1229,36 @@
   let searchQuery = '';
   let usersCache = [];
 
-  // ── Role display helpers ───────────────────────────────
-  function rolePill(role, isOwner, isAdmin, isParent) {
-    if (isOwner) return '<span class="role-pill owner"><i class="fa-solid fa-crown"></i> Owner</span>';
-    if (isAdmin) return '<span class="role-pill admin"><i class="fa-solid fa-user-tie"></i> ' + esc(role || 'Principal') + '</span>';
-    if (isParent) return '<span class="role-pill parent"><i class="fa-solid fa-user-group"></i> Parent</span>';
-    return '<span class="role-pill staff"><i class="fa-solid fa-chalkboard-user"></i> ' + esc(role || 'Teaching Staff') + '</span>';
+  // ── Role helpers ───────────────────────────────────────
+  // Normalises any role string the API might return and decides what pill to show.
+  function classifyRole(u) {
+    const raw = String(u?.role || '').trim();
+    const lower = raw.toLowerCase();
+
+    const isOwner  = !!u?.is_owner || lower === 'owner';
+    const isBursar = lower === 'bursar' || lower === 'bursary' || lower === 'accountant';
+    const isParent = !!u?.is_parent || u?.account_type === 'parent' || lower === 'parent' || lower === 'guardian';
+    const isAdmin  = !isBursar && !isParent && ['principal', 'administrator', 'admin', 'head teacher'].includes(lower);
+
+    return { raw, lower, isOwner, isBursar, isAdmin, isParent };
+  }
+
+  function rolePill(role, cls) {
+    if (cls.isOwner) {
+      return '<span class="role-pill owner"><i class="fa-solid fa-crown"></i> Owner</span>';
+    }
+    if (cls.isBursar) {
+      return '<span class="role-pill bursar"><i class="fa-solid fa-coins"></i> Bursar</span>';
+    }
+    if (cls.isAdmin) {
+      // Never fall back to "Principal" for non-principals — show the real role
+      const label = cls.raw || 'Admin';
+      return '<span class="role-pill admin"><i class="fa-solid fa-user-tie"></i> ' + esc(label) + '</span>';
+    }
+    if (cls.isParent) {
+      return '<span class="role-pill parent"><i class="fa-solid fa-user-group"></i> Parent</span>';
+    }
+    return '<span class="role-pill staff"><i class="fa-solid fa-chalkboard-user"></i> ' + esc(cls.raw || 'Staff') + '</span>';
   }
 
   function statusPill(status) {
@@ -1256,14 +1280,13 @@
       tbody.innerHTML = '<tr><td colspan="4"><div class="empty-state"><i class="fa-regular fa-users"></i>No users found.</div></td></tr>';
       return;
     }
+
     tbody.innerHTML = users.map(u => {
-      const isOwner = !!u.is_owner || String(u.role || '').toLowerCase() === 'owner';
-      const isAdmin = ['principal', 'administrator', 'admin'].includes(String(u.role || '').toLowerCase());
-      const isParent = !!u.is_parent || u.account_type === 'parent';
+      const cls = classifyRole(u);
       const isActive = String(u.status || 'Active').toLowerCase() === 'active';
 
       // PROTECTION: Owner can never be edited, deactivated, or deleted
-      const actions = isOwner
+      const actions = cls.isOwner
         ? '<span class="lock-badge"><i class="fa-solid fa-lock"></i> Protected</span>'
         : `<div class="actions-cell">
              <button class="mini-btn" data-edit="${esc(u.id)}" title="Edit user"><i class="fa-solid fa-pen"></i> Edit</button>
@@ -1272,18 +1295,20 @@
                : `<button class="mini-btn" data-activate="${esc(u.id)}" title="Activate user"><i class="fa-solid fa-user-check"></i> Activate</button>`}
            </div>`;
 
+      const avatarClass = cls.isOwner ? 'owner' : cls.isParent ? 'parent' : '';
+
       return `
-        <tr class="${isOwner ? 'owner-row' : ''}">
+        <tr class="${cls.isOwner ? 'owner-row' : ''}">
           <td>
             <div class="user-cell">
-              <div class="user-avatar ${isOwner ? 'owner' : isParent ? 'parent' : ''}">${isOwner ? '<i class="fa-solid fa-crown"></i>' : esc(initials(u.full_name))}</div>
+              <div class="user-avatar ${avatarClass}">${cls.isOwner ? '<i class="fa-solid fa-crown"></i>' : esc(initials(u.full_name))}</div>
               <div class="user-info">
                 <div class="user-name">${esc(u.full_name || 'Unnamed User')}</div>
                 <div class="user-email">${esc(u.email || '—')}</div>
               </div>
             </div>
           </td>
-          <td>${rolePill(u.role, isOwner, isAdmin, isParent)}</td>
+          <td>${rolePill(u.role, cls)}</td>
           <td>${statusPill(u.status)}</td>
           <td>${actions}</td>
         </tr>`;

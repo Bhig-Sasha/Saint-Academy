@@ -2325,6 +2325,911 @@ app.get('/api/admin/calendar/export', requireAdminAuth, async (req, res, next) =
 });
 
 // ============================================================
+// BURSARY — DASHBOARD, FEES, ACCOUNTS, RECORDS
+// ============================================================
+// All routes below require the Bursar role (requireBursaryAuth).
+// They read/write the same tables the Admin API uses:
+//   students, classes, parents, staff, payments, invoices,
+//   receipts, fee_categories, sessions, school_events, ...
+// If a table doesn't exist yet, the route returns a clean error
+// instead of crashing the server.
+
+const BURSARY_RECEIPT_BUCKET   = process.env.BURSARY_RECEIPT_BUCKET   || 'receipts';
+const BURSARY_INVOICE_BUCKET   = process.env.BURSARY_INVOICE_BUCKET   || 'invoices';
+const BURSARY_STATEMENT_BUCKET = process.env.BURSARY_STATEMENT_BUCKET || 'statements';
+
+// ── small local helpers ──────────────────────────────────────
+function bursarNaira(n) { return Number(n || 0); }
+function bursarIso(d) { return d ? String(d).slice(0, 10) : null; }
+
+async function bursarCurrentSession() {
+  // Reuse resolveSession from the file; fall back to first row if missing.
+  try {
+    const s = await resolveSession(null);
+    return s ? { id: s.id, name: s.name, term: s.term || '1st Term' } : { id: null, name: '2026/2027', term: '1st Term' };
+  } catch (_) {
+    return { id: null, name: '2026/2027', term: '1st Term' };
+  }
+}
+
+async function bursarStudentById(id) {
+  const { data, error } = await supabase
+    .from('students')
+    .select('id, full_name, admission_no, class, level, parent_id, photo_url, status')
+    .eq('id', id)
+    .maybeSingle();
+  if (error) throw error;
+  return data || null;
+}
+
+// Compute totals for one student from the payments table.
+// Only payments with status 'successful' count as collected.
+async function bursarStudentTotals(studentId, sessionName) {
+  const { data: rows, error } = await supabase
+    .from('payments')
+    .select('amount, status, session')
+    .eq('student_id', studentId);
+  if (error) throw error;
+
+  const scoped = (rows || []).filter(r => !sessionName || !r.session || r.session === sessionName);
+  const paid = scoped
+    .filter(r => String(r.status || '').toLowerCase() === 'successful')
+    .reduce((s, r) => s + Number(r.amount || 0), 0);
+  return { paid };
+}
+
+async function bursarStudentFees(studentId, sessionName) {
+  // Sum of invoices (status issued/pending) for this student/session
+  const { data: rows, error } = await supabase
+    .from('invoices')
+    .select('amount, status, session')
+    .eq('student_id', studentId);
+  if (error) throw error;
+
+  const scoped = (rows || []).filter(r => !sessionName || !r.session || r.session === sessionName);
+  const total = scoped
+    .filter(r => ['issued', 'pending', 'paid', 'overdue'].includes(String(r.status || '').toLowerCase()) || !r.status)
+    .reduce((s, r) => s + Number(r.amount || 0), 0);
+  return { total, rows: scoped };
+}
+
+// ============================================================
+// BURSARY — DASHBOARD
+// ============================================================
+app.get('/api/bursar/dashboard', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const session = await bursarCurrentSession();
+
+    // Payments
+    const { data: payments, error: pErr } = await supabase
+      .from('payments')
+      .select('id, amount, status, student_id, category_name, class_name, created_at, student_name')
+      .order('created_at', { ascending: false })
+      .limit(2000);
+    if (pErr) throw pErr;
+
+    const allPayments = payments || [];
+    const successful = allPayments.filter(p => String(p.status || '').toLowerCase() === 'successful');
+    const pending   = allPayments.filter(p => String(p.status || '').toLowerCase() === 'pending');
+    const totalCollected = successful.reduce((s, p) => s + Number(p.amount || 0), 0);
+
+    // Students
+    const { count: totalStudents } = await supabase
+      .from('students').select('id', { count: 'exact', head: true });
+    const { count: totalStaff } = await supabase
+      .from('staff').select('id', { count: 'exact', head: true });
+
+    // Fee collection by section — sum invoices per section
+    const { data: invoices } = await supabase
+      .from('invoices')
+      .select('amount, status, section, class_name');
+    const { data: classRows } = await supabase
+      .from('classes').select('class_code, class_name, level');
+    const classByName = {};
+    for (const c of classRows || []) if (c.class_name) classByName[c.class_name] = c;
+
+    const sectionTotals = { Nursery: { assigned: 0, collected: 0 }, Primary: { assigned: 0, collected: 0 }, Secondary: { assigned: 0, collected: 0 } };
+    for (const inv of invoices || []) {
+      const cls = classByName[inv.class_name] || null;
+      const sec = inv.section || (cls ? levelToSection(cls.level) : 'other');
+      const bucket = sec === 'nursery' ? 'Nursery' : sec === 'primary' ? 'Primary' : sec === 'secondary' ? 'Secondary' : null;
+      if (!bucket) continue;
+      sectionTotals[bucket].assigned += Number(inv.amount || 0);
+    }
+    for (const p of successful) {
+      const cls = classByName[p.class_name] || null;
+      const sec = cls ? levelToSection(cls.level) : 'other';
+      const bucket = sec === 'nursery' ? 'Nursery' : sec === 'primary' ? 'Primary' : sec === 'secondary' ? 'Secondary' : null;
+      if (bucket) sectionTotals[bucket].collected += Number(p.amount || 0);
+    }
+    const feeCollection = Object.entries(sectionTotals).map(([name, v]) => ({
+      name,
+      collected_amount: v.collected,
+      collected_percent: v.assigned > 0 ? Math.round((v.collected / v.assigned) * 100) : 0
+    }));
+
+    // Outstanding overview — students with any invoice whose paid < amount
+    // We compute per student from payments + invoices (bounded to 2000 students)
+    const { data: studentRows } = await supabase
+      .from('students').select('id, full_name, class').limit(2000);
+    const { data: allInvoiceRows } = await supabase
+      .from('invoices').select('student_id, amount, status');
+    const { data: allPaymentRows } = await supabase
+      .from('payments').select('student_id, amount, status');
+
+    const invByStudent = {}, payByStudent = {};
+    for (const inv of allInvoiceRows || []) {
+      invByStudent[inv.student_id] = (invByStudent[inv.student_id] || 0) + Number(inv.amount || 0);
+    }
+    for (const p of allPaymentRows || []) {
+      if (String(p.status || '').toLowerCase() === 'successful') {
+        payByStudent[p.student_id] = (payByStudent[p.student_id] || 0) + Number(p.amount || 0);
+      }
+    }
+    let outstandingTotal = 0, partial = 0, unpaid = 0;
+    for (const s of studentRows || []) {
+      const inv = invByStudent[s.id] || 0;
+      const paid = payByStudent[s.id] || 0;
+      if (inv > paid) {
+        outstandingTotal++;
+        if (paid > 0) partial++; else unpaid++;
+      }
+    }
+
+    res.json({
+      session: session.name,
+      term: session.term,
+      summary: {
+        total_collected: totalCollected,
+        outstanding_fees: Object.values(sectionTotals).reduce((s, v) => s + (v.assigned - v.collected), 0),
+        payments_received: successful.length,
+        collection_rate: (totalCollected + Object.values(sectionTotals).reduce((s, v) => s + (v.assigned - v.collected), 0)) > 0
+          ? Math.round((totalCollected / (totalCollected + Object.values(sectionTotals).reduce((s, v) => s + (v.assigned - v.collected), 0))) * 1000) / 10
+          : 0
+      },
+      fee_collection: feeCollection,
+      recent_transactions: successful.slice(0, 6).map(p => ({
+        id: p.id,
+        student_name: p.student_name || 'Unknown',
+        payment_type: p.category_name || 'Payment',
+        class_name: p.class_name || '—',
+        amount: Number(p.amount || 0),
+        status: p.status || 'successful'
+      })),
+      outstanding: { total: outstandingTotal, partially_paid: partial, unpaid }
+    });
+  } catch (err) { next(err); }
+});
+
+// ============================================================
+// BURSARY — FEES & PAYMENTS
+// ============================================================
+app.get('/api/bursar/fees-payments', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const session = await bursarCurrentSession();
+    const status = String(req.query?.status || '').trim().toLowerCase();
+    const sessionFilter = String(req.query?.session || '').trim();
+    const q = String(req.query?.q || '').trim().toLowerCase();
+
+    let query = supabase
+      .from('payments')
+      .select('id, reference, student_id, student_name, category_name, class_name, amount, status, method, session, created_at')
+      .order('created_at', { ascending: false })
+      .limit(1000);
+    if (status) query = query.eq('status', status);
+    if (sessionFilter) query = query.eq('session', sessionFilter);
+    const { data: rows, error } = await query;
+    if (error) throw error;
+
+    let items = rows || [];
+    if (q) {
+      items = items.filter(p =>
+        String(p.reference || '').toLowerCase().includes(q) ||
+        String(p.student_name || '').toLowerCase().includes(q) ||
+        String(p.class_name || '').toLowerCase().includes(q)
+      );
+    }
+
+    // Summary — only successful count as collected
+    const { data: allRows } = await supabase.from('payments').select('amount, status');
+    const all = allRows || [];
+    const successful = all.filter(p => String(p.status || '').toLowerCase() === 'successful');
+    const pending    = all.filter(p => String(p.status || '').toLowerCase() === 'pending');
+    const totalCollected = successful.reduce((s, p) => s + Number(p.amount || 0), 0);
+
+    const { data: invRows } = await supabase.from('invoices').select('amount');
+    const totalAssigned = (invRows || []).reduce((s, r) => s + Number(r.amount || 0), 0);
+
+    // Sessions list for the filter dropdown
+    const { data: sessionRows } = await supabase.from('sessions').select('name').order('name', { ascending: false });
+    const sessions = (sessionRows || []).map(s => s.name).filter(Boolean);
+    if (!sessions.includes(session.name) && session.name) sessions.unshift(session.name);
+
+    res.json({
+      session: session.name,
+      term: session.term,
+      sessions,
+      summary: {
+        total_collected: totalCollected,
+        outstanding_fees: Math.max(0, totalAssigned - totalCollected),
+        successful_payments: successful.length,
+        pending_verification: pending.length
+      },
+      transactions: items.map(p => ({
+        id: p.id,
+        reference: p.reference || p.id,
+        student_name: p.student_name || 'Unknown',
+        category_name: p.category_name || 'Payment',
+        class_name: p.class_name || '—',
+        amount: Number(p.amount || 0),
+        status: String(p.status || 'pending').toLowerCase(),
+        method: p.method || '—',
+        created_at: p.created_at
+      }))
+    });
+  } catch (err) { next(err); }
+});
+
+app.get('/api/bursar/fees-payments/export', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const status = String(req.query?.status || '').trim().toLowerCase();
+    const sessionFilter = String(req.query?.session || '').trim();
+    const q = String(req.query?.q || '').trim().toLowerCase();
+
+    let query = supabase.from('payments')
+      .select('reference, student_name, category_name, class_name, amount, status, method, session, created_at')
+      .order('created_at', { ascending: false }).limit(5000);
+    if (status) query = query.eq('status', status);
+    if (sessionFilter) query = query.eq('session', sessionFilter);
+    const { data, error } = await query;
+    if (error) throw error;
+
+    let rows = data || [];
+    if (q) rows = rows.filter(p =>
+      String(p.reference || '').toLowerCase().includes(q) ||
+      String(p.student_name || '').toLowerCase().includes(q));
+
+    const header = ['Reference', 'Student', 'Category', 'Class', 'Amount', 'Status', 'Method', 'Session', 'Date'];
+    const esc = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const csv = [header, ...rows.map(r => [
+      r.reference || '', r.student_name || '', r.category_name || '', r.class_name || '',
+      Number(r.amount || 0), r.status || '', r.method || '', r.session || '',
+      r.created_at ? String(r.created_at).slice(0, 10) : ''
+    ])].map(r => r.map(esc).join(',')).join('\r\n');
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="saint-academy-transactions.csv"');
+    res.status(200).send(csv);
+  } catch (err) { next(err); }
+});
+
+// Record a payment (starts as pending — never counted as collected until verified)
+app.post('/api/bursar/payments', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const b = req.body || {};
+    const student_id = b.student_id;
+    const fee_category_id = b.fee_category_id;
+    const amount = Number(b.amount || 0);
+    const method = String(b.method || 'Cash').trim();
+    const reference = b.reference ? String(b.reference).trim() : null;
+    const note = b.note ? String(b.note).trim() : null;
+
+    if (!student_id) throw badRequest('student_id is required');
+    if (!fee_category_id) throw badRequest('fee_category_id is required');
+    if (!amount || amount <= 0) throw badRequest('amount must be greater than 0');
+
+    // Duplicate reference guard — only if reference provided
+    if (reference) {
+      const { data: dup } = await supabase.from('payments').select('id').ilike('reference', reference).maybeSingle();
+      if (dup) throw badRequest('Duplicate transaction reference');
+    }
+
+    const student = await bursarStudentById(student_id);
+    if (!student) throw notFound('Student not found');
+
+    // Resolve class name
+    let class_name = student.class || null;
+    if (student.class) {
+      const { data: cls } = await supabase.from('classes').select('class_name').eq('class_code', student.class).maybeSingle();
+      if (cls?.class_name) class_name = cls.class_name;
+    }
+
+    // Resolve category name
+    let category_name = null;
+    {
+      const { data: cat } = await supabase.from('fee_categories').select('name').eq('id', fee_category_id).maybeSingle();
+      if (cat?.name) category_name = cat.name;
+    }
+
+    const session = await bursarCurrentSession();
+
+    const payload = {
+      student_id,
+      student_name: student.full_name || null,
+      class_name,
+      fee_category_id,
+      category_name,
+      amount,
+      method,
+      reference: reference || `SA-TXN-${Date.now()}`,
+      note,
+      status: 'pending',
+      session: session.name,
+      recorded_by: req.staff?.full_name || 'Bursar',
+      created_at: new Date().toISOString()
+    };
+
+    const { data, error } = await supabase.from('payments').insert(payload).select().single();
+    if (error) throw error;
+
+    res.status(201).json({ ok: true, message: 'Payment recorded', payment: data });
+  } catch (err) { next(err); }
+});
+
+app.get('/api/bursar/payments/:id', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const { data, error } = await supabase.from('payments').select('*').eq('id', req.params.id).maybeSingle();
+    if (error) throw error;
+    if (!data) throw notFound('Payment not found');
+    res.json(data);
+  } catch (err) { next(err); }
+});
+
+app.post('/api/bursar/payments/:id/verify', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const { data: row } = await supabase.from('payments').select('*').eq('id', req.params.id).maybeSingle();
+    if (!row) throw notFound('Payment not found');
+    if (String(row.status || '').toLowerCase() === 'successful') throw badRequest('Payment already verified');
+
+    const { data, error } = await supabase.from('payments')
+      .update({
+        status: 'successful',
+        verified_by: req.staff?.full_name || 'Bursar',
+        verified_at: new Date().toISOString()
+      })
+      .eq('id', req.params.id).select().single();
+    if (error) throw error;
+    res.json({ ok: true, message: 'Payment verified', payment: data });
+  } catch (err) { next(err); }
+});
+
+app.post('/api/bursar/payments/:id/reject', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const reason = String(req.body?.reason || '').trim();
+    if (!reason) throw badRequest('Rejection reason is required');
+
+    const { data: row } = await supabase.from('payments').select('*').eq('id', req.params.id).maybeSingle();
+    if (!row) throw notFound('Payment not found');
+    if (String(row.status || '').toLowerCase() === 'successful') throw badRequest('Verified payments cannot be rejected');
+
+    const { data, error } = await supabase.from('payments')
+      .update({
+        status: 'rejected',
+        rejection_reason: reason,
+        rejected_by: req.staff?.full_name || 'Bursar',
+        rejected_at: new Date().toISOString()
+      })
+      .eq('id', req.params.id).select().single();
+    if (error) throw error;
+    res.json({ ok: true, message: 'Payment rejected', payment: data });
+  } catch (err) { next(err); }
+});
+
+app.get('/api/bursar/payments/:id/receipt', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const { data: row } = await supabase.from('payments').select('*').eq('id', req.params.id).maybeSingle();
+    if (!row) throw notFound('Payment not found');
+    if (String(row.status || '').toLowerCase() !== 'successful') throw badRequest('Receipts can only be issued for verified payments');
+
+    let url = row.receipt_url || null;
+    if (!url) {
+      // Try to find an existing receipt row
+      const { data: rec } = await supabase.from('receipts').select('*').eq('payment_id', row.id).maybeSingle();
+      if (rec?.url) url = rec.url;
+    }
+    if (!url) throw notFound('Receipt not generated yet');
+    res.json({ receipt_url: url });
+  } catch (err) { next(err); }
+});
+
+// ============================================================
+// BURSARY — STUDENTS' ACCOUNTS
+// ============================================================
+app.get('/api/bursar/student-accounts', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const session = await bursarCurrentSession();
+    const statusFilter = String(req.query?.status || '').trim().toLowerCase();
+    const sectionFilter = String(req.query?.section || '').trim().toLowerCase();
+    const classFilter = String(req.query?.class_id || '').trim();
+    const q = String(req.query?.q || '').trim().toLowerCase();
+
+    const { data: students, error } = await supabase
+      .from('students')
+      .select('id, full_name, admission_no, class, level, status')
+      .order('full_name').limit(2000);
+    if (error) throw error;
+
+    const { data: classRows } = await supabase.from('classes').select('id, class_code, class_name, level');
+    const classByCode = {};
+    for (const c of classRows || []) if (c.class_code) classByCode[c.class_code] = c;
+
+    const { data: invRows } = await supabase.from('invoices').select('student_id, amount');
+    const { data: payRows } = await supabase.from('payments').select('student_id, amount, status');
+    const invBy = {}, payBy = {};
+    for (const i of invRows || []) invBy[i.student_id] = (invBy[i.student_id] || 0) + Number(i.amount || 0);
+    for (const p of payRows || []) {
+      if (String(p.status || '').toLowerCase() === 'successful') {
+        payBy[p.student_id] = (payBy[p.student_id] || 0) + Number(p.amount || 0);
+      }
+    }
+
+    let list = (students || []).map(s => {
+      const cls = classByCode[s.class] || null;
+      const total = invBy[s.id] || 0;
+      const paid = payBy[s.id] || 0;
+      const balance = Math.max(0, total - paid);
+      const status = balance <= 0 ? 'paid' : (paid > 0 ? 'partial' : 'unpaid');
+      return {
+        id: s.id,
+        full_name: s.full_name,
+        admission_number: s.admission_no || '',
+        class_name: cls?.class_name || s.class || '—',
+        section_name: cls ? levelToSection(cls.level) : (s.level || ''),
+        total_fees: total,
+        total_paid: paid,
+        balance,
+        _status: status
+      };
+    });
+
+    if (q) list = list.filter(x =>
+      String(x.full_name || '').toLowerCase().includes(q) ||
+      String(x.admission_number || '').toLowerCase().includes(q));
+    if (statusFilter) list = list.filter(x => x._status === statusFilter);
+    if (sectionFilter) list = list.filter(x => String(x.section_name || '').toLowerCase() === sectionFilter);
+    if (classFilter) {
+      const cls = classByCode[classFilter] || (classRows || []).find(c => c.id === classFilter);
+      if (cls) list = list.filter(x => x.class_name === cls.class_name);
+    }
+
+    const summary = {
+      total: list.length,
+      fully_paid: list.filter(x => x._status === 'paid').length,
+      partially_paid: list.filter(x => x._status === 'partial').length,
+      unpaid: list.filter(x => x._status === 'unpaid').length
+    };
+
+    const filters = {
+      sections: [...new Set((classRows || []).map(c => levelToSection(c.level)).filter(Boolean))].map(id => ({ id, name: id.charAt(0).toUpperCase() + id.slice(1) })),
+      classes: (classRows || []).map(c => ({ id: c.id, code: c.class_code, name: c.class_name }))
+    };
+
+    res.json({
+      session: session.name,
+      term: session.term,
+      summary,
+      filters,
+      accounts: list.map(({ _status, ...rest }) => rest)
+    });
+  } catch (err) { next(err); }
+});
+
+app.get('/api/bursar/student-accounts/:id', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const session = await bursarCurrentSession();
+    const student = await bursarStudentById(req.params.id);
+    if (!student) throw notFound('Student not found');
+
+    let class_name = student.class || null, section_name = student.level || '';
+    if (student.class) {
+      const { data: cls } = await supabase.from('classes').select('class_name, level').eq('class_code', student.class).maybeSingle();
+      if (cls) { class_name = cls.class_name || class_name; section_name = levelToSection(cls.level); }
+    }
+
+    let parent = null;
+    if (student.parent_id) {
+      const { data: p } = await supabase.from('parents')
+        .select('id, full_name, primary_phone, email, relationship').eq('id', student.parent_id).maybeSingle();
+      if (p) parent = p;
+    }
+
+    const invBy = await bursarStudentFees(student.id, session.name);
+    const payTotals = await bursarStudentTotals(student.id, session.name);
+    const total = invBy.total;
+    const paid = payTotals.paid;
+    const balance = Math.max(0, total - paid);
+
+    // Payment history
+    const { data: history } = await supabase.from('payments')
+      .select('id, reference, amount, method, category_name, status, created_at')
+      .eq('student_id', student.id).order('created_at', { ascending: false }).limit(100);
+
+    // Documents (invoices + receipts)
+    const docs = [];
+    for (const inv of invBy.rows || []) {
+      docs.push({
+        id: inv.id || `inv-${docs.length}`,
+        type: 'invoice',
+        title: `Invoice ${inv.reference || inv.id || ''}`.trim(),
+        subtitle: inv.created_at ? String(inv.created_at).slice(0, 10) : (inv.session || ''),
+        url: inv.url || null
+      });
+    }
+    const { data: receipts } = await supabase.from('receipts')
+      .select('id, url, created_at, reference').eq('student_id', student.id).limit(50);
+    for (const r of receipts || []) {
+      docs.push({
+        id: r.id, type: 'receipt',
+        title: `Receipt ${r.reference || r.id}`,
+        subtitle: r.created_at ? String(r.created_at).slice(0, 10) : '',
+        url: r.url || null
+      });
+    }
+
+    res.json({
+      student: {
+        id: student.id,
+        full_name: student.full_name,
+        admission_number: student.admission_no || '',
+        class_name: class_name || '—',
+        section_name: section_name || '—',
+        photo_url: student.photo_url ? await toSignedUrl(student.photo_url, 'student-photos') : null,
+        parent_name: parent?.full_name || '—',
+        parent_phone: parent?.primary_phone || '—',
+        parent_email: parent?.email || '',
+        total_fees: total,
+        total_paid: paid,
+        balance
+      },
+      fee_breakdown: (invBy.rows || []).map(r => ({
+        name: r.category_name || r.description || 'Fee',
+        amount: Number(r.amount || 0)
+      })),
+      payment_history: (history || []).map(p => ({
+        id: p.id,
+        reference: p.reference || p.id,
+        amount: Number(p.amount || 0),
+        method: p.method || '—',
+        category_name: p.category_name || 'Payment',
+        status: p.status || 'pending',
+        created_at: p.created_at
+      })),
+      documents: docs
+    });
+  } catch (err) { next(err); }
+});
+
+app.post('/api/bursar/students/:id/invoice', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const student = await bursarStudentById(req.params.id);
+    if (!student) throw notFound('Student not found');
+
+    const session = await bursarCurrentSession();
+    const amount = Number(req.body?.amount || 0);
+
+    const payload = {
+      student_id: student.id,
+      student_name: student.full_name,
+      class_name: student.class || null,
+      session: req.body?.session || session.name,
+      term: req.body?.term || session.term,
+      fee_category_id: req.body?.fee_category_id || null,
+      amount,
+      due_date: req.body?.due_date || null,
+      note: req.body?.note || null,
+      status: 'issued',
+      reference: `SA-INV-${Date.now()}`,
+      created_by: req.staff?.full_name || 'Bursar',
+      created_at: new Date().toISOString()
+    };
+
+    const { data, error } = await supabase.from('invoices').insert(payload).select().single();
+    if (error) throw error;
+
+    res.status(201).json({ ok: true, invoice: data, invoice_url: data.url || null });
+  } catch (err) { next(err); }
+});
+
+app.get('/api/bursar/students/:id/statement', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const student = await bursarStudentById(req.params.id);
+    if (!student) throw notFound('Student not found');
+
+    const session = await bursarCurrentSession();
+    const invTotals = await bursarStudentFees(student.id, session.name);
+    const payTotals = await bursarStudentTotals(student.id, session.name);
+
+    // Build a simple CSV statement on the fly and return as download_url data URI
+    const lines = [
+      'Saint Academy — Student Financial Statement',
+      `Student,${student.full_name}`,
+      `Admission No,${student.admission_no || ''}`,
+      `Session,${session.name} ${session.term}`,
+      `Total Fees,${invTotals.total}`,
+      `Total Paid,${payTotals.paid}`,
+      `Balance,${Math.max(0, invTotals.total - payTotals.paid)}`
+    ].join('\r\n');
+    const dataUri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(lines);
+
+    res.json({ statement_url: dataUri });
+  } catch (err) { next(err); }
+});
+
+// ============================================================
+// BURSARY — FINANCIAL RECORDS
+// ============================================================
+app.get('/api/bursar/financial-records', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const session = await bursarCurrentSession();
+    const statusFilter = String(req.query?.status || '').trim().toLowerCase();
+    const typeFilter = String(req.query?.type || '').trim().toLowerCase();
+    const q = String(req.query?.q || '').trim().toLowerCase();
+
+    const { data: invoices } = await supabase.from('invoices')
+      .select('id, reference, student_name, amount, status, created_at, session')
+      .order('created_at', { ascending: false }).limit(500);
+    const { data: receipts } = await supabase.from('receipts')
+      .select('id, reference, student_name, amount, status, created_at, session')
+      .order('created_at', { ascending: false }).limit(500);
+
+    let items = [
+      ...(invoices || []).map(i => ({ ...i, type: 'invoice' })),
+      ...(receipts || []).map(r => ({ ...r, type: 'receipt' }))
+    ];
+    items.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+
+    if (statusFilter) items = items.filter(x => String(x.status || '').toLowerCase() === statusFilter);
+    if (typeFilter) items = items.filter(x => x.type === typeFilter);
+    if (q) items = items.filter(x =>
+      String(x.reference || '').toLowerCase().includes(q) ||
+      String(x.student_name || '').toLowerCase().includes(q));
+
+    const { data: payRows } = await supabase.from('payments').select('amount, status');
+    const income = (payRows || []).filter(p => String(p.status || '').toLowerCase() === 'successful')
+      .reduce((s, p) => s + Number(p.amount || 0), 0);
+    const { data: invAll } = await supabase.from('invoices').select('amount');
+    const totalAssigned = (invAll || []).reduce((s, i) => s + Number(i.amount || 0), 0);
+
+    const { data: sessionRows } = await supabase.from('sessions').select('name').order('name', { ascending: false });
+    const { data: classRows } = await supabase.from('classes').select('id, class_code, class_name, level');
+
+    res.json({
+      session: session.name,
+      term: session.term,
+      filters: {
+        sessions: (sessionRows || []).map(s => s.name).filter(Boolean),
+        terms: ['1st Term', '2nd Term', '3rd Term'],
+        sections: [...new Set((classRows || []).map(c => levelToSection(c.level)).filter(Boolean))].map(id => ({ id, name: id.charAt(0).toUpperCase() + id.slice(1) }))
+      },
+      summary: {
+        invoices_generated: (invoices || []).length,
+        receipts_issued: (receipts || []).length,
+        total_income: income,
+        outstanding_fees: Math.max(0, totalAssigned - income)
+      },
+      documents: items.map(d => ({
+        id: d.id,
+        reference: d.reference || d.id,
+        type: d.type,
+        status: d.status || (d.type === 'receipt' ? 'issued' : 'issued'),
+        student_name: d.student_name || 'Unknown',
+        amount: Number(d.amount || 0),
+        created_at: d.created_at
+      }))
+    });
+  } catch (err) { next(err); }
+});
+
+app.post('/api/bursar/invoices', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const b = req.body || {};
+    if (!b.student_id) throw badRequest('student_id is required');
+    const student = await bursarStudentById(b.student_id);
+    if (!student) throw notFound('Student not found');
+
+    const payload = {
+      student_id: student.id,
+      student_name: student.full_name,
+      class_name: student.class || null,
+      session: b.session || null,
+      term: b.term || null,
+      fee_category_id: b.fee_category_id || null,
+      amount: Number(b.amount || 0),
+      due_date: b.due_date || null,
+      note: b.note || null,
+      status: 'issued',
+      reference: `SA-INV-${Date.now()}`,
+      created_by: req.staff?.full_name || 'Bursar',
+      created_at: new Date().toISOString()
+    };
+    const { data, error } = await supabase.from('invoices').insert(payload).select().single();
+    if (error) throw error;
+    res.status(201).json({ ok: true, invoice: data, invoice_url: data.url || null });
+  } catch (err) { next(err); }
+});
+
+app.post('/api/bursar/receipts', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const b = req.body || {};
+    if (!b.payment_id) throw badRequest('payment_id is required');
+
+    const { data: payment } = await supabase.from('payments').select('*').eq('id', b.payment_id).maybeSingle();
+    if (!payment) throw notFound('Payment not found');
+    if (String(payment.status || '').toLowerCase() !== 'successful') {
+      throw badRequest('Receipts can only be issued for verified payments');
+    }
+
+    const payload = {
+      payment_id: payment.id,
+      student_id: payment.student_id,
+      student_name: payment.student_name,
+      amount: Number(payment.amount || 0),
+      reference: `SA-RCP-${Date.now()}`,
+      status: 'issued',
+      note: b.note || null,
+      created_by: req.staff?.full_name || 'Bursar',
+      created_at: new Date().toISOString()
+    };
+    const { data, error } = await supabase.from('receipts').insert(payload).select().single();
+    if (error) throw error;
+    res.status(201).json({ ok: true, receipt: data, receipt_url: data.url || null });
+  } catch (err) { next(err); }
+});
+
+app.get('/api/bursar/documents/:id', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const id = req.params.id;
+    // Try invoice first, then receipt
+    let { data: inv } = await supabase.from('invoices').select('*').eq('id', id).maybeSingle();
+    if (inv) return res.json({ download_url: inv.url || null });
+    let { data: rec } = await supabase.from('receipts').select('*').eq('id', id).maybeSingle();
+    if (rec) return res.json({ download_url: rec.url || null });
+    throw notFound('Document not found');
+  } catch (err) { next(err); }
+});
+
+// Reports — generic handler supporting income / outstanding / collection
+app.get('/api/bursar/reports/:report', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const report = String(req.params.report || '').toLowerCase();
+    const format = String(req.query?.format || 'csv').toLowerCase();
+    const sessionFilter = String(req.query?.session || '').trim();
+    const sectionFilter = String(req.query?.section || '').trim().toLowerCase();
+
+    const { data: payRows } = await supabase.from('payments')
+      .select('id, student_name, class_name, amount, status, session, created_at, category_name');
+    const rows = payRows || [];
+
+    let filtered = rows;
+    if (sessionFilter) filtered = filtered.filter(r => !r.session || r.session === sessionFilter);
+    if (sectionFilter) {
+      const { data: classRows } = await supabase.from('classes').select('class_name, level');
+      const allowed = new Set((classRows || []).filter(c => levelToSection(c.level) === sectionFilter).map(c => c.class_name));
+      filtered = filtered.filter(r => allowed.has(r.class_name));
+    }
+
+    let headers = [], csvRows = [];
+    if (report === 'income') {
+      headers = ['Student', 'Class', 'Category', 'Amount', 'Status', 'Date'];
+      const success = filtered.filter(r => String(r.status || '').toLowerCase() === 'successful');
+      csvRows = success.map(r => [r.student_name || '', r.class_name || '', r.category_name || '', Number(r.amount || 0), r.status || '', r.created_at ? String(r.created_at).slice(0, 10) : '']);
+    } else if (report === 'outstanding') {
+      headers = ['Student', 'Class', 'Amount', 'Status', 'Date'];
+      const pending = filtered.filter(r => String(r.status || '').toLowerCase() !== 'successful');
+      csvRows = pending.map(r => [r.student_name || '', r.class_name || '', Number(r.amount || 0), r.status || '', r.created_at ? String(r.created_at).slice(0, 10) : '']);
+    } else if (report === 'collection') {
+      headers = ['Class', 'Collected'];
+      const byClass = {};
+      for (const r of filtered) {
+        if (String(r.status || '').toLowerCase() !== 'successful') continue;
+        byClass[r.class_name || '—'] = (byClass[r.class_name || '—'] || 0) + Number(r.amount || 0);
+      }
+      csvRows = Object.entries(byClass).map(([k, v]) => [k, v]);
+    } else {
+      throw badRequest('Unknown report type');
+    }
+
+    const esc = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const csv = [headers, ...csvRows].map(r => r.map(esc).join(',')).join('\r\n');
+    const dataUri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+
+    res.json({ download_url: dataUri, report, format });
+  } catch (err) { next(err); }
+});
+
+// ============================================================
+// BURSARY — SHARED LOOKUPS (students, categories, classes)
+// ============================================================
+app.get('/api/bursar/students', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const pageSize = Math.min(500, Math.max(1, parseInt(req.query?.page_size || '100', 10) || 100));
+    const { data, error } = await supabase
+      .from('students')
+      .select('id, full_name, admission_no, class')
+      .order('full_name').limit(pageSize);
+    if (error) throw error;
+    res.json({ items: (data || []).map(s => ({ id: s.id, full_name: s.full_name, admission_number: s.admission_no, class_name: s.class || '' })) });
+  } catch (err) { next(err); }
+});
+
+app.get('/api/bursar/fee-categories', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const { data, error } = await supabase.from('fee_categories').select('id, name').order('name');
+    if (error) throw error;
+    res.json({ items: data || [] });
+  } catch (err) { next(err); }
+});
+
+app.get('/api/bursar/classes', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const { data, error } = await supabase.from('classes').select('id, class_code, class_name, level').order('class_name');
+    if (error) throw error;
+    res.json(data || []);
+  } catch (err) { next(err); }
+});
+
+// ============================================================
+// BURSARY — PROFILE
+// ============================================================
+app.get('/api/bursar/profile', requireBursaryAuth, (req, res) => {
+  const s = req.staff || {};
+  res.json({
+    id: s.id,
+    full_name: s.full_name || 'Bursar',
+    email: s.email || '',
+    phone: s.primary_phone || '',
+    role: s.role || 'Bursar',
+    avatar_url: s.avatar_url || null
+  });
+});
+
+app.put('/api/bursar/profile', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const b = req.body || {};
+    const updates = {};
+    if (b.full_name !== undefined) updates.full_name = b.full_name;
+    if (b.phone !== undefined) updates.primary_phone = b.phone;
+    if (b.email !== undefined) updates.email = b.email;
+    if (Object.keys(updates).length === 0) throw badRequest('No valid fields provided');
+
+    const { data, error } = await supabase.from('staff').update(updates).eq('id', req.staffId).select().single();
+    if (error) throw error;
+    res.json({ ok: true, message: 'Profile updated', profile: sanitizeStaff(data) });
+  } catch (err) { next(err); }
+});
+
+app.post('/api/bursar/profile/change-password', requireBursaryAuth, async (req, res, next) => {
+  try {
+    const b = req.body || {};
+    if (!b.current_password || !b.new_password) throw badRequest('current_password and new_password are required');
+    if (b.new_password !== b.confirm_password) throw badRequest('Passwords do not match');
+
+    const { data: row } = await supabase.from('staff').select('password_hash').eq('id', req.staffId).maybeSingle();
+    if (!row) throw notFound('Staff not found');
+    const ok = await verifyDbPassword(b.current_password, row.password_hash);
+    if (!ok) throw unauthorized('Current password is incorrect');
+
+    const password_hash = await hashDbPassword(b.new_password);
+    const { error } = await supabase.from('staff').update({ password_hash }).eq('id', req.staffId);
+    if (error) throw error;
+    res.json({ ok: true, message: 'Password changed' });
+  } catch (err) { next(err); }
+});
+
+app.post('/api/bursar/profile/avatar', requireBursaryAuth, upload.single('file'), async (req, res, next) => {
+  try {
+    if (!req.file) throw badRequest('file is required');
+    const ext = (req.file.originalname.split('.').pop() || 'png').toLowerCase();
+    const path = `bursar-${req.staffId}-${Date.now()}.${ext}`;
+    const { error: upErr } = await supabase.storage.from('avatars').upload(path, req.file.buffer, { contentType: req.file.mimetype, upsert: true });
+    if (upErr) throw upErr;
+    const url = await signedUrlFor('avatars', path, 60 * 60 * 24 * 365);
+    await supabase.from('staff').update({ avatar_url: url }).eq('id', req.staffId);
+    res.json({ ok: true, avatar_url: url });
+  } catch (err) { next(err); }
+});
+
+// ============================================================
 // ADMIN — REPORTS & ANALYTICS
 // ============================================================
 app.get('/api/admin/reports/overview', requireAdminAuth, async (req, res, next) => {
