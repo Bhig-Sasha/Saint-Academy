@@ -379,49 +379,6 @@
       color: var(--cyan);
       margin-bottom: .15rem;
     }
-    .panel-sub {
-      font-size: .78rem;
-      color: var(--muted);
-      margin-top: .15rem;
-    }
-
-    /* ── Fee Structure section with button ABOVE the card ── */
-    .fs-section-wrap {
-      margin-bottom: 1.25rem;
-    }
-    .fs-section-toolbar {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: .75rem;
-      flex-wrap: wrap;
-      margin-bottom: .85rem;
-    }
-    .fs-section-heading {
-      min-width: 0;
-    }
-    .fs-section-toolbar .panel-eyebrow {
-      margin-bottom: .15rem;
-    }
-    .fs-section-toolbar h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -.01em;
-      line-height: 1.2;
-      margin: 0;
-    }
-    .fs-section-toolbar .sub {
-      font-size: .78rem;
-      color: var(--muted);
-      margin-top: .15rem;
-    }
-    .fs-section-toolbar .toolbar-actions {
-      display: flex;
-      align-items: center;
-      gap: .5rem;
-      flex-shrink: 0;
-    }
 
     .btn {
       font-size: .8rem; font-weight: 600;
@@ -449,23 +406,25 @@
     .btn-danger:hover { background: #9A2F2F; }
     .btn-sm { font-size: .74rem; padding: .36rem .7rem; border-radius: 8px; }
 
-    /* ── Fee Structure card (the panel body) ──────────── */
-    .fs-card-panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.35rem;
-      min-width: 0;
-      transition: box-shadow .35s var(--ease), border-color .35s var(--ease);
+    /* ── Fee Structure toolbar (button above summary) ── */
+    .fs-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: .5rem;
+      margin-bottom: .85rem;
+      flex-wrap: wrap;
     }
-    .fs-card-panel:hover { border-color: #D2DFEE; box-shadow: 0 12px 26px -18px rgba(20,43,74,.24); }
 
+    /* ── Fee Structure summary cards ──────────────────── */
     .fs-summary {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1rem;
       margin-bottom: 1.25rem;
     }
+    .fs-summary:empty { display: none; margin-bottom: 0; }
+
     .fs-card {
       background: #FAFBFD;
       border: 1px solid var(--border);
@@ -1283,16 +1242,14 @@
       .stat-label { font-size: .7rem; line-height: 1.4; }
       .stat-value { font-size: 1.4rem; margin-top: .15rem; }
       .panel { padding: 1rem; border-radius: 15px; }
-      .fs-card-panel { padding: 1rem; border-radius: 15px; }
       .fs-summary { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; }
       .class-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .fee-item-row { grid-template-columns: 1fr 110px 36px; }
       .detail-grid { grid-template-columns: 1fr; }
       .modal { padding: 1.2rem; }
-      .fs-section-toolbar { flex-direction: column; align-items: flex-start; }
-      .fs-section-toolbar .toolbar-actions { width: 100%; }
-      .fs-section-toolbar .toolbar-actions .btn { width: 100%; justify-content: center; }
+      .fs-toolbar { justify-content: stretch; }
+      .fs-toolbar .btn { width: 100%; justify-content: center; }
       .footer { margin-top: 1.3rem; padding-top: 1rem; font-size: .72rem; text-align: center; }
       .toast-wrap { left: .75rem; right: .75rem; bottom: .75rem; }
       .toast { max-width: none; }
@@ -1308,7 +1265,7 @@
     @media (max-width: 360px) {
       .main { padding: .75rem .65rem calc(1.75rem + env(safe-area-inset-bottom, 0px)); }
       .mobile-brand { font-size: .86rem; }
-      .panel, .fs-card-panel { padding: .85rem; }
+      .panel { padding: .85rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1435,29 +1392,20 @@
         </div>
       </section>
 
-      <!-- 2. Fee Structure Management — button ABOVE the card -->
-      <div class="fs-section-wrap reveal" style="--i:4" aria-label="Fee structure management">
-        <div class="fs-section-toolbar">
-          <div class="fs-section-heading">
-            <div class="panel-eyebrow">Configuration</div>
-            <h2>Fee Structure Management</h2>
-            <div class="sub">Create and manage school fees, additional charges and payment requirements for each class.</div>
-          </div>
-          <div class="toolbar-actions">
-            <button class="btn btn-primary" id="createFeeStructureBtn"><i class="fa-solid fa-plus"></i> Create Fee Structure</button>
-          </div>
+      <!-- 2. Fee Structure: button above summary card -->
+      <div class="reveal" style="--i:4" aria-label="Fee structure management">
+        <div class="fs-toolbar">
+          <button class="btn btn-primary" id="createFeeStructureBtn">
+            <i class="fa-solid fa-plus"></i> Create Fee Structure
+          </button>
         </div>
 
-        <div class="fs-card-panel">
-          <!-- Section summary cards -->
-          <div class="fs-summary" id="fsSummary">
-            <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i>Loading fee structures…</div>
-          </div>
+        <!-- Section summary cards (only shown when data exists) -->
+        <div class="fs-summary" id="fsSummary"></div>
 
-          <!-- Existing structures list -->
-          <div class="fs-list" id="fsList">
-            <div class="empty-state"><i class="fa-regular fa-file-invoice"></i>No fee structures yet.</div>
-          </div>
+        <!-- Existing structures list -->
+        <div class="panel" style="margin-bottom:1.25rem;">
+          <div class="fs-list" id="fsList"></div>
         </div>
       </div>
 
@@ -1785,8 +1733,10 @@
     const listEl = $('fsList');
 
     if (feeStructures.length === 0) {
-      summaryEl.innerHTML = '<div class="empty-state"><i class="fa-regular fa-file-invoice"></i>No fee structures yet. Click "Create Fee Structure" to add one.</div>';
-      listEl.innerHTML = '';
+      // Hide summary cards entirely — no empty state text
+      summaryEl.innerHTML = '';
+      // Show a minimal empty message only inside the list panel
+      listEl.innerHTML = '<div class="empty-state"><i class="fa-regular fa-file-invoice"></i>No fee structures yet. Click "Create Fee Structure" to add one.</div>';
       return;
     }
 
@@ -2210,7 +2160,6 @@
   $('fsList').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-fs-id]');
     if (!btn) return;
-    const id = btn.dataset.fsId;
     toast('Edit fee structure coming soon.', 'ok');
   });
 
