@@ -53,7 +53,14 @@ export default defineConfig({
         adminCalendar:       resolve(__dirname, 'public/admin/ad-calendar.html'),
         adminReports:        resolve(__dirname, 'public/admin/ad-reports.html'),
         adminUsers:          resolve(__dirname, 'public/admin/ad-users.html'),
-        adminProfile:        resolve(__dirname, 'public/admin/ad-profile.html')
+        adminProfile:        resolve(__dirname, 'public/admin/ad-profile.html'),
+
+        // Bursary Portal
+        bursaryDashboard:    resolve(__dirname, 'public/auth/au-home.html'),
+        bursaryPayments:     resolve(__dirname, 'public/auth/au-payment.html'),
+        bursaryProfile:      resolve(__dirname, 'public/auth/au-profile.html'),
+        bursaryRecords:      resolve(__dirname, 'public/auth/au-record.html'),
+        bursaryStudents:     resolve(__dirname, 'public/auth/au-student.html')
       }
     }
   }

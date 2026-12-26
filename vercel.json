@@ -46,7 +46,13 @@
     { "source": "/admin/calendar", "destination": "/admin/ad-calendar.html" },
     { "source": "/admin/reports", "destination": "/admin/ad-reports.html" },
     { "source": "/admin/users", "destination": "/admin/ad-users.html" },
-    { "source": "/admin/profile", "destination": "/admin/ad-profile.html" }
+    { "source": "/admin/profile", "destination": "/admin/ad-profile.html" },
+
+    { "source": "/auth/home", "destination": "/auth/au-home.html" },
+    { "source": "/auth/payment", "destination": "/auth/au-payment.html" },
+    { "source": "/auth/profile", "destination": "/auth/au-profile.html" },
+    { "source": "/auth/record", "destination": "/auth/au-record.html" },
+    { "source": "/auth/student", "destination": "/auth/au-student.html" }
   ],
   "redirects": [],
   "headers": [
@@ -78,7 +84,7 @@
       ]
     },
     {
-      "source": "/bursary/(.*)",
+      "source": "/auth/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "no-store, max-age=0" }
       ]
