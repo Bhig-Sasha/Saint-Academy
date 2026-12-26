@@ -420,104 +420,6 @@
     }
     .panel-title { font-weight: 700; color: var(--navy); font-size: 1rem; }
 
-    /* ── Protected Owner section ──────────────────────── */
-    .owner-banner {
-      background: linear-gradient(135deg, #FFFBF0, #FFF6E0);
-      border: 1px solid var(--warn-border);
-      border-radius: 16px;
-      padding: 1.35rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .owner-banner::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--warn-border), #F6C343);
-    }
-    .owner-head {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .owner-avatar {
-      width: 52px; height: 52px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--warn-border), #F6C343);
-      color: #7A5A00;
-      display: grid; place-items: center;
-      font-size: 1.2rem;
-      flex-shrink: 0;
-      box-shadow: 0 6px 14px -6px rgba(246,195,67,.55);
-    }
-    .owner-body { flex: 1; min-width: 0; }
-    .owner-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: .35rem;
-      font-size: .66rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      padding: .22rem .6rem;
-      border-radius: 99px;
-      background: #FFF3CD;
-      border: 1px solid var(--warn-border);
-      color: var(--warn);
-      margin-bottom: .5rem;
-    }
-    .owner-name {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.2;
-      margin-bottom: .15rem;
-    }
-    .owner-email {
-      font-size: .84rem;
-      color: var(--muted);
-      margin-bottom: .35rem;
-    }
-    .owner-sub {
-      font-size: .76rem;
-      color: var(--muted);
-      display: flex;
-      gap: .75rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .owner-sub span { display: inline-flex; align-items: center; gap: .3rem; }
-    .owner-status {
-      display: inline-flex;
-      align-items: center;
-      gap: .3rem;
-      font-size: .68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      padding: .22rem .6rem;
-      border-radius: 99px;
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-border);
-      color: var(--ok);
-      white-space: nowrap;
-    }
-    .owner-notice {
-      margin-top: 1rem;
-      padding: .85rem 1rem;
-      background: #fff;
-      border: 1px solid var(--warn-border);
-      border-radius: 10px;
-      font-size: .82rem;
-      color: var(--warn);
-      display: flex;
-      gap: .6rem;
-      align-items: flex-start;
-    }
-    .owner-notice i { font-size: .9rem; flex-shrink: 0; margin-top: .1rem; }
-
     /* ── Filters ──────────────────────────────────────── */
     .filters-row {
       display: flex;
@@ -568,21 +470,6 @@
     }
     .search-input::placeholder { color: #9AA9BD; }
     .search-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(52,120,200,.12); }
-
-    .filter-select {
-      padding: .42rem .75rem;
-      font-size: .78rem;
-      font-weight: 500;
-      color: var(--text);
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      cursor: pointer;
-      transition: border-color .18s, box-shadow .18s;
-      min-width: 120px;
-    }
-    .filter-select:hover { border-color: var(--cyan-border); }
-    .filter-select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(52,120,200,.12); }
 
     /* ── User directory ───────────────────────────────── */
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -1135,31 +1022,6 @@
         </div>
       </section>
 
-      <!-- Protected School Owner Account -->
-      <section class="reveal" style="--i:5" aria-label="Protected School Owner account">
-        <div class="owner-banner">
-          <div class="owner-head">
-            <div class="owner-avatar"><i class="fa-solid fa-crown"></i></div>
-            <div class="owner-body">
-              <div class="owner-tag"><i class="fa-solid fa-shield-halved"></i> Protected</div>
-              <div class="owner-name" id="ownerName">School Owner</div>
-              <div class="owner-email" id="ownerEmail">—</div>
-              <div class="owner-sub">
-                <span><i class="fa-solid fa-star"></i> Primary account · Full ownership</span>
-                <span class="owner-status"><i class="fa-solid fa-circle-check"></i> Active</span>
-              </div>
-            </div>
-          </div>
-          <div class="owner-notice">
-            <i class="fa-solid fa-lock"></i>
-            <div>
-              <strong>Permanently protected account.</strong>
-              This account cannot be edited, deleted, deactivated or removed by any user — including another administrator.
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- User Directory -->
       <section class="panel reveal" style="--i:6" aria-label="User directory">
         <div class="panel-header">
@@ -1173,11 +1035,6 @@
             <button class="filter-tab" data-filter="parents" role="tab" aria-selected="false">Parents</button>
             <button class="filter-tab" data-filter="admins" role="tab" aria-selected="false">Administrators</button>
           </div>
-          <select class="filter-select" id="filterStatus" aria-label="Filter by status">
-            <option value="">All Statuses</option>
-            <option value="Active">Active</option>
-            <option value="Inactive">Inactive</option>
-          </select>
         </div>
         <div class="table-wrap">
           <table class="data-table">
@@ -1369,16 +1226,8 @@
 
   // ── State ──────────────────────────────────────────────
   let currentFilter = 'all';
-  let currentStatus = '';
   let searchQuery = '';
   let usersCache = [];
-
-  // ── Render protected owner ─────────────────────────────
-  function renderOwner(owner) {
-    if (!owner) return;
-    $('ownerName').textContent = owner.full_name || 'School Owner';
-    $('ownerEmail').textContent = owner.email || '—';
-  }
 
   // ── Role display helpers ───────────────────────────────
   function rolePill(role, isOwner, isAdmin, isParent) {
@@ -1447,12 +1296,10 @@
     try {
       const params = new URLSearchParams();
       if (currentFilter !== 'all') params.set('filter', currentFilter);
-      if (currentStatus) params.set('status', currentStatus);
       if (searchQuery) params.set('q', searchQuery);
 
       const data = await api(`/api/admin/users?${params.toString()}`);
       usersCache = data.users || [];
-      renderOwner(data.owner || null);
       renderUsers(usersCache);
       renderStats(data.stats || {});
       $('main').classList.add('loaded');
@@ -1480,7 +1327,6 @@
       loadUsers();
     });
   });
-  $('filterStatus').addEventListener('change', (e) => { currentStatus = e.target.value; loadUsers(); });
 
   let searchTimer = null;
   $('searchInput').addEventListener('input', (e) => {
@@ -1546,7 +1392,6 @@
   function openAddModal() {
     addModal.classList.add('open');
     document.body.style.overflow = 'hidden';
-    // Populate optional dropdowns
     loadClassesForForm();
     loadStudentsForForm();
   }
