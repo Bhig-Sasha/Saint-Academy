@@ -4692,9 +4692,7 @@ app.get('/api/staff/classes/:classId/timetable', requireStaffAuth, async (req, r
 });
 
 // ============================================================
-// BURSARY PORTAL — COMPLETE API
-// Paths: /api/bursar/*  and  /api/bursary/profile*
-// Auth: requireBursaryAuth
+// BURSARY PORTAL
 // ============================================================
 
 function normalizePaymentStatus(status) {
@@ -5146,40 +5144,30 @@ app.get('/api/bursar/payments/:id/receipt', requireBursaryAuth, async (req, res,
   }
 });
 
-// ────────────────────────────────────────────────────────────
-// 3. FEE STRUCTURES + CLASSES
-// ────────────────────────────────────────────────────────────
+// ============================================================
+// BURSARY — CLASSES (for fee structure assignment)
+// ============================================================
 app.get('/api/bursar/classes', requireBursaryAuth, async (req, res, next) => {
   try {
-    const { data, error } = await supabase
+    const { data: classRows, error } = await supabase
       .from('classes')
       .select('id, class_code, class_name, level, arm, status')
-      .order('class_name', { ascending: true });
+      .order('level')
+      .order('class_name');
     if (error) throw error;
 
-    const items = (data || [])
+    const items = (classRows || [])
       .filter(c => !c.status || String(c.status).toLowerCase() === 'active')
-      .map(c => {
-        const sectionRaw = levelToSection(c.level);
-        const section = sectionRaw === 'nursery' ? 'Nursery'
-          : sectionRaw === 'primary' ? 'Primary'
-          : sectionRaw === 'secondary' ? 'Secondary'
-          : 'Other';
-        return {
-          id: c.id,
-          name: c.class_name || c.class_code,
-          class_name: c.class_name || c.class_code,
-          class_code: c.class_code,
-          level: c.level || null,
-          arm: c.arm || null,
-          section
-        };
-      });
+      .map(c => ({
+        id: c.id,
+        name: c.class_name || c.class_code || 'Class',
+        code: c.class_code || null,
+        section: levelToSection(c.level),   // 'nursery' | 'primary' | 'secondary' | 'other'
+        level: c.level || null
+      }));
 
-    res.json({ items, classes: items });
-  } catch (err) {
-    next(err);
-  }
+    res.json({ items });
+  } catch (err) { next(err); }
 });
 
 app.get('/api/bursar/fee-structures', requireBursaryAuth, async (req, res, next) => {
