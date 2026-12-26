@@ -4692,8 +4692,8 @@ app.get('/api/staff/classes/:classId/timetable', requireStaffAuth, async (req, r
 });
 
 // ============================================================
-// BURSARY — FEES & PAYMENTS
-// Prefix: /api/bursar  (matches the Fees & Payments page)
+// BURSARY — FEES & PAYMENTS  (/api/bursar/*)
+// Uses: payments, classes, students, fee_accounts, receipts
 // ============================================================
 
 function normalizePaymentStatus(status) {
@@ -4704,99 +4704,54 @@ function normalizePaymentStatus(status) {
   return s || 'pending';
 }
 
-async function getBursarPaymentById(id) {
-  const { data, error } = await supabase
-    .from('payments')
-    .select(`
-      id, amount, status, method, reference, transaction_ref, note,
-      rejection_reason, reject_reason, created_at, paid_at, session, term,
-      category_name, fee_type, student_id, class_id,
-      students:student_id ( id, full_name, admission_no, class ),
-      classes:class_id ( id, class_code, class_name, level, arm )
-    `)
-    .eq('id', id)
-    .maybeSingle();
-  if (error) throw error;
-  return data;
-}
-
 function shapePayment(row) {
   if (!row) return null;
-  const student = row.students || {};
-  const cls = row.classes || {};
   return {
     id: row.id,
     amount: Number(row.amount) || 0,
     status: normalizePaymentStatus(row.status),
     method: row.method || null,
-    reference: row.reference || row.transaction_ref || row.id,
-    transaction_ref: row.transaction_ref || row.reference || null,
+    reference: row.reference || row.id,
+    transaction_ref: row.reference || null,
     note: row.note || null,
-    rejection_reason: row.rejection_reason || row.reject_reason || null,
-    reject_reason: row.reject_reason || row.rejection_reason || null,
+    rejection_reason: row.rejection_reason || null,
+    reject_reason: row.rejection_reason || null,
     created_at: row.created_at || null,
-    paid_at: row.paid_at || null,
+    paid_at: row.verified_at || row.created_at || null,
     session: row.session || null,
     term: row.term || null,
-    category_name: row.category_name || row.fee_type || 'School Fees',
-    fee_type: row.fee_type || row.category_name || null,
-    student_id: row.student_id || student.id || null,
-    student_name: student.full_name || row.payer_name || 'Unknown',
-    payer_name: student.full_name || row.payer_name || null,
-    admission_no: student.admission_no || null,
-    class_name: cls.class_name || cls.class_code || student.class || null,
-    class_code: cls.class_code || student.class || null
+    category_name: row.category_name || 'School Fees',
+    fee_type: row.category_name || null,
+    fee_category_id: row.fee_category_id || null,
+    student_id: row.student_id || null,
+    student_name: row.student_name || 'Unknown',
+    payer_name: row.student_name || null,
+    class_name: row.class_name || null,
+    receipt_url: row.receipt_url || null,
+    verified_by: row.verified_by || null,
+    verified_at: row.verified_at || null,
+    rejected_by: row.rejected_by || null,
+    rejected_at: row.rejected_at || null
   };
 }
 
-// ── Dashboard: stats + fee structures + transactions ────────
+// ── Dashboard: stats + “structures” + transactions ──────────
 app.get('/api/bursar/fees-payments', requireBursaryAuth, async (req, res, next) => {
   try {
     const statusFilter = req.query.status ? String(req.query.status).trim().toLowerCase() : '';
     const sessionFilter = req.query.session ? String(req.query.session).trim() : '';
     const q = req.query.q ? String(req.query.q).trim().toLowerCase() : '';
 
-    // Fee structures
-    let structures = [];
-    try {
-      const { data: fsRows, error: fsErr } = await supabase
-        .from('fee_structures')
-        .select('id, session, term, allow_part_payment, payment_deadline, total_amount, class_count, item_count, created_at, status')
-        .order('created_at', { ascending: false })
-        .limit(50);
-      if (fsErr) throw fsErr;
-      structures = (fsRows || []).map(r => ({
-        id: r.id,
-        session: r.session,
-        term: r.term,
-        allow_part_payment: !!r.allow_part_payment,
-        payment_deadline: r.payment_deadline,
-        total_amount: Number(r.total_amount) || 0,
-        class_count: Number(r.class_count) || 0,
-        item_count: Number(r.item_count) || 0,
-        status: r.status || 'active',
-        created_at: r.created_at
-      }));
-    } catch (e) {
-      console.warn('[bursar] fee_structures:', e.message);
-    }
-
     // Payments
-    let paymentsQuery = supabase
+    let payQuery = supabase
       .from('payments')
-      .select(`
-        id, amount, status, method, reference, transaction_ref, note,
-        rejection_reason, reject_reason, created_at, paid_at, session, term,
-        category_name, fee_type, student_id, class_id,
-        students:student_id ( id, full_name, admission_no, class ),
-        classes:class_id ( id, class_code, class_name )
-      `)
+      .select('*')
       .order('created_at', { ascending: false })
-      .limit(300);
+      .limit(500);
 
-    if (sessionFilter) paymentsQuery = paymentsQuery.eq('session', sessionFilter);
+    if (sessionFilter) payQuery = payQuery.eq('session', sessionFilter);
 
-    const { data: payRows, error: payErr } = await paymentsQuery;
+    const { data: payRows, error: payErr } = await payQuery;
     if (payErr) throw payErr;
 
     let transactions = (payRows || []).map(shapePayment);
@@ -4811,21 +4766,65 @@ app.get('/api/bursar/fees-payments', requireBursaryAuth, async (req, res, next) 
       });
     }
 
-    const allForStats = (payRows || []).map(shapePayment);
-    const successful = allForStats.filter(t => t.status === 'successful');
-    const pending = allForStats.filter(t => t.status === 'pending');
-    const rejected = allForStats.filter(t => t.status === 'rejected');
-
+    const all = (payRows || []).map(shapePayment);
+    const successful = all.filter(t => t.status === 'successful');
+    const pending = all.filter(t => t.status === 'pending');
+    const rejected = all.filter(t => t.status === 'rejected');
     const totalCollected = successful.reduce((s, t) => s + (Number(t.amount) || 0), 0);
     const pendingAmount = pending.reduce((s, t) => s + (Number(t.amount) || 0), 0);
 
-    // Outstanding: sum of fee structure totals minus successful (simple approximation)
-    const structureTotal = structures.reduce((s, r) => s + (Number(r.total_amount) || 0), 0);
-    const outstanding = Math.max(0, structureTotal - totalCollected);
+    // Fee “structures” derived from fee_accounts grouped by session + term
+    let structures = [];
+    let outstanding = 0;
+    try {
+      const { data: accounts, error: accErr } = await supabase
+        .from('fee_accounts')
+        .select('id, session, term, total_fee, amount_paid, breakdown, created_at')
+        .order('created_at', { ascending: false })
+        .limit(2000);
+      if (accErr) throw accErr;
+
+      const groups = new Map();
+      for (const a of accounts || []) {
+        const key = `${a.session || ''}||${a.term || ''}`;
+        if (!groups.has(key)) {
+          groups.set(key, {
+            id: key,
+            session: a.session,
+            term: a.term,
+            total_amount: 0,
+            amount_paid: 0,
+            class_count: 0,
+            item_count: 0,
+            student_count: 0,
+            created_at: a.created_at
+          });
+        }
+        const g = groups.get(key);
+        g.total_amount += Number(a.total_fee) || 0;
+        g.amount_paid += Number(a.amount_paid) || 0;
+        g.student_count += 1;
+        const bd = Array.isArray(a.breakdown) ? a.breakdown : [];
+        if (bd.length > g.item_count) g.item_count = bd.length;
+        if (!g.created_at || (a.created_at && a.created_at < g.created_at)) g.created_at = a.created_at;
+      }
+      structures = [...groups.values()].map(g => ({
+        ...g,
+        allow_part_payment: true,
+        payment_deadline: null,
+        status: 'active'
+      }));
+      outstanding = Math.max(
+        0,
+        structures.reduce((s, g) => s + (Number(g.total_amount) || 0) - (Number(g.amount_paid) || 0), 0)
+      );
+    } catch (e) {
+      console.warn('[bursar] fee_accounts:', e.message);
+    }
 
     const sessions = [...new Set([
       ...structures.map(s => s.session).filter(Boolean),
-      ...allForStats.map(t => t.session).filter(Boolean)
+      ...all.map(t => t.session).filter(Boolean)
     ])].sort().reverse();
 
     res.json({
@@ -4836,10 +4835,10 @@ app.get('/api/bursar/fees-payments', requireBursaryAuth, async (req, res, next) 
         pending_amount: pendingAmount,
         rejected_count: rejected.length,
         successful_count: successful.length,
-        transaction_count: allForStats.length
+        transaction_count: all.length
       },
       fee_structures: structures,
-      structures, // alias some UIs use
+      structures,
       transactions,
       sessions,
       filters: {
@@ -4853,24 +4852,26 @@ app.get('/api/bursar/fees-payments', requireBursaryAuth, async (req, res, next) 
   }
 });
 
-// ── Classes for fee-structure modal ─────────────────────────
+// ── Classes for modal ───────────────────────────────────────
 app.get('/api/bursar/classes', requireBursaryAuth, async (req, res, next) => {
   try {
     const { data, error } = await supabase
       .from('classes')
-      .select('id, class_code, class_name, level, arm')
+      .select('id, class_code, class_name, level, arm, status')
       .order('class_name', { ascending: true });
     if (error) throw error;
 
-    const items = (data || []).map(c => ({
-      id: c.id,
-      name: c.class_name || c.class_code,
-      class_name: c.class_name || c.class_code,
-      class_code: c.class_code,
-      level: c.level || null,
-      arm: c.arm || null,
-      section: levelToSection(c.level) // nursery | primary | secondary | other
-    }));
+    const items = (data || [])
+      .filter(c => !c.status || String(c.status).toLowerCase() === 'active')
+      .map(c => ({
+        id: c.id,
+        name: c.class_name || c.class_code,
+        class_name: c.class_name || c.class_code,
+        class_code: c.class_code,
+        level: c.level || null,
+        arm: c.arm || null,
+        section: levelToSection(c.level)
+      }));
 
     res.json({ items, classes: items });
   } catch (err) {
@@ -4878,14 +4879,12 @@ app.get('/api/bursar/classes', requireBursaryAuth, async (req, res, next) => {
   }
 });
 
-// ── Create fee structure ────────────────────────────────────
+// ── Create “fee structure” → fee_accounts for students in classes ──
 app.post('/api/bursar/fee-structures', requireBursaryAuth, async (req, res, next) => {
   try {
     const body = req.body || {};
     const session = String(body.session || '').trim();
     const term = String(body.term || '').trim();
-    const allowPart = body.allow_part_payment === true || body.allow_part_payment === 'Yes';
-    const deadline = body.payment_deadline || null;
     const classIds = Array.isArray(body.class_ids) ? body.class_ids.filter(Boolean) : [];
     const items = Array.isArray(body.items) ? body.items : [];
 
@@ -4898,65 +4897,80 @@ app.post('/api/bursar/fee-structures', requireBursaryAuth, async (req, res, next
 
     const cleanItems = items.map(it => ({
       name: String(it.name).trim(),
-      amount: Number(it.amount) || 0
+      amount: Math.round(Number(it.amount) || 0)
     }));
-    const totalAmount = cleanItems.reduce((s, it) => s + it.amount, 0);
+    const totalFee = cleanItems.reduce((s, it) => s + it.amount, 0);
 
-    const { data: structure, error: insErr } = await supabase
-      .from('fee_structures')
-      .insert({
-        session,
-        term,
-        allow_part_payment: allowPart,
-        payment_deadline: deadline,
-        total_amount: totalAmount,
-        class_count: classIds.length,
-        item_count: cleanItems.length,
-        status: 'active',
-        created_by: req.staff?.id || null
-      })
-      .select()
-      .single();
-    if (insErr) throw insErr;
+    // Resolve class codes from selected class ids
+    const { data: classRows, error: classErr } = await supabase
+      .from('classes')
+      .select('id, class_code, class_name')
+      .in('id', classIds);
+    if (classErr) throw classErr;
+    if (!classRows?.length) throw badRequest('No valid classes selected');
 
-    // Optional child tables — ignore if they don't exist yet
-    try {
-      if (cleanItems.length) {
-        await supabase.from('fee_structure_items').insert(
-          cleanItems.map(it => ({
-            fee_structure_id: structure.id,
-            name: it.name,
-            amount: it.amount
-          }))
-        );
-      }
-    } catch (e) {
-      console.warn('[bursar] fee_structure_items:', e.message);
+    const classCodes = classRows.map(c => c.class_code).filter(Boolean);
+
+    // Students in those classes (students.class stores class_code text)
+    const { data: studentRows, error: studErr } = await supabase
+      .from('students')
+      .select('id, full_name, class, status')
+      .in('class', classCodes);
+    if (studErr) throw studErr;
+
+    const students = (studentRows || []).filter(
+      s => !s.status || String(s.status).toLowerCase() === 'active'
+    );
+
+    if (students.length === 0) {
+      throw badRequest('No active students found in the selected classes');
     }
 
-    try {
-      if (classIds.length) {
-        await supabase.from('fee_structure_classes').insert(
-          classIds.map(cid => ({
-            fee_structure_id: structure.id,
-            class_id: cid
-          }))
-        );
+    let upserted = 0;
+    for (const st of students) {
+      const { data: existing } = await supabase
+        .from('fee_accounts')
+        .select('id, amount_paid')
+        .eq('student_id', st.id)
+        .eq('session', session)
+        .eq('term', term)
+        .maybeSingle();
+
+      if (existing?.id) {
+        const { error } = await supabase
+          .from('fee_accounts')
+          .update({
+            total_fee: totalFee,
+            breakdown: cleanItems
+          })
+          .eq('id', existing.id);
+        if (error) throw error;
+      } else {
+        const { error } = await supabase
+          .from('fee_accounts')
+          .insert({
+            student_id: st.id,
+            session,
+            term,
+            total_fee: totalFee,
+            amount_paid: 0,
+            breakdown: cleanItems
+          });
+        if (error) throw error;
       }
-    } catch (e) {
-      console.warn('[bursar] fee_structure_classes:', e.message);
+      upserted += 1;
     }
 
     res.status(201).json({
       ok: true,
-      message: 'Fee structure saved successfully',
+      message: `Fee structure applied to ${upserted} student(s)`,
       fee_structure: {
-        id: structure.id,
-        session: structure.session,
-        term: structure.term,
-        total_amount: totalAmount,
-        class_count: classIds.length,
-        item_count: cleanItems.length
+        session,
+        term,
+        total_amount: totalFee,
+        class_count: classRows.length,
+        item_count: cleanItems.length,
+        student_count: upserted
       }
     });
   } catch (err) {
@@ -4964,57 +4978,94 @@ app.post('/api/bursar/fee-structures', requireBursaryAuth, async (req, res, next
   }
 });
 
-// ── Single payment detail ───────────────────────────────────
+// ── Single payment ──────────────────────────────────────────
 app.get('/api/bursar/payments/:id', requireBursaryAuth, async (req, res, next) => {
   try {
-    const row = await getBursarPaymentById(req.params.id);
-    if (!row) throw notFound('Payment not found');
-    res.json(shapePayment(row));
+    const { data, error } = await supabase
+      .from('payments')
+      .select('*')
+      .eq('id', req.params.id)
+      .maybeSingle();
+    if (error) throw error;
+    if (!data) throw notFound('Payment not found');
+    res.json(shapePayment(data));
   } catch (err) {
     next(err);
   }
 });
 
-// ── Verify payment ──────────────────────────────────────────
+// ── Verify ──────────────────────────────────────────────────
 app.post('/api/bursar/payments/:id/verify', requireBursaryAuth, async (req, res, next) => {
   try {
-    const row = await getBursarPaymentById(req.params.id);
+    const { data: row, error: findErr } = await supabase
+      .from('payments')
+      .select('*')
+      .eq('id', req.params.id)
+      .maybeSingle();
+    if (findErr) throw findErr;
     if (!row) throw notFound('Payment not found');
 
     const status = normalizePaymentStatus(row.status);
     if (status === 'successful') {
       return res.json({ ok: true, message: 'Payment already verified', payment: shapePayment(row) });
     }
-    if (status === 'rejected') {
-      throw badRequest('Rejected payments cannot be verified');
-    }
+    if (status === 'rejected') throw badRequest('Rejected payments cannot be verified');
+
+    const verifier = req.staff?.full_name || req.staff?.email || req.staff?.id || 'bursar';
 
     const { data, error } = await supabase
       .from('payments')
       .update({
         status: 'successful',
-        paid_at: row.paid_at || new Date().toISOString(),
-        verified_by: req.staff?.id || null,
-        verified_at: new Date().toISOString()
+        verified_by: String(verifier),
+        verified_at: new Date().toISOString(),
+        updated_at: new Date().toISOString()
       })
       .eq('id', req.params.id)
       .select()
       .single();
     if (error) throw error;
 
-    res.json({ ok: true, message: 'Payment verified successfully', payment: shapePayment({ ...row, ...data }) });
+    // Keep fee_accounts.amount_paid in sync when possible
+    try {
+      if (data.student_id && data.session && data.term) {
+        const amount = Number(data.amount) || 0;
+        const { data: acc } = await supabase
+          .from('fee_accounts')
+          .select('id, amount_paid')
+          .eq('student_id', data.student_id)
+          .eq('session', data.session)
+          .eq('term', data.term)
+          .maybeSingle();
+        if (acc?.id) {
+          await supabase
+            .from('fee_accounts')
+            .update({ amount_paid: (Number(acc.amount_paid) || 0) + amount })
+            .eq('id', acc.id);
+        }
+      }
+    } catch (e) {
+      console.warn('[bursar] fee_accounts sync on verify:', e.message);
+    }
+
+    res.json({ ok: true, message: 'Payment verified successfully', payment: shapePayment(data) });
   } catch (err) {
     next(err);
   }
 });
 
-// ── Reject payment ──────────────────────────────────────────
+// ── Reject ──────────────────────────────────────────────────
 app.post('/api/bursar/payments/:id/reject', requireBursaryAuth, async (req, res, next) => {
   try {
     const reason = String(req.body?.reason || '').trim();
     if (!reason) throw badRequest('Rejection reason is required');
 
-    const row = await getBursarPaymentById(req.params.id);
+    const { data: row, error: findErr } = await supabase
+      .from('payments')
+      .select('*')
+      .eq('id', req.params.id)
+      .maybeSingle();
+    if (findErr) throw findErr;
     if (!row) throw notFound('Payment not found');
 
     const status = normalizePaymentStatus(row.status);
@@ -5023,21 +5074,23 @@ app.post('/api/bursar/payments/:id/reject', requireBursaryAuth, async (req, res,
       return res.json({ ok: true, message: 'Payment already rejected', payment: shapePayment(row) });
     }
 
+    const rejector = req.staff?.full_name || req.staff?.email || req.staff?.id || 'bursar';
+
     const { data, error } = await supabase
       .from('payments')
       .update({
         status: 'rejected',
         rejection_reason: reason,
-        reject_reason: reason,
-        rejected_by: req.staff?.id || null,
-        rejected_at: new Date().toISOString()
+        rejected_by: String(rejector),
+        rejected_at: new Date().toISOString(),
+        updated_at: new Date().toISOString()
       })
       .eq('id', req.params.id)
       .select()
       .single();
     if (error) throw error;
 
-    res.json({ ok: true, message: 'Payment rejected', payment: shapePayment({ ...row, ...data }) });
+    res.json({ ok: true, message: 'Payment rejected', payment: shapePayment(data) });
   } catch (err) {
     next(err);
   }
@@ -5046,7 +5099,12 @@ app.post('/api/bursar/payments/:id/reject', requireBursaryAuth, async (req, res,
 // ── Receipt ─────────────────────────────────────────────────
 app.get('/api/bursar/payments/:id/receipt', requireBursaryAuth, async (req, res, next) => {
   try {
-    const row = await getBursarPaymentById(req.params.id);
+    const { data: row, error } = await supabase
+      .from('payments')
+      .select('*')
+      .eq('id', req.params.id)
+      .maybeSingle();
+    if (error) throw error;
     if (!row) throw notFound('Payment not found');
 
     const payment = shapePayment(row);
@@ -5054,14 +5112,23 @@ app.get('/api/bursar/payments/:id/receipt', requireBursaryAuth, async (req, res,
       throw badRequest('Receipt is only available for verified payments');
     }
 
-    // If you later store a file path in payments.receipt_path, sign it here.
-    // For now return a simple printable payload URL pattern the UI can open.
-    const receiptUrl = null; // e.g. await toSignedUrl(row.receipt_path, 'receipts');
+    let url = row.receipt_url || null;
+
+    if (!url) {
+      const { data: receipt } = await supabase
+        .from('receipts')
+        .select('url')
+        .eq('payment_id', row.id)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      url = receipt?.url || null;
+    }
 
     res.json({
       ok: true,
-      receipt_url: receiptUrl,
-      url: receiptUrl,
+      receipt_url: url,
+      url,
       payment
     });
   } catch (err) {
@@ -5069,7 +5136,7 @@ app.get('/api/bursar/payments/:id/receipt', requireBursaryAuth, async (req, res,
   }
 });
 
-// ── Export (CSV-style download link placeholder) ────────────
+// ── Export CSV (data URL) ───────────────────────────────────
 app.get('/api/bursar/fees-payments/export', requireBursaryAuth, async (req, res, next) => {
   try {
     const statusFilter = req.query.status ? String(req.query.status).trim().toLowerCase() : '';
@@ -5078,11 +5145,7 @@ app.get('/api/bursar/fees-payments/export', requireBursaryAuth, async (req, res,
 
     let query = supabase
       .from('payments')
-      .select(`
-        id, amount, status, method, reference, created_at, paid_at, session, term,
-        category_name, student_id,
-        students:student_id ( full_name, admission_no, class )
-      `)
+      .select('*')
       .order('created_at', { ascending: false })
       .limit(2000);
 
@@ -5091,7 +5154,7 @@ app.get('/api/bursar/fees-payments/export', requireBursaryAuth, async (req, res,
     const { data, error } = await query;
     if (error) throw error;
 
-    let rows = (data || []).map(r => shapePayment(r));
+    let rows = (data || []).map(shapePayment);
     if (statusFilter && statusFilter !== 'all') {
       rows = rows.filter(t => t.status === statusFilter);
     }
@@ -5102,14 +5165,12 @@ app.get('/api/bursar/fees-payments/export', requireBursaryAuth, async (req, res,
       });
     }
 
-    // Build CSV in memory and return as data URL (no storage needed)
-    const header = ['Date', 'Student', 'Admission No', 'Class', 'Reference', 'Category', 'Amount', 'Status', 'Method', 'Session', 'Term'];
+    const header = ['Date', 'Student', 'Class', 'Reference', 'Category', 'Amount', 'Status', 'Method', 'Session', 'Term'];
     const lines = [header.join(',')];
     for (const t of rows) {
       const cells = [
         t.created_at || '',
         t.student_name || '',
-        t.admission_no || '',
         t.class_name || '',
         t.reference || '',
         t.category_name || '',
@@ -5121,15 +5182,9 @@ app.get('/api/bursar/fees-payments/export', requireBursaryAuth, async (req, res,
       ].map(v => `"${String(v).replace(/"/g, '""')}"`);
       lines.push(cells.join(','));
     }
-    const csv = lines.join('\n');
-    const dataUrl = `data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`;
 
-    res.json({
-      ok: true,
-      count: rows.length,
-      download_url: dataUrl,
-      url: dataUrl
-    });
+    const dataUrl = `data:text/csv;charset=utf-8,${encodeURIComponent(lines.join('\n'))}`;
+    res.json({ ok: true, count: rows.length, download_url: dataUrl, url: dataUrl });
   } catch (err) {
     next(err);
   }
