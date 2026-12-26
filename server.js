@@ -2493,17 +2493,13 @@ app.get('/api/admin/reports/generate', requireAdminAuth, async (req, res, next) 
 // ADMIN — USERS & ACCOUNTS
 // ============================================================
 
-// Permanent owner email or ID — configure in .env as OWNER_EMAIL
-const OWNER_EMAIL = (process.env.OWNER_EMAIL || 'owner@saintacademy.edu.ng').trim().toLowerCase();
+const OWNER_EMAIL = (process.env.OWNER_EMAIL || 'sachatroger6@gmail.com').trim().toLowerCase();
 
 function isOwnerIdentity(user) {
   if (!user) return false;
-  if (user.is_owner === true) return true;
   const role = String(user.role || '').trim().toLowerCase();
-  if (role === 'owner') return true;
   const email = String(user.email || '').trim().toLowerCase();
-  if (email === OWNER_EMAIL) return true;
-  return false;
+  return role === 'owner' || email === OWNER_EMAIL;
 }
 
 app.get('/api/admin/users', requireAdminAuth, async (req, res, next) => {
@@ -2512,48 +2508,67 @@ app.get('/api/admin/users', requireAdminAuth, async (req, res, next) => {
     const status = String(req.query?.status || '').trim();
     const q = String(req.query?.q || '').trim().toLowerCase();
 
-    // Pull users, staff, parents
-    const { data: users } = await supabase.from('users').select('id, full_name, email, role, status, is_owner');
-    const { data: staffRows } = await supabase.from('staff').select('id, full_name, email, role, status');
-    const { data: parentRows } = await supabase.from('parents').select('id, full_name, email, status');
+    const [
+      { data: users, error: usersErr },
+      { data: staffRows, error: staffErr },
+      { data: parentRows, error: parentsErr }
+    ] = await Promise.all([
+      supabase.from('users').select('id, full_name, email, role, status'),
+      supabase.from('staff').select('id, full_name, email, role, status'),
+      supabase.from('parents').select('id, full_name, email, status')
+    ]);
+    if (usersErr) throw usersErr;
+    if (staffErr) throw staffErr;
+    if (parentsErr) throw parentsErr;
 
-    const allUsers = [];
+    const byEmail = new Map();
+    const addUser = (entry) => {
+      const key = String(entry.email || '').trim().toLowerCase() || `${entry.source}:${entry.id}`;
+      if (!byEmail.has(key)) byEmail.set(key, entry);
+    };
 
-    // Owner + admins from users table
     for (const u of users || []) {
-      const owner = isOwnerIdentity(u) || isOwnerIdentity({ role: u.role, email: u.email });
-      allUsers.push({
+      const roleNorm = String(u.role || '').trim().toLowerCase();
+      const owner = isOwnerIdentity(u);
+      const isParent = roleNorm === 'parent';
+      const isAdmin = !owner && ['principal', 'administrator', 'admin', 'bursar'].includes(roleNorm);
+
+      addUser({
         id: u.id,
         full_name: u.full_name,
         email: u.email,
-        role: owner ? 'Owner' : (u.role || 'Administrator'),
+        role: owner ? 'Owner' : isParent ? 'Parent' : isAdmin ? 'Principal' : (u.role || 'Staff'),
         status: u.status || 'Active',
         is_owner: owner,
-        is_admin: !owner && ['principal', 'administrator', 'admin'].includes(String(u.role || '').toLowerCase()),
-        account_type: owner || ['principal', 'administrator', 'admin'].includes(String(u.role || '').toLowerCase()) ? 'admin' : 'staff',
+        is_admin: isAdmin,
+        is_parent: isParent,
+        account_type: owner || isAdmin ? 'admin' : isParent ? 'parent' : 'staff',
         source: 'users'
       });
     }
 
-    // Staff
     for (const s of staffRows || []) {
+      const roleNorm = String(s.role || '').trim().toLowerCase();
       const owner = isOwnerIdentity(s);
-      allUsers.push({
+      const isParent = roleNorm === 'parent';
+      const isAdmin = !owner && ['principal', 'administrator', 'admin', 'bursar'].includes(roleNorm);
+
+      addUser({
         id: s.id,
         full_name: s.full_name,
         email: s.email,
-        role: owner ? 'Owner' : (s.role || 'Teaching Staff'),
+        role: owner ? 'Owner' : isParent ? 'Parent' : isAdmin ? 'Principal' : (s.role || 'Staff'),
         status: s.status || 'Active',
         is_owner: owner,
-        is_admin: false,
-        account_type: 'staff',
+        is_admin: isAdmin,
+        is_parent: isParent,
+        account_type: owner || isAdmin ? 'admin' : isParent ? 'parent' : 'staff',
         source: 'staff'
       });
     }
 
-    // Parents
     for (const p of parentRows || []) {
-      allUsers.push({
+      addUser({
         id: p.id,
         full_name: p.full_name,
         email: p.email,
@@ -2567,14 +2582,16 @@ app.get('/api/admin/users', requireAdminAuth, async (req, res, next) => {
       });
     }
 
-    // Apply filters
+    const allUsers = Array.from(byEmail.values());
+
     let filtered = allUsers;
     if (filter === 'staff') filtered = filtered.filter(u => u.account_type === 'staff');
     else if (filter === 'parents') filtered = filtered.filter(u => u.account_type === 'parent');
     else if (filter === 'admins') filtered = filtered.filter(u => u.account_type === 'admin' || u.is_owner);
 
-    if (status) filtered = filtered.filter(u => String(u.status || '').toLowerCase() === status.toLowerCase());
-
+    if (status) {
+      filtered = filtered.filter(u => String(u.status || '').toLowerCase() === status.toLowerCase());
+    }
     if (q) {
       filtered = filtered.filter(u =>
         String(u.full_name || '').toLowerCase().includes(q) ||
@@ -2582,22 +2599,19 @@ app.get('/api/admin/users', requireAdminAuth, async (req, res, next) => {
       );
     }
 
-    // Owner is always first
     filtered.sort((a, b) => (b.is_owner ? 1 : 0) - (a.is_owner ? 1 : 0));
 
-    // Stats (from full list, not filtered)
-    const total = allUsers.length;
-    const active = allUsers.filter(u => String(u.status || '').toLowerCase() === 'active').length;
-    const staff = allUsers.filter(u => u.account_type === 'staff').length;
-    const parents = allUsers.filter(u => u.account_type === 'parent').length;
-
-    // Owner record
     const ownerRecord = allUsers.find(u => u.is_owner) || null;
 
     res.json({
       owner: ownerRecord ? { id: ownerRecord.id, full_name: ownerRecord.full_name, email: ownerRecord.email } : null,
       users: filtered,
-      stats: { total, active, staff, parents }
+      stats: {
+        total: allUsers.length,
+        active: allUsers.filter(u => String(u.status || '').toLowerCase() === 'active').length,
+        staff: allUsers.filter(u => u.account_type === 'staff').length,
+        parents: allUsers.filter(u => u.account_type === 'parent').length
+      }
     });
   } catch (err) { next(err); }
 });
