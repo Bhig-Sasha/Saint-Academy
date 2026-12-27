@@ -363,47 +363,6 @@
       color: var(--muted);
     }
 
-    .form-heading {
-      margin-bottom: 1.7rem;
-      animation: up .7s var(--ease) .1s both;
-    }
-
-    .form-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      font-size: .78rem;
-      font-weight: 600;
-      color: var(--blue);
-      background: #E8F0FB;
-      border: 1px solid #C3D6E8;
-      border-radius: 99px;
-      padding: .25rem .8rem;
-      margin-bottom: .8rem;
-    }
-
-    .form-eyebrow::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--cyan);
-      animation: pulse 2s infinite;
-    }
-
-    .form-heading h2 {
-      font-size: 1.9rem;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -.02em;
-      margin-bottom: .35rem;
-    }
-
-    .form-heading p {
-      font-size: .94rem;
-      color: var(--muted);
-    }
-
     .form-card {
       position: relative;
       overflow: hidden;
@@ -572,7 +531,7 @@
     .options-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: .75rem;
       margin: .3rem 0 1.4rem;
       flex-wrap: wrap;
@@ -669,43 +628,6 @@
       background: var(--bg);
       border-color: var(--blue);
       color: var(--blue);
-    }
-
-    .secure-row {
-      display: flex;
-      align-items: flex-start;
-      gap: .7rem;
-      margin-top: 1.3rem;
-      padding-top: 1.15rem;
-      border-top: 1px solid #EDF0F4;
-      font-size: .78rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .secure-row i {
-      color: var(--cyan);
-      font-size: 1rem;
-      margin-top: .1rem;
-    }
-
-    .secure-row b {
-      color: var(--navy);
-    }
-
-    .support-note {
-      text-align: center;
-      font-size: .84rem;
-      color: var(--muted);
-      margin-top: 1.6rem;
-      line-height: 1.6;
-      animation: up .8s var(--ease) .4s both;
-    }
-
-    .support-note b {
-      display: block;
-      color: var(--navy);
-      margin-bottom: .2rem;
     }
 
     .footer-note {
@@ -807,12 +729,6 @@
 
     .dialog-body {
       padding: 1.3rem 1.5rem 1.5rem;
-    }
-
-    .fine {
-      font-size: .76rem;
-      color: var(--muted);
-      margin-top: .4rem;
     }
 
     .dialog-actions {
@@ -963,9 +879,6 @@
       .form-panel {
         padding: 2rem 1rem;
       }
-      .form-heading h2 {
-        font-size: 1.55rem;
-      }
       .form-card {
         padding: 1.5rem 1.25rem;
         border-radius: 16px;
@@ -1040,12 +953,6 @@
           <div><b>Saint Academy</b><span>Staff Management System</span></div>
         </div>
 
-        <div class="form-heading">
-          <div class="form-eyebrow">Staff access</div>
-          <h2>Sign in</h2>
-          <p>Enter your staff account details to open your dashboard.</p>
-        </div>
-
         <div class="form-card" id="formCard">
           <div class="msg" id="loginError" role="alert"><i class="fa-solid fa-circle-exclamation"></i><span></span></div>
 
@@ -1070,55 +977,15 @@
 
             <div class="options-row">
               <label class="remember"><input type="checkbox" id="rememberMe" />Remember my Staff ID</label>
-              <button type="button" class="link-btn" id="forgotPasswordBtn">Forgot password?</button>
             </div>
 
             <button type="submit" class="btn-primary" id="signInBtn"><span>Sign in to Staff Portal</span><i class="fa-solid fa-arrow-right"></i></button>
           </form>
-
-          <div class="secure-row">
-            <i class="fa-solid fa-shield-halved"></i>
-            <div><b>Protected staff account.</b> Your account and school records are securely managed.</div>
-          </div>
-        </div>
-
-        <div class="support-note">
-          <b>Need help accessing your account?</b>
-          Contact the school administrator for login help or account activation.
-          <button type="button" class="link-btn" id="contactAdminBtn">Contact administrator</button>
         </div>
 
         <div class="footer-note">© 2026 Saint Academy. All rights reserved.</div>
       </div>
     </main>
-  </div>
-
-  <!-- DIALOG: forgot password -->
-  <div class="overlay" id="forgotModal">
-    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
-      <div class="dialog-head">
-        <div>
-          <h3 id="forgotTitle">Reset your password</h3>
-          <p>Enter your registered Staff ID or email and we'll send reset instructions.</p>
-        </div>
-        <button class="x" data-close="forgotModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="dialog-body">
-        <div class="msg" id="forgotError" role="alert"><i class="fa-solid fa-circle-exclamation"></i><span></span></div>
-        <div class="field" style="margin-bottom:0">
-          <label for="forgotId">Staff ID or email</label>
-          <div class="input-wrap">
-            <i class="fa-regular fa-envelope lead"></i>
-            <input type="text" id="forgotId" class="plain" placeholder="Enter registered Staff ID or email" autocomplete="username" />
-          </div>
-          <div class="fine">If this matches an account, instructions will be sent to its registered email.</div>
-        </div>
-        <div class="dialog-actions">
-          <button class="btn-secondary" type="button" data-close="forgotModal">Cancel</button>
-          <button class="btn-primary" type="button" id="sendResetBtn"><span>Send reset instructions</span></button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- DIALOG: contact administrator -->
@@ -1217,9 +1084,8 @@
     toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
   }
 
-  // DIALOGS
+  // DIALOG
   const modals = {
-    forgotModal: $('forgotModal'),
     contactModal: $('contactModal')
   };
   let lastFocus = null;
@@ -1273,7 +1139,6 @@
     }
   }
 
-  $('contactAdminBtn').addEventListener('click', () => openModal('contactModal'));
   $('brandHelp').addEventListener('click', () => openModal('contactModal'));
 
   modals.contactModal.addEventListener('click', async (e) => {
@@ -1405,54 +1270,6 @@
       setLoading(signInBtn, false, SIGN_IN_LABEL);
       fail('We could not sign you in right now. Please try again.');
     }
-  });
-
-  // ============================================================
-  // FORGOT PASSWORD (placeholder – your server has no reset endpoint yet)
-  // ============================================================
-  $('forgotPasswordBtn').addEventListener('click', () => {
-    clearMsg($('forgotError'));
-    $('forgotId').value = loginId.value.trim();
-    openModal('forgotModal');
-  });
-
-  $('forgotId').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') $('sendResetBtn').click();
-  });
-
-  const RESET_LABEL = {
-    idle: 'Send reset instructions',
-    busy: 'Sending…'
-  };
-
-  $('sendResetBtn').addEventListener('click', async () => {
-    const errEl = $('forgotError');
-    clearMsg(errEl);
-    const idValue = $('forgotId').value.trim();
-
-    if (!idValue)
-      return showMsg(
-        errEl,
-        'Please enter your registered Staff ID or email address.'
-      );
-    if (!looksLikeEmail(idValue) && !looksLikeStaffId(idValue))
-      return showMsg(errEl, 'Please enter a valid Staff ID or email address.');
-
-    setLoading($('sendResetBtn'), true, RESET_LABEL);
-    $('sendResetBtn').querySelector('i')?.remove();
-
-    // Your current server does not expose a password-reset endpoint.
-    // For now we just show a generic success message and ask them
-    // to contact the administrator.
-    await new Promise((r) => setTimeout(r, 800)); // small UX delay
-
-    setLoading($('sendResetBtn'), false, RESET_LABEL);
-    closeModal('forgotModal');
-    showMsg(
-      loginError,
-      'Password reset is currently handled by the school administrator. Please contact them for help.',
-      true
-    );
   });
 
   // INIT
