@@ -940,7 +940,6 @@
 
         <div class="brand-footer">
           <span>© 2026 Saint Academy</span>
-          <button type="button" id="brandHelp">Help and support</button>
         </div>
       </div>
     </aside>
@@ -1138,8 +1137,6 @@
       /* keep defaults */
     }
   }
-
-  $('brandHelp').addEventListener('click', () => openModal('contactModal'));
 
   modals.contactModal.addEventListener('click', async (e) => {
     const btn = e.target.closest('.copy');
