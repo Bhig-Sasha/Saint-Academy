@@ -1973,7 +1973,20 @@
     container.innerHTML = '<div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i>Loading classes…</div>';
     try {
       const data = await api('/api/bursar/classes');
-      classesCache = data.items || data.classes || [];
+
+      const list = Array.isArray(data)
+        ? data
+        : (data?.items || data?.classes || []);
+
+      classesCache = list.map(c => ({
+        id: c.id,
+        name: c.name || c.class_name || c.class_code || 'Class',
+        code: c.code || c.class_code || null,
+        // section may be lowercase ('nursery') or title-case ('Nursery')
+        section: c.section || c.level || 'Other',
+        level: c.level || null
+      }));
+
       classesLoaded = true;
       renderClassGroups();
     } catch (e) {
@@ -1989,15 +2002,19 @@
     }
 
     const groups = { Nursery: [], Primary: [], Secondary: [] };
+
     for (const c of classesCache) {
-      const sec = c.section || c.level || 'Other';
-      const normalized = sec.charAt(0).toUpperCase() + sec.slice(1).toLowerCase();
-      if (groups[normalized]) groups[normalized].push(c);
-      else if (groups.Other) groups.Other.push(c);
+      const raw = String(c.section || c.level || 'Other').trim().toLowerCase();
+      let key = 'Other';
+      if (raw.includes('nur') || raw.includes('pre')) key = 'Nursery';
+      else if (raw.includes('pri') || raw.includes('basic') || raw.includes('pry')) key = 'Primary';
+      else if (raw.includes('sec') || raw.includes('jss') || raw.includes('ss')) key = 'Secondary';
+
+      if (groups[key]) groups[key].push(c);
     }
 
     container.innerHTML = Object.entries(groups).map(([sec, list]) => {
-      if (list.length === 0) return '';
+      if (!list.length) return '';
       return `
         <div class="class-group">
           <div class="class-group-label">${esc(sec)}</div>
@@ -2007,7 +2024,7 @@
               return `
                 <label class="class-check ${checked ? 'checked' : ''}">
                   <input type="checkbox" data-class-id="${esc(c.id)}" ${checked ? 'checked' : ''} />
-                  <span>${esc(c.name || c.class_name || 'Class')}</span>
+                  <span>${esc(c.name || 'Class')}</span>
                 </label>`;
             }).join('')}
           </div>
@@ -2029,6 +2046,8 @@
         updateTotal();
       });
     });
+
+    updateSelectAllState();
   }
 
   function updateSelectAllState() {

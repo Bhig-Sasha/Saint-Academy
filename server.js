@@ -3162,10 +3162,34 @@ app.get('/api/bursar/fee-categories', requireBursaryAuth, async (req, res, next)
 
 app.get('/api/bursar/classes', requireBursaryAuth, async (req, res, next) => {
   try {
-    const { data, error } = await supabase.from('classes').select('id, class_code, class_name, level').order('class_name');
+    const { data: classRows, error } = await supabase
+      .from('classes')
+      .select('id, class_code, class_name, level, arm, status')
+      .order('level')
+      .order('class_name');
     if (error) throw error;
-    res.json(data || []);
-  } catch (err) { next(err); }
+
+    const items = (classRows || [])
+      .filter(c => !c.status || String(c.status).toLowerCase() === 'active')
+      .map(c => {
+        const section = levelToSection(c.level);
+        return {
+          id: c.id,
+          name: c.class_name || c.class_code || 'Class',
+          class_name: c.class_name || c.class_code || 'Class',
+          code: c.class_code || null,
+          class_code: c.class_code || null,
+          section,
+          level: c.level || null,
+          arm: c.arm || null,
+          status: c.status || 'Active'
+        };
+      });
+
+    res.json({ items, classes: items, count: items.length });
+  } catch (err) {
+    next(err);
+  }
 });
 
 // ============================================================
