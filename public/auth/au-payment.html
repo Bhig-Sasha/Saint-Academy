@@ -294,12 +294,87 @@
     }
     .loaded .reveal { opacity: 1; transform: none; }
 
+    /* ── Page header ─────────────────────────────────── */
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.35rem;
+    }
+    .page-header h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      margin-bottom: .2rem;
+    }
+    .page-header .subtitle {
+      font-size: .88rem;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── Active session badge ─────────────────────────── */
+    .session-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .76rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: .38rem .85rem;
+      white-space: nowrap;
+    }
+    .session-badge i {
+      color: var(--cyan);
+      font-size: .72rem;
+    }
+    .session-badge b { font-weight: 700; }
+
+    .btn {
+      font-size: .82rem; font-weight: 600;
+      padding: .55rem 1rem;
+      border-radius: 9px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform .25s var(--spring), background .2s, border-color .2s, filter .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(.96); }
+    .btn-secondary { background: #fff; color: var(--navy); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--bg); border-color: var(--cyan-border); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff;
+      box-shadow: 0 6px 16px -8px rgba(53,185,197,.55);
+    }
+    .btn-primary:hover { filter: brightness(1.04); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: .7; cursor: not-allowed; transform: none; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #9A2F2F; }
+    .btn-sm { font-size: .76rem; padding: .42rem .8rem; border-radius: 8px; }
+    .btn i { font-size: .74rem; }
+
     /* ── Stats ────────────────────────────────────────── */
     .stats {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1.1rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.35rem;
     }
     .stat {
       background: var(--card);
@@ -338,7 +413,20 @@
     .i-cyan  { background: var(--cyan-bg); color: #1E8E99; }
 
     .stat-body { flex: 1; min-width: 0; }
-    .stat-label { font-size: .82rem; color: var(--muted); font-weight: 500; }
+    .stat-eyebrow {
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--muted);
+      margin-bottom: .15rem;
+    }
+    .stat-label {
+      font-size: .78rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: .35rem;
+    }
     .stat-value {
       font-size: 1.7rem; font-weight: 700;
       color: var(--navy); line-height: 1.2;
@@ -348,7 +436,7 @@
     .stat-meta {
       font-size: .74rem;
       color: var(--muted);
-      margin-top: .15rem;
+      margin-top: .2rem;
     }
 
     /* ── Panels ───────────────────────────────────────── */
@@ -379,174 +467,13 @@
       color: var(--cyan);
       margin-bottom: .15rem;
     }
-
-    .btn {
-      font-size: .8rem; font-weight: 600;
-      padding: .5rem .95rem;
-      border-radius: 9px;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform .25s var(--spring), background .2s, border-color .2s, filter .2s;
-      display: inline-flex;
-      align-items: center;
-      gap: .4rem;
-      white-space: nowrap;
-    }
-    .btn:active { transform: scale(.96); }
-    .btn-secondary { background: #fff; color: var(--navy); border-color: var(--border); }
-    .btn-secondary:hover { background: var(--bg); border-color: var(--cyan-border); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      color: #fff;
-      box-shadow: 0 6px 16px -8px rgba(53,185,197,.55);
-    }
-    .btn-primary:hover { filter: brightness(1.04); transform: translateY(-1px); }
-    .btn-primary:disabled { opacity: .7; cursor: not-allowed; transform: none; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-danger:hover { background: #9A2F2F; }
-    .btn-sm { font-size: .74rem; padding: .36rem .7rem; border-radius: 8px; }
-
-    /* ── Fee Structure toolbar (button above summary) ── */
-    .fs-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: .5rem;
-      margin-bottom: .85rem;
-      flex-wrap: wrap;
-    }
-
-    /* ── Fee Structure summary cards ──────────────────── */
-    .fs-summary {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-    .fs-summary:empty { display: none; margin-bottom: 0; }
-
-    .fs-card {
-      background: #FAFBFD;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.1rem 1.2rem;
-      transition: transform .35s var(--spring), box-shadow .35s var(--ease), border-color .28s var(--ease);
-      position: relative;
-      overflow: hidden;
-    }
-    .fs-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(53,185,197,.06), transparent 60%);
-      opacity: 0;
-      transition: opacity .35s var(--ease);
-      pointer-events: none;
-    }
-    .fs-card:hover {
-      transform: translateY(-3px) scale(1.01);
-      box-shadow: 0 14px 28px -14px rgba(20,43,74,.24);
-      border-color: #CBD9EA;
-    }
-    .fs-card:hover::before { opacity: 1; }
-    .fs-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .5rem;
-      margin-bottom: .55rem;
-    }
-    .fs-card-title {
-      font-size: .82rem;
-      font-weight: 600;
-      color: var(--navy);
-      text-transform: uppercase;
-      letter-spacing: .04em;
-    }
-    .fs-card-icon {
-      width: 32px; height: 32px;
-      border-radius: 9px;
-      display: grid; place-items: center;
-      font-size: .82rem;
-      flex-shrink: 0;
-      transition: transform .4s var(--spring);
-    }
-    .fs-card:hover .fs-card-icon { transform: scale(1.12) rotate(-6deg); }
-    .fs-card-value {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -.02em;
-      line-height: 1.2;
-      font-variant-numeric: tabular-nums;
-    }
-    .fs-card-meta {
-      font-size: .74rem;
+    .panel-sub {
+      font-size: .78rem;
       color: var(--muted);
-      margin-top: .2rem;
+      margin-top: .15rem;
     }
 
-    .fs-list { display: flex; flex-direction: column; gap: .65rem; }
-    .fs-item {
-      display: flex;
-      align-items: center;
-      gap: .85rem;
-      padding: .9rem 1.1rem;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #fff;
-      transition: border-color .22s var(--ease), transform .22s var(--ease), box-shadow .22s var(--ease);
-    }
-    .fs-item:hover {
-      border-color: var(--cyan-border);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px -16px rgba(20,43,74,.25);
-    }
-    .fs-item-icon {
-      width: 40px; height: 40px;
-      border-radius: 11px;
-      background: #E8F0FB;
-      color: var(--blue);
-      display: grid; place-items: center;
-      flex-shrink: 0;
-      font-size: .9rem;
-    }
-    .fs-item-body { flex: 1; min-width: 0; }
-    .fs-item-title {
-      font-size: .9rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: .15rem;
-    }
-    .fs-item-meta {
-      font-size: .76rem;
-      color: var(--muted);
-    }
-    .fs-item-amount {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--navy);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .fs-item-action {
-      background: #fff;
-      border: 1px solid var(--border);
-      color: var(--navy);
-      font-size: .72rem;
-      font-weight: 600;
-      padding: .34rem .6rem;
-      border-radius: 7px;
-      transition: border-color .18s, background .18s, transform .2s var(--spring);
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: .3rem;
-      flex-shrink: 0;
-    }
-    .fs-item-action:hover { border-color: var(--cyan-border); background: var(--cyan-bg); transform: translateY(-1px); }
-
-    /* ── Transactions toolbar ─────────────────────────── */
+    /* ── Transaction toolbar ──────────────────────────── */
     .tx-toolbar {
       display: flex;
       align-items: center;
@@ -554,7 +481,7 @@
       flex-wrap: wrap;
       padding-bottom: .9rem;
       border-bottom: 1px solid var(--border);
-      margin-bottom: .35rem;
+      margin-bottom: .5rem;
     }
     .search-wrap {
       position: relative;
@@ -583,6 +510,19 @@
     .search-input::placeholder { color: #9AA9BD; }
     .search-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(52,120,200,.12); }
 
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      flex-wrap: wrap;
+    }
+    .filter-group-label {
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+    }
     .filter-select {
       padding: .44rem .75rem;
       font-size: .78rem;
@@ -593,45 +533,60 @@
       border-radius: 8px;
       cursor: pointer;
       transition: border-color .18s, box-shadow .18s;
-      min-width: 120px;
+      min-width: 110px;
     }
     .filter-select:hover { border-color: var(--cyan-border); }
     .filter-select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(52,120,200,.12); }
 
-    .status-tabs {
+    /* Date range picker as inline inputs */
+    .date-range {
       display: inline-flex;
-      background: var(--bg);
-      border-radius: 8px;
-      padding: 3px;
-      gap: 2px;
-      flex-wrap: wrap;
-    }
-    .status-tab {
-      padding: .34rem .7rem;
-      font-size: .74rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: transparent;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background .18s, color .18s;
-      white-space: nowrap;
-    }
-    .status-tab.active {
+      align-items: center;
+      gap: .35rem;
+      padding: .32rem .55rem;
       background: #fff;
-      color: var(--navy);
-      box-shadow: 0 1px 3px rgba(20,43,74,.1);
+      border: 1px solid var(--border);
+      border-radius: 8px;
     }
-    .status-tab:hover:not(.active) { color: var(--navy); }
+    .date-range input[type="date"] {
+      border: 0;
+      font-size: .76rem;
+      font-weight: 500;
+      color: var(--text);
+      background: transparent;
+      outline: none;
+      padding: .15rem .25rem;
+      font-family: inherit;
+    }
+    .date-range input[type="date"]::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      opacity: .55;
+    }
+    .date-range .date-sep {
+      color: var(--muted);
+      font-size: .74rem;
+    }
 
     /* ── Transaction table ────────────────────────────── */
+    .tx-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      flex-wrap: wrap;
+      padding: .6rem .1rem .35rem;
+      font-size: .76rem;
+      color: var(--muted);
+    }
+    .tx-meta-row b { color: var(--navy); font-weight: 600; }
+    .tx-meta-row .right { margin-left: auto; }
+
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table.data-table {
       width: 100%;
       border-collapse: collapse;
       font-size: .86rem;
-      min-width: 760px;
+      min-width: 900px;
     }
     table.data-table th {
       text-align: left;
@@ -646,29 +601,31 @@
       white-space: nowrap;
     }
     table.data-table td {
-      padding: .8rem .7rem;
+      padding: .85rem .7rem;
       border-bottom: 1px solid #EEF2F7;
       color: var(--text);
       vertical-align: middle;
       transition: background .2s var(--ease);
     }
+    table.data-table tbody tr { cursor: pointer; transition: background .2s var(--ease); }
     table.data-table tbody tr:hover td { background: #F7FAFD; }
     table.data-table tbody tr:last-child td { border-bottom: 0; }
     table.data-table th.right, table.data-table td.right { text-align: right; }
 
-    .tx-name-cell {
+    /* Transaction row layout */
+    .tx-row-main {
       display: flex;
       align-items: center;
-      gap: .7rem;
+      gap: .75rem;
       min-width: 0;
     }
     .tx-avatar {
-      width: 36px; height: 36px;
+      width: 38px; height: 38px;
       border-radius: 10px;
       background: linear-gradient(135deg, var(--blue), var(--cyan));
       color: #fff;
       display: grid; place-items: center;
-      font-size: .76rem;
+      font-size: .78rem;
       font-weight: 700;
       flex-shrink: 0;
     }
@@ -679,7 +636,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 200px;
+      max-width: 220px;
     }
     .tx-ref {
       font-size: .72rem;
@@ -687,12 +644,34 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 220px;
+      max-width: 240px;
+    }
+
+    .tx-amount-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: .1rem;
     }
     .tx-amount {
       font-weight: 700;
       color: var(--navy);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .tx-category {
+      font-size: .72rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .tx-date {
+      font-size: .74rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .tx-payer {
+      font-size: .76rem;
+      color: var(--text);
       white-space: nowrap;
     }
 
@@ -709,26 +688,48 @@
     .status-pill.successful { color: var(--ok); background: var(--ok-bg); border: 1px solid var(--ok-border); }
     .status-pill.pending { color: var(--warn); background: var(--warn-bg); border: 1px solid var(--warn-border); }
     .status-pill.rejected { color: var(--danger); background: var(--danger-bg); border: 1px solid var(--danger-border); }
+    .status-pill.failed { color: var(--danger); background: var(--danger-bg); border: 1px solid var(--danger-border); }
     .status-pill i { font-size: .55rem; }
 
-    .mini-btn {
-      background: #fff;
-      border: 1px solid var(--border);
-      color: var(--navy);
-      font-size: .72rem;
-      font-weight: 600;
-      padding: .34rem .6rem;
-      border-radius: 7px;
-      transition: border-color .18s, background .18s, transform .2s var(--spring);
-      white-space: nowrap;
-      display: inline-flex;
+    /* ── Pagination ───────────────────────────────────── */
+    .pager {
+      display: flex;
       align-items: center;
-      gap: .3rem;
+      justify-content: space-between;
+      gap: .75rem;
+      flex-wrap: wrap;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: .5rem;
     }
-    .mini-btn:hover:not(:disabled) { border-color: var(--cyan-border); background: var(--cyan-bg); transform: translateY(-1px); }
-    .mini-btn.danger:hover:not(:disabled) { border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger); }
-    .mini-btn:disabled { opacity: .4; cursor: not-allowed; }
-    .mini-btn i { font-size: .66rem; }
+    .pager-info {
+      font-size: .76rem;
+      color: var(--muted);
+    }
+    .pager-controls {
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+    }
+    .pager-btn {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      display: grid; place-items: center;
+      font-size: .72rem;
+      cursor: pointer;
+      transition: border-color .18s, background .18s, transform .2s var(--spring);
+    }
+    .pager-btn:hover:not(:disabled) { border-color: var(--cyan-border); background: var(--cyan-bg); transform: translateY(-1px); }
+    .pager-btn:disabled { opacity: .4; cursor: not-allowed; }
+    .pager-current {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--navy);
+      padding: 0 .55rem;
+    }
 
     /* ── Empty state ──────────────────────────────────── */
     .empty-state {
@@ -769,7 +770,6 @@
       box-shadow: 0 30px 60px rgba(11,27,49,.35);
     }
     .modal-overlay.open .modal { transform: none; }
-    .modal.modal-lg { max-width: 760px; }
     .modal.modal-xl { max-width: 900px; }
     .modal-head {
       display: flex;
@@ -869,7 +869,6 @@
     }
 
     .form-field { margin-bottom: .85rem; min-width: 0; }
-    .form-field.full { grid-column: 1 / -1; }
     .form-label {
       display: block;
       font-size: .78rem;
@@ -919,11 +918,7 @@
     .class-select-all:hover { border-color: var(--cyan-border); background: var(--bg); }
     .class-select-all input { accent-color: var(--blue); cursor: pointer; width: 16px; height: 16px; }
 
-    .class-groups {
-      display: flex;
-      flex-direction: column;
-      gap: .85rem;
-    }
+    .class-groups { display: flex; flex-direction: column; gap: .85rem; }
     .class-group-label {
       font-size: .72rem;
       font-weight: 700;
@@ -935,12 +930,7 @@
       align-items: center;
       gap: .4rem;
     }
-    .class-group-label::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
+    .class-group-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
     .class-checks {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1007,14 +997,12 @@
     }
     .add-fee-item:hover { background: var(--cyan-bg); border-color: var(--cyan); color: var(--navy); }
 
-    /* ── Payment settings ─────────────────────────────── */
     .pay-settings {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: .75rem;
     }
 
-    /* ── Total banner ─────────────────────────────────── */
     .total-banner {
       display: flex;
       align-items: center;
@@ -1117,13 +1105,13 @@
       gap: 1.1rem;
       margin-bottom: 1.25rem;
     }
-    .sk-stats .sk { height: 92px; }
+    .sk-stats .sk { height: 110px; }
     .sk-panels {
       display: grid;
       grid-template-columns: 1fr;
       gap: 1.25rem;
     }
-    .sk-panels .sk { height: 200px; }
+    .sk-panels .sk { height: 260px; }
 
     .page-content { display: none; }
     .loaded .page-content { display: block; }
@@ -1207,7 +1195,6 @@
     @media (max-width: 1100px) {
       .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sk-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .fs-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 820px) {
       body { flex-direction: column; }
@@ -1239,28 +1226,26 @@
       .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
       .stat { padding: .9rem; gap: .65rem; align-items: flex-start; border-radius: 14px; }
       .stat-icon { width: 38px; height: 38px; border-radius: 11px; font-size: .9rem; }
-      .stat-label { font-size: .7rem; line-height: 1.4; }
       .stat-value { font-size: 1.4rem; margin-top: .15rem; }
       .panel { padding: 1rem; border-radius: 15px; }
-      .fs-summary { grid-template-columns: 1fr; }
+      .page-header h1 { font-size: 1.5rem; }
       .form-row { grid-template-columns: 1fr; }
       .class-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .fee-item-row { grid-template-columns: 1fr 110px 36px; }
       .detail-grid { grid-template-columns: 1fr; }
       .modal { padding: 1.2rem; }
-      .fs-toolbar { justify-content: stretch; }
-      .fs-toolbar .btn { width: 100%; justify-content: center; }
       .footer { margin-top: 1.3rem; padding-top: 1rem; font-size: .72rem; text-align: center; }
       .toast-wrap { left: .75rem; right: .75rem; bottom: .75rem; }
       .toast { max-width: none; }
+      .tx-toolbar { gap: .45rem; }
     }
     @media (max-width: 540px) {
       .stats { grid-template-columns: 1fr; gap: .65rem; }
       .stat { align-items: center; }
       .class-checks { grid-template-columns: 1fr; }
       .pay-settings { grid-template-columns: 1fr; }
-      .fs-item { flex-wrap: wrap; }
-      .fs-item-action { width: 100%; justify-content: center; }
+      .header-actions { width: 100%; }
+      .header-actions .btn { flex: 1; justify-content: center; }
     }
     @media (max-width: 360px) {
       .main { padding: .75rem .65rem calc(1.75rem + env(safe-area-inset-bottom, 0px)); }
@@ -1281,12 +1266,12 @@
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <div class="overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
-<aside class="sidebar" id="sidebar" aria-label="Account portal navigation">
+<aside class="sidebar" id="sidebar" aria-label="Bursary portal navigation">
   <div class="brand">
     <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
     <div class="brand-text">
       <div class="school-name">Saint Academy</div>
-      <div class="portal-label">Account Portal</div>
+      <div class="portal-label">Bursary Portal</div>
     </div>
     <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
       <i class="fa-solid fa-xmark"></i>
@@ -1295,23 +1280,19 @@
 
   <div class="nav-title">Overview</div>
   <ul class="nav-list">
-    <li class="nav-item" onclick="location.href='/auth/au-home'">
+    <li class="nav-item" onclick="location.href='/bursary/dashboard'">
       <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
       Dashboard
     </li>
-  </ul>
-
-  <div class="nav-title">Financial operations</div>
-  <ul class="nav-list">
-    <li class="nav-item active" onclick="location.href='/auth/au-payment'">
+    <li class="nav-item active">
       <span class="nav-icon"><i class="fa-solid fa-coins"></i></span>
       Fees &amp; Payments
     </li>
-    <li class="nav-item" onclick="location.href='/auth/au-student'">
+    <li class="nav-item" onclick="location.href='/bursary/students'">
       <span class="nav-icon"><i class="fa-solid fa-user-group"></i></span>
       Students' Accounts
     </li>
-    <li class="nav-item" onclick="location.href='/auth/au-record'">
+    <li class="nav-item" onclick="location.href='/bursary/records'">
       <span class="nav-icon"><i class="fa-solid fa-folder-open"></i></span>
       Financial Records
     </li>
@@ -1320,7 +1301,7 @@
   <div class="account">
     <div class="nav-title">Account</div>
     <ul class="nav-list">
-      <li class="nav-item" onclick="location.href='/auth/au-profile'">
+      <li class="nav-item" onclick="location.href='/bursary/profile'">
         <span class="nav-icon"><i class="fa-solid fa-user-gear"></i></span>
         My Profile
       </li>
@@ -1346,7 +1327,7 @@
   <main class="main" id="main">
     <div class="page-skeleton">
       <div class="sk-stats"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
-      <div class="sk-panels"><div class="sk"></div><div class="sk"></div></div>
+      <div class="sk-panels"><div class="sk"></div></div>
     </div>
 
     <div class="error-banner" id="errorBanner" hidden>
@@ -1356,83 +1337,136 @@
     </div>
 
     <div class="page-content">
-      <!-- 1. Financial Summary -->
-      <section class="stats" aria-label="Financial summary">
-        <div class="stat reveal" style="--i:0">
+      <!-- 1. Page Header -->
+      <div class="page-header reveal" style="--i:0">
+        <div>
+          <h1>Fee &amp; Payment Management</h1>
+          <div class="subtitle">Monitor fee collections, outstanding balances and parent payment transactions for the active academic session.</div>
+        </div>
+        <div class="header-actions">
+          <span class="session-badge" id="activeSessionBadge">
+            <i class="fa-regular fa-calendar"></i>
+            <b id="activeSessionValue">2026/2027</b> Academic Session
+          </span>
+          <button class="btn btn-primary" id="manageFeeStructureBtn">
+            <i class="fa-solid fa-sliders"></i> Manage Fee Structure
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Financial Overview -->
+      <section class="stats" aria-label="Financial overview">
+        <div class="stat reveal" style="--i:1">
           <div class="stat-icon i-blue"><i class="fa-solid fa-sack-dollar"></i></div>
           <div class="stat-body">
-            <div class="stat-label">Total Collected</div>
+            <div class="stat-eyebrow">Collected</div>
+            <div class="stat-label">Total Amount Paid</div>
             <div class="stat-value" id="statCollected">—</div>
-            <div class="stat-meta">Verified payments only</div>
-          </div>
-        </div>
-        <div class="stat reveal" style="--i:1">
-          <div class="stat-icon i-amber"><i class="fa-solid fa-hourglass-half"></i></div>
-          <div class="stat-body">
-            <div class="stat-label">Outstanding Fees</div>
-            <div class="stat-value" id="statOutstanding">—</div>
-            <div class="stat-meta">Unpaid balances</div>
+            <div class="stat-meta">Current academic session</div>
           </div>
         </div>
         <div class="stat reveal" style="--i:2">
-          <div class="stat-icon i-cyan"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="stat-icon i-amber"><i class="fa-solid fa-hourglass-half"></i></div>
           <div class="stat-body">
-            <div class="stat-label">Successful Payments</div>
-            <div class="stat-value" id="statSuccessful">—</div>
-            <div class="stat-meta">All verified transactions</div>
+            <div class="stat-eyebrow">Outstanding</div>
+            <div class="stat-label">Outstanding Fees</div>
+            <div class="stat-value" id="statOutstanding">—</div>
+            <div class="stat-meta">Unpaid school fees</div>
           </div>
         </div>
         <div class="stat reveal" style="--i:3">
+          <div class="stat-icon i-cyan"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="stat-body">
+            <div class="stat-eyebrow">Confirmed</div>
+            <div class="stat-label">Successful Payments</div>
+            <div class="stat-value" id="statSuccessful">—</div>
+            <div class="stat-meta">Confirmed transactions</div>
+          </div>
+        </div>
+        <div class="stat reveal" style="--i:4">
           <div class="stat-icon i-rose"><i class="fa-solid fa-clock"></i></div>
           <div class="stat-body">
+            <div class="stat-eyebrow">Review needed</div>
             <div class="stat-label">Pending Verification</div>
             <div class="stat-value" id="statPending">—</div>
-            <div class="stat-meta">Awaiting review</div>
+            <div class="stat-meta">Awaiting bursary verification</div>
           </div>
         </div>
       </section>
 
-      <!-- 2. Fee Structure: button above summary card -->
-      <div class="reveal" style="--i:4" aria-label="Fee structure management">
-        <div class="fs-toolbar">
-          <button class="btn btn-primary" id="createFeeStructureBtn">
-            <i class="fa-solid fa-plus"></i> Create Fee Structure
-          </button>
-        </div>
-
-        <!-- Section summary cards (only shown when data exists) -->
-        <div class="fs-summary" id="fsSummary"></div>
-
-        <!-- Existing structures list -->
-        <div class="panel" style="margin-bottom:1.25rem;">
-          <div class="fs-list" id="fsList"></div>
-        </div>
-      </div>
-
-      <!-- 3. All Transactions -->
-      <section class="panel reveal" style="--i:5" aria-label="All transactions">
+      <!-- 3. Transaction History -->
+      <section class="panel reveal" style="--i:5" aria-label="Transaction history">
         <div class="panel-header">
           <div>
-            <div class="panel-eyebrow">Transactions</div>
+            <div class="panel-eyebrow">Transaction History</div>
             <div class="panel-title">All Transactions</div>
+            <div class="panel-sub">View and manage all payments made by parents during the academic session.</div>
           </div>
-          <button class="btn btn-secondary btn-sm" id="exportBtn"><i class="fa-solid fa-download"></i> Export</button>
+          <button class="btn btn-secondary btn-sm" id="exportBtn">
+            <i class="fa-solid fa-download"></i> Export
+          </button>
         </div>
 
         <div class="tx-toolbar">
           <div class="search-wrap">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="search" class="search-input" id="txSearch" placeholder="Search name, reference or class…" aria-label="Search transactions" />
+            <input type="search" class="search-input" id="txSearch" placeholder="Search name, reference, class or payer…" aria-label="Search transactions" />
           </div>
-          <select class="filter-select" id="txSessionFilter" aria-label="Filter by session">
-            <option value="">All Sessions</option>
-          </select>
-          <div class="status-tabs" role="tablist" aria-label="Filter by payment status">
-            <button class="status-tab active" data-status="" role="tab" aria-selected="true">All Statuses</button>
-            <button class="status-tab" data-status="successful" role="tab" aria-selected="false">Successful</button>
-            <button class="status-tab" data-status="pending" role="tab" aria-selected="false">Pending</button>
-            <button class="status-tab" data-status="rejected" role="tab" aria-selected="false">Rejected</button>
+
+          <div class="filter-group">
+            <span class="filter-group-label">Period</span>
+            <select class="filter-select" id="filterDate" aria-label="Filter by period">
+              <option value="today">Today</option>
+              <option value="week">This Week</option>
+              <option value="month">This Month</option>
+              <option value="session" selected>All Session</option>
+              <option value="custom">Custom Date</option>
+            </select>
           </div>
+
+          <div class="filter-group" id="customDateGroup" hidden>
+            <div class="date-range">
+              <input type="date" id="dateFrom" aria-label="From date" />
+              <span class="date-sep">→</span>
+              <input type="date" id="dateTo" aria-label="To date" />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-group-label">Term</span>
+            <select class="filter-select" id="filterTerm" aria-label="Filter by term">
+              <option value="">All Terms</option>
+              <option value="1st Term">First Term</option>
+              <option value="2nd Term">Second Term</option>
+              <option value="3rd Term">Third Term</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-group-label">Section</span>
+            <select class="filter-select" id="filterSection" aria-label="Filter by section">
+              <option value="">All Sections</option>
+              <option value="Nursery">Nursery</option>
+              <option value="Primary">Primary</option>
+              <option value="Secondary">Secondary</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-group-label">Status</span>
+            <select class="filter-select" id="filterStatus" aria-label="Filter by status">
+              <option value="">All Status</option>
+              <option value="successful">Successful</option>
+              <option value="pending">Pending Verification</option>
+              <option value="rejected">Rejected</option>
+              <option value="failed">Failed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tx-meta-row">
+          <span>Showing <b id="txCount">—</b> transactions</span>
+          <span class="right">Sorted by latest</span>
         </div>
 
         <div class="table-wrap">
@@ -1440,15 +1474,25 @@
             <thead>
               <tr>
                 <th>Student / Reference</th>
-                <th>Status</th>
-                <th class="right">Amount</th>
-                <th class="right">Action</th>
+                <th>Amount</th>
+                <th>Payer</th>
+                <th>Date</th>
+                <th style="text-align:right;">Status</th>
               </tr>
             </thead>
             <tbody id="txBody">
-              <tr><td colspan="4"><div class="empty-state"><i class="fa-regular fa-receipt"></i>No transactions found.</div></td></tr>
+              <tr><td colspan="5"><div class="empty-state"><i class="fa-regular fa-receipt"></i>No transactions found.</div></td></tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="pager">
+          <div class="pager-info" id="pagerInfo">Page 1</div>
+          <div class="pager-controls">
+            <button class="pager-btn" id="prevPage" disabled aria-label="Previous page"><i class="fa-solid fa-chevron-left"></i></button>
+            <span class="pager-current" id="pagerCurrent">1</span>
+            <button class="pager-btn" id="nextPage" disabled aria-label="Next page"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
         </div>
       </section>
     </div>
@@ -1457,40 +1501,32 @@
   </main>
 </div>
 
-<!-- Create Fee Structure Modal -->
+<!-- Manage Fee Structure Modal -->
 <div class="modal-overlay" id="feeStructureModal" role="dialog" aria-modal="true" aria-labelledby="feeStructureModalTitle">
   <div class="modal modal-xl">
     <div class="modal-head">
       <div class="modal-head-left">
         <div class="modal-badge"><i class="fa-solid fa-file-invoice-dollar"></i> Fee Configuration</div>
-        <div class="modal-title" id="feeStructureModalTitle">Create Fee Structure</div>
-        <div class="modal-sub">Set up fees and assign them to one or multiple classes.</div>
+        <div class="modal-title" id="feeStructureModalTitle">Manage Fee Structure</div>
+        <div class="modal-sub">Create or edit fees for <b id="feeStructureSessionLabel">2026/2027</b> — assign to one or multiple classes.</div>
       </div>
       <button class="modal-close" id="feeStructureClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <form id="feeStructureForm" novalidate>
-      <!-- A. Basic Information -->
+      <!-- A. Select Term -->
       <div class="fs-section">
         <div class="fs-section-head">
           <span class="fs-section-num">1</span>
           <span class="fs-section-title">Basic Information</span>
         </div>
-        <div class="fs-section-hint">Choose the academic session and term for this fee structure.</div>
-        <div class="form-row">
-          <div class="form-field">
-            <label class="form-label" for="fsSession">Academic Session</label>
-            <select class="form-select" id="fsSession" required>
-              <option value="2026/2027">2026/2027</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="fsTerm">Term</label>
-            <select class="form-select" id="fsTerm" required>
-              <option value="1st Term">First Term</option>
-              <option value="2nd Term">Second Term</option>
-              <option value="3rd Term">Third Term</option>
-            </select>
-          </div>
+        <div class="fs-section-hint">Choose the term for this fee structure. The session is locked to the active academic session.</div>
+        <div class="form-field">
+          <label class="form-label" for="fsTerm">Term</label>
+          <select class="form-select" id="fsTerm" required>
+            <option value="1st Term">First Term</option>
+            <option value="2nd Term">Second Term</option>
+            <option value="3rd Term">Third Term</option>
+          </select>
         </div>
       </div>
 
@@ -1649,6 +1685,18 @@
     return dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) + ' · ' +
            dt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   };
+  const fmtShortDate = (d) => {
+    if (!d) return '—';
+    const dt = new Date(d);
+    if (isNaN(dt)) return '—';
+    return dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  };
+  const fmtShortTime = (d) => {
+    if (!d) return '—';
+    const dt = new Date(d);
+    if (isNaN(dt)) return '—';
+    return dt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: true }).replace(/^0/, '');
+  };
 
   function animateValue(el, to, format = (v) => String(v), duration = 800) {
     to = Number(to) || 0;
@@ -1710,13 +1758,32 @@
   $('topbarSignOut').addEventListener('click', () => toLogin());
 
   // ── State ──────────────────────────────────────────────
-  let txStatus = '';
-  let txSession = '';
-  let txQuery = '';
+  let activeSession = '';
+  let activeTerm = '';
+  let currentDateFilter = 'session';
+  let currentTermFilter = '';
+  let currentSectionFilter = '';
+  let currentStatusFilter = '';
+  let currentQuery = '';
+  let currentPage = 1;
+  let pageSize = 20;
+  let totalPages = 1;
+  let totalTx = 0;
   let transactions = [];
-  let feeStructures = [];
   let classesCache = [];
   let classesLoaded = false;
+
+  // ── Session display ────────────────────────────────────
+  function renderActiveSession() {
+    const label = activeSession || '—';
+    $('activeSessionValue').textContent = label;
+    $('feeStructureSessionLabel').textContent = label;
+    if (activeTerm) {
+      $('sessionBadge').textContent = `Session ${label} · ${activeTerm}`;
+    } else {
+      $('sessionBadge').textContent = `Session ${label}`;
+    }
+  }
 
   // ── Summary ────────────────────────────────────────────
   function renderSummary(s) {
@@ -1726,74 +1793,25 @@
     animateValue($('statPending'), s.pending_verification ?? 0, fmtNumber);
   }
 
-  // ── Fee Structure Management ───────────────────────────
-  function renderFeeStructures(items) {
-    feeStructures = items || [];
-    const summaryEl = $('fsSummary');
-    const listEl = $('fsList');
-
-    if (feeStructures.length === 0) {
-      // Hide summary cards entirely — no empty state text
-      summaryEl.innerHTML = '';
-      // Show a minimal empty message only inside the list panel
-      listEl.innerHTML = '<div class="empty-state"><i class="fa-regular fa-file-invoice"></i>No fee structures yet. Click "Create Fee Structure" to add one.</div>';
-      return;
+  // ── Transactions ───────────────────────────────────────
+  function statusInfo(status) {
+    const s = String(status || 'pending').toLowerCase();
+    if (s === 'successful' || s === 'verified' || s === 'success') {
+      return { cls: 'successful', label: 'Successful', icon: 'fa-circle-check' };
     }
-
-    const sectionTotals = { Nursery: 0, Primary: 0, Secondary: 0 };
-    const sectionCounts = { Nursery: 0, Primary: 0, Secondary: 0 };
-
-    for (const fs of feeStructures) {
-      const sec = fs.section || 'Other';
-      if (sectionTotals[sec] !== undefined) {
-        sectionTotals[sec] = fs.total_amount || 0;
-        sectionCounts[sec] += 1;
-      }
+    if (s === 'rejected') {
+      return { cls: 'rejected', label: 'Rejected', icon: 'fa-circle-xmark' };
     }
-
-    const renderSectionCard = (name, iconClass, icon) => {
-      const total = sectionTotals[name] || 0;
-      const count = sectionCounts[name] || 0;
-      return `
-        <div class="fs-card">
-          <div class="fs-card-head">
-            <span class="fs-card-title">${esc(name)}</span>
-            <span class="fs-card-icon ${iconClass}"><i class="fa-solid ${icon}"></i></span>
-          </div>
-          <div class="fs-card-value">${fmtNairaExact(total)}</div>
-          <div class="fs-card-meta">Per term${count > 0 ? ` · ${count} structure${count > 1 ? 's' : ''}` : ' · Not set'}</div>
-        </div>`;
-    };
-
-    summaryEl.innerHTML =
-      renderSectionCard('Nursery', 'i-amber', 'fa-baby') +
-      renderSectionCard('Primary', 'i-blue', 'fa-child') +
-      renderSectionCard('Secondary', 'i-cyan', 'fa-user-graduate');
-
-    listEl.innerHTML = feeStructures.map(fs => {
-      const classesLabel = fs.class_names && fs.class_names.length
-        ? `${fs.class_names[0]}${fs.class_names.length > 1 ? ' – ' + fs.class_names[fs.class_names.length - 1] : ''}`
-        : fs.class_name || '—';
-      const itemsSummary = fs.items_summary || 'Tuition, books, uniform, examination';
-      return `
-        <div class="fs-item">
-          <div class="fs-item-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
-          <div class="fs-item-body">
-            <div class="fs-item-title">${esc(classesLabel)}</div>
-            <div class="fs-item-meta">${esc(itemsSummary)}</div>
-          </div>
-          <div class="fs-item-amount">${fmtNairaExact(fs.total_amount || 0)}</div>
-          <button class="fs-item-action" data-fs-id="${esc(fs.id)}" title="Edit fee structure">
-            <i class="fa-solid fa-pen"></i> Edit
-          </button>
-        </div>`;
-    }).join('');
+    if (s === 'failed') {
+      return { cls: 'failed', label: 'Failed', icon: 'fa-circle-xmark' };
+    }
+    return { cls: 'pending', label: 'Pending', icon: 'fa-clock' };
   }
 
   function renderTransactions(items) {
     const tbody = $('txBody');
     if (!items || items.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="4"><div class="empty-state"><i class="fa-regular fa-receipt"></i>No transactions found.</div></td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><i class="fa-regular fa-receipt"></i>No transactions match your filters.</div></td></tr>';
       return;
     }
     tbody.innerHTML = items.map(tx => {
@@ -1802,36 +1820,48 @@
       const parts = String(name).trim().split(/\s+/).filter(Boolean);
       const initials = parts.length ? (parts[0][0] + (parts[1]?.[0] || '')).toUpperCase() : 'U';
       const ref = tx.reference || tx.transaction_ref || tx.id || '—';
-      const meta = [ref, tx.category_name || tx.fee_type || 'Payment', tx.class_name || ''].filter(Boolean).join(' · ');
+      const category = tx.category_name || tx.fee_type || 'Payment';
+      const classLabel = tx.class_name || '';
+      const refMeta = [classLabel, category].filter(Boolean).join(' · ');
+      const payer = tx.payer_name || tx.parent_name || '—';
       return `
-        <tr>
+        <tr data-detail="${esc(tx.id)}">
           <td>
-            <div class="tx-name-cell">
+            <div class="tx-row-main">
               <div class="tx-avatar">${esc(initials)}</div>
               <div class="tx-info">
                 <div class="tx-name">${esc(name)}</div>
-                <div class="tx-ref">${esc(meta)}</div>
+                <div class="tx-ref">${esc(refMeta || ref)}</div>
               </div>
             </div>
           </td>
-          <td><span class="status-pill ${st.cls}"><i class="fa-solid ${st.icon}"></i> ${st.label}</span></td>
-          <td class="right"><span class="tx-amount">${fmtNairaExact(tx.amount)}</span></td>
-          <td class="right">
-            <button class="mini-btn" data-detail="${esc(tx.id)}" title="View details">View Details <i class="fa-solid fa-arrow-right"></i></button>
+          <td>
+            <div class="tx-amount-cell">
+              <span class="tx-amount">${fmtNairaExact(tx.amount)}</span>
+              <span class="tx-category">${esc(category)}</span>
+            </div>
+          </td>
+          <td>
+            <div class="tx-payer">${esc(payer)}</div>
+            <div class="tx-date">${esc(fmtShortDate(tx.created_at || tx.paid_at))} · ${esc(fmtShortTime(tx.created_at || tx.paid_at))}</div>
+          </td>
+          <td>
+            <div class="tx-ref">${esc(ref)}</div>
+            <div class="tx-date">${esc(tx.method || '—')}</div>
+          </td>
+          <td style="text-align:right;">
+            <span class="status-pill ${st.cls}"><i class="fa-solid ${st.icon}"></i> ${st.label}</span>
           </td>
         </tr>`;
     }).join('');
   }
 
-  function statusInfo(status) {
-    const s = String(status || 'pending').toLowerCase();
-    if (s === 'successful' || s === 'verified' || s === 'success') {
-      return { cls: 'successful', label: 'Successful', icon: 'fa-circle-check' };
-    }
-    if (s === 'rejected' || s === 'failed') {
-      return { cls: 'rejected', label: 'Rejected', icon: 'fa-circle-xmark' };
-    }
-    return { cls: 'pending', label: 'Pending', icon: 'fa-clock' };
+  function renderPager() {
+    $('txCount').textContent = fmtNumber(totalTx);
+    $('pagerInfo').textContent = `Page ${currentPage} of ${totalPages}`;
+    $('pagerCurrent').textContent = currentPage;
+    $('prevPage').disabled = currentPage <= 1;
+    $('nextPage').disabled = currentPage >= totalPages;
   }
 
   // ── Load page data ─────────────────────────────────────
@@ -1839,34 +1869,31 @@
     $('errorBanner').hidden = true;
     try {
       const params = new URLSearchParams();
-      if (txStatus) params.set('status', txStatus);
-      if (txSession) params.set('session', txSession);
-      if (txQuery) params.set('q', txQuery);
+      params.set('date_filter', currentDateFilter);
+      if (currentDateFilter === 'custom') {
+        if ($('dateFrom').value) params.set('date_from', $('dateFrom').value);
+        if ($('dateTo').value) params.set('date_to', $('dateTo').value);
+      }
+      if (currentTermFilter) params.set('term', currentTermFilter);
+      if (currentSectionFilter) params.set('section', currentSectionFilter);
+      if (currentStatusFilter) params.set('status', currentStatusFilter);
+      if (currentQuery) params.set('q', currentQuery);
+      params.set('page', String(currentPage));
+      params.set('page_size', String(pageSize));
 
-      const [feesData, structuresData] = await Promise.all([
-        api(`/api/bursar/fees-payments?${params.toString()}`),
-        api('/api/bursar/fee-structures')
-      ]);
+      const data = await api(`/api/bursar/fees-payments?${params.toString()}`);
 
-      renderSummary(feesData.summary || {});
-      transactions = feesData.transactions || [];
+      // Active session — fixed
+      activeSession = data.session || activeSession || '—';
+      activeTerm = data.term || activeTerm || '';
+      renderActiveSession();
+
+      renderSummary(data.summary || {});
+      transactions = data.transactions || [];
+      totalTx = data.total ?? transactions.length;
+      totalPages = data.total_pages ?? Math.max(1, Math.ceil(totalTx / pageSize));
       renderTransactions(transactions);
-      renderFeeStructures(structuresData.items || structuresData.structures || []);
-
-      if (feesData.session) {
-        const label = `${feesData.session} · ${feesData.term || ''}`.trim();
-        $('sessionBadge').textContent = label;
-      }
-
-      const sessionSelect = $('txSessionFilter');
-      if (Array.isArray(feesData.sessions) && sessionSelect.options.length <= 1) {
-        for (const s of feesData.sessions) {
-          const opt = document.createElement('option');
-          opt.value = s;
-          opt.textContent = s;
-          sessionSelect.appendChild(opt);
-        }
-      }
+      renderPager();
 
       $('main').classList.add('loaded');
       updateScrollEffects();
@@ -1879,26 +1906,44 @@
 
   $('retryBtn').addEventListener('click', () => { $('main').classList.remove('loaded'); loadPage(); });
 
-  // ── Filters ────────────────────────────────────────────
-  document.querySelectorAll('.status-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.status-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
-      tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
-      txStatus = tab.dataset.status;
-      loadPage();
-    });
+  // ── Filter listeners ───────────────────────────────────
+  $('filterDate').addEventListener('change', (e) => {
+    currentDateFilter = e.target.value;
+    $('customDateGroup').hidden = currentDateFilter !== 'custom';
+    currentPage = 1;
+    loadPage();
   });
 
-  $('txSessionFilter').addEventListener('change', (e) => {
-    txSession = e.target.value;
+  $('dateFrom').addEventListener('change', () => { currentPage = 1; loadPage(); });
+  $('dateTo').addEventListener('change', () => { currentPage = 1; loadPage(); });
+
+  $('filterTerm').addEventListener('change', (e) => {
+    currentTermFilter = e.target.value;
+    currentPage = 1;
+    loadPage();
+  });
+
+  $('filterSection').addEventListener('change', (e) => {
+    currentSectionFilter = e.target.value;
+    currentPage = 1;
+    loadPage();
+  });
+
+  $('filterStatus').addEventListener('change', (e) => {
+    currentStatusFilter = e.target.value;
+    currentPage = 1;
     loadPage();
   });
 
   let searchTimer = null;
   $('txSearch').addEventListener('input', (e) => {
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => { txQuery = e.target.value.trim(); loadPage(); }, 280);
+    searchTimer = setTimeout(() => { currentQuery = e.target.value.trim(); currentPage = 1; loadPage(); }, 280);
   });
+
+  // ── Pagination ─────────────────────────────────────────
+  $('prevPage').addEventListener('click', () => { if (currentPage > 1) { currentPage -= 1; loadPage(); } });
+  $('nextPage').addEventListener('click', () => { if (currentPage < totalPages) { currentPage += 1; loadPage(); } });
 
   // ── Export ─────────────────────────────────────────────
   $('exportBtn').addEventListener('click', async () => {
@@ -1908,9 +1953,15 @@
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Exporting…';
     try {
       const params = new URLSearchParams();
-      if (txStatus) params.set('status', txStatus);
-      if (txSession) params.set('session', txSession);
-      if (txQuery) params.set('q', txQuery);
+      params.set('date_filter', currentDateFilter);
+      if (currentDateFilter === 'custom') {
+        if ($('dateFrom').value) params.set('date_from', $('dateFrom').value);
+        if ($('dateTo').value) params.set('date_to', $('dateTo').value);
+      }
+      if (currentTermFilter) params.set('term', currentTermFilter);
+      if (currentSectionFilter) params.set('section', currentSectionFilter);
+      if (currentStatusFilter) params.set('status', currentStatusFilter);
+      if (currentQuery) params.set('q', currentQuery);
       const data = await api(`/api/bursar/fees-payments/export?${params.toString()}`);
       if (data.download_url || data.url) {
         window.open(data.download_url || data.url, '_blank', 'noopener');
@@ -1927,9 +1978,8 @@
   });
 
   // ═══════════════════════════════════════════════════════
-  // CREATE FEE STRUCTURE MODAL
+  // MANAGE FEE STRUCTURE MODAL
   // ═══════════════════════════════════════════════════════
-
   const feeModal = $('feeStructureModal');
   let feeItems = [];
   let selectedClasses = new Set();
@@ -1937,8 +1987,7 @@
   function openFeeModal() {
     feeModal.classList.add('open');
     document.body.style.overflow = 'hidden';
-    $('fsSession').value = '2026/2027';
-    $('fsTerm').value = '1st Term';
+    $('fsTerm').value = activeTerm || '1st Term';
     $('fsAllowPart').value = 'Yes';
     $('fsDeadline').value = '';
     $('fsSelectAll').checked = false;
@@ -1958,35 +2007,18 @@
     feeModal.classList.remove('open');
     document.body.style.overflow = '';
   }
-  $('createFeeStructureBtn').addEventListener('click', openFeeModal);
+  $('manageFeeStructureBtn').addEventListener('click', openFeeModal);
   $('feeStructureClose').addEventListener('click', closeFeeModal);
   $('feeStructureCancel').addEventListener('click', closeFeeModal);
   feeModal.addEventListener('click', (e) => { if (e.target === feeModal) closeFeeModal(); });
 
-  // ── Load classes for the modal ─────────────────────────
   async function loadClassesForModal() {
     const container = $('classGroups');
-    if (classesLoaded) {
-      renderClassGroups();
-      return;
-    }
+    if (classesLoaded) { renderClassGroups(); return; }
     container.innerHTML = '<div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i>Loading classes…</div>';
     try {
       const data = await api('/api/bursar/classes');
-
-      const list = Array.isArray(data)
-        ? data
-        : (data?.items || data?.classes || []);
-
-      classesCache = list.map(c => ({
-        id: c.id,
-        name: c.name || c.class_name || c.class_code || 'Class',
-        code: c.code || c.class_code || null,
-        // section may be lowercase ('nursery') or title-case ('Nursery')
-        section: c.section || c.level || 'Other',
-        level: c.level || null
-      }));
-
+      classesCache = Array.isArray(data) ? data : (data.items || data.classes || []);
       classesLoaded = true;
       renderClassGroups();
     } catch (e) {
@@ -2000,21 +2032,14 @@
       container.innerHTML = '<div class="empty-state"><i class="fa-regular fa-shapes"></i>No classes available.</div>';
       return;
     }
-
     const groups = { Nursery: [], Primary: [], Secondary: [] };
-
     for (const c of classesCache) {
-      const raw = String(c.section || c.level || 'Other').trim().toLowerCase();
-      let key = 'Other';
-      if (raw.includes('nur') || raw.includes('pre')) key = 'Nursery';
-      else if (raw.includes('pri') || raw.includes('basic') || raw.includes('pry')) key = 'Primary';
-      else if (raw.includes('sec') || raw.includes('jss') || raw.includes('ss')) key = 'Secondary';
-
-      if (groups[key]) groups[key].push(c);
+      const sec = c.section || c.level || 'Other';
+      const normalized = sec.charAt(0).toUpperCase() + sec.slice(1).toLowerCase();
+      if (groups[normalized]) groups[normalized].push(c);
     }
-
     container.innerHTML = Object.entries(groups).map(([sec, list]) => {
-      if (!list.length) return '';
+      if (list.length === 0) return '';
       return `
         <div class="class-group">
           <div class="class-group-label">${esc(sec)}</div>
@@ -2024,30 +2049,22 @@
               return `
                 <label class="class-check ${checked ? 'checked' : ''}">
                   <input type="checkbox" data-class-id="${esc(c.id)}" ${checked ? 'checked' : ''} />
-                  <span>${esc(c.name || 'Class')}</span>
+                  <span>${esc(c.name || c.class_name || 'Class')}</span>
                 </label>`;
             }).join('')}
           </div>
         </div>`;
     }).join('');
-
     container.querySelectorAll('input[data-class-id]').forEach(cb => {
       cb.addEventListener('change', () => {
         const id = cb.dataset.classId;
         const label = cb.closest('.class-check');
-        if (cb.checked) {
-          selectedClasses.add(id);
-          label.classList.add('checked');
-        } else {
-          selectedClasses.delete(id);
-          label.classList.remove('checked');
-        }
+        if (cb.checked) { selectedClasses.add(id); label.classList.add('checked'); }
+        else { selectedClasses.delete(id); label.classList.remove('checked'); }
         updateSelectAllState();
         updateTotal();
       });
     });
-
-    updateSelectAllState();
   }
 
   function updateSelectAllState() {
@@ -2058,17 +2075,13 @@
   }
 
   $('fsSelectAll').addEventListener('change', (e) => {
-    if (e.target.checked) {
-      for (const c of classesCache) selectedClasses.add(c.id);
-    } else {
-      selectedClasses.clear();
-    }
+    if (e.target.checked) { for (const c of classesCache) selectedClasses.add(c.id); }
+    else { selectedClasses.clear(); }
     renderClassGroups();
     updateSelectAllState();
     updateTotal();
   });
 
-  // ── Fee items ──────────────────────────────────────────
   function renderFeeItems() {
     const container = $('feeItems');
     container.innerHTML = feeItems.map((item, idx) => `
@@ -2080,28 +2093,14 @@
         </button>
       </div>
     `).join('');
-
     container.querySelectorAll('[data-item-name]').forEach(inp => {
-      inp.addEventListener('input', (e) => {
-        const idx = Number(e.target.dataset.itemName);
-        feeItems[idx].name = e.target.value;
-        updateTotal();
-      });
+      inp.addEventListener('input', (e) => { feeItems[Number(e.target.dataset.itemName)].name = e.target.value; updateTotal(); });
     });
     container.querySelectorAll('[data-item-amount]').forEach(inp => {
-      inp.addEventListener('input', (e) => {
-        const idx = Number(e.target.dataset.itemAmount);
-        feeItems[idx].amount = Number(e.target.value) || 0;
-        updateTotal();
-      });
+      inp.addEventListener('input', (e) => { feeItems[Number(e.target.dataset.itemAmount)].amount = Number(e.target.value) || 0; updateTotal(); });
     });
     container.querySelectorAll('[data-item-remove]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.itemRemove);
-        feeItems.splice(idx, 1);
-        renderFeeItems();
-        updateTotal();
-      });
+      btn.addEventListener('click', () => { feeItems.splice(Number(btn.dataset.itemRemove), 1); renderFeeItems(); updateTotal(); });
     });
   }
 
@@ -2111,43 +2110,24 @@
     updateTotal();
   });
 
-  // ── Total calculation ──────────────────────────────────
   function updateTotal() {
     const total = feeItems.reduce((sum, it) => sum + (Number(it.amount) || 0), 0);
     $('fsTotalValue').textContent = fmtNairaExact(total);
-
-    const parts = feeItems
-      .filter(it => (Number(it.amount) || 0) > 0)
-      .map(it => it.name || 'Fee');
+    const parts = feeItems.filter(it => (Number(it.amount) || 0) > 0).map(it => it.name || 'Fee');
     $('fsTotalBreakdown').textContent = parts.length ? parts.join(' + ') : 'No fee items added';
-
     const invalid = feeItems.some(it => !it.name.trim());
     $('feeStructureSave').disabled = invalid || selectedClasses.size === 0;
   }
 
-  // ── Save Fee Structure ─────────────────────────────────
   $('feeStructureForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-
-    if (selectedClasses.size === 0) {
-      toast('Please select at least one class.', 'err');
-      return;
-    }
-    if (feeItems.length === 0) {
-      toast('Please add at least one fee item.', 'err');
-      return;
-    }
-    if (feeItems.some(it => !it.name.trim())) {
-      toast('All fee items must have a name.', 'err');
-      return;
-    }
-    if (feeItems.some(it => (Number(it.amount) || 0) < 0)) {
-      toast('Fee amounts cannot be negative.', 'err');
-      return;
-    }
+    if (selectedClasses.size === 0) { toast('Please select at least one class.', 'err'); return; }
+    if (feeItems.length === 0) { toast('Please add at least one fee item.', 'err'); return; }
+    if (feeItems.some(it => !it.name.trim())) { toast('All fee items must have a name.', 'err'); return; }
+    if (feeItems.some(it => (Number(it.amount) || 0) < 0)) { toast('Fee amounts cannot be negative.', 'err'); return; }
 
     const payload = {
-      session: $('fsSession').value,
+      session: activeSession,
       term: $('fsTerm').value,
       allow_part_payment: $('fsAllowPart').value === 'Yes',
       payment_deadline: $('fsDeadline').value || null,
@@ -2161,10 +2141,7 @@
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving…';
 
     try {
-      await api('/api/bursar/fee-structures', {
-        method: 'POST',
-        body: JSON.stringify(payload)
-      });
+      await api('/api/bursar/fee-structures', { method: 'POST', body: JSON.stringify(payload) });
       toast('Fee structure saved successfully.');
       closeFeeModal();
       loadPage();
@@ -2175,21 +2152,11 @@
     }
   });
 
-  // ── Edit fee structure ─────────────────────────────────
-  $('fsList').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-fs-id]');
-    if (!btn) return;
-    toast('Edit fee structure coming soon.', 'ok');
-  });
-
   // ═══════════════════════════════════════════════════════
   // TRANSACTION DETAILS MODAL
   // ═══════════════════════════════════════════════════════
   const detailModal = $('detailModal');
-  function closeDetailModal() {
-    detailModal.classList.remove('open');
-    document.body.style.overflow = '';
-  }
+  function closeDetailModal() { detailModal.classList.remove('open'); document.body.style.overflow = ''; }
   $('detailClose').addEventListener('click', closeDetailModal);
   detailModal.addEventListener('click', (e) => { if (e.target === detailModal) closeDetailModal(); });
 
@@ -2206,50 +2173,21 @@
 
       let body = `
         <div class="detail-grid">
-          <div class="detail-item">
-            <div class="detail-label">Student</div>
-            <div class="detail-value">${esc(name)}</div>
-          </div>
-          <div class="detail-item">
-            <div class="detail-label">Class</div>
-            <div class="detail-value">${esc(tx.class_name || '—')}</div>
-          </div>
-          <div class="detail-item">
-            <div class="detail-label">Reference</div>
-            <div class="detail-value">${esc(ref)}</div>
-          </div>
-          <div class="detail-item">
-            <div class="detail-label">Category</div>
-            <div class="detail-value">${esc(category)}</div>
-          </div>
-          <div class="detail-item">
-            <div class="detail-label">Amount</div>
-            <div class="detail-value amount">${fmtNairaExact(tx.amount)}</div>
-          </div>
-          <div class="detail-item">
-            <div class="detail-label">Status</div>
-            <div class="detail-value"><span class="status-pill ${st.cls}"><i class="fa-solid ${st.icon}"></i> ${st.label}</span></div>
-          </div>
-          <div class="detail-item">
-            <div class="detail-label">Payment Method</div>
-            <div class="detail-value">${esc(tx.method || '—')}</div>
-          </div>
-          <div class="detail-item">
-            <div class="detail-label">Date</div>
-            <div class="detail-value">${esc(fmtDate(tx.created_at || tx.paid_at))}</div>
-          </div>
+          <div class="detail-item"><div class="detail-label">Student</div><div class="detail-value">${esc(name)}</div></div>
+          <div class="detail-item"><div class="detail-label">Class</div><div class="detail-value">${esc(tx.class_name || '—')}</div></div>
+          <div class="detail-item"><div class="detail-label">Reference</div><div class="detail-value">${esc(ref)}</div></div>
+          <div class="detail-item"><div class="detail-label">Category</div><div class="detail-value">${esc(category)}</div></div>
+          <div class="detail-item"><div class="detail-label">Amount</div><div class="detail-value amount">${fmtNairaExact(tx.amount)}</div></div>
+          <div class="detail-item"><div class="detail-label">Status</div><div class="detail-value"><span class="status-pill ${st.cls}"><i class="fa-solid ${st.icon}"></i> ${st.label}</span></div></div>
+          <div class="detail-item"><div class="detail-label">Payment Method</div><div class="detail-value">${esc(tx.method || '—')}</div></div>
+          <div class="detail-item"><div class="detail-label">Date</div><div class="detail-value">${esc(fmtDate(tx.created_at || tx.paid_at))}</div></div>
         </div>
         <div class="detail-divider"></div>`;
 
-      if (tx.note) {
-        body += `<div class="detail-note"><strong>Note:</strong> ${esc(tx.note)}</div>`;
-      }
-
+      if (tx.note) body += `<div class="detail-note"><strong>Note:</strong> ${esc(tx.note)}</div>`;
       if (st.cls === 'rejected' && (tx.rejection_reason || tx.reject_reason)) {
-        body += `<div class="detail-divider"></div>
-          <div class="reject-reason"><strong>Rejection reason:</strong> ${esc(tx.rejection_reason || tx.reject_reason)}</div>`;
+        body += `<div class="detail-divider"></div><div class="reject-reason"><strong>Rejection reason:</strong> ${esc(tx.rejection_reason || tx.reject_reason)}</div>`;
       }
-
       if (st.cls === 'pending') {
         body += `<div class="modal-actions">
             <button type="button" class="btn btn-secondary" id="detailRejectBtn"><i class="fa-solid fa-xmark"></i> Reject</button>
@@ -2262,7 +2200,6 @@
       }
 
       $('detailBody').innerHTML = body;
-
       const verifyBtn = $('detailVerifyBtn');
       if (verifyBtn) verifyBtn.addEventListener('click', () => verifyPayment(id, verifyBtn));
       const rejectBtn = $('detailRejectBtn');
@@ -2316,10 +2253,7 @@
     rejectModal.classList.add('open');
     setTimeout(() => $('rejectReason').focus(), 120);
   }
-  function closeRejectModal() {
-    rejectModal.classList.remove('open');
-    rejectTargetId = null;
-  }
+  function closeRejectModal() { rejectModal.classList.remove('open'); rejectTargetId = null; }
   $('rejectClose').addEventListener('click', closeRejectModal);
   $('rejectCancel').addEventListener('click', closeRejectModal);
   rejectModal.addEventListener('click', (e) => { if (e.target === rejectModal) closeRejectModal(); });
@@ -2333,10 +2267,7 @@
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Rejecting…';
     try {
-      await api(`/api/bursar/payments/${encodeURIComponent(rejectTargetId)}/reject`, {
-        method: 'POST',
-        body: JSON.stringify({ reason })
-      });
+      await api(`/api/bursar/payments/${encodeURIComponent(rejectTargetId)}/reject`, { method: 'POST', body: JSON.stringify({ reason }) });
       toast('Payment rejected.');
       closeRejectModal();
       closeDetailModal();
@@ -2349,10 +2280,10 @@
     }
   });
 
-  // ── Table action delegation ────────────────────────────
+  // ── Table row click ────────────────────────────────────
   $('txBody').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-detail]');
-    if (btn) openDetail(btn.dataset.detail);
+    const row = e.target.closest('[data-detail]');
+    if (row) openDetail(row.dataset.detail);
   });
 
   // ── Escape closes modals ───────────────────────────────
