@@ -1758,7 +1758,7 @@
       const category = tx.category_name || 'Payment';
       const classLabel = tx.class_name || '';
       const refMeta = [classLabel, category].filter(Boolean).join(' · ');
-      const when = tx.created_at || tx.verified_at || tx.paid_at;
+      const when = tx.created_at || tx.verified_at;
       const payer = tx.payer_name || tx.parent_name || '—';
       return `
         <tr data-detail="${esc(tx.id)}">
@@ -2101,7 +2101,7 @@
       const name = tx.student_name || tx.payer_name || 'Unknown';
       const ref = tx.reference || tx.id || '—';
       const category = tx.category_name || 'Payment';
-      const when = tx.created_at || tx.verified_at || tx.paid_at;
+      const when = tx.created_at || tx.verified_at;
 
       let body = `
         <div class="detail-grid">

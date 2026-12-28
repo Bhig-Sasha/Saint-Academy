@@ -2551,7 +2551,7 @@ app.get('/api/bursar/fees-payments', requireBursaryAuth, async (req, res, next) 
     let query = supabase
       .from('payments')
       .select(
-        'id, reference, student_id, student_name, category_name, class_name, amount, status, method, session, term, note, rejection_reason, created_at, verified_at, paid_at',
+        'id, reference, student_id, student_name, category_name, class_name, amount, status, method, session, term, note, rejection_reason, created_at, verified_at,',
         { count: 'exact' }
       )
       .eq('session', sessionName) // primary scope = session, not term
