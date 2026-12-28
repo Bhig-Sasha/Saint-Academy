@@ -294,81 +294,6 @@
     }
     .loaded .reveal { opacity: 1; transform: none; }
 
-    /* ── Page header ─────────────────────────────────── */
-    .page-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.35rem;
-    }
-    .page-header h1 {
-      font-size: 1.85rem;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -.02em;
-      line-height: 1.15;
-      margin-bottom: .2rem;
-    }
-    .page-header .subtitle {
-      font-size: .88rem;
-      color: var(--muted);
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: .6rem;
-      flex-wrap: wrap;
-    }
-
-    /* ── Active session badge ─────────────────────────── */
-    .session-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: .45rem;
-      font-size: .76rem;
-      font-weight: 700;
-      color: var(--navy);
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 99px;
-      padding: .38rem .85rem;
-      white-space: nowrap;
-    }
-    .session-badge i {
-      color: var(--cyan);
-      font-size: .72rem;
-    }
-    .session-badge b { font-weight: 700; }
-
-    .btn {
-      font-size: .82rem; font-weight: 600;
-      padding: .55rem 1rem;
-      border-radius: 9px;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform .25s var(--spring), background .2s, border-color .2s, filter .2s;
-      display: inline-flex;
-      align-items: center;
-      gap: .45rem;
-      white-space: nowrap;
-    }
-    .btn:active { transform: scale(.96); }
-    .btn-secondary { background: #fff; color: var(--navy); border-color: var(--border); }
-    .btn-secondary:hover { background: var(--bg); border-color: var(--cyan-border); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      color: #fff;
-      box-shadow: 0 6px 16px -8px rgba(53,185,197,.55);
-    }
-    .btn-primary:hover { filter: brightness(1.04); transform: translateY(-1px); }
-    .btn-primary:disabled { opacity: .7; cursor: not-allowed; transform: none; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-danger:hover { background: #9A2F2F; }
-    .btn-sm { font-size: .76rem; padding: .42rem .8rem; border-radius: 8px; }
-    .btn i { font-size: .74rem; }
-
     /* ── Stats ────────────────────────────────────────── */
     .stats {
       display: grid;
@@ -450,28 +375,33 @@
       margin-bottom: 1.25rem;
     }
     .panel:hover { border-color: #D2DFEE; box-shadow: 0 12px 26px -18px rgba(20,43,74,.24); }
-    .panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: .75rem;
-      flex-wrap: wrap;
-      margin-bottom: 1rem;
+
+    .btn {
+      font-size: .82rem; font-weight: 600;
+      padding: .55rem 1rem;
+      border-radius: 9px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform .25s var(--spring), background .2s, border-color .2s, filter .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      white-space: nowrap;
     }
-    .panel-title { font-weight: 700; color: var(--navy); font-size: 1rem; }
-    .panel-eyebrow {
-      font-size: .7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      color: var(--cyan);
-      margin-bottom: .15rem;
+    .btn:active { transform: scale(.96); }
+    .btn-secondary { background: #fff; color: var(--navy); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--bg); border-color: var(--cyan-border); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff;
+      box-shadow: 0 6px 16px -8px rgba(53,185,197,.55);
     }
-    .panel-sub {
-      font-size: .78rem;
-      color: var(--muted);
-      margin-top: .15rem;
-    }
+    .btn-primary:hover { filter: brightness(1.04); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: .7; cursor: not-allowed; transform: none; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #9A2F2F; }
+    .btn-sm { font-size: .76rem; padding: .42rem .8rem; border-radius: 8px; }
+    .btn i { font-size: .74rem; }
 
     /* ── Transaction toolbar ──────────────────────────── */
     .tx-toolbar {
@@ -538,7 +468,6 @@
     .filter-select:hover { border-color: var(--cyan-border); }
     .filter-select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(52,120,200,.12); }
 
-    /* Date range picker as inline inputs */
     .date-range {
       display: inline-flex;
       align-items: center;
@@ -567,7 +496,7 @@
       font-size: .74rem;
     }
 
-    /* ── Transaction table ────────────────────────────── */
+    /* ── Transaction meta row ─────────────────────────── */
     .tx-meta-row {
       display: flex;
       align-items: center;
@@ -581,6 +510,7 @@
     .tx-meta-row b { color: var(--navy); font-weight: 600; }
     .tx-meta-row .right { margin-left: auto; }
 
+    /* ── Transaction table ────────────────────────────── */
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table.data-table {
       width: 100%;
@@ -612,7 +542,6 @@
     table.data-table tbody tr:last-child td { border-bottom: 0; }
     table.data-table th.right, table.data-table td.right { text-align: right; }
 
-    /* Transaction row layout */
     .tx-row-main {
       display: flex;
       align-items: center;
@@ -898,7 +827,6 @@
       gap: .75rem;
     }
 
-    /* ── Class selection grid ─────────────────────────── */
     .class-select-all {
       display: flex;
       align-items: center;
@@ -955,7 +883,6 @@
     .class-check input { accent-color: var(--blue); cursor: pointer; }
     .class-check.checked { border-color: var(--blue); background: var(--cyan-bg); color: var(--navy); font-weight: 600; }
 
-    /* ── Fee items rows ───────────────────────────────── */
     .fee-items { display: flex; flex-direction: column; gap: .6rem; }
     .fee-item-row {
       display: grid;
@@ -1228,7 +1155,6 @@
       .stat-icon { width: 38px; height: 38px; border-radius: 11px; font-size: .9rem; }
       .stat-value { font-size: 1.4rem; margin-top: .15rem; }
       .panel { padding: 1rem; border-radius: 15px; }
-      .page-header h1 { font-size: 1.5rem; }
       .form-row { grid-template-columns: 1fr; }
       .class-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .fee-item-row { grid-template-columns: 1fr 110px 36px; }
@@ -1337,26 +1263,9 @@
     </div>
 
     <div class="page-content">
-      <!-- 1. Page Header -->
-      <div class="page-header reveal" style="--i:0">
-        <div>
-          <h1>Fee &amp; Payment Management</h1>
-          <div class="subtitle">Monitor fee collections, outstanding balances and parent payment transactions for the active academic session.</div>
-        </div>
-        <div class="header-actions">
-          <span class="session-badge" id="activeSessionBadge">
-            <i class="fa-regular fa-calendar"></i>
-            <b id="activeSessionValue">2026/2027</b> Academic Session
-          </span>
-          <button class="btn btn-primary" id="manageFeeStructureBtn">
-            <i class="fa-solid fa-sliders"></i> Manage Fee Structure
-          </button>
-        </div>
-      </div>
-
-      <!-- 2. Financial Overview -->
+      <!-- 1. Financial Overview -->
       <section class="stats" aria-label="Financial overview">
-        <div class="stat reveal" style="--i:1">
+        <div class="stat reveal" style="--i:0">
           <div class="stat-icon i-blue"><i class="fa-solid fa-sack-dollar"></i></div>
           <div class="stat-body">
             <div class="stat-eyebrow">Collected</div>
@@ -1365,7 +1274,7 @@
             <div class="stat-meta">Current academic session</div>
           </div>
         </div>
-        <div class="stat reveal" style="--i:2">
+        <div class="stat reveal" style="--i:1">
           <div class="stat-icon i-amber"><i class="fa-solid fa-hourglass-half"></i></div>
           <div class="stat-body">
             <div class="stat-eyebrow">Outstanding</div>
@@ -1374,7 +1283,7 @@
             <div class="stat-meta">Unpaid school fees</div>
           </div>
         </div>
-        <div class="stat reveal" style="--i:3">
+        <div class="stat reveal" style="--i:2">
           <div class="stat-icon i-cyan"><i class="fa-solid fa-circle-check"></i></div>
           <div class="stat-body">
             <div class="stat-eyebrow">Confirmed</div>
@@ -1383,7 +1292,7 @@
             <div class="stat-meta">Confirmed transactions</div>
           </div>
         </div>
-        <div class="stat reveal" style="--i:4">
+        <div class="stat reveal" style="--i:3">
           <div class="stat-icon i-rose"><i class="fa-solid fa-clock"></i></div>
           <div class="stat-body">
             <div class="stat-eyebrow">Review needed</div>
@@ -1394,19 +1303,8 @@
         </div>
       </section>
 
-      <!-- 3. Transaction History -->
-      <section class="panel reveal" style="--i:5" aria-label="Transaction history">
-        <div class="panel-header">
-          <div>
-            <div class="panel-eyebrow">Transaction History</div>
-            <div class="panel-title">All Transactions</div>
-            <div class="panel-sub">View and manage all payments made by parents during the academic session.</div>
-          </div>
-          <button class="btn btn-secondary btn-sm" id="exportBtn">
-            <i class="fa-solid fa-download"></i> Export
-          </button>
-        </div>
-
+      <!-- 2. Transactions panel (no header, no export) -->
+      <section class="panel reveal" style="--i:4" aria-label="Transactions">
         <div class="tx-toolbar">
           <div class="search-wrap">
             <i class="fa-solid fa-magnifying-glass"></i>
@@ -1513,7 +1411,6 @@
       <button class="modal-close" id="feeStructureClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <form id="feeStructureForm" novalidate>
-      <!-- A. Select Term -->
       <div class="fs-section">
         <div class="fs-section-head">
           <span class="fs-section-num">1</span>
@@ -1530,7 +1427,6 @@
         </div>
       </div>
 
-      <!-- B. Select Classes -->
       <div class="fs-section">
         <div class="fs-section-head">
           <span class="fs-section-num">2</span>
@@ -1546,7 +1442,6 @@
         </div>
       </div>
 
-      <!-- C. Fee Items -->
       <div class="fs-section">
         <div class="fs-section-head">
           <span class="fs-section-num">3</span>
@@ -1559,7 +1454,6 @@
         </button>
       </div>
 
-      <!-- D. Payment Settings -->
       <div class="fs-section">
         <div class="fs-section-head">
           <span class="fs-section-num">4</span>
@@ -1581,7 +1475,6 @@
         </div>
       </div>
 
-      <!-- Total banner -->
       <div class="total-banner">
         <div>
           <div class="total-label">Total Fee Per Selected Class</div>
@@ -1776,7 +1669,6 @@
   // ── Session display ────────────────────────────────────
   function renderActiveSession() {
     const label = activeSession || '—';
-    $('activeSessionValue').textContent = label;
     $('feeStructureSessionLabel').textContent = label;
     if (activeTerm) {
       $('sessionBadge').textContent = `Session ${label} · ${activeTerm}`;
@@ -1883,7 +1775,6 @@
 
       const data = await api(`/api/bursar/fees-payments?${params.toString()}`);
 
-      // Active session — fixed
       activeSession = data.session || activeSession || '—';
       activeTerm = data.term || activeTerm || '';
       renderActiveSession();
@@ -1945,38 +1836,6 @@
   $('prevPage').addEventListener('click', () => { if (currentPage > 1) { currentPage -= 1; loadPage(); } });
   $('nextPage').addEventListener('click', () => { if (currentPage < totalPages) { currentPage += 1; loadPage(); } });
 
-  // ── Export ─────────────────────────────────────────────
-  $('exportBtn').addEventListener('click', async () => {
-    const btn = $('exportBtn');
-    const original = btn.innerHTML;
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Exporting…';
-    try {
-      const params = new URLSearchParams();
-      params.set('date_filter', currentDateFilter);
-      if (currentDateFilter === 'custom') {
-        if ($('dateFrom').value) params.set('date_from', $('dateFrom').value);
-        if ($('dateTo').value) params.set('date_to', $('dateTo').value);
-      }
-      if (currentTermFilter) params.set('term', currentTermFilter);
-      if (currentSectionFilter) params.set('section', currentSectionFilter);
-      if (currentStatusFilter) params.set('status', currentStatusFilter);
-      if (currentQuery) params.set('q', currentQuery);
-      const data = await api(`/api/bursar/fees-payments/export?${params.toString()}`);
-      if (data.download_url || data.url) {
-        window.open(data.download_url || data.url, '_blank', 'noopener');
-        toast('Export ready.');
-      } else {
-        toast('Export link not available.', 'err');
-      }
-    } catch (err) {
-      toast(err.message || 'Unable to export transactions.', 'err');
-    } finally {
-      btn.disabled = false;
-      btn.innerHTML = original;
-    }
-  });
-
   // ═══════════════════════════════════════════════════════
   // MANAGE FEE STRUCTURE MODAL
   // ═══════════════════════════════════════════════════════
@@ -2007,7 +1866,6 @@
     feeModal.classList.remove('open');
     document.body.style.overflow = '';
   }
-  $('manageFeeStructureBtn').addEventListener('click', openFeeModal);
   $('feeStructureClose').addEventListener('click', closeFeeModal);
   $('feeStructureCancel').addEventListener('click', closeFeeModal);
   feeModal.addEventListener('click', (e) => { if (e.target === feeModal) closeFeeModal(); });
