@@ -294,6 +294,61 @@
     }
     .loaded .reveal { opacity: 1; transform: none; }
 
+    /* ── Page header ─────────────────────────────────── */
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.35rem;
+    }
+    .page-header h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -.02em;
+      line-height: 1.2;
+      margin-bottom: .2rem;
+    }
+    .page-header .subtitle {
+      font-size: .88rem;
+      color: var(--muted);
+      max-width: 540px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-size: .82rem; font-weight: 600;
+      padding: .55rem 1rem;
+      border-radius: 9px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform .25s var(--spring), background .2s, border-color .2s, filter .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(.96); }
+    .btn-secondary { background: #fff; color: var(--navy); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--bg); border-color: var(--cyan-border); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff;
+      box-shadow: 0 6px 16px -8px rgba(53,185,197,.55);
+    }
+    .btn-primary:hover { filter: brightness(1.04); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: .7; cursor: not-allowed; transform: none; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #9A2F2F; }
+    .btn i { font-size: .74rem; }
+
     /* ── Stats ────────────────────────────────────────── */
     .stats {
       display: grid;
@@ -375,33 +430,6 @@
       margin-bottom: 1.25rem;
     }
     .panel:hover { border-color: #D2DFEE; box-shadow: 0 12px 26px -18px rgba(20,43,74,.24); }
-
-    .btn {
-      font-size: .82rem; font-weight: 600;
-      padding: .55rem 1rem;
-      border-radius: 9px;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform .25s var(--spring), background .2s, border-color .2s, filter .2s;
-      display: inline-flex;
-      align-items: center;
-      gap: .45rem;
-      white-space: nowrap;
-    }
-    .btn:active { transform: scale(.96); }
-    .btn-secondary { background: #fff; color: var(--navy); border-color: var(--border); }
-    .btn-secondary:hover { background: var(--bg); border-color: var(--cyan-border); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      color: #fff;
-      box-shadow: 0 6px 16px -8px rgba(53,185,197,.55);
-    }
-    .btn-primary:hover { filter: brightness(1.04); transform: translateY(-1px); }
-    .btn-primary:disabled { opacity: .7; cursor: not-allowed; transform: none; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-danger:hover { background: #9A2F2F; }
-    .btn-sm { font-size: .76rem; padding: .42rem .8rem; border-radius: 8px; }
-    .btn i { font-size: .74rem; }
 
     /* ── Transaction toolbar ──────────────────────────── */
     .tx-toolbar {
@@ -1155,6 +1183,9 @@
       .stat-icon { width: 38px; height: 38px; border-radius: 11px; font-size: .9rem; }
       .stat-value { font-size: 1.4rem; margin-top: .15rem; }
       .panel { padding: 1rem; border-radius: 15px; }
+      .page-header { flex-direction: column; align-items: stretch; }
+      .header-actions { width: 100%; }
+      .header-actions .btn { flex: 1; justify-content: center; }
       .form-row { grid-template-columns: 1fr; }
       .class-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .fee-item-row { grid-template-columns: 1fr 110px 36px; }
@@ -1170,8 +1201,6 @@
       .stat { align-items: center; }
       .class-checks { grid-template-columns: 1fr; }
       .pay-settings { grid-template-columns: 1fr; }
-      .header-actions { width: 100%; }
-      .header-actions .btn { flex: 1; justify-content: center; }
     }
     @media (max-width: 360px) {
       .main { padding: .75rem .65rem calc(1.75rem + env(safe-area-inset-bottom, 0px)); }
@@ -1263,9 +1292,22 @@
     </div>
 
     <div class="page-content">
-      <!-- 1. Financial Overview -->
+      <!-- Page header -->
+      <div class="page-header reveal" style="--i:0">
+        <div>
+          <h1>Fee &amp; Payment Management</h1>
+          <div class="subtitle">Monitor fee collections, outstanding balances and parent payment transactions for the active academic session.</div>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" id="manageFeeStructureBtn" type="button">
+            <i class="fa-solid fa-sliders"></i> Manage Fee Structure
+          </button>
+        </div>
+      </div>
+
+      <!-- Financial Overview -->
       <section class="stats" aria-label="Financial overview">
-        <div class="stat reveal" style="--i:0">
+        <div class="stat reveal" style="--i:1">
           <div class="stat-icon i-blue"><i class="fa-solid fa-sack-dollar"></i></div>
           <div class="stat-body">
             <div class="stat-eyebrow">Collected</div>
@@ -1274,7 +1316,7 @@
             <div class="stat-meta">Current academic session</div>
           </div>
         </div>
-        <div class="stat reveal" style="--i:1">
+        <div class="stat reveal" style="--i:2">
           <div class="stat-icon i-amber"><i class="fa-solid fa-hourglass-half"></i></div>
           <div class="stat-body">
             <div class="stat-eyebrow">Outstanding</div>
@@ -1283,7 +1325,7 @@
             <div class="stat-meta">Unpaid school fees</div>
           </div>
         </div>
-        <div class="stat reveal" style="--i:2">
+        <div class="stat reveal" style="--i:3">
           <div class="stat-icon i-cyan"><i class="fa-solid fa-circle-check"></i></div>
           <div class="stat-body">
             <div class="stat-eyebrow">Confirmed</div>
@@ -1292,7 +1334,7 @@
             <div class="stat-meta">Confirmed transactions</div>
           </div>
         </div>
-        <div class="stat reveal" style="--i:3">
+        <div class="stat reveal" style="--i:4">
           <div class="stat-icon i-rose"><i class="fa-solid fa-clock"></i></div>
           <div class="stat-body">
             <div class="stat-eyebrow">Review needed</div>
@@ -1303,8 +1345,8 @@
         </div>
       </section>
 
-      <!-- 2. Transactions panel (no header, no export) -->
-      <section class="panel reveal" style="--i:4" aria-label="Transactions">
+      <!-- Transactions -->
+      <section class="panel reveal" style="--i:5" aria-label="Transactions">
         <div class="tx-toolbar">
           <div class="search-wrap">
             <i class="fa-solid fa-magnifying-glass"></i>
@@ -1406,7 +1448,7 @@
       <div class="modal-head-left">
         <div class="modal-badge"><i class="fa-solid fa-file-invoice-dollar"></i> Fee Configuration</div>
         <div class="modal-title" id="feeStructureModalTitle">Manage Fee Structure</div>
-        <div class="modal-sub">Create or edit fees for <b id="feeStructureSessionLabel">2026/2027</b> — assign to one or multiple classes.</div>
+        <div class="modal-sub">Create or edit fees for <b id="feeStructureSessionLabel">—</b> — assign to one or multiple classes.</div>
       </div>
       <button class="modal-close" id="feeStructureClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
     </div>
@@ -1669,7 +1711,8 @@
   // ── Session display ────────────────────────────────────
   function renderActiveSession() {
     const label = activeSession || '—';
-    $('feeStructureSessionLabel').textContent = label;
+    const el = $('feeStructureSessionLabel');
+    if (el) el.textContent = label;
     if (activeTerm) {
       $('sessionBadge').textContent = `Session ${label} · ${activeTerm}`;
     } else {
@@ -1688,10 +1731,10 @@
   // ── Transactions ───────────────────────────────────────
   function statusInfo(status) {
     const s = String(status || 'pending').toLowerCase();
-    if (s === 'successful' || s === 'verified' || s === 'success') {
+    if (['successful', 'verified', 'success', 'paid', 'completed'].includes(s)) {
       return { cls: 'successful', label: 'Successful', icon: 'fa-circle-check' };
     }
-    if (s === 'rejected') {
+    if (['rejected', 'declined', 'cancelled', 'canceled'].includes(s)) {
       return { cls: 'rejected', label: 'Rejected', icon: 'fa-circle-xmark' };
     }
     if (s === 'failed') {
@@ -1711,10 +1754,11 @@
       const name = tx.student_name || tx.payer_name || 'Unknown';
       const parts = String(name).trim().split(/\s+/).filter(Boolean);
       const initials = parts.length ? (parts[0][0] + (parts[1]?.[0] || '')).toUpperCase() : 'U';
-      const ref = tx.reference || tx.transaction_ref || tx.id || '—';
-      const category = tx.category_name || tx.fee_type || 'Payment';
+      const ref = tx.reference || tx.id || '—';
+      const category = tx.category_name || 'Payment';
       const classLabel = tx.class_name || '';
       const refMeta = [classLabel, category].filter(Boolean).join(' · ');
+      const when = tx.created_at || tx.verified_at || tx.paid_at;
       const payer = tx.payer_name || tx.parent_name || '—';
       return `
         <tr data-detail="${esc(tx.id)}">
@@ -1735,7 +1779,7 @@
           </td>
           <td>
             <div class="tx-payer">${esc(payer)}</div>
-            <div class="tx-date">${esc(fmtShortDate(tx.created_at || tx.paid_at))} · ${esc(fmtShortTime(tx.created_at || tx.paid_at))}</div>
+            <div class="tx-date">${esc(fmtShortDate(when))} · ${esc(fmtShortTime(when))}</div>
           </td>
           <td>
             <div class="tx-ref">${esc(ref)}</div>
@@ -1761,10 +1805,10 @@
     $('errorBanner').hidden = true;
     try {
       const params = new URLSearchParams();
-      params.set('date_filter', currentDateFilter);
+      params.set('date_filter', currentDateFilter || 'session');
       if (currentDateFilter === 'custom') {
-        if ($('dateFrom').value) params.set('date_from', $('dateFrom').value);
-        if ($('dateTo').value) params.set('date_to', $('dateTo').value);
+        if ($('dateFrom')?.value) params.set('date_from', $('dateFrom').value);
+        if ($('dateTo')?.value) params.set('date_to', $('dateTo').value);
       }
       if (currentTermFilter) params.set('term', currentTermFilter);
       if (currentSectionFilter) params.set('section', currentSectionFilter);
@@ -1846,7 +1890,12 @@
   function openFeeModal() {
     feeModal.classList.add('open');
     document.body.style.overflow = 'hidden';
-    $('fsTerm').value = activeTerm || '1st Term';
+    const termEl = $('fsTerm');
+    if (termEl) {
+      const preferred = activeTerm || '1st Term';
+      const hasOpt = [...termEl.options].some(o => o.value === preferred);
+      termEl.value = hasOpt ? preferred : '1st Term';
+    }
     $('fsAllowPart').value = 'Yes';
     $('fsDeadline').value = '';
     $('fsSelectAll').checked = false;
@@ -1866,6 +1915,11 @@
     feeModal.classList.remove('open');
     document.body.style.overflow = '';
   }
+
+  // Wire the Manage Fee Structure button
+  const manageBtn = $('manageFeeStructureBtn');
+  if (manageBtn) manageBtn.addEventListener('click', openFeeModal);
+
   $('feeStructureClose').addEventListener('click', closeFeeModal);
   $('feeStructureCancel').addEventListener('click', closeFeeModal);
   feeModal.addEventListener('click', (e) => { if (e.target === feeModal) closeFeeModal(); });
@@ -1876,12 +1930,27 @@
     container.innerHTML = '<div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i>Loading classes…</div>';
     try {
       const data = await api('/api/bursar/classes');
-      classesCache = Array.isArray(data) ? data : (data.items || data.classes || []);
+      const list = Array.isArray(data) ? data : (data?.items || data?.classes || []);
+      classesCache = list.map(c => ({
+        id: c.id,
+        name: c.name || c.class_name || c.class_code || 'Class',
+        code: c.code || c.class_code || null,
+        section: c.section || c.level || 'Other',
+        level: c.level || null
+      }));
       classesLoaded = true;
       renderClassGroups();
     } catch (e) {
       container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i>${esc(e.message || 'Unable to load classes.')}</div>`;
     }
+  }
+
+  function sectionKey(raw) {
+    const s = String(raw || '').trim().toLowerCase();
+    if (s.includes('nur') || s.includes('pre')) return 'Nursery';
+    if (s.includes('pri') || s.includes('basic') || s.includes('pry')) return 'Primary';
+    if (s.includes('sec') || s.includes('jss') || s.includes('ss')) return 'Secondary';
+    return null;
   }
 
   function renderClassGroups() {
@@ -1892,12 +1961,11 @@
     }
     const groups = { Nursery: [], Primary: [], Secondary: [] };
     for (const c of classesCache) {
-      const sec = c.section || c.level || 'Other';
-      const normalized = sec.charAt(0).toUpperCase() + sec.slice(1).toLowerCase();
-      if (groups[normalized]) groups[normalized].push(c);
+      const key = sectionKey(c.section || c.level);
+      if (key) groups[key].push(c);
     }
     container.innerHTML = Object.entries(groups).map(([sec, list]) => {
-      if (list.length === 0) return '';
+      if (!list.length) return '';
       return `
         <div class="class-group">
           <div class="class-group-label">${esc(sec)}</div>
@@ -1907,12 +1975,13 @@
               return `
                 <label class="class-check ${checked ? 'checked' : ''}">
                   <input type="checkbox" data-class-id="${esc(c.id)}" ${checked ? 'checked' : ''} />
-                  <span>${esc(c.name || c.class_name || 'Class')}</span>
+                  <span>${esc(c.name)}</span>
                 </label>`;
             }).join('')}
           </div>
         </div>`;
-    }).join('');
+    }).join('') || '<div class="empty-state"><i class="fa-regular fa-shapes"></i>No classes available.</div>';
+
     container.querySelectorAll('input[data-class-id]').forEach(cb => {
       cb.addEventListener('change', () => {
         const id = cb.dataset.classId;
@@ -1923,6 +1992,7 @@
         updateTotal();
       });
     });
+    updateSelectAllState();
   }
 
   function updateSelectAllState() {
@@ -1973,16 +2043,19 @@
     $('fsTotalValue').textContent = fmtNairaExact(total);
     const parts = feeItems.filter(it => (Number(it.amount) || 0) > 0).map(it => it.name || 'Fee');
     $('fsTotalBreakdown').textContent = parts.length ? parts.join(' + ') : 'No fee items added';
-    const invalid = feeItems.some(it => !it.name.trim());
+    const invalid = feeItems.some(it => !String(it.name || '').trim());
     $('feeStructureSave').disabled = invalid || selectedClasses.size === 0;
   }
 
   $('feeStructureForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     if (selectedClasses.size === 0) { toast('Please select at least one class.', 'err'); return; }
-    if (feeItems.length === 0) { toast('Please add at least one fee item.', 'err'); return; }
-    if (feeItems.some(it => !it.name.trim())) { toast('All fee items must have a name.', 'err'); return; }
-    if (feeItems.some(it => (Number(it.amount) || 0) < 0)) { toast('Fee amounts cannot be negative.', 'err'); return; }
+    if (!feeItems.length || feeItems.some(it => !String(it.name || '').trim())) {
+      toast('All fee items must have a name.', 'err'); return;
+    }
+    if (feeItems.some(it => (Number(it.amount) || 0) < 0)) {
+      toast('Fee amounts cannot be negative.', 'err'); return;
+    }
 
     const payload = {
       session: activeSession,
@@ -1990,7 +2063,7 @@
       allow_part_payment: $('fsAllowPart').value === 'Yes',
       payment_deadline: $('fsDeadline').value || null,
       class_ids: Array.from(selectedClasses),
-      items: feeItems.map(it => ({ name: it.name.trim(), amount: Number(it.amount) || 0 }))
+      items: feeItems.map(it => ({ name: String(it.name).trim(), amount: Number(it.amount) || 0 }))
     };
 
     const btn = $('feeStructureSave');
@@ -2000,7 +2073,7 @@
 
     try {
       await api('/api/bursar/fee-structures', { method: 'POST', body: JSON.stringify(payload) });
-      toast('Fee structure saved successfully.');
+      toast('Fee structure saved for ' + activeSession + '.');
       closeFeeModal();
       loadPage();
     } catch (err) {
@@ -2026,8 +2099,9 @@
       const tx = await api(`/api/bursar/payments/${encodeURIComponent(id)}`);
       const st = statusInfo(tx.status);
       const name = tx.student_name || tx.payer_name || 'Unknown';
-      const ref = tx.reference || tx.transaction_ref || tx.id || '—';
-      const category = tx.category_name || tx.fee_type || 'Payment';
+      const ref = tx.reference || tx.id || '—';
+      const category = tx.category_name || 'Payment';
+      const when = tx.created_at || tx.verified_at || tx.paid_at;
 
       let body = `
         <div class="detail-grid">
@@ -2038,7 +2112,7 @@
           <div class="detail-item"><div class="detail-label">Amount</div><div class="detail-value amount">${fmtNairaExact(tx.amount)}</div></div>
           <div class="detail-item"><div class="detail-label">Status</div><div class="detail-value"><span class="status-pill ${st.cls}"><i class="fa-solid ${st.icon}"></i> ${st.label}</span></div></div>
           <div class="detail-item"><div class="detail-label">Payment Method</div><div class="detail-value">${esc(tx.method || '—')}</div></div>
-          <div class="detail-item"><div class="detail-label">Date</div><div class="detail-value">${esc(fmtDate(tx.created_at || tx.paid_at))}</div></div>
+          <div class="detail-item"><div class="detail-label">Date</div><div class="detail-value">${esc(fmtDate(when))}</div></div>
         </div>
         <div class="detail-divider"></div>`;
 

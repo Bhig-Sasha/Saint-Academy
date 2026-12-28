@@ -2605,7 +2605,7 @@ app.get('/api/bursar/fees-payments', requireBursaryAuth, async (req, res, next) 
       note: p.note || null,
       rejection_reason: p.rejection_reason || null,
       created_at: p.created_at,
-      paid_at: p.paid_at || p.verified_at || p.created_at
+      paid_at: p.verified_at || p.created_at
     }));
 
     // ── Summary cards: entire current session (ignore page filters except session) ──
