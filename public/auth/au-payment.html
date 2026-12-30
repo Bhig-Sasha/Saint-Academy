@@ -294,35 +294,6 @@
     }
     .loaded .reveal { opacity: 1; transform: none; }
 
-    /* ── Page header ─────────────────────────────────── */
-    .page-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.35rem;
-    }
-    .page-header h1 {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -.02em;
-      line-height: 1.2;
-      margin-bottom: .2rem;
-    }
-    .page-header .subtitle {
-      font-size: .88rem;
-      color: var(--muted);
-      max-width: 540px;
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: .6rem;
-      flex-wrap: wrap;
-    }
-
     .btn {
       font-size: .82rem; font-weight: 600;
       padding: .55rem 1rem;
@@ -431,97 +402,25 @@
     }
     .panel:hover { border-color: #D2DFEE; box-shadow: 0 12px 26px -18px rgba(20,43,74,.24); }
 
-    /* ── Transaction toolbar ──────────────────────────── */
-    .tx-toolbar {
-      display: flex;
-      align-items: center;
-      gap: .6rem;
-      flex-wrap: wrap;
-      padding-bottom: .9rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: .5rem;
+    /* ── Transaction toolbar (new) ────────────────────── */
+    .tx-toolbar { display: grid; gap: .85rem; margin-bottom: .75rem; }
+    .search-wrap { position: relative; }
+    .search-wrap i { position: absolute; left: .9rem; top: 50%; transform: translateY(-50%); color: #9AA9BD; font-size: .82rem; pointer-events: none; }
+    .filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem; }
+    .filter-field { display: grid; gap: .3rem; flex: 1 1 140px; font-size: .76rem; font-weight: 600; color: var(--muted); }
+    .search-input, .filter-select, .date-input {
+      width: 100%; height: 40px; border: 1px solid var(--border); border-radius: 9px;
+      background-color: #fff; color: var(--text); font-size: .84rem; padding: 0 .75rem;
     }
-    .search-wrap {
-      position: relative;
-      flex: 1;
-      min-width: 200px;
-    }
-    .search-wrap i {
-      position: absolute;
-      left: .75rem;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: .78rem;
-      color: #9AA9BD;
-      pointer-events: none;
-    }
-    .search-input {
-      width: 100%;
-      padding: .48rem .8rem .48rem 2rem;
-      font-size: .82rem;
-      color: var(--text);
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      transition: border-color .18s, box-shadow .18s;
-    }
-    .search-input::placeholder { color: #9AA9BD; }
-    .search-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(52,120,200,.12); }
+    .search-input { padding-left: 2.4rem; }
+    .search-input:focus, .filter-select:focus, .date-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(52,120,200,.12); }
+    #customDateGroup { display: flex; gap: .75rem; flex: 2 1 290px; }
+    .clear-filters { height: 40px; padding: 0 .9rem; border: 0; background: none; color: var(--blue); font-size: .82rem; font-weight: 600; }
+    .clear-filters:hover { text-decoration: underline; }
 
-    .filter-group {
-      display: flex;
-      align-items: center;
-      gap: .5rem;
-      flex-wrap: wrap;
-    }
-    .filter-group-label {
-      font-size: .68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      color: var(--muted);
-    }
-    .filter-select {
-      padding: .44rem .75rem;
-      font-size: .78rem;
-      font-weight: 500;
-      color: var(--text);
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      cursor: pointer;
-      transition: border-color .18s, box-shadow .18s;
-      min-width: 110px;
-    }
-    .filter-select:hover { border-color: var(--cyan-border); }
-    .filter-select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(52,120,200,.12); }
-
-    .date-range {
-      display: inline-flex;
-      align-items: center;
-      gap: .35rem;
-      padding: .32rem .55rem;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-    .date-range input[type="date"] {
-      border: 0;
-      font-size: .76rem;
-      font-weight: 500;
-      color: var(--text);
-      background: transparent;
-      outline: none;
-      padding: .15rem .25rem;
-      font-family: inherit;
-    }
-    .date-range input[type="date"]::-webkit-calendar-picker-indicator {
-      cursor: pointer;
-      opacity: .55;
-    }
-    .date-range .date-sep {
-      color: var(--muted);
-      font-size: .74rem;
+    @media (max-width: 540px) {
+      .filters { display: grid; grid-template-columns: 1fr 1fr; }
+      #customDateGroup, .clear-filters { grid-column: 1 / -1; }
     }
 
     /* ── Transaction meta row ─────────────────────────── */
@@ -538,115 +437,58 @@
     .tx-meta-row b { color: var(--navy); font-weight: 600; }
     .tx-meta-row .right { margin-left: auto; }
 
-    /* ── Transaction table ────────────────────────────── */
-    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table.data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: .86rem;
-      min-width: 900px;
-    }
-    table.data-table th {
-      text-align: left;
-      font-size: .72rem;
-      color: var(--muted);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      padding: .55rem .7rem;
-      border-bottom: 1px solid var(--border);
-      background: #FAFBFD;
+    /* ── Transaction table (new) ──────────────────────── */
+    .table-wrap { overflow-x: auto; margin: 0 -1.35rem; }
+    .data-table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: .875rem; }
+    .data-table th {
+      text-align: left; font-size: .76rem; font-weight: 600; color: var(--muted);
+      padding: .7rem 1rem; background: #F8FAFD; border-block: 1px solid var(--border);
       white-space: nowrap;
     }
-    table.data-table td {
-      padding: .85rem .7rem;
-      border-bottom: 1px solid #EEF2F7;
-      color: var(--text);
-      vertical-align: middle;
-      transition: background .2s var(--ease);
-    }
-    table.data-table tbody tr { cursor: pointer; transition: background .2s var(--ease); }
-    table.data-table tbody tr:hover td { background: #F7FAFD; }
-    table.data-table tbody tr:last-child td { border-bottom: 0; }
-    table.data-table th.right, table.data-table td.right { text-align: right; }
+    .data-table td { padding: 1.05rem 1rem; border-bottom: 1px solid #EDF1F7; vertical-align: middle; }
+    .data-table th:first-child, .data-table td:first-child { padding-left: 1.35rem; }
+    .data-table th:last-child, .data-table td:last-child { padding-right: 1.35rem; }
+    .data-table .num { text-align: right; }
+    .data-table tbody tr[data-detail] { cursor: pointer; transition: background .15s; }
+    .data-table tbody tr[data-detail]:hover { background: #F5F9FE; }
+    .data-table tbody tr:focus-visible { outline-offset: -2px; }
+    .data-table tbody tr:last-child td { border-bottom: 0; }
 
-    .tx-row-main {
-      display: flex;
-      align-items: center;
-      gap: .75rem;
-      min-width: 0;
-    }
+    .cell-main { display: block; font-weight: 600; color: var(--navy); white-space: nowrap; }
+    .cell-sub { display: block; margin-top: .15rem; font-size: .76rem; color: var(--muted); white-space: nowrap; }
+    .student { display: flex; align-items: center; gap: .75rem; }
     .tx-avatar {
-      width: 38px; height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      color: #fff;
-      display: grid; place-items: center;
-      font-size: .78rem;
-      font-weight: 700;
-      flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center; background: #E8F0FB; color: var(--navy);
+      font-size: .74rem; font-weight: 700;
     }
-    .tx-info { min-width: 0; }
-    .tx-name {
-      font-weight: 600;
-      color: var(--navy);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 220px;
-    }
-    .tx-ref {
-      font-size: .72rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 240px;
-    }
+    .tx-amount { font-size: .95rem; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-    .tx-amount-cell {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: .1rem;
-    }
-    .tx-amount {
-      font-weight: 700;
-      color: var(--navy);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .tx-category {
-      font-size: .72rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .tx-date {
-      font-size: .74rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .tx-payer {
-      font-size: .76rem;
-      color: var(--text);
-      white-space: nowrap;
-    }
+    .status-pill { display: inline-flex; align-items: center; gap: .4rem; padding: .28rem .7rem; border-radius: 99px; font-size: .74rem; font-weight: 600; white-space: nowrap; }
+    .status-pill i { font-size: .65rem; }
+    .status-pill.successful { color: var(--ok); background: var(--ok-bg); }
+    .status-pill.pending { color: var(--warn); background: var(--warn-bg); }
+    .status-pill.rejected, .status-pill.failed { color: var(--danger); background: var(--danger-bg); }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: .3rem;
-      font-size: .72rem;
-      font-weight: 600;
-      padding: .22rem .6rem;
-      border-radius: 99px;
-      white-space: nowrap;
+    /* Phones: each payment becomes a compact block, no sideways scrolling */
+    @media (max-width: 700px) {
+      .table-wrap { margin: 0 -1rem; }
+      .data-table { display: block; min-width: 0; }
+      .data-table thead { display: none; }
+      .data-table tbody, .data-table td { display: block; }
+      .data-table tr[data-detail] {
+        display: grid; grid-template-columns: 1fr auto; gap: .55rem 1rem;
+        padding: 1rem; border-bottom: 1px solid var(--border);
+      }
+      .data-table tr[data-detail] td { padding: 0; border: 0; }
+      .data-table .c-student { grid-area: 1 / 1; }
+      .data-table .c-amount { grid-area: 1 / 2; align-self: center; }
+      .data-table .c-fee { grid-area: 2 / 1; }
+      .data-table .c-status { grid-area: 2 / 2; align-self: center; text-align: right; }
+      .data-table .c-date { grid-area: 3 / 1 / 4 / 3; }
+      .data-table .c-date span { display: inline; margin-right: .5rem; }
+      .data-table .c-payer { display: none; }
     }
-    .status-pill.successful { color: var(--ok); background: var(--ok-bg); border: 1px solid var(--ok-border); }
-    .status-pill.pending { color: var(--warn); background: var(--warn-bg); border: 1px solid var(--warn-border); }
-    .status-pill.rejected { color: var(--danger); background: var(--danger-bg); border: 1px solid var(--danger-border); }
-    .status-pill.failed { color: var(--danger); background: var(--danger-bg); border: 1px solid var(--danger-border); }
-    .status-pill i { font-size: .55rem; }
 
     /* ── Pagination ───────────────────────────────────── */
     .pager {
@@ -659,15 +501,8 @@
       border-top: 1px solid var(--border);
       margin-top: .5rem;
     }
-    .pager-info {
-      font-size: .76rem;
-      color: var(--muted);
-    }
-    .pager-controls {
-      display: flex;
-      align-items: center;
-      gap: .35rem;
-    }
+    .pager-info { font-size: .76rem; color: var(--muted); }
+    .pager-controls { display: flex; align-items: center; gap: .35rem; }
     .pager-btn {
       width: 32px; height: 32px;
       border-radius: 8px;
@@ -681,12 +516,7 @@
     }
     .pager-btn:hover:not(:disabled) { border-color: var(--cyan-border); background: var(--cyan-bg); transform: translateY(-1px); }
     .pager-btn:disabled { opacity: .4; cursor: not-allowed; }
-    .pager-current {
-      font-size: .78rem;
-      font-weight: 600;
-      color: var(--navy);
-      padding: 0 .55rem;
-    }
+    .pager-current { font-size: .78rem; font-weight: 600; color: var(--navy); padding: 0 .55rem; }
 
     /* ── Empty state ──────────────────────────────────── */
     .empty-state {
@@ -977,10 +807,7 @@
       letter-spacing: .04em;
       margin-bottom: .15rem;
     }
-    .total-sublabel {
-      font-size: .74rem;
-      color: var(--muted);
-    }
+    .total-sublabel { font-size: .74rem; color: var(--muted); }
     .total-value {
       font-size: 1.65rem;
       font-weight: 700;
@@ -1013,11 +840,7 @@
       word-break: break-word;
     }
     .detail-value.amount { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .detail-divider {
-      height: 1px;
-      background: var(--border);
-      margin: .9rem 0;
-    }
+    .detail-divider { height: 1px; background: var(--border); margin: .9rem 0; }
     .detail-note {
       background: var(--bg);
       border-radius: 10px;
@@ -1061,11 +884,7 @@
       margin-bottom: 1.25rem;
     }
     .sk-stats .sk { height: 110px; }
-    .sk-panels {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-    }
+    .sk-panels { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
     .sk-panels .sk { height: 260px; }
 
     .page-content { display: none; }
@@ -1183,9 +1002,6 @@
       .stat-icon { width: 38px; height: 38px; border-radius: 11px; font-size: .9rem; }
       .stat-value { font-size: 1.4rem; margin-top: .15rem; }
       .panel { padding: 1rem; border-radius: 15px; }
-      .page-header { flex-direction: column; align-items: stretch; }
-      .header-actions { width: 100%; }
-      .header-actions .btn { flex: 1; justify-content: center; }
       .form-row { grid-template-columns: 1fr; }
       .class-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .fee-item-row { grid-template-columns: 1fr 110px 36px; }
@@ -1194,7 +1010,6 @@
       .footer { margin-top: 1.3rem; padding-top: 1rem; font-size: .72rem; text-align: center; }
       .toast-wrap { left: .75rem; right: .75rem; bottom: .75rem; }
       .toast { max-width: none; }
-      .tx-toolbar { gap: .45rem; }
     }
     @media (max-width: 540px) {
       .stats { grid-template-columns: 1fr; gap: .65rem; }
@@ -1296,22 +1111,9 @@
     </div>
 
     <div class="page-content">
-      <!-- Page header -->
-      <div class="page-header reveal" style="--i:0">
-        <div>
-          <h1>Fee &amp; Payment Management</h1>
-          <div class="subtitle">Monitor fee collections, outstanding balances and parent payment transactions for the active academic session.</div>
-        </div>
-        <div class="header-actions">
-          <button class="btn btn-primary" id="manageFeeStructureBtn" type="button">
-            <i class="fa-solid fa-sliders"></i> Manage Fee Structure
-          </button>
-        </div>
-      </div>
-
       <!-- Financial Overview -->
       <section class="stats" aria-label="Financial overview">
-        <div class="stat reveal" style="--i:1">
+        <div class="stat reveal" style="--i:0">
           <div class="stat-icon i-blue"><i class="fa-solid fa-sack-dollar"></i></div>
           <div class="stat-body">
             <div class="stat-eyebrow">Collected</div>
@@ -1320,7 +1122,7 @@
             <div class="stat-meta">Current academic session</div>
           </div>
         </div>
-        <div class="stat reveal" style="--i:2">
+        <div class="stat reveal" style="--i:1">
           <div class="stat-icon i-amber"><i class="fa-solid fa-hourglass-half"></i></div>
           <div class="stat-body">
             <div class="stat-eyebrow">Outstanding</div>
@@ -1329,7 +1131,7 @@
             <div class="stat-meta">Unpaid school fees</div>
           </div>
         </div>
-        <div class="stat reveal" style="--i:3">
+        <div class="stat reveal" style="--i:2">
           <div class="stat-icon i-cyan"><i class="fa-solid fa-circle-check"></i></div>
           <div class="stat-body">
             <div class="stat-eyebrow">Confirmed</div>
@@ -1338,7 +1140,7 @@
             <div class="stat-meta">Confirmed transactions</div>
           </div>
         </div>
-        <div class="stat reveal" style="--i:4">
+        <div class="stat reveal" style="--i:3">
           <div class="stat-icon i-rose"><i class="fa-solid fa-clock"></i></div>
           <div class="stat-body">
             <div class="stat-eyebrow">Review needed</div>
@@ -1350,61 +1152,52 @@
       </section>
 
       <!-- Transactions -->
-      <section class="panel reveal" style="--i:5" aria-label="Transactions">
+      <section class="panel reveal" style="--i:4" aria-label="Transactions">
         <div class="tx-toolbar">
           <div class="search-wrap">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="search" class="search-input" id="txSearch" placeholder="Search name, reference, class or payer…" aria-label="Search transactions" />
+            <input type="search" class="search-input" id="txSearch" placeholder="Search name, reference, class or payer" aria-label="Search transactions" />
           </div>
-
-          <div class="filter-group">
-            <span class="filter-group-label">Period</span>
-            <select class="filter-select" id="filterDate" aria-label="Filter by period">
-              <option value="today">Today</option>
-              <option value="week">This Week</option>
-              <option value="month">This Month</option>
-              <option value="session" selected>All Session</option>
-              <option value="custom">Custom Date</option>
-            </select>
-          </div>
-
-          <div class="filter-group" id="customDateGroup" hidden>
-            <div class="date-range">
-              <input type="date" id="dateFrom" aria-label="From date" />
-              <span class="date-sep">→</span>
-              <input type="date" id="dateTo" aria-label="To date" />
+          <div class="filters">
+            <label class="filter-field">Period
+              <select class="filter-select" id="filterDate">
+                <option value="today">Today</option>
+                <option value="week">This week</option>
+                <option value="month">This month</option>
+                <option value="session" selected>All session</option>
+                <option value="custom">Custom dates</option>
+              </select>
+            </label>
+            <div id="customDateGroup" hidden>
+              <label class="filter-field">From<input type="date" class="date-input" id="dateFrom" /></label>
+              <label class="filter-field">To<input type="date" class="date-input" id="dateTo" /></label>
             </div>
-          </div>
-
-          <div class="filter-group">
-            <span class="filter-group-label">Term</span>
-            <select class="filter-select" id="filterTerm" aria-label="Filter by term">
-              <option value="">All Terms</option>
-              <option value="1st Term">First Term</option>
-              <option value="2nd Term">Second Term</option>
-              <option value="3rd Term">Third Term</option>
-            </select>
-          </div>
-
-          <div class="filter-group">
-            <span class="filter-group-label">Section</span>
-            <select class="filter-select" id="filterSection" aria-label="Filter by section">
-              <option value="">All Sections</option>
-              <option value="Nursery">Nursery</option>
-              <option value="Primary">Primary</option>
-              <option value="Secondary">Secondary</option>
-            </select>
-          </div>
-
-          <div class="filter-group">
-            <span class="filter-group-label">Status</span>
-            <select class="filter-select" id="filterStatus" aria-label="Filter by status">
-              <option value="">All Status</option>
-              <option value="successful">Successful</option>
-              <option value="pending">Pending Verification</option>
-              <option value="rejected">Rejected</option>
-              <option value="failed">Failed</option>
-            </select>
+            <label class="filter-field">Term
+              <select class="filter-select" id="filterTerm">
+                <option value="">All terms</option>
+                <option value="1st Term">First term</option>
+                <option value="2nd Term">Second term</option>
+                <option value="3rd Term">Third term</option>
+              </select>
+            </label>
+            <label class="filter-field">Section
+              <select class="filter-select" id="filterSection">
+                <option value="">All sections</option>
+                <option value="Nursery">Nursery</option>
+                <option value="Primary">Primary</option>
+                <option value="Secondary">Secondary</option>
+              </select>
+            </label>
+            <label class="filter-field">Status
+              <select class="filter-select" id="filterStatus">
+                <option value="">All statuses</option>
+                <option value="successful">Successful</option>
+                <option value="pending">Pending verification</option>
+                <option value="rejected">Rejected</option>
+                <option value="failed">Failed</option>
+              </select>
+            </label>
+            <button type="button" class="clear-filters" id="clearFilters">Clear filters</button>
           </div>
         </div>
 
@@ -1417,15 +1210,16 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th>Student / Reference</th>
-                <th>Amount</th>
-                <th>Payer</th>
+                <th>Student</th>
+                <th>Fee and reference</th>
+                <th>Paid by</th>
                 <th>Date</th>
-                <th style="text-align:right;">Status</th>
+                <th class="num">Amount</th>
+                <th class="num">Status</th>
               </tr>
             </thead>
             <tbody id="txBody">
-              <tr><td colspan="5"><div class="empty-state"><i class="fa-regular fa-receipt"></i>No transactions found.</div></td></tr>
+              <tr><td colspan="6"><div class="empty-state"><i class="fa-solid fa-receipt"></i>No transactions found.</div></td></tr>
             </tbody>
           </table>
         </div>
@@ -1750,7 +1544,7 @@
   function renderTransactions(items) {
     const tbody = $('txBody');
     if (!items || items.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><i class="fa-regular fa-receipt"></i>No transactions match your filters.</div></td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><i class="fa-solid fa-receipt"></i>No transactions match your filters.</div></td></tr>';
       return;
     }
     tbody.innerHTML = items.map(tx => {
@@ -1758,40 +1552,32 @@
       const name = tx.student_name || tx.payer_name || 'Unknown';
       const parts = String(name).trim().split(/\s+/).filter(Boolean);
       const initials = parts.length ? (parts[0][0] + (parts[1]?.[0] || '')).toUpperCase() : 'U';
-      const ref = tx.reference || tx.id || '—';
-      const category = tx.category_name || 'Payment';
-      const classLabel = tx.class_name || '';
-      const refMeta = [classLabel, category].filter(Boolean).join(' · ');
       const when = tx.created_at || tx.verified_at;
-      const payer = tx.payer_name || tx.parent_name || '—';
       return `
-        <tr data-detail="${esc(tx.id)}">
-          <td>
-            <div class="tx-row-main">
-              <div class="tx-avatar">${esc(initials)}</div>
-              <div class="tx-info">
-                <div class="tx-name">${esc(name)}</div>
-                <div class="tx-ref">${esc(refMeta || ref)}</div>
+        <tr data-detail="${esc(tx.id)}" tabindex="0">
+          <td class="c-student">
+            <div class="student">
+              <span class="tx-avatar">${esc(initials)}</span>
+              <div>
+                <span class="cell-main">${esc(name)}</span>
+                <span class="cell-sub">${esc(tx.class_name || '—')}</span>
               </div>
             </div>
           </td>
-          <td>
-            <div class="tx-amount-cell">
-              <span class="tx-amount">${fmtNairaExact(tx.amount)}</span>
-              <span class="tx-category">${esc(category)}</span>
-            </div>
+          <td class="c-fee">
+            <span class="cell-main">${esc(tx.category_name || 'Payment')}</span>
+            <span class="cell-sub">${esc(tx.reference || tx.id || '—')}</span>
           </td>
-          <td>
-            <div class="tx-payer">${esc(payer)}</div>
-            <div class="tx-date">${esc(fmtShortDate(when))} · ${esc(fmtShortTime(when))}</div>
+          <td class="c-payer">
+            <span class="cell-main">${esc(tx.payer_name || tx.parent_name || '—')}</span>
+            <span class="cell-sub">${esc(tx.method || '—')}</span>
           </td>
-          <td>
-            <div class="tx-ref">${esc(ref)}</div>
-            <div class="tx-date">${esc(tx.method || '—')}</div>
+          <td class="c-date">
+            <span class="cell-main">${esc(fmtShortDate(when))}</span>
+            <span class="cell-sub">${esc(fmtShortTime(when))}</span>
           </td>
-          <td style="text-align:right;">
-            <span class="status-pill ${st.cls}"><i class="fa-solid ${st.icon}"></i> ${st.label}</span>
-          </td>
+          <td class="c-amount num"><span class="tx-amount">${fmtNairaExact(tx.amount)}</span></td>
+          <td class="c-status num"><span class="status-pill ${st.cls}"><i class="fa-solid ${st.icon}"></i> ${st.label}</span></td>
         </tr>`;
     }).join('');
   }
@@ -1880,6 +1666,19 @@
     searchTimer = setTimeout(() => { currentQuery = e.target.value.trim(); currentPage = 1; loadPage(); }, 280);
   });
 
+  // ── Clear filters ──────────────────────────────────────
+  $('clearFilters').addEventListener('click', () => {
+    clearTimeout(searchTimer);
+    ['txSearch', 'filterTerm', 'filterSection', 'filterStatus', 'dateFrom', 'dateTo']
+      .forEach(id => { $(id).value = ''; });
+    $('filterDate').value = 'session';
+    $('customDateGroup').hidden = true;
+    currentDateFilter = 'session';
+    currentTermFilter = currentSectionFilter = currentStatusFilter = currentQuery = '';
+    currentPage = 1;
+    loadPage();
+  });
+
   // ── Pagination ─────────────────────────────────────────
   $('prevPage').addEventListener('click', () => { if (currentPage > 1) { currentPage -= 1; loadPage(); } });
   $('nextPage').addEventListener('click', () => { if (currentPage < totalPages) { currentPage += 1; loadPage(); } });
@@ -1919,10 +1718,6 @@
     feeModal.classList.remove('open');
     document.body.style.overflow = '';
   }
-
-  // Wire the Manage Fee Structure button
-  const manageBtn = $('manageFeeStructureBtn');
-  if (manageBtn) manageBtn.addEventListener('click', openFeeModal);
 
   $('feeStructureClose').addEventListener('click', closeFeeModal);
   $('feeStructureCancel').addEventListener('click', closeFeeModal);
@@ -2216,10 +2011,13 @@
     }
   });
 
-  // ── Table row click ────────────────────────────────────
+  // ── Table row click + keyboard ─────────────────────────
   $('txBody').addEventListener('click', (e) => {
     const row = e.target.closest('[data-detail]');
     if (row) openDetail(row.dataset.detail);
+  });
+  $('txBody').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.dataset.detail) openDetail(e.target.dataset.detail);
   });
 
   // ── Escape closes modals ───────────────────────────────
