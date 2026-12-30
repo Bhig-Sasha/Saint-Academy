@@ -1040,6 +1040,50 @@
       }
       .reveal { opacity: 1; transform: none; }
     }
+
+    /* ── Modal redesign ───────────────────────────────── */
+    .modal { border-radius: 16px; }
+    .modal-badge { display: none; }
+
+    /* Fee structure: header and buttons stay put, only the middle scrolls */
+    #feeStructureModal .modal { max-width: 680px; max-height: 90dvh; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    #feeStructureModal .modal-head { margin: 0; padding: 1.25rem 1.5rem; }
+    #feeStructureForm { display: flex; flex-direction: column; min-height: 0; }
+    .fs-body { overflow-y: auto; min-height: 0; padding: 0 1.5rem; }
+    .fs-section { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: none; padding: 1.35rem 0; margin: 0; }
+    .fs-section:last-child { border-bottom: 0; }
+    .fs-section-title { display: block; font-size: .95rem; margin-bottom: .85rem; }
+    .fs-section .form-field { margin: 0; }
+    .class-select-all { border: 0; padding: 0; background: none; }
+    .class-select-all:hover { background: none; }
+    .class-group-label { text-transform: none; letter-spacing: 0; font-size: .8rem; }
+    .section-toggle { order: 2; border: 0; background: none; color: var(--blue); font-size: .76rem; font-weight: 600; }
+    .class-group-label::after { order: 1; }
+    .class-checks { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+    .fee-head { display: grid; grid-template-columns: 1fr 150px 36px; gap: .5rem; margin-bottom: .4rem; font-size: .76rem; font-weight: 600; color: var(--muted); }
+    .fs-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1rem; padding: 1rem 1.5rem; border-top: 1px solid var(--border); background: #F8FAFD; }
+    .fs-footer .modal-actions { margin: 0 0 0 auto; padding: 0; border: 0; }
+    .fs-total { min-width: 0; max-width: 300px; }
+    .fs-total .total-value { display: block; font-size: 1.4rem; }
+    .fs-total .total-sublabel { display: block; }
+
+    /* Transaction details: a simple label and value list */
+    .detail-grid { display: flex; flex-direction: column; gap: 0; }
+    .detail-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .65rem 0; border-bottom: 1px solid #EDF1F7; }
+    .detail-label { text-transform: none; letter-spacing: 0; font-size: .82rem; font-weight: 500; margin: 0; }
+    .detail-value { text-align: right; min-width: 0; }
+    .detail-item:has(.amount) { order: -1; }
+    .detail-value.amount { font-size: 1.5rem; }
+    #detailBody .detail-divider { background: none; margin: .5rem 0; }
+    #rejectReason { resize: vertical; min-height: 100px; }
+
+    @media (max-width: 600px) {
+      .modal-overlay { padding: 0; align-items: flex-end; }
+      .modal-overlay .modal, #feeStructureModal .modal { max-width: none !important; max-height: 94dvh; border-radius: 18px 18px 0 0; }
+      .fee-head { grid-template-columns: 1fr 110px 36px; }
+      .fs-footer .modal-actions { width: 100%; }
+      .fs-footer .btn { flex: 1; justify-content: center; }
+    }
 </style>
 </head>
 <body>
@@ -1268,81 +1312,54 @@
       <button class="modal-close" id="feeStructureClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <form id="feeStructureForm" novalidate>
-      <div class="fs-section">
-        <div class="fs-section-head">
-          <span class="fs-section-num">1</span>
-          <span class="fs-section-title">Basic Information</span>
-        </div>
-        <div class="fs-section-hint">Choose the term for this fee structure. The session is locked to the active academic session.</div>
-        <div class="form-field">
-          <label class="form-label" for="fsTerm">Term</label>
+      <div class="fs-body">
+        <div class="fs-section">
+          <label class="fs-section-title" for="fsTerm">Term</label>
           <select class="form-select" id="fsTerm" required>
             <option value="1st Term">First Term</option>
             <option value="2nd Term">Second Term</option>
             <option value="3rd Term">Third Term</option>
           </select>
         </div>
-      </div>
-
-      <div class="fs-section">
-        <div class="fs-section-head">
-          <span class="fs-section-num">2</span>
-          <span class="fs-section-title">Select Classes</span>
+        <div class="fs-section">
+          <span class="fs-section-title">Classes</span>
+          <label class="class-select-all"><input type="checkbox" id="fsSelectAll" /> Select all classes</label>
+          <div class="class-groups" id="classGroups"></div>
         </div>
-        <div class="fs-section-hint">Choose where this fee structure should apply. Select individual classes, a whole section, or all classes.</div>
-        <label class="class-select-all">
-          <input type="checkbox" id="fsSelectAll" />
-          <span>Select All Classes</span>
-        </label>
-        <div class="class-groups" id="classGroups">
-          <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i>Loading classes…</div>
+        <div class="fs-section">
+          <span class="fs-section-title">Fee items</span>
+          <div class="fee-head"><span>Item</span><span>Amount (₦)</span></div>
+          <div class="fee-items" id="feeItems"></div>
+          <button type="button" class="add-fee-item" id="addFeeItemBtn"><i class="fa-solid fa-plus"></i> Add fee item</button>
         </div>
-      </div>
-
-      <div class="fs-section">
-        <div class="fs-section-head">
-          <span class="fs-section-num">3</span>
-          <span class="fs-section-title">Fee Items</span>
-        </div>
-        <div class="fs-section-hint">Add every payment requirement that makes up the class fee.</div>
-        <div class="fee-items" id="feeItems"></div>
-        <button type="button" class="add-fee-item" id="addFeeItemBtn">
-          <i class="fa-solid fa-plus"></i> Add another fee item
-        </button>
-      </div>
-
-      <div class="fs-section">
-        <div class="fs-section-head">
-          <span class="fs-section-num">4</span>
-          <span class="fs-section-title">Payment Settings</span>
-        </div>
-        <div class="fs-section-hint">Configure how and when the fee should be paid.</div>
-        <div class="pay-settings">
-          <div class="form-field">
-            <label class="form-label" for="fsAllowPart">Allow part payments</label>
-            <select class="form-select" id="fsAllowPart">
-              <option value="Yes">Yes</option>
-              <option value="No">No</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="fsDeadline">Payment deadline</label>
-            <input type="date" class="form-input" id="fsDeadline" />
+        <div class="fs-section">
+          <span class="fs-section-title">Payment settings</span>
+          <div class="pay-settings">
+            <div class="form-field">
+              <label class="form-label" for="fsAllowPart">Allow part payments</label>
+              <select class="form-select" id="fsAllowPart">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="fsDeadline">Payment deadline</label>
+              <input type="date" class="form-input" id="fsDeadline" />
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="total-banner">
-        <div>
-          <div class="total-label">Total Fee Per Selected Class</div>
-          <div class="total-sublabel" id="fsTotalBreakdown">—</div>
+      <div class="fs-footer">
+        <div class="fs-total">
+          <span class="total-sublabel">Total per class</span>
+          <span class="total-value" id="fsTotalValue">₦0</span>
+          <span class="total-sublabel" id="fsTotalBreakdown">—</span>
         </div>
-        <div class="total-value" id="fsTotalValue">₦0</div>
-      </div>
-
-      <div class="modal-actions">
-        <button type="button" class="btn btn-secondary" id="feeStructureCancel">Cancel</button>
-        <button type="submit" class="btn btn-primary" id="feeStructureSave"><i class="fa-solid fa-check"></i> Save Fee Structure</button>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="feeStructureCancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="feeStructureSave"><i class="fa-solid fa-check"></i> Save fee structure</button>
+        </div>
       </div>
     </form>
   </div>
@@ -1776,42 +1793,41 @@
   function renderClassGroups() {
     const container = $('classGroups');
     if (!classesCache.length) {
-      container.innerHTML = '<div class="empty-state"><i class="fa-regular fa-shapes"></i>No classes available.</div>';
+      container.innerHTML = '<div class="empty-state">No classes available.</div>';
       return;
     }
-    const groups = { Nursery: [], Primary: [], Secondary: [] };
-    for (const c of classesCache) {
-      const key = sectionKey(c.section || c.level);
-      if (key) groups[key].push(c);
-    }
-    container.innerHTML = Object.entries(groups).map(([sec, list]) => {
-      if (!list.length) return '';
-      return `
-        <div class="class-group">
-          <div class="class-group-label">${esc(sec)}</div>
-          <div class="class-checks">
-            ${list.map(c => {
-              const checked = selectedClasses.has(c.id);
-              return `
-                <label class="class-check ${checked ? 'checked' : ''}">
-                  <input type="checkbox" data-class-id="${esc(c.id)}" ${checked ? 'checked' : ''} />
-                  <span>${esc(c.name)}</span>
-                </label>`;
-            }).join('')}
-          </div>
-        </div>`;
-    }).join('') || '<div class="empty-state"><i class="fa-regular fa-shapes"></i>No classes available.</div>';
+    const groups = { Nursery: [], Primary: [], Secondary: [], Other: [] };
+    classesCache.forEach(c => groups[sectionKey(c.section || c.level) || 'Other'].push(c));
 
-    container.querySelectorAll('input[data-class-id]').forEach(cb => {
-      cb.addEventListener('change', () => {
-        const id = cb.dataset.classId;
-        const label = cb.closest('.class-check');
-        if (cb.checked) { selectedClasses.add(id); label.classList.add('checked'); }
-        else { selectedClasses.delete(id); label.classList.remove('checked'); }
-        updateSelectAllState();
-        updateTotal();
-      });
-    });
+    container.innerHTML = Object.entries(groups).filter(([, list]) => list.length).map(([sec, list]) => `
+      <div class="class-group">
+        <div class="class-group-label">${sec}<button type="button" class="section-toggle">Select section</button></div>
+        <div class="class-checks">
+          ${list.map(c => {
+            const on = selectedClasses.has(String(c.id));
+            return `<label class="class-check ${on ? 'checked' : ''}">
+              <input type="checkbox" data-class-id="${esc(c.id)}" ${on ? 'checked' : ''} /><span>${esc(c.name)}</span>
+            </label>`;
+          }).join('')}
+        </div>
+      </div>`).join('');
+
+    const setBox = (cb, on) => {
+      cb.checked = on;
+      cb.closest('.class-check').classList.toggle('checked', on);
+      selectedClasses[on ? 'add' : 'delete'](cb.dataset.classId);
+    };
+    const refresh = () => { updateSelectAllState(); updateTotal(); };
+
+    container.querySelectorAll('input[data-class-id]').forEach(cb =>
+      cb.addEventListener('change', () => { setBox(cb, cb.checked); refresh(); }));
+    container.querySelectorAll('.section-toggle').forEach(btn =>
+      btn.addEventListener('click', () => {
+        const boxes = [...btn.closest('.class-group').querySelectorAll('input')];
+        const turnOn = boxes.some(cb => !cb.checked);
+        boxes.forEach(cb => setBox(cb, turnOn));
+        refresh();
+      }));
     updateSelectAllState();
   }
 
@@ -1823,7 +1839,7 @@
   }
 
   $('fsSelectAll').addEventListener('change', (e) => {
-    if (e.target.checked) { for (const c of classesCache) selectedClasses.add(c.id); }
+    if (e.target.checked) { for (const c of classesCache) selectedClasses.add(String(c.id)); }
     else { selectedClasses.clear(); }
     renderClassGroups();
     updateSelectAllState();
@@ -1898,6 +1914,7 @@
       loadPage();
     } catch (err) {
       toast(err.message || 'Unable to save fee structure.', 'err');
+    } finally {
       btn.disabled = false;
       btn.innerHTML = original;
     }
