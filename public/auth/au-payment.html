@@ -294,6 +294,15 @@
     }
     .loaded .reveal { opacity: 1; transform: none; }
 
+    /* ── Toolbar row above stats (just the button) ───── */
+    .top-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.1rem;
+    }
+
     .btn {
       font-size: .82rem; font-weight: 600;
       padding: .55rem 1rem;
@@ -402,7 +411,7 @@
     }
     .panel:hover { border-color: #D2DFEE; box-shadow: 0 12px 26px -18px rgba(20,43,74,.24); }
 
-    /* ── Transaction toolbar (new) ────────────────────── */
+    /* ── Transaction toolbar ──────────────────────────── */
     .tx-toolbar { display: grid; gap: .85rem; margin-bottom: .75rem; }
     .search-wrap { position: relative; }
     .search-wrap i { position: absolute; left: .9rem; top: 50%; transform: translateY(-50%); color: #9AA9BD; font-size: .82rem; pointer-events: none; }
@@ -437,7 +446,7 @@
     .tx-meta-row b { color: var(--navy); font-weight: 600; }
     .tx-meta-row .right { margin-left: auto; }
 
-    /* ── Transaction table (new) ──────────────────────── */
+    /* ── Transaction table ────────────────────────────── */
     .table-wrap { overflow-x: auto; margin: 0 -1.35rem; }
     .data-table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: .875rem; }
     .data-table th {
@@ -470,7 +479,7 @@
     .status-pill.pending { color: var(--warn); background: var(--warn-bg); }
     .status-pill.rejected, .status-pill.failed { color: var(--danger); background: var(--danger-bg); }
 
-    /* Phones: each payment becomes a compact block, no sideways scrolling */
+    /* Phones: each payment becomes a compact block */
     @media (max-width: 700px) {
       .table-wrap { margin: 0 -1rem; }
       .data-table { display: block; min-width: 0; }
@@ -1010,6 +1019,7 @@
       .footer { margin-top: 1.3rem; padding-top: 1rem; font-size: .72rem; text-align: center; }
       .toast-wrap { left: .75rem; right: .75rem; bottom: .75rem; }
       .toast { max-width: none; }
+      .top-actions .btn { flex: 1; justify-content: center; }
     }
     @media (max-width: 540px) {
       .stats { grid-template-columns: 1fr; gap: .65rem; }
@@ -1111,9 +1121,16 @@
     </div>
 
     <div class="page-content">
+      <!-- Manage Fee Structure button (top-right, no title text) -->
+      <div class="top-actions reveal" style="--i:0">
+        <button class="btn btn-primary" id="manageFeeStructureBtn" type="button">
+          <i class="fa-solid fa-sliders"></i> Manage Fee Structure
+        </button>
+      </div>
+
       <!-- Financial Overview -->
       <section class="stats" aria-label="Financial overview">
-        <div class="stat reveal" style="--i:0">
+        <div class="stat reveal" style="--i:1">
           <div class="stat-icon i-blue"><i class="fa-solid fa-sack-dollar"></i></div>
           <div class="stat-body">
             <div class="stat-eyebrow">Collected</div>
@@ -1122,7 +1139,7 @@
             <div class="stat-meta">Current academic session</div>
           </div>
         </div>
-        <div class="stat reveal" style="--i:1">
+        <div class="stat reveal" style="--i:2">
           <div class="stat-icon i-amber"><i class="fa-solid fa-hourglass-half"></i></div>
           <div class="stat-body">
             <div class="stat-eyebrow">Outstanding</div>
@@ -1131,7 +1148,7 @@
             <div class="stat-meta">Unpaid school fees</div>
           </div>
         </div>
-        <div class="stat reveal" style="--i:2">
+        <div class="stat reveal" style="--i:3">
           <div class="stat-icon i-cyan"><i class="fa-solid fa-circle-check"></i></div>
           <div class="stat-body">
             <div class="stat-eyebrow">Confirmed</div>
@@ -1140,7 +1157,7 @@
             <div class="stat-meta">Confirmed transactions</div>
           </div>
         </div>
-        <div class="stat reveal" style="--i:3">
+        <div class="stat reveal" style="--i:4">
           <div class="stat-icon i-rose"><i class="fa-solid fa-clock"></i></div>
           <div class="stat-body">
             <div class="stat-eyebrow">Review needed</div>
@@ -1152,7 +1169,7 @@
       </section>
 
       <!-- Transactions -->
-      <section class="panel reveal" style="--i:4" aria-label="Transactions">
+      <section class="panel reveal" style="--i:5" aria-label="Transactions">
         <div class="tx-toolbar">
           <div class="search-wrap">
             <i class="fa-solid fa-magnifying-glass"></i>
@@ -1718,6 +1735,10 @@
     feeModal.classList.remove('open');
     document.body.style.overflow = '';
   }
+
+  // Wire the Manage Fee Structure button
+  const manageBtn = $('manageFeeStructureBtn');
+  if (manageBtn) manageBtn.addEventListener('click', openFeeModal);
 
   $('feeStructureClose').addEventListener('click', closeFeeModal);
   $('feeStructureCancel').addEventListener('click', closeFeeModal);
