@@ -366,7 +366,7 @@
     .stats {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.1rem;
+      gap: .75rem;
       margin-bottom: 1.25rem;
     }
     .stat {
@@ -424,7 +424,8 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.35rem;
+      padding: 0;
+      overflow: hidden;
       min-width: 0;
       transition: box-shadow .35s var(--ease), border-color .35s var(--ease);
       margin-bottom: 1.25rem;
@@ -484,9 +485,9 @@
       align-items: center;
       gap: .6rem;
       flex-wrap: wrap;
-      padding-bottom: .9rem;
+      padding: 1rem 1.25rem;
+      margin: 0;
       border-bottom: 1px solid var(--border);
-      margin-bottom: .75rem;
     }
     .search-wrap { position: relative; flex: 1; min-width: 200px; }
     .search-wrap i {
@@ -553,7 +554,7 @@
     }
     .status-tab:hover:not(.active) { color: var(--navy); }
 
-    /* ── Account cards ────────────────────────────────── */
+    /* ── Account cards (legacy, kept for detail view) ─── */
     .account-list { display: flex; flex-direction: column; gap: .75rem; }
     .account-card {
       display: flex;
@@ -641,35 +642,30 @@
 
     .account-action { flex-shrink: 0; }
 
-    /* ── Account detail view ──────────────────────────── */
-    .detail-view { display: none; }
-    .detail-view.active { display: block; }
-    .directory-view { display: block; }
-    .directory-view.hidden { display: none; }
-
+    /* ── Student hero (detail drawer) ─────────────────── */
     .student-hero {
       display: flex;
       align-items: center;
       gap: 1.15rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.25rem;
+      flex-wrap: nowrap;
+      margin: 1.25rem 0;
     }
     .student-photo {
-      width: 76px; height: 76px;
-      border-radius: 18px;
+      width: 56px; height: 56px;
+      border-radius: 50%;
       background: linear-gradient(135deg, var(--blue), var(--cyan));
       color: #fff;
       display: grid; place-items: center;
-      font-size: 1.5rem;
+      font-size: 1.1rem;
       font-weight: 800;
       flex-shrink: 0;
       overflow: hidden;
       box-shadow: 0 10px 22px -10px rgba(53,185,197,.6);
     }
     .student-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .student-hero-body { flex: 1; min-width: 200px; }
+    .student-hero-body { flex: 1; min-width: 0; }
     .student-hero-name {
-      font-size: 1.35rem;
+      font-size: 1.05rem;
       font-weight: 800;
       color: var(--navy);
       letter-spacing: -.02em;
@@ -693,6 +689,7 @@
       padding: .3rem .7rem;
       border-radius: 99px;
       white-space: nowrap;
+      margin-top: .35rem;
     }
     .hero-status.paid { color: var(--ok); background: var(--ok-bg); border: 1px solid var(--ok-border); }
     .hero-status.partial { color: var(--warn); background: var(--warn-bg); border: 1px solid var(--warn-border); }
@@ -1172,10 +1169,85 @@
       to { opacity: 0; transform: translateY(10px) scale(.96); }
     }
 
+    /* ── Directory layout ─────────────────────────────── */
+    .kpi.status-tab {
+      display: block;
+      text-align: left;
+      white-space: normal;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: .9rem 1.1rem;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .kpi.status-tab.active {
+      border-color: var(--blue);
+      box-shadow: inset 0 0 0 1px var(--blue);
+    }
+    .kpi .stat-value { display: block; }
+
+    #directoryView .data-table { min-width: 720px; }
+    #directoryView .data-table td { padding: .95rem 1.25rem; }
+    #directoryView .data-table th { padding: .7rem 1.25rem; text-transform: none; letter-spacing: 0; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .data-table th.num { text-align: right; }
+    .data-table tbody tr[data-open] { cursor: pointer; }
+    .data-table tbody tr[data-open]:hover { background: #F5F9FE; }
+    .who { display: flex; align-items: center; gap: .75rem; }
+    .who .account-avatar { width: 36px; height: 36px; border-radius: 50%; font-size: .74rem; }
+    .dir-foot { padding: .75rem 1.25rem; border-top: 1px solid var(--border); }
+
+    /* ── Profile drawer ───────────────────────────────── */
+    .drawer-wrap {
+      position: fixed; inset: 0; z-index: 1500;
+      background: rgba(11,27,49,.45);
+      visibility: hidden; opacity: 0;
+      transition: .25s;
+    }
+    .drawer-wrap.open { visibility: visible; opacity: 1; }
+    .drawer {
+      position: absolute; top: 0; right: 0; bottom: 0;
+      width: min(520px, 100%);
+      background: #fff;
+      display: flex; flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .3s var(--ease);
+    }
+    .drawer-wrap.open .drawer { transform: none; }
+    .drawer-head, .drawer-foot {
+      display: flex; align-items: center; gap: .6rem;
+      padding: 1rem 1.25rem;
+    }
+    .drawer-head { justify-content: space-between; border-bottom: 1px solid var(--border); }
+    .drawer-body {
+      flex: 1; overflow-y: auto; overscroll-behavior: contain;
+      padding: 0 1.25rem 1.5rem;
+    }
+    .drawer-foot {
+      flex-wrap: wrap; border-top: 1px solid var(--border);
+      padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    }
+    .drawer-foot .btn { flex: 1; justify-content: center; }
+    .drawer .student-hero { margin: 1.25rem 0; flex-wrap: nowrap; }
+    .drawer .student-photo { width: 56px; height: 56px; border-radius: 50%; font-size: 1.1rem; }
+    .drawer .student-hero-body { min-width: 0; }
+    .drawer h3 { font-size: .88rem; color: var(--navy); margin: 1.5rem 0 .4rem; }
+    .balance-box { background: var(--bg); border-radius: 12px; padding: 1rem; }
+    .line {
+      display: flex; justify-content: space-between; gap: 1rem;
+      padding: .55rem 0; border-bottom: 1px solid #EDF1F7; font-size: .84rem;
+    }
+    .line span:first-child { color: var(--muted); }
+    .line span:last-child {
+      text-align: right; font-weight: 600; color: var(--navy);
+      min-width: 0; overflow-wrap: anywhere;
+    }
+    .drawer .doc-grid { grid-template-columns: 1fr; }
+
     /* ── Responsive ──────────────────────────────────── */
     @media (min-width: 1600px) {
       .main { padding: 2.25rem 3rem 3rem; }
-      .stats { gap: 1.35rem; }
     }
     @media (max-width: 1200px) {
       .topbar { padding: .8rem 1.5rem; }
@@ -1220,7 +1292,7 @@
       .stat-icon { width: 38px; height: 38px; border-radius: 11px; font-size: .9rem; }
       .stat-label { font-size: .7rem; line-height: 1.4; }
       .stat-value { font-size: 1.4rem; margin-top: .15rem; }
-      .panel { padding: 1rem; border-radius: 15px; }
+      .panel { padding: 0; border-radius: 15px; }
       .page-header h1 { font-size: 1.5rem; }
       .form-row { grid-template-columns: 1fr; }
       .fin-grid { grid-template-columns: 1fr 1fr; }
@@ -1230,6 +1302,20 @@
       .footer { margin-top: 1.3rem; padding-top: 1rem; font-size: .72rem; text-align: center; }
       .toast-wrap { left: .75rem; right: .75rem; bottom: .75rem; }
       .toast { max-width: none; }
+    }
+    @media (max-width: 640px) {
+      #directoryView .data-table { display: block; min-width: 0; }
+      #directoryView thead { display: none; }
+      #directoryView tbody, #directoryView td { display: block; }
+      #directoryView tr[data-open] {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: .4rem 1rem;
+        padding: 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+      #directoryView tr[data-open] td { padding: 0; border: 0; }
+      #directoryView .hide-sm { display: none; }
     }
     @media (max-width: 540px) {
       .stats { grid-template-columns: 1fr; gap: .65rem; }
@@ -1244,7 +1330,7 @@
     @media (max-width: 360px) {
       .main { padding: .75rem .65rem calc(1.75rem + env(safe-area-inset-bottom, 0px)); }
       .mobile-brand { font-size: .86rem; }
-      .panel { padding: .85rem; }
+      .panel { padding: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1286,7 +1372,7 @@
       <span class="nav-icon"><i class="fa-solid fa-coins"></i></span>
       Fees &amp; Payments
     </li>
-    <li class="nav-item" onclick="location.href='/auth/au-student'">
+    <li class="nav-item active" onclick="location.href='/auth/au-student'">
       <span class="nav-icon"><i class="fa-solid fa-user-group"></i></span>
       Students' Accounts
     </li>
@@ -1336,113 +1422,59 @@
 
     <div class="page-content">
       <!-- ══════════════ DIRECTORY VIEW ══════════════ -->
-      <div class="directory-view" id="directoryView">
+      <div id="directoryView">
         <div class="page-header reveal" style="--i:0">
           <div>
             <h1>Students' Accounts</h1>
-            <div class="subtitle">Manage student fee balances and financial records.</div>
-          </div>
-          <div class="header-actions">
-            <div class="session-chip">
-              <span class="sc-label">Academic Session</span>
-              <span class="sc-value" id="sessionChipValue">—</span>
-            </div>
+            <div class="subtitle">Session <span id="sessionChipValue">—</span></div>
           </div>
         </div>
 
-        <!-- Summary stats -->
-        <section class="stats" aria-label="Account summary">
-          <div class="stat reveal" style="--i:1">
-            <div class="stat-icon i-blue"><i class="fa-solid fa-users"></i></div>
-            <div class="stat-body">
-              <div class="stat-label">Total Accounts</div>
-              <div class="stat-value" id="statTotal">—</div>
-              <div class="stat-meta">All student accounts</div>
-            </div>
-          </div>
-          <div class="stat reveal" style="--i:2">
-            <div class="stat-icon i-cyan"><i class="fa-solid fa-circle-check"></i></div>
-            <div class="stat-body">
-              <div class="stat-label">Fully Paid</div>
-              <div class="stat-value" id="statPaid">—</div>
-              <div class="stat-meta">No outstanding balance</div>
-            </div>
-          </div>
-          <div class="stat reveal" style="--i:3">
-            <div class="stat-icon i-amber"><i class="fa-solid fa-circle-half-stroke"></i></div>
-            <div class="stat-body">
-              <div class="stat-label">Partially Paid</div>
-              <div class="stat-value" id="statPartial">—</div>
-              <div class="stat-meta">Some balance remaining</div>
-            </div>
-          </div>
-          <div class="stat reveal" style="--i:4">
-            <div class="stat-icon i-rose"><i class="fa-solid fa-circle-exclamation"></i></div>
-            <div class="stat-body">
-              <div class="stat-label">Unpaid</div>
-              <div class="stat-value" id="statUnpaid">—</div>
-              <div class="stat-meta">No payments yet</div>
-            </div>
-          </div>
+        <section class="stats reveal" style="--i:1" aria-label="Filter by payment status">
+          <button class="kpi status-tab active" data-status="" aria-selected="true">All accounts<span class="stat-value" id="statTotal">—</span></button>
+          <button class="kpi status-tab" data-status="paid" aria-selected="false">Fully paid<span class="stat-value" id="statPaid">—</span></button>
+          <button class="kpi status-tab" data-status="partial" aria-selected="false">Partially paid<span class="stat-value" id="statPartial">—</span></button>
+          <button class="kpi status-tab" data-status="unpaid" aria-selected="false">Unpaid<span class="stat-value" id="statUnpaid">—</span></button>
         </section>
 
-        <!-- Directory -->
-        <section class="panel reveal" style="--i:5" aria-label="Student account directory">
-          <div class="panel-header">
-            <div>
-              <div class="panel-eyebrow">Student Account Directory</div>
-              <div class="panel-title">Student Accounts</div>
-            </div>
-            <span class="panel-count" id="dirCount">— records</span>
-          </div>
-
+        <section class="panel reveal" style="--i:2" aria-label="Student accounts">
           <div class="dir-toolbar">
             <div class="search-wrap">
               <i class="fa-solid fa-magnifying-glass"></i>
-              <input type="search" class="search-input" id="dirSearch" placeholder="Search name or admission number…" aria-label="Search students" />
+              <input type="search" class="search-input" id="dirSearch" placeholder="Search name or admission number" aria-label="Search students" />
             </div>
-            <select class="filter-select" id="dirSection" aria-label="Filter by section">
-              <option value="">All Sections</option>
-            </select>
-            <select class="filter-select" id="dirClass" aria-label="Filter by class">
-              <option value="">All Classes</option>
-            </select>
-            <div class="status-tabs" role="tablist" aria-label="Filter by payment status">
-              <button class="status-tab active" data-status="" role="tab" aria-selected="true">All</button>
-              <button class="status-tab" data-status="paid" role="tab" aria-selected="false">Fully Paid</button>
-              <button class="status-tab" data-status="partial" role="tab" aria-selected="false">Partially Paid</button>
-              <button class="status-tab" data-status="unpaid" role="tab" aria-selected="false">Unpaid</button>
-            </div>
+            <select class="filter-select" id="dirSection" aria-label="Section"><option value="">All sections</option></select>
+            <select class="filter-select" id="dirClass" aria-label="Class"><option value="">All classes</option></select>
           </div>
-
-          <div class="account-list" id="accountList">
-            <div class="empty-state"><i class="fa-regular fa-user-group"></i>Loading student accounts…</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Student</th><th>Status</th><th class="num">Total fees</th><th class="num">Paid</th><th class="num">Balance</th></tr></thead>
+              <tbody id="accountList"></tbody>
+            </table>
           </div>
+          <div class="dir-foot"><span class="panel-count" id="dirCount">— records</span></div>
         </section>
-      </div>
-
-      <!-- ══════════════ DETAIL VIEW ══════════════ -->
-      <div class="detail-view" id="detailView">
-        <div class="page-header reveal" style="--i:0">
-          <div>
-            <button class="back-btn" id="backToDirectory"><i class="fa-solid fa-arrow-left"></i> Back to Directory</button>
-          </div>
-          <div class="header-actions">
-            <div class="session-chip">
-              <span class="sc-label">Academic Session</span>
-              <span class="sc-value" id="detailSessionChip">—</span>
-            </div>
-          </div>
-        </div>
-
-        <div id="detailContent">
-          <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i>Loading account…</div>
-        </div>
       </div>
     </div>
 
     <footer class="footer">© 2026 Saint Academy · Bursary Portal</footer>
   </main>
+</div>
+
+<!-- Profile drawer -->
+<div class="drawer-wrap" id="drawer">
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <strong id="drawerTitle">Student account</strong>
+      <button class="modal-close" id="drawerClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-body" id="detailContent"></div>
+    <div class="drawer-foot" id="drawerFoot" hidden>
+      <button class="btn btn-primary" id="detailRecordPayment">Record payment</button>
+      <button class="btn btn-secondary" id="detailGenerateInvoice">Invoice</button>
+      <button class="btn btn-secondary" id="detailDownloadStatement">Statement</button>
+    </div>
+  </aside>
 </div>
 
 <!-- Record Payment Modal (same as Fees & Payments) -->
@@ -1624,37 +1656,33 @@
   let categoriesCache = [];
   let suggestionsBound = false;
 
-  // ── View switching ─────────────────────────────────────
-  const directoryView = $('directoryView');
-  const detailView = $('detailView');
+  // ── Profile drawer ─────────────────────────────────────
+  const drawer = $('drawer');
+  let opener = null;
 
-  function showDirectory() {
-    detailView.classList.remove('active');
-    directoryView.classList.remove('hidden');
-    currentStudentId = null;
-    // Update URL without reload
-    try {
-      const url = new URL(location.href);
-      url.searchParams.delete('student');
-      history.replaceState(null, '', url.toString());
-    } catch (_) {}
-    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  function setStudentParam(id) {
+    const url = new URL(location.href);
+    id ? url.searchParams.set('student', id) : url.searchParams.delete('student');
+    history.replaceState(null, '', url);
   }
-
   function showDetail(id) {
+    opener = document.activeElement;
     currentStudentId = id;
-    directoryView.classList.add('hidden');
-    detailView.classList.add('active');
-    try {
-      const url = new URL(location.href);
-      url.searchParams.set('student', id);
-      history.replaceState(null, '', url.toString());
-    } catch (_) {}
+    drawer.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setStudentParam(id);
     loadStudentAccount(id);
-    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    setTimeout(() => $('drawerClose').focus(), 50);
   }
-
-  $('backToDirectory').addEventListener('click', showDirectory);
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    document.body.style.overflow = '';
+    currentStudentId = null;
+    setStudentParam(null);
+    opener?.focus();
+  }
+  $('drawerClose').addEventListener('click', closeDrawer);
+  drawer.addEventListener('click', e => { if (e.target === drawer) closeDrawer(); });
 
   // ── Status helpers ─────────────────────────────────────
   function accountStatus(total, paid) {
@@ -1673,56 +1701,33 @@
   }
 
   // ── Directory rendering ────────────────────────────────
+  const rowMessage = text => `<tr><td colspan="5"><div class="empty-state">${text}</div></td></tr>`;
+
   function renderDirectory(items) {
-    const list = $('accountList');
     $('dirCount').textContent = `${fmtNumber(items.length)} records`;
-    if (!items || items.length === 0) {
-      list.innerHTML = '<div class="empty-state"><i class="fa-regular fa-user-group"></i>No student accounts found.</div>';
-      return;
-    }
-    list.innerHTML = items.map(s => {
-      const total = Number(s.total_fees ?? 0);
-      const paid = Number(s.total_paid ?? 0);
+    $('accountList').innerHTML = items.length ? items.map(s => {
+      const total = Number(s.total_fees ?? 0), paid = Number(s.total_paid ?? 0);
       const balance = Math.max(0, Number(s.balance ?? (total - paid)));
       const st = accountStatus(total, paid);
       const name = s.full_name || 'Unnamed Student';
-      const adm = s.admission_number || '';
-      const cls = s.class_name || '';
-      const sub = [adm, cls].filter(Boolean).join(' · ');
-      return `
-        <div class="account-card">
-          <div class="account-avatar">${esc(initials(name))}</div>
-          <div class="account-main">
-            <div class="account-name">${esc(name)}</div>
-            <div class="account-sub">${esc(sub || '—')}</div>
-          </div>
-          <span class="account-status ${st.cls}"><i class="fa-solid ${st.icon}"></i> ${st.label}</span>
-          <div class="account-figures">
-            <div class="figure">
-              <div class="figure-label">Total Fees</div>
-              <div class="figure-value">${fmtNairaExact(total)}</div>
-            </div>
-            <div class="figure">
-              <div class="figure-label">Paid</div>
-              <div class="figure-value">${fmtNairaExact(paid)}</div>
-            </div>
-            <div class="figure">
-              <div class="figure-label">Balance</div>
-              <div class="figure-value balance ${balance <= 0 ? 'zero' : ''}">${fmtNairaExact(balance)}</div>
-            </div>
-          </div>
-          <div class="account-action">
-            <button class="mini-btn" data-open="${esc(s.id)}" title="View account details">View Account Details <i class="fa-solid fa-arrow-right"></i></button>
-          </div>
-        </div>`;
-    }).join('');
+      return `<tr data-open="${esc(s.id)}" tabindex="0">
+        <td><div class="who"><span class="account-avatar">${esc(initials(name))}</span><div>
+          <div class="account-name">${esc(name)}</div>
+          <div class="account-sub">${esc([s.admission_number, s.class_name].filter(Boolean).join(' · ') || '—')}</div>
+        </div></div></td>
+        <td><span class="account-status ${st.cls}">${st.label}</span></td>
+        <td class="num hide-sm">${fmtNairaExact(total)}</td>
+        <td class="num hide-sm">${fmtNairaExact(paid)}</td>
+        <td class="num"><span class="figure-value balance ${balance ? '' : 'zero'}">${fmtNairaExact(balance)}</span></td>
+      </tr>`;
+    }).join('') : rowMessage('No student accounts found.');
   }
 
   // ── Load directory ─────────────────────────────────────
   async function loadDirectory() {
     $('errorBanner').hidden = true;
     const list = $('accountList');
-    list.innerHTML = '<div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i>Loading student accounts…</div>';
+    list.innerHTML = rowMessage('Loading student accounts…');
     try {
       const params = new URLSearchParams();
       if (dirStatus) params.set('status', dirStatus);
@@ -1732,7 +1737,6 @@
 
       const data = await api(`/api/bursar/student-accounts?${params.toString()}`);
       const items = data.accounts || data.items || data.students || [];
-      studentsCache = items;
       renderDirectory(items);
       renderSummary(data.summary || {});
       populateFilters(data.filters || {});
@@ -1742,7 +1746,6 @@
         const label = `${data.session} · ${data.term || ''}`.trim();
         $('sessionBadge').textContent = label;
         $('sessionChipValue').textContent = label;
-        $('detailSessionChip').textContent = label;
       }
 
       $('main').classList.add('loaded');
@@ -1750,6 +1753,7 @@
     } catch (e) {
       $('errorText').textContent = e.message;
       $('errorBanner').hidden = false;
+      list.innerHTML = rowMessage('Accounts could not be loaded.');
       $('main').classList.add('loaded');
     }
   }
@@ -1759,6 +1763,9 @@
     animateValue($('statPaid'), s.fully_paid ?? 0, fmtNumber);
     animateValue($('statPartial'), s.partially_paid ?? 0, fmtNumber);
     animateValue($('statUnpaid'), s.unpaid ?? 0, fmtNumber);
+    const counts = [s.fully_paid, s.partially_paid, s.unpaid].map(n => Number(n) || 0);
+    const sum = counts.reduce((a, b) => a + b, 0) || 1;
+    // split bar no longer present in new layout, but keep for potential future use
   }
 
   function populateFilters(filters) {
@@ -1784,8 +1791,7 @@
 
   $('retryBtn').addEventListener('click', () => {
     $('main').classList.remove('loaded');
-    if (currentStudentId) loadStudentAccount(currentStudentId);
-    else loadDirectory();
+    loadDirectory();
   });
 
   // ── Directory filters ──────────────────────────────────
@@ -1809,257 +1815,88 @@
 
   // ── Directory action delegation ────────────────────────
   $('accountList').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-open]');
-    if (btn) showDetail(btn.dataset.open);
+    const tr = e.target.closest('[data-open]');
+    if (tr) showDetail(tr.dataset.open);
   });
 
   // ── Student account detail ─────────────────────────────
   async function loadStudentAccount(id) {
     const wrap = $('detailContent');
-    wrap.innerHTML = '<div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i>Loading account…</div>';
+    $('drawerFoot').hidden = true;
+    wrap.innerHTML = '<div class="empty-state">Loading account…</div>';
     try {
       const data = await api(`/api/bursar/student-accounts/${encodeURIComponent(id)}`);
-      const s = data.student || data.account || data;
-      renderStudentAccount(s, data);
-      $('main').classList.add('loaded');
-      updateScrollEffects();
+      if (id !== currentStudentId) return; // drawer closed or changed
+      renderStudentAccount(data.student || data.account || data, data);
     } catch (e) {
-      wrap.innerHTML = `<div class="error-banner" style="margin:0;">
-        <i class="fa-solid fa-triangle-exclamation"></i>
-        <span>${esc(e.message || 'Unable to load account.')}</span>
-        <button class="retry-btn" id="detailRetry">Try again</button>
-      </div>`;
-      const retry = $('detailRetry');
-      if (retry) retry.addEventListener('click', () => loadStudentAccount(id));
+      if (id !== currentStudentId) return;
+      wrap.innerHTML = `<div class="empty-state">${esc(e.message)}<br><button class="retry-btn" id="detailRetry">Try again</button></div>`;
+      $('detailRetry').onclick = () => loadStudentAccount(id);
     }
   }
 
   function renderStudentAccount(s, data) {
-    const wrap = $('detailContent');
     const name = s.full_name || 'Unnamed Student';
-    const adm = s.admission_number || '—';
-    const className = s.class_name || '—';
-    const section = s.section_name || s.section || '—';
-    const photo = s.photo_url || s.avatar_url || '';
-    const parentName = s.parent_name || s.guardian_name || '—';
-    const parentPhone = s.parent_phone || s.guardian_phone || '—';
-    const parentEmail = s.parent_email || s.guardian_email || '';
-    const total = Number(s.total_fees ?? 0);
-    const paid = Number(s.total_paid ?? 0);
+    const total = Number(s.total_fees ?? 0), paid = Number(s.total_paid ?? 0);
     const balance = Math.max(0, Number(s.balance ?? (total - paid)));
-    const pct = total > 0 ? Math.min(100, Math.round((paid / total) * 100)) : (paid > 0 ? 100 : 0);
+    const pct = total > 0 ? Math.min(100, Math.round(paid / total * 100)) : 100;
     const st = accountStatus(total, paid);
+    const list = key => data[key] || s[key] || [];
+    const line = (label, value) => `<div class="line"><span>${esc(label)}</span><span>${esc(value || '—')}</span></div>`;
+    const none = text => `<div class="account-sub">${text}</div>`;
+    const photo = s.photo_url || s.avatar_url;
 
-    const breakdown = Array.isArray(data.fee_breakdown) ? data.fee_breakdown
-      : Array.isArray(s.fee_breakdown) ? s.fee_breakdown : [];
-    const history = Array.isArray(data.payment_history) ? data.payment_history
-      : Array.isArray(s.payment_history) ? s.payment_history : [];
-    const docs = Array.isArray(data.documents) ? data.documents
-      : Array.isArray(s.documents) ? s.documents : [];
-
-    // Fee breakdown rows
-    let breakdownHtml;
-    if (breakdown.length === 0) {
-      breakdownHtml = '<tr><td colspan="2"><div class="empty-state"><i class="fa-regular fa-file-invoice"></i>No fee breakdown available.</div></td></tr>';
-    } else {
-      breakdownHtml = breakdown.map(f => `
-        <tr>
-          <td><span class="fee-cat"><span class="fee-dot"></span>${esc(f.name || f.category || 'Fee')}</span></td>
-          <td class="right">${fmtNairaExact(f.amount ?? 0)}</td>
-        </tr>`).join('');
-    }
-
-    // Payment history
-    let historyHtml;
-    if (history.length === 0) {
-      historyHtml = '<div class="empty-state"><i class="fa-regular fa-receipt"></i>No payment history yet.</div>';
-    } else {
-      historyHtml = history.map(p => {
-        const status = String(p.status || 'pending').toLowerCase();
-        const cls = status === 'successful' || status === 'verified' || status === 'success' ? 'successful'
-          : status === 'rejected' || status === 'failed' ? 'rejected' : 'pending';
-        const label = cls === 'successful' ? 'Verified' : cls === 'rejected' ? 'Rejected' : 'Pending';
-        const ref = p.reference || p.transaction_ref || p.id || '—';
-        return `
-          <div class="pay-row">
-            <div class="pay-info">
-              <div class="pay-ref">${esc(ref)}</div>
-              <div class="pay-meta">${esc([fmtDate(p.created_at || p.paid_at), p.method || '', p.category_name || p.fee_type || ''].filter(Boolean).join(' · '))}</div>
-            </div>
-            <div class="pay-amount">${fmtNairaExact(p.amount ?? 0)}</div>
-            <span class="status-pill ${cls}"><i class="fa-solid fa-circle" style="font-size:.5rem;"></i> ${label}</span>
-          </div>`;
-      }).join('');
-    }
-
-    // Documents
-    let docsHtml;
-    if (docs.length === 0) {
-      docsHtml = '<div class="empty-state" style="grid-column:1/-1;"><i class="fa-regular fa-folder-open"></i>No documents available yet.</div>';
-    } else {
-      docsHtml = docs.map(d => {
-        const type = String(d.type || 'document').toLowerCase();
-        const icon = type === 'invoice' ? 'fa-file-invoice' : type === 'receipt' ? 'fa-receipt' : 'fa-file-lines';
-        const cls = type === 'invoice' ? 'i-blue' : type === 'receipt' ? 'i-cyan' : 'i-amber';
-        return `
-          <div class="doc-card">
-            <div class="doc-icon ${cls}"><i class="fa-solid ${icon}"></i></div>
-            <div class="doc-body">
-              <div class="doc-title">${esc(d.title || d.name || 'Document')}</div>
-              <div class="doc-sub">${esc(d.subtitle || fmtDate(d.created_at))}</div>
-            </div>
-            <button class="doc-dl" data-doc="${esc(d.id || d.url || '')}" title="Download"><i class="fa-solid fa-download"></i></button>
-          </div>`;
-      }).join('');
-    }
-
-    wrap.innerHTML = `
-      <!-- Student hero -->
-      <section class="panel reveal" style="--i:1;margin-bottom:1.25rem;">
-        <div class="student-hero">
-          <div class="student-photo">
-            ${photo ? `<img src="${esc(photo)}" alt="${esc(name)}" />` : esc(initials(name))}
-          </div>
-          <div class="student-hero-body">
-            <div class="student-hero-name">${esc(name)}</div>
-            <div class="student-hero-meta">
-              <span><i class="fa-solid fa-id-card"></i> ${esc(adm)}</span>
-              <span><i class="fa-solid fa-graduation-cap"></i> ${esc(className)}</span>
-              <span><i class="fa-solid fa-layer-group"></i> ${esc(section)}</span>
-            </div>
-          </div>
-          <span class="hero-status ${st.cls}"><i class="fa-solid ${st.icon}"></i> ${st.label}</span>
-          <div class="hero-actions">
-            <button class="btn btn-secondary btn-sm" id="detailRecordPayment"><i class="fa-solid fa-plus"></i> Record Payment</button>
-            <button class="btn btn-secondary btn-sm" id="detailGenerateInvoice"><i class="fa-solid fa-file-invoice"></i> Generate Invoice</button>
-            <button class="btn btn-primary btn-sm" id="detailDownloadStatement"><i class="fa-solid fa-download"></i> Download Statement</button>
-          </div>
+    $('detailContent').innerHTML = `
+      <div class="student-hero">
+        <div class="student-photo">${photo ? `<img src="${esc(photo)}" alt="">` : esc(initials(name))}</div>
+        <div class="student-hero-body">
+          <div class="student-hero-name">${esc(name)}</div>
+          <div class="account-sub">${esc([s.admission_number, s.class_name].filter(Boolean).join(' · '))}</div>
+          <span class="hero-status ${st.cls}">${st.label}</span>
         </div>
+      </div>
+      <div class="balance-box">
+        <div class="account-sub">Outstanding balance</div>
+        <div class="fin-value balance ${balance ? '' : 'zero'}">${fmtNairaExact(balance)}</div>
+        <div class="fin-bar" style="background:#fff"><div class="fin-bar-fill" style="width:${pct}%"></div></div>
+        <div class="account-sub">${fmtNairaExact(paid)} paid of ${fmtNairaExact(total)} (${pct}%)</div>
+      </div>
 
-        <div class="info-grid">
-          <div class="info-item">
-            <div class="info-label">Admission Number</div>
-            <div class="info-value">${esc(adm)}</div>
-          </div>
-          <div class="info-item">
-            <div class="info-label">Class &amp; Section</div>
-            <div class="info-value">${esc(className)} · ${esc(section)}</div>
-          </div>
-          <div class="info-item">
-            <div class="info-label">Parent / Guardian</div>
-            <div class="info-value">${esc(parentName)}</div>
-          </div>
-          <div class="info-item">
-            <div class="info-label">Contact</div>
-            <div class="info-value">${esc([parentPhone, parentEmail].filter(Boolean).join(' · ') || '—')}</div>
-          </div>
-        </div>
-      </section>
+      <h3>Details</h3>
+      ${line('Section', s.section_name || s.section)}
+      ${line('Parent or guardian', s.parent_name || s.guardian_name)}
+      ${line('Phone', s.parent_phone || s.guardian_phone)}
+      ${line('Email', s.parent_email || s.guardian_email)}
 
-      <!-- Financial summary -->
-      <section class="panel reveal" style="--i:2;margin-bottom:1.25rem;" aria-label="Financial summary">
-        <div class="panel-header">
-          <div>
-            <div class="panel-eyebrow">Financial Summary</div>
-            <div class="panel-title">Account Balance</div>
-          </div>
-        </div>
-        <div class="fin-grid">
-          <div class="fin-card">
-            <div class="fin-label">Total Fees Assigned</div>
-            <div class="fin-value">${fmtNairaExact(total)}</div>
-          </div>
-          <div class="fin-card">
-            <div class="fin-label">Total Amount Paid</div>
-            <div class="fin-value">${fmtNairaExact(paid)}</div>
-          </div>
-          <div class="fin-card">
-            <div class="fin-label">Outstanding Balance</div>
-            <div class="fin-value balance ${balance <= 0 ? 'zero' : ''}">${fmtNairaExact(balance)}</div>
-          </div>
-          <div class="fin-card">
-            <div class="fin-label">Payment Completion</div>
-            <div class="fin-value">${pct}%</div>
-            <div class="fin-bar"><div class="fin-bar-fill" style="width:${pct}%;"></div></div>
-          </div>
-        </div>
-      </section>
+      <h3>Assigned fees</h3>
+      ${list('fee_breakdown').map(f => line(f.name || f.category || 'Fee', fmtNairaExact(f.amount))).join('') || none('No fee breakdown yet.')}
 
-      <!-- Fee breakdown -->
-      <section class="panel reveal" style="--i:3;margin-bottom:1.25rem;" aria-label="Fee breakdown">
-        <div class="panel-header">
-          <div>
-            <div class="panel-eyebrow">Fee Breakdown</div>
-            <div class="panel-title">Assigned Fees</div>
+      <h3>Payments</h3>
+      ${list('payment_history').map(p => {
+        const v = String(p.status || '').toLowerCase();
+        const cls = ['successful', 'verified', 'success'].includes(v) ? 'successful' : ['rejected', 'failed'].includes(v) ? 'rejected' : 'pending';
+        return `<div class="pay-row">
+          <div class="pay-info">
+            <div class="pay-ref">${esc(p.reference || p.transaction_ref || p.id || '—')}</div>
+            <div class="pay-meta">${esc([fmtDate(p.created_at || p.paid_at), p.method].filter(Boolean).join(' · '))}</div>
           </div>
-        </div>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Fee Category</th>
-                <th class="right">Amount</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${breakdownHtml}
-            </tbody>
-            <tfoot>
-              <tr>
-                <td>Total</td>
-                <td class="right">${fmtNairaExact(total)}</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-      </section>
+          <div class="pay-amount">${fmtNairaExact(p.amount)}</div>
+          <span class="status-pill ${cls}">${{ successful: 'Verified', rejected: 'Rejected', pending: 'Pending' }[cls]}</span>
+        </div>`;
+      }).join('') || none('No payments yet.')}
 
-      <!-- Payment history -->
-      <section class="panel reveal" style="--i:4;margin-bottom:1.25rem;" aria-label="Payment history">
-        <div class="panel-header">
-          <div>
-            <div class="panel-eyebrow">Payment History</div>
-            <div class="panel-title">Transactions</div>
-          </div>
-        </div>
-        <div class="pay-history">
-          ${historyHtml}
-        </div>
-      </section>
+      <h3>Documents</h3>
+      <div class="doc-grid">${list('documents').map(d => `
+        <div class="doc-card">
+          <div class="doc-body"><div class="doc-title">${esc(d.title || d.name || 'Document')}</div><div class="doc-sub">${esc(d.subtitle || fmtDate(d.created_at))}</div></div>
+          <button class="doc-dl" data-doc="${esc(d.id || d.url || '')}" aria-label="Download"><i class="fa-solid fa-download"></i></button>
+        </div>`).join('') || none('No documents yet.')}</div>`;
 
-      <!-- Account documents -->
-      <section class="panel reveal" style="--i:5;margin-bottom:1.25rem;" aria-label="Account documents">
-        <div class="panel-header">
-          <div>
-            <div class="panel-eyebrow">Account Documents</div>
-            <div class="panel-title">Invoices, Receipts &amp; Statements</div>
-          </div>
-        </div>
-        <div class="doc-grid">
-          ${docsHtml}
-        </div>
-      </section>`;
-
-    // Animate progress bar
-    requestAnimationFrame(() => {
-      const bar = wrap.querySelector('.fin-bar-fill');
-      if (bar) {
-        const target = bar.style.width;
-        bar.style.width = '0%';
-        requestAnimationFrame(() => { bar.style.width = target; });
-      }
-    });
-
-    // Bind detail actions
-    $('detailRecordPayment').addEventListener('click', () => {
-      openRecordModal(s.id, name);
-    });
-    $('detailGenerateInvoice').addEventListener('click', () => generateInvoice(s.id));
-    $('detailDownloadStatement').addEventListener('click', () => downloadStatement(s.id));
-
-    wrap.querySelectorAll('[data-doc]').forEach(btn => {
-      btn.addEventListener('click', () => downloadDocument(btn.dataset.doc));
-    });
+    $('drawerFoot').hidden = false;
+    $('detailRecordPayment').onclick = () => openRecordModal(s.id, name);
+    $('detailGenerateInvoice').onclick = () => generateInvoice(s.id);
+    $('detailDownloadStatement').onclick = () => downloadStatement(s.id);
+    $('detailContent').querySelectorAll('[data-doc]').forEach(b => b.onclick = () => downloadDocument(b.dataset.doc));
   }
 
   // ── Detail actions ─────────────────────────────────────
@@ -2093,7 +1930,6 @@
 
   async function downloadDocument(docId) {
     if (!docId) return;
-    // If it's already a URL, open directly
     if (/^https?:\/\//i.test(docId)) {
       window.open(docId, '_blank', 'noopener');
       return;
@@ -2108,7 +1944,7 @@
     }
   }
 
-  // ── Record Payment Modal (reused from Fees & Payments) ──
+  // ── Record Payment Modal ───────────────────────────────
   const recordModal = $('recordModal');
   let lockedStudentId = null;
 
@@ -2135,7 +1971,7 @@
 
   function closeRecordModal() {
     recordModal.classList.remove('open');
-    document.body.style.overflow = '';
+    document.body.style.overflow = currentStudentId ? 'hidden' : '';
     $('studentSuggestions').hidden = true;
     lockedStudentId = null;
   }
@@ -2257,8 +2093,8 @@
       $('recordForm').reset();
       $('recStudentId').value = '';
       // Refresh current view
+      loadDirectory();
       if (currentStudentId) loadStudentAccount(currentStudentId);
-      else loadDirectory();
     } catch (err) {
       toast(err.message || 'Unable to record payment.', 'err');
     } finally {
@@ -2267,23 +2103,22 @@
     }
   });
 
-  // ── Escape closes modal ────────────────────────────────
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && recordModal.classList.contains('open')) closeRecordModal();
+  // ── Escape closes modal / drawer ───────────────────────
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (recordModal.classList.contains('open')) closeRecordModal();
+    else if (drawer.classList.contains('open')) closeDrawer();
+  });
+  $('accountList').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.dataset.open) showDetail(e.target.dataset.open);
   });
 
   // ── Initial load ───────────────────────────────────────
   (async function init() {
-    // Deep-link support: ?student=<id>
     const params = new URLSearchParams(location.search);
     const studentId = params.get('student');
-    if (studentId) {
-      // Load directory first so stats/session are ready, then show detail
-      await loadDirectory();
-      showDetail(studentId);
-    } else {
-      loadDirectory();
-    }
+    await loadDirectory();
+    if (studentId) showDetail(studentId);
   })();
 </script>
 </body>
