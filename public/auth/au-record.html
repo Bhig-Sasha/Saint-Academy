@@ -322,121 +322,6 @@
       flex-wrap: wrap;
     }
 
-    .session-chip {
-      display: inline-flex;
-      flex-direction: column;
-      gap: .1rem;
-      padding: .5rem .9rem;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      line-height: 1.25;
-    }
-    .session-chip .sc-label {
-      font-size: .66rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--muted);
-    }
-    .session-chip .sc-value {
-      font-size: .82rem;
-      font-weight: 700;
-      color: var(--navy);
-      white-space: nowrap;
-    }
-
-    /* ── Stats ────────────────────────────────────────── */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.1rem;
-      margin-bottom: 1.25rem;
-    }
-    .stat {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.15rem 1.3rem;
-      display: flex; gap: 1rem; align-items: center;
-      min-width: 0;
-      position: relative;
-      overflow: hidden;
-      transition: transform .38s var(--spring), box-shadow .35s var(--ease), border-color .3s var(--ease);
-    }
-    .stat::after {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 3px;
-      background: linear-gradient(180deg, var(--blue), var(--cyan));
-      opacity: 0;
-      transition: opacity .3s var(--ease);
-    }
-    .stat:hover { transform: translateY(-4px); box-shadow: 0 16px 32px -16px rgba(20,43,74,.28); border-color: #CBD9EA; }
-    .stat:hover::after { opacity: 1; }
-    .stat-icon {
-      width: 46px; height: 46px;
-      border-radius: 13px;
-      display: grid; place-items: center;
-      font-size: 1.05rem;
-      flex-shrink: 0;
-      transition: transform .4s var(--spring);
-    }
-    .stat:hover .stat-icon { transform: scale(1.1) rotate(-4deg); }
-    .i-blue  { background: #E8F0FB; color: var(--blue); }
-    .i-amber { background: var(--warn-bg); color: var(--warn); }
-    .i-rose  { background: var(--danger-bg); color: var(--danger); }
-    .i-cyan  { background: var(--cyan-bg); color: #1E8E99; }
-
-    .stat-body { flex: 1; min-width: 0; }
-    .stat-label { font-size: .82rem; color: var(--muted); font-weight: 500; }
-    .stat-value {
-      font-size: 1.7rem; font-weight: 700;
-      color: var(--navy); line-height: 1.2;
-      letter-spacing: -.02em;
-      font-variant-numeric: tabular-nums;
-    }
-    .stat-meta {
-      font-size: .74rem;
-      color: var(--muted);
-      margin-top: .15rem;
-    }
-
-    /* ── Panels ───────────────────────────────────────── */
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.35rem;
-      min-width: 0;
-      transition: box-shadow .35s var(--ease), border-color .35s var(--ease);
-      margin-bottom: 1.25rem;
-    }
-    .panel:hover { border-color: #D2DFEE; box-shadow: 0 12px 26px -18px rgba(20,43,74,.24); }
-    .panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: .75rem;
-      flex-wrap: wrap;
-      margin-bottom: 1rem;
-    }
-    .panel-title { font-weight: 700; color: var(--navy); font-size: 1rem; }
-    .panel-eyebrow {
-      font-size: .7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      color: var(--cyan);
-      margin-bottom: .15rem;
-    }
-    .panel-sub {
-      font-size: .78rem;
-      color: var(--muted);
-      margin-top: .15rem;
-    }
-
     .btn {
       font-size: .8rem; font-weight: 600;
       padding: .5rem .95rem;
@@ -463,107 +348,17 @@
     .btn-danger:hover { background: #9A2F2F; }
     .btn-sm { font-size: .74rem; padding: .38rem .7rem; border-radius: 8px; }
 
-    /* ── Invoices & receipts cards ────────────────────── */
-    .mgmt-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-    }
-    .mgmt-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      background: #FAFBFD;
+    /* ── Panels ───────────────────────────────────────── */
+    .panel {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.15rem 1.2rem;
-      transition: transform .32s var(--spring), box-shadow .32s var(--ease), border-color .28s var(--ease);
+      border-radius: 16px;
+      padding: 1.35rem;
+      min-width: 0;
+      transition: box-shadow .35s var(--ease), border-color .35s var(--ease);
+      margin-bottom: 1.25rem;
     }
-    .mgmt-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px -14px rgba(20,43,74,.22);
-      border-color: #CBD9EA;
-    }
-    .mgmt-icon {
-      width: 44px; height: 44px;
-      border-radius: 12px;
-      display: grid; place-items: center;
-      font-size: .95rem;
-      flex-shrink: 0;
-    }
-    .mgmt-body { flex: 1; min-width: 0; }
-    .mgmt-title {
-      font-size: .92rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: .2rem;
-    }
-    .mgmt-desc {
-      font-size: .76rem;
-      color: var(--muted);
-      margin-bottom: .7rem;
-      line-height: 1.5;
-    }
-    .mgmt-link {
-      display: inline-flex;
-      align-items: center;
-      gap: .35rem;
-      font-size: .78rem;
-      font-weight: 700;
-      color: var(--blue);
-      background: none;
-      border: 0;
-      padding: 0;
-      cursor: pointer;
-      transition: gap .25s var(--ease), color .2s;
-    }
-    .mgmt-link:hover { gap: .55rem; color: var(--cyan); }
-
-    /* ── Reports ──────────────────────────────────────── */
-    .reports-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-    }
-    .report-card {
-      display: flex;
-      flex-direction: column;
-      background: #FAFBFD;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.15rem 1.2rem;
-      transition: transform .32s var(--spring), box-shadow .32s var(--ease), border-color .28s var(--ease);
-    }
-    .report-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px -14px rgba(20,43,74,.22);
-      border-color: #CBD9EA;
-    }
-    .report-icon {
-      width: 40px; height: 40px;
-      border-radius: 11px;
-      display: grid; place-items: center;
-      font-size: .88rem;
-      margin-bottom: .75rem;
-    }
-    .report-title {
-      font-size: .88rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: .2rem;
-    }
-    .report-desc {
-      font-size: .76rem;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: .85rem;
-      flex: 1;
-    }
-    .report-actions {
-      display: flex;
-      gap: .45rem;
-      flex-wrap: wrap;
-    }
+    .panel:hover { border-color: #D2DFEE; box-shadow: 0 12px 26px -18px rgba(20,43,74,.24); }
 
     /* ── Documents toolbar ────────────────────────────── */
     .doc-toolbar {
@@ -889,14 +684,6 @@
     .suggestion-meta { font-size: .7rem; color: var(--muted); }
     .suggestion-empty { padding: .6rem .65rem; font-size: .78rem; color: var(--muted); }
 
-    /* ── Report filter bar ────────────────────────────── */
-    .report-filters {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: .75rem;
-      margin-bottom: .9rem;
-    }
-
     /* ── Footer ───────────────────────────────────────── */
     .footer {
       margin-top: 1.75rem;
@@ -998,21 +785,89 @@
       to { opacity: 0; transform: translateY(10px) scale(.96); }
     }
 
+    /* ── Summary strip ───────────────────────────────── */
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+    .summary div {
+      background: #fff;
+      padding: 1rem 1.25rem;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .summary b {
+      display: block;
+      font-size: 1.55rem;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── Records layout ──────────────────────────────── */
+    .records {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .records .panel { margin: 0; padding: 1.25rem; }
+    .records h2 { font-size: 1rem; color: var(--navy); margin-bottom: .9rem; }
+    .docs .table-wrap { margin: 0 -1.25rem -1.25rem; }
+    .docs .data-table { min-width: 620px; }
+    .docs th:first-child, .docs td:first-child { padding-left: 1.25rem; }
+    .docs th:last-child, .docs td:last-child { padding-right: 1.25rem; }
+
+    /* ── Reports sidebar ─────────────────────────────── */
+    .rep-filters {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: .6rem;
+      margin-bottom: .75rem;
+    }
+    .rep-filters > * { min-width: 0; width: 100%; }
+    .rep-filters .wide { grid-column: 1 / -1; }
+    .rep-filters label {
+      font-size: .74rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .rep-filters input { padding: .4rem .5rem; font-size: .76rem; }
+    .rep-row {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .8rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .rep-row span {
+      flex: 1;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .rep-row small {
+      display: block;
+      font-size: .72rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
     /* ── Responsive ──────────────────────────────────── */
     @media (min-width: 1600px) {
       .main { padding: 2.25rem 3rem 3rem; }
-      .stats { gap: 1.35rem; }
+    }
+    @media (max-width: 1280px) {
+      .records { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 1200px) {
       .topbar { padding: .8rem 1.5rem; }
       .main { padding: 1.5rem; }
-    }
-    @media (max-width: 1100px) {
-      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sk-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .mgmt-grid { grid-template-columns: 1fr; }
-      .reports-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .report-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 820px) {
       body { flex-direction: column; }
@@ -1041,27 +896,29 @@
       .hamburger, .sidebar-close, .signout { min-width: 44px; min-height: 44px; }
       .session { display: none; }
       .main { padding: 1rem .9rem calc(2rem + env(safe-area-inset-bottom, 0px)); }
-      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-      .stat { padding: .9rem; gap: .65rem; align-items: flex-start; border-radius: 14px; }
-      .stat-icon { width: 38px; height: 38px; border-radius: 11px; font-size: .9rem; }
-      .stat-label { font-size: .7rem; line-height: 1.4; }
-      .stat-value { font-size: 1.4rem; margin-top: .15rem; }
-      .panel { padding: 1rem; border-radius: 15px; }
       .page-header h1 { font-size: 1.5rem; }
       .form-row { grid-template-columns: 1fr; }
-      .reports-grid { grid-template-columns: 1fr; }
-      .report-filters { grid-template-columns: 1fr; }
       .modal { padding: 1.2rem; }
       .footer { margin-top: 1.3rem; padding-top: 1rem; font-size: .72rem; text-align: center; }
       .toast-wrap { left: .75rem; right: .75rem; bottom: .75rem; }
       .toast { max-width: none; }
     }
+    @media (max-width: 700px) {
+      .summary { grid-template-columns: 1fr 1fr; }
+      .header-actions, .header-actions .btn { flex: 1; justify-content: center; }
+      .docs .data-table, .docs tbody, .docs td { display: block; min-width: 0; }
+      .docs thead { display: none; }
+      .docs tr:has([data-view]) {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: .5rem;
+        padding: .9rem 1.25rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .docs tr:has([data-view]) td { padding: 0; border: 0; }
+    }
     @media (max-width: 540px) {
-      .stats { grid-template-columns: 1fr; gap: .65rem; }
-      .stat { align-items: center; }
-      .session-chip { width: 100%; }
-      .report-actions { flex-direction: column; }
-      .report-actions .btn { width: 100%; justify-content: center; }
+      .summary { grid-template-columns: 1fr; }
     }
     @media (max-width: 360px) {
       .main { padding: .75rem .65rem calc(1.75rem + env(safe-area-inset-bottom, 0px)); }
@@ -1112,7 +969,7 @@
       <span class="nav-icon"><i class="fa-solid fa-user-group"></i></span>
       Students' Accounts
     </li>
-    <li class="nav-item" onclick="location.href='/auth/au-record'">
+    <li class="nav-item active" onclick="location.href='/auth/au-record'">
       <span class="nav-icon"><i class="fa-solid fa-folder-open"></i></span>
       Financial Records
     </li>
@@ -1157,186 +1014,72 @@
     </div>
 
     <div class="page-content">
-      <!-- Page Header -->
-      <div class="page-header reveal" style="--i:0">
+      <div class="page-header">
         <div>
           <h1>Financial Records</h1>
-          <div class="subtitle">Manage invoices, receipts and financial reports.</div>
+          <div class="subtitle">Session <span id="sessionChipValue">—</span></div>
         </div>
         <div class="header-actions">
-          <div class="session-chip">
-            <span class="sc-label">Academic Session</span>
-            <span class="sc-value" id="sessionChipValue">—</span>
-          </div>
+          <button class="btn btn-secondary" id="openReceiptModal"><i class="fa-solid fa-receipt"></i> Issue receipt</button>
+          <button class="btn btn-primary" id="openInvoiceModal"><i class="fa-solid fa-plus"></i> Create invoice</button>
         </div>
       </div>
 
-      <!-- 1. Financial Overview -->
-      <section class="stats" aria-label="Financial overview">
-        <div class="stat reveal" style="--i:1">
-          <div class="stat-icon i-blue"><i class="fa-solid fa-file-invoice"></i></div>
-          <div class="stat-body">
-            <div class="stat-label">Invoices Generated</div>
-            <div class="stat-value" id="statInvoices">—</div>
-            <div class="stat-meta">All issued invoices</div>
-          </div>
-        </div>
-        <div class="stat reveal" style="--i:2">
-          <div class="stat-icon i-cyan"><i class="fa-solid fa-receipt"></i></div>
-          <div class="stat-body">
-            <div class="stat-label">Receipts Issued</div>
-            <div class="stat-value" id="statReceipts">—</div>
-            <div class="stat-meta">Verified payments only</div>
-          </div>
-        </div>
-        <div class="stat reveal" style="--i:3">
-          <div class="stat-icon i-amber"><i class="fa-solid fa-sack-dollar"></i></div>
-          <div class="stat-body">
-            <div class="stat-label">Total Income</div>
-            <div class="stat-value" id="statIncome">—</div>
-            <div class="stat-meta">Verified collections</div>
-          </div>
-        </div>
-        <div class="stat reveal" style="--i:4">
-          <div class="stat-icon i-rose"><i class="fa-solid fa-hourglass-half"></i></div>
-          <div class="stat-body">
-            <div class="stat-label">Outstanding Fees</div>
-            <div class="stat-value" id="statOutstanding">—</div>
-            <div class="stat-meta">Unpaid balances</div>
-          </div>
-        </div>
+      <section class="summary" aria-label="Financial overview">
+        <div>Invoices generated<b id="statInvoices">—</b></div>
+        <div>Receipts issued<b id="statReceipts">—</b></div>
+        <div>Total income<b id="statIncome">—</b></div>
+        <div>Outstanding fees<b id="statOutstanding">—</b></div>
       </section>
 
-      <!-- 2. Invoices & Receipts -->
-      <section class="panel reveal" style="--i:5" aria-label="Invoices and receipts">
-        <div class="panel-header">
-          <div>
-            <div class="panel-eyebrow">Documents</div>
-            <div class="panel-title">Invoices &amp; Receipts</div>
-            <div class="panel-sub">Generate and manage student invoices and payment receipts.</div>
-          </div>
-        </div>
-        <div class="mgmt-grid">
-          <div class="mgmt-card">
-            <div class="mgmt-icon i-blue"><i class="fa-solid fa-file-invoice"></i></div>
-            <div class="mgmt-body">
-              <div class="mgmt-title">Generate Invoice</div>
-              <div class="mgmt-desc">Create fee invoices for students.</div>
-              <button class="mgmt-link" id="openInvoiceModal">Create Invoice <i class="fa-solid fa-arrow-right"></i></button>
+      <div class="records">
+        <section class="panel docs" aria-label="Financial documents">
+          <h2>Recent documents</h2>
+          <div class="doc-toolbar">
+            <div class="search-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="search" class="search-input" id="docSearch" placeholder="Search reference or student" aria-label="Search documents" />
+            </div>
+            <select class="filter-select" id="docTypeFilter" aria-label="Document type">
+              <option value="">All types</option>
+              <option value="invoice">Invoices</option>
+              <option value="receipt">Receipts</option>
+            </select>
+            <div class="status-tabs" role="tablist" aria-label="Status">
+              <button class="status-tab active" data-status="" role="tab" aria-selected="true">All</button>
+              <button class="status-tab" data-status="issued" role="tab" aria-selected="false">Issued</button>
+              <button class="status-tab" data-status="pending" role="tab" aria-selected="false">Pending</button>
+              <button class="status-tab" data-status="void" role="tab" aria-selected="false">Void</button>
             </div>
           </div>
-          <div class="mgmt-card">
-            <div class="mgmt-icon i-cyan"><i class="fa-solid fa-receipt"></i></div>
-            <div class="mgmt-body">
-              <div class="mgmt-title">Issue Receipt</div>
-              <div class="mgmt-desc">Generate receipts for verified payments.</div>
-              <button class="mgmt-link" id="openReceiptModal">Generate Receipt <i class="fa-solid fa-arrow-right"></i></button>
-            </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Reference</th><th>Status</th><th class="right">Amount</th><th>Date</th><th class="right">Action</th></tr></thead>
+              <tbody id="docsBody"></tbody>
+            </table>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 3. Financial Reports -->
-      <section class="panel reveal" style="--i:6" aria-label="Financial reports">
-        <div class="panel-header">
-          <div>
-            <div class="panel-eyebrow">Reports</div>
-            <div class="panel-title">Financial Reports</div>
-            <div class="panel-sub">Review and export financial summaries for the school.</div>
+        <aside class="panel reports" aria-label="Financial reports">
+          <h2>Reports</h2>
+          <div class="rep-filters">
+            <select class="filter-select wide" id="repSession" aria-label="Session"><option value="">All Sessions</option></select>
+            <select class="filter-select" id="repTerm" aria-label="Term"><option value="">All Terms</option></select>
+            <select class="filter-select" id="repSection" aria-label="Section"><option value="">All Sections</option></select>
+            <label>From<input type="date" class="form-input" id="repFrom" /></label>
+            <label>To<input type="date" class="form-input" id="repTo" /></label>
           </div>
-        </div>
-
-        <div class="report-filters">
-          <select class="filter-select" id="repSession" aria-label="Report session">
-            <option value="">All Sessions</option>
-          </select>
-          <select class="filter-select" id="repTerm" aria-label="Report term">
-            <option value="">All Terms</option>
-          </select>
-          <select class="filter-select" id="repSection" aria-label="Report section">
-            <option value="">All Sections</option>
-          </select>
-          <div style="display:flex; gap:.45rem;">
-            <input type="date" class="form-input" id="repFrom" aria-label="From date" style="padding:.44rem .6rem;font-size:.78rem;" />
-            <input type="date" class="form-input" id="repTo" aria-label="To date" style="padding:.44rem .6rem;font-size:.78rem;" />
-          </div>
-        </div>
-
-        <div class="reports-grid">
-          <div class="report-card">
-            <div class="report-icon i-blue"><i class="fa-solid fa-chart-line"></i></div>
-            <div class="report-title">Income Report</div>
-            <div class="report-desc">Total payments and collections.</div>
-            <div class="report-actions">
-              <button class="btn btn-secondary btn-sm" data-report="income" data-format="pdf"><i class="fa-solid fa-file-pdf"></i> PDF</button>
-              <button class="btn btn-secondary btn-sm" data-report="income" data-format="excel"><i class="fa-solid fa-file-excel"></i> Excel</button>
-            </div>
-          </div>
-          <div class="report-card">
-            <div class="report-icon i-amber"><i class="fa-solid fa-hourglass-half"></i></div>
-            <div class="report-title">Outstanding Fees Report</div>
-            <div class="report-desc">Unpaid and partially paid student balances.</div>
-            <div class="report-actions">
-              <button class="btn btn-secondary btn-sm" data-report="outstanding" data-format="pdf"><i class="fa-solid fa-file-pdf"></i> PDF</button>
-              <button class="btn btn-secondary btn-sm" data-report="outstanding" data-format="excel"><i class="fa-solid fa-file-excel"></i> Excel</button>
-            </div>
-          </div>
-          <div class="report-card">
-            <div class="report-icon i-cyan"><i class="fa-solid fa-layer-group"></i></div>
-            <div class="report-title">Collection Report</div>
-            <div class="report-desc">Fee collection by section, class and term.</div>
-            <div class="report-actions">
-              <button class="btn btn-secondary btn-sm" data-report="collection" data-format="pdf"><i class="fa-solid fa-file-pdf"></i> PDF</button>
-              <button class="btn btn-secondary btn-sm" data-report="collection" data-format="excel"><i class="fa-solid fa-file-excel"></i> Excel</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. Recent Financial Documents -->
-      <section class="panel reveal" style="--i:7" aria-label="Recent financial documents">
-        <div class="panel-header">
-          <div>
-            <div class="panel-eyebrow">History</div>
-            <div class="panel-title">Recent Financial Documents</div>
-          </div>
-        </div>
-
-        <div class="doc-toolbar">
-          <div class="search-wrap">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="search" class="search-input" id="docSearch" placeholder="Search reference or student…" aria-label="Search documents" />
-          </div>
-          <select class="filter-select" id="docTypeFilter" aria-label="Filter by document type">
-            <option value="">All Types</option>
-            <option value="invoice">Invoices</option>
-            <option value="receipt">Receipts</option>
-          </select>
-          <div class="status-tabs" role="tablist" aria-label="Filter by status">
-            <button class="status-tab active" data-status="" role="tab" aria-selected="true">All Statuses</button>
-            <button class="status-tab" data-status="issued" role="tab" aria-selected="false">Issued</button>
-            <button class="status-tab" data-status="pending" role="tab" aria-selected="false">Pending</button>
-            <button class="status-tab" data-status="void" role="tab" aria-selected="false">Void</button>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Reference</th>
-                <th>Status</th>
-                <th class="right">Amount</th>
-                <th>Date</th>
-                <th class="right">Action</th>
-              </tr>
-            </thead>
-            <tbody id="docsBody">
-              <tr><td colspan="5"><div class="empty-state"><i class="fa-regular fa-file-lines"></i>No documents found.</div></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+          <div class="rep-row"><span>Income<small>Payments and collections</small></span>
+            <button class="btn btn-secondary btn-sm" data-report="income" data-format="pdf">PDF</button>
+            <button class="btn btn-secondary btn-sm" data-report="income" data-format="excel">Excel</button></div>
+          <div class="rep-row"><span>Outstanding fees<small>Unpaid balances</small></span>
+            <button class="btn btn-secondary btn-sm" data-report="outstanding" data-format="pdf">PDF</button>
+            <button class="btn btn-secondary btn-sm" data-report="outstanding" data-format="excel">Excel</button></div>
+          <div class="rep-row"><span>Collection<small>By section, class and term</small></span>
+            <button class="btn btn-secondary btn-sm" data-report="collection" data-format="pdf">PDF</button>
+            <button class="btn btn-secondary btn-sm" data-report="collection" data-format="excel">Excel</button></div>
+        </aside>
+      </div>
     </div>
 
     <footer class="footer">© 2026 Saint Academy · Bursary Portal</footer>
@@ -1623,7 +1366,6 @@
         $('sessionChipValue').textContent = label;
       }
 
-      // Populate filters from server-provided options
       const f = data.filters || {};
       if (Array.isArray(f.sessions)) sessionsCache = f.sessions;
       if (Array.isArray(f.terms)) termsCache = f.terms;
@@ -1645,14 +1387,11 @@
 
   function populateSelect(select, items, placeholder, noPlaceholder = false) {
     const current = select.value;
-    const first = select.options[0];
-    if (!first || select.options.length <= 1) {
-      select.innerHTML = noPlaceholder
-        ? `<option value="">${placeholder}</option>`
-        : `<option value="">${placeholder}</option>`;
+    if (!select.options.length) {
+      select.innerHTML = `<option value="">${placeholder}</option>`;
     }
     if (!Array.isArray(items) || items.length === 0) return;
-    if (select.options.length > 1) return; // already populated
+    if (select.options.length > 1) return;
     for (const it of items) {
       const opt = document.createElement('option');
       if (typeof it === 'string') {
