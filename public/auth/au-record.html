@@ -311,10 +311,6 @@
       line-height: 1.15;
       margin-bottom: .2rem;
     }
-    .page-header .subtitle {
-      font-size: .88rem;
-      color: var(--muted);
-    }
     .header-actions {
       display: flex;
       align-items: center;
@@ -348,7 +344,7 @@
     .btn-danger:hover { background: #9A2F2F; }
     .btn-sm { font-size: .74rem; padding: .38rem .7rem; border-radius: 8px; }
 
-    /* ── Stats cards (borrowed from Fees & Payments) ─── */
+    /* ── Stats cards ─────────────────────────────────── */
     .stats {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -492,7 +488,7 @@
     }
     .status-tab:hover:not(.active) { color: var(--navy); }
 
-    /* ── Documents table (borrowed from Fees & Payments) ── */
+    /* ── Documents table ──────────────────────────────── */
     .table-wrap { overflow-x: auto; margin: 0 -1.35rem; }
     .data-table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: .875rem; }
     .data-table th {
@@ -508,7 +504,6 @@
     .data-table tbody tr:hover { background: #F5F9FE; }
     .data-table tbody tr:last-child td { border-bottom: 0; }
 
-    /* Row entrance */
     .data-table tbody tr { animation: rowIn .45s var(--ease) both; }
     @keyframes rowIn {
       from { opacity: 0; transform: translateY(10px); }
@@ -825,7 +820,7 @@
       to { opacity: 0; transform: translateY(10px) scale(.96); }
     }
 
-    /* ── Records layout (original) ───────────────────── */
+    /* ── Records layout ───────────────────────────────── */
     .records {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 320px;
@@ -839,7 +834,7 @@
     .docs th:first-child, .docs td:first-child { padding-left: 1.25rem; }
     .docs th:last-child, .docs td:last-child { padding-right: 1.25rem; }
 
-    /* ── Reports sidebar (original) ──────────────────── */
+    /* ── Reports sidebar ──────────────────────────────── */
     .rep-filters {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -876,7 +871,7 @@
       color: var(--muted);
     }
 
-    /* ── Mobile table layout (borrowed from Fees & Payments) ── */
+    /* ── Mobile table layout ──────────────────────────── */
     @media (max-width: 700px) {
       .docs .data-table { display: block; min-width: 0; }
       .docs thead { display: none; }
@@ -1048,18 +1043,19 @@
     </div>
 
     <div class="page-content">
+      <!-- Page header — simplified, only title and action buttons -->
       <div class="page-header">
         <div>
           <h1>Financial Records</h1>
-          <div class="subtitle">Session <span id="sessionChipValue">—</span></div>
         </div>
         <div class="header-actions">
+          <button class="btn btn-secondary" id="openReportsModal"><i class="fa-solid fa-chart-pie"></i> Reports</button>
           <button class="btn btn-secondary" id="openReceiptModal"><i class="fa-solid fa-receipt"></i> Issue receipt</button>
           <button class="btn btn-primary" id="openInvoiceModal"><i class="fa-solid fa-plus"></i> Create invoice</button>
         </div>
       </div>
 
-      <!-- Stats cards (borrowed design from Fees & Payments) -->
+      <!-- Stats cards -->
       <section class="stats" aria-label="Financial overview">
         <div class="stat reveal" style="--i:1">
           <div class="stat-icon i-blue"><i class="fa-solid fa-file-invoice"></i></div>
@@ -1095,6 +1091,7 @@
         </div>
       </section>
 
+      <!-- Main documents panel only (reports moved to modal) -->
       <div class="records">
         <section class="panel docs" aria-label="Financial documents">
           <h2>Recent documents</h2>
@@ -1133,26 +1130,6 @@
             </table>
           </div>
         </section>
-
-        <aside class="panel reports" aria-label="Financial reports">
-          <h2>Reports</h2>
-          <div class="rep-filters">
-            <select class="filter-select wide" id="repSession" aria-label="Session"><option value="">All Sessions</option></select>
-            <select class="filter-select" id="repTerm" aria-label="Term"><option value="">All Terms</option></select>
-            <select class="filter-select" id="repSection" aria-label="Section"><option value="">All Sections</option></select>
-            <label>From<input type="date" class="form-input" id="repFrom" /></label>
-            <label>To<input type="date" class="form-input" id="repTo" /></label>
-          </div>
-          <div class="rep-row"><span>Income<small>Payments and collections</small></span>
-            <button class="btn btn-secondary btn-sm" data-report="income" data-format="pdf">PDF</button>
-            <button class="btn btn-secondary btn-sm" data-report="income" data-format="excel">Excel</button></div>
-          <div class="rep-row"><span>Outstanding fees<small>Unpaid balances</small></span>
-            <button class="btn btn-secondary btn-sm" data-report="outstanding" data-format="pdf">PDF</button>
-            <button class="btn btn-secondary btn-sm" data-report="outstanding" data-format="excel">Excel</button></div>
-          <div class="rep-row"><span>Collection<small>By section, class and term</small></span>
-            <button class="btn btn-secondary btn-sm" data-report="collection" data-format="pdf">PDF</button>
-            <button class="btn btn-secondary btn-sm" data-report="collection" data-format="excel">Excel</button></div>
-        </aside>
       </div>
     </div>
 
@@ -1240,6 +1217,41 @@
         <button type="submit" class="btn btn-primary" id="receiptSubmit"><i class="fa-solid fa-receipt"></i> Generate Receipt</button>
       </div>
     </form>
+  </div>
+</div>
+
+<!-- Reports Modal (new) -->
+<div class="modal-overlay" id="reportsModal" role="dialog" aria-modal="true" aria-labelledby="reportsModalTitle">
+  <div class="modal" style="max-width: 700px;">
+    <div class="modal-head">
+      <div class="modal-title" id="reportsModalTitle">Generate Reports</div>
+      <button class="modal-close" id="reportsClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="reportsModalBody">
+      <div class="rep-filters" style="margin-bottom: 1.25rem;">
+        <select class="filter-select wide" id="repSession" aria-label="Session"><option value="">All Sessions</option></select>
+        <select class="filter-select" id="repTerm" aria-label="Term"><option value="">All Terms</option></select>
+        <select class="filter-select" id="repSection" aria-label="Section"><option value="">All Sections</option></select>
+        <label>From<input type="date" class="form-input" id="repFrom" /></label>
+        <label>To<input type="date" class="form-input" id="repTo" /></label>
+      </div>
+
+      <div class="rep-row">
+        <span>Income<small>Payments and collections</small></span>
+        <button class="btn btn-secondary btn-sm" data-report="income" data-format="pdf">PDF</button>
+        <button class="btn btn-secondary btn-sm" data-report="income" data-format="excel">Excel</button>
+      </div>
+      <div class="rep-row">
+        <span>Outstanding fees<small>Unpaid balances</small></span>
+        <button class="btn btn-secondary btn-sm" data-report="outstanding" data-format="pdf">PDF</button>
+        <button class="btn btn-secondary btn-sm" data-report="outstanding" data-format="excel">Excel</button>
+      </div>
+      <div class="rep-row">
+        <span>Collection<small>By section, class and term</small></span>
+        <button class="btn btn-secondary btn-sm" data-report="collection" data-format="pdf">PDF</button>
+        <button class="btn btn-secondary btn-sm" data-report="collection" data-format="excel">Excel</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1372,7 +1384,7 @@
     animateValue($('statOutstanding'), s.outstanding_fees ?? 0, fmtNaira);
   }
 
-  // ── Documents table (borrowed design) ──────────────────
+  // ── Documents table ────────────────────────────────────
   function docStatusInfo(status) {
     const s = String(status || 'issued').toLowerCase();
     if (s === 'pending') return { cls: 'pending', label: 'Pending', icon: 'fa-clock' };
@@ -1444,7 +1456,6 @@
       if (data.session) {
         const label = `${data.session} · ${data.term || ''}`.trim();
         $('sessionBadge').textContent = label;
-        $('sessionChipValue').textContent = label;
       }
 
       const f = data.filters || {};
@@ -1750,7 +1761,21 @@
     }
   });
 
-  // ── Report generation ──────────────────────────────────
+  // ── Reports Modal ──────────────────────────────────────
+  const reportsModal = $('reportsModal');
+  function openReportsModal() {
+    reportsModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeReportsModal() {
+    reportsModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  $('openReportsModal').addEventListener('click', openReportsModal);
+  $('reportsClose').addEventListener('click', closeReportsModal);
+  reportsModal.addEventListener('click', (e) => { if (e.target === reportsModal) closeReportsModal(); });
+
+  // ── Report generation (inside modal) ───────────────────
   document.querySelectorAll('[data-report]').forEach(btn => {
     btn.addEventListener('click', async () => {
       const report = btn.dataset.report;
@@ -1765,7 +1790,7 @@
 
       const original = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating…';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
 
       try {
         const data = await api(`/api/bursar/reports/${encodeURIComponent(report)}?${params.toString()}`);
@@ -1790,6 +1815,7 @@
     if (e.key !== 'Escape') return;
     if (invoiceModal.classList.contains('open')) closeInvoiceModal();
     if (receiptModal.classList.contains('open')) closeReceiptModal();
+    if (reportsModal.classList.contains('open')) closeReportsModal();
   });
 
   // Close suggestions on outside click (bind once)
@@ -1835,7 +1861,6 @@
   .loaded .stats > .stat:nth-child(3) { animation-delay: .16s; }
   .loaded .stats > .stat:nth-child(4) { animation-delay: .24s; }
   .loaded .records .docs { animation: saUp .7s var(--ease) .25s backwards; }
-  .loaded .records .reports { animation: saRight .7s var(--ease) .35s backwards; }
   .loaded .footer { animation: saUp .6s var(--ease) .5s backwards; }
 
   /* Table rows replay on every search or filter */
@@ -1880,6 +1905,13 @@
   .modal-overlay.open form > :nth-child(4) { animation-delay: .18s; }
   .modal-overlay.open form > :nth-child(5) { animation-delay: .24s; }
   .modal-overlay.open form > :nth-child(n+6) { animation-delay: .3s; }
+
+  /* Reports modal specific */
+  #reportsModal .modal { animation: saPop .35s var(--spring); }
+  #reportsModal .rep-row { animation: saUp .45s var(--ease) backwards; }
+  #reportsModal .rep-row:nth-child(1) { animation-delay: .15s; }
+  #reportsModal .rep-row:nth-child(2) { animation-delay: .22s; }
+  #reportsModal .rep-row:nth-child(3) { animation-delay: .29s; }
 
   /* Toast countdown bar */
   .toast { position: relative; overflow: hidden; }
