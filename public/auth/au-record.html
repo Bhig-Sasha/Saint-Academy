@@ -1095,7 +1095,6 @@
         </div>
         <div class="header-actions">
           <button class="btn btn-secondary" id="openReportsModal"><i class="fa-solid fa-chart-pie"></i> Reports</button>
-          <button class="btn btn-secondary" id="openReceiptModal"><i class="fa-solid fa-receipt"></i> Issue receipt</button>
           <button class="btn btn-primary" id="openInvoiceModal"><i class="fa-solid fa-plus"></i> Create invoice</button>
         </div>
       </div>
@@ -1237,32 +1236,6 @@
   </div>
 </div>
 
-<!-- Issue Receipt Modal -->
-<div class="modal-overlay" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
-  <div class="modal">
-    <div class="modal-head">
-      <div class="modal-title" id="receiptModalTitle">Issue Receipt</div>
-      <button class="modal-close" id="receiptClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    <form id="receiptForm" novalidate>
-      <div class="form-field">
-        <label class="form-label" for="rcpPayment">Verified Payment</label>
-        <select class="form-select" id="rcpPayment" required>
-          <option value="">Select verified payment</option>
-        </select>
-      </div>
-      <div class="form-field">
-        <label class="form-label" for="rcpNote">Note (optional)</label>
-        <input type="text" class="form-input" id="rcpNote" placeholder="Additional information" />
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-secondary" id="receiptCancel">Cancel</button>
-        <button type="submit" class="btn btn-primary" id="receiptSubmit"><i class="fa-solid fa-receipt"></i> Generate Receipt</button>
-      </div>
-    </form>
-  </div>
-</div>
-
 <!-- Reports Modal -->
 <div class="modal-overlay" id="reportsModal" role="dialog" aria-modal="true" aria-labelledby="reportsModalTitle">
   <div class="modal" style="max-width: 700px;">
@@ -1298,7 +1271,7 @@
   </div>
 </div>
 
-<!-- Document Viewer Modal (NEW) -->
+<!-- Document Viewer Modal -->
 <div class="modal-overlay" id="docViewModal" role="dialog" aria-modal="true" aria-labelledby="docViewTitle">
   <div class="modal">
     <div class="modal-head">
@@ -1432,7 +1405,6 @@
   let docQuery = '';
   let studentsCache = [];
   let categoriesCache = [];
-  let verifiedPaymentsCache = [];
   let sessionsCache = [];
   let termsCache = [];
   let sectionsCache = [];
@@ -1626,7 +1598,6 @@
         return;
       }
 
-      // data:text/html → show inside modal (no new tab)
       if (String(url).startsWith('data:text/html')) {
         const comma = url.indexOf(',');
         const raw = comma >= 0 ? url.slice(comma + 1) : '';
@@ -1639,7 +1610,6 @@
         return;
       }
 
-      // Real http(s) file (PDF, etc.) → iframe inside modal
       lastDocHtml = '';
       $('docViewBody').innerHTML =
         `<iframe src="${esc(url)}" title="Document"></iframe>`;
@@ -1759,29 +1729,6 @@
     }
   }
 
-  async function loadVerifiedPayments() {
-    const select = $('rcpPayment');
-    try {
-      const data = await api('/api/bursar/payments?status=successful&page_size=200');
-      const items = data.items || data.payments || data.transactions || [];
-      verifiedPaymentsCache = items;
-      select.innerHTML = '<option value="">Select verified payment</option>';
-      for (const p of items) {
-        const opt = document.createElement('option');
-        opt.value = p.id;
-        const name = p.student_name || p.payer_name || 'Unknown';
-        const ref = p.reference || p.transaction_ref || p.id;
-        opt.textContent = `${name} — ${ref} — ${fmtNairaExact(p.amount)}`;
-        select.appendChild(opt);
-      }
-      if (items.length === 0) {
-        select.innerHTML = '<option value="">No verified payments available</option>';
-      }
-    } catch (e) {
-      toast('Unable to load verified payments: ' + e.message, 'err');
-    }
-  }
-
   // ── Invoice submit ─────────────────────────────────────
   $('invoiceForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -1823,50 +1770,6 @@
       loadPage();
     } catch (err) {
       toast(err.message || 'Unable to generate invoice.', 'err');
-    } finally {
-      btn.disabled = false;
-      btn.innerHTML = original;
-    }
-  });
-
-  // ── Issue Receipt modal ────────────────────────────────
-  const receiptModal = $('receiptModal');
-  function openReceiptModal() {
-    receiptModal.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    loadVerifiedPayments();
-    setTimeout(() => $('rcpPayment').focus(), 120);
-  }
-  function closeReceiptModal() {
-    receiptModal.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  $('openReceiptModal').addEventListener('click', openReceiptModal);
-  $('receiptClose').addEventListener('click', closeReceiptModal);
-  $('receiptCancel').addEventListener('click', closeReceiptModal);
-  receiptModal.addEventListener('click', (e) => { if (e.target === receiptModal) closeReceiptModal(); });
-
-  $('receiptForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const paymentId = $('rcpPayment').value;
-    const note = $('rcpNote').value.trim();
-    if (!paymentId) { $('rcpPayment').focus(); toast('Select a verified payment first.', 'err'); return; }
-
-    const btn = $('receiptSubmit');
-    const original = btn.innerHTML;
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating…';
-
-    try {
-      const payload = { payment_id: paymentId, note: note || null };
-      const data = await api('/api/bursar/receipts', { method: 'POST', body: JSON.stringify(payload) });
-      toast('Receipt generated successfully.');
-      closeReceiptModal();
-      $('receiptForm').reset();
-      if (data.receipt_url || data.url) window.open(data.receipt_url || data.url, '_blank', 'noopener');
-      loadPage();
-    } catch (err) {
-      toast(err.message || 'Unable to generate receipt.', 'err');
     } finally {
       btn.disabled = false;
       btn.innerHTML = original;
@@ -1926,7 +1829,6 @@
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (invoiceModal.classList.contains('open')) closeInvoiceModal();
-    if (receiptModal.classList.contains('open')) closeReceiptModal();
     if (reportsModal.classList.contains('open')) closeReportsModal();
     if (docViewModal.classList.contains('open')) closeDocModal();
   });

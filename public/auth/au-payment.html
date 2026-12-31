@@ -294,7 +294,7 @@
     }
     .loaded .reveal { opacity: 1; transform: none; }
 
-    /* ── Toolbar row above stats (just the button) ───── */
+    /* ── Toolbar row above stats ─────────────────────── */
     .top-actions {
       display: flex;
       justify-content: flex-end;
@@ -1165,8 +1165,11 @@
     </div>
 
     <div class="page-content">
-      <!-- Manage Fee Structure button (top-right, no title text) -->
+      <!-- Top actions: Issue Receipt + Manage Fee Structure -->
       <div class="top-actions reveal" style="--i:0">
+        <button class="btn btn-secondary" id="openReceiptModal" type="button">
+          <i class="fa-solid fa-receipt"></i> Issue receipt
+        </button>
         <button class="btn btn-primary" id="manageFeeStructureBtn" type="button">
           <i class="fa-solid fa-sliders"></i> Manage Fee Structure
         </button>
@@ -1381,6 +1384,32 @@
   </div>
 </div>
 
+<!-- Issue Receipt Modal -->
+<div class="modal-overlay" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="receiptModalTitle">Issue Receipt</div>
+      <button class="modal-close" id="receiptClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="receiptForm" novalidate>
+      <div class="form-field">
+        <label class="form-label" for="rcpPayment">Verified Payment</label>
+        <select class="form-select" id="rcpPayment" required>
+          <option value="">Select verified payment</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="rcpNote">Note (optional)</label>
+        <input type="text" class="form-input" id="rcpNote" placeholder="Additional information" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="receiptCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="receiptSubmit"><i class="fa-solid fa-receipt"></i> Generate Receipt</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- Reject Reason Modal -->
 <div class="modal-overlay" id="rejectModal" role="dialog" aria-modal="true" aria-labelledby="rejectModalTitle">
   <div class="modal" style="max-width:440px;">
@@ -1539,6 +1568,7 @@
   let transactions = [];
   let classesCache = [];
   let classesLoaded = false;
+  let verifiedPaymentsCache = [];
 
   // ── Session display ────────────────────────────────────
   function renderActiveSession() {
@@ -1716,6 +1746,75 @@
   // ── Pagination ─────────────────────────────────────────
   $('prevPage').addEventListener('click', () => { if (currentPage > 1) { currentPage -= 1; loadPage(); } });
   $('nextPage').addEventListener('click', () => { if (currentPage < totalPages) { currentPage += 1; loadPage(); } });
+
+  // ═══════════════════════════════════════════════════════
+  // ISSUE RECEIPT MODAL
+  // ═══════════════════════════════════════════════════════
+  const receiptModal = $('receiptModal');
+  function openReceiptModal() {
+    receiptModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    loadVerifiedPayments();
+    setTimeout(() => $('rcpPayment').focus(), 120);
+  }
+  function closeReceiptModal() {
+    receiptModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  $('openReceiptModal').addEventListener('click', openReceiptModal);
+  $('receiptClose').addEventListener('click', closeReceiptModal);
+  $('receiptCancel').addEventListener('click', closeReceiptModal);
+  receiptModal.addEventListener('click', (e) => { if (e.target === receiptModal) closeReceiptModal(); });
+
+  async function loadVerifiedPayments() {
+    const select = $('rcpPayment');
+    try {
+      const data = await api('/api/bursar/payments?status=successful&page_size=200');
+      const items = data.items || data.payments || data.transactions || [];
+      verifiedPaymentsCache = items;
+      select.innerHTML = '<option value="">Select verified payment</option>';
+      for (const p of items) {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        const name = p.student_name || p.payer_name || 'Unknown';
+        const ref = p.reference || p.transaction_ref || p.id;
+        opt.textContent = `${name} — ${ref} — ${fmtNairaExact(p.amount)}`;
+        select.appendChild(opt);
+      }
+      if (items.length === 0) {
+        select.innerHTML = '<option value="">No verified payments available</option>';
+      }
+    } catch (e) {
+      toast('Unable to load verified payments: ' + e.message, 'err');
+    }
+  }
+
+  $('receiptForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const paymentId = $('rcpPayment').value;
+    const note = $('rcpNote').value.trim();
+    if (!paymentId) { $('rcpPayment').focus(); toast('Select a verified payment first.', 'err'); return; }
+
+    const btn = $('receiptSubmit');
+    const original = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating…';
+
+    try {
+      const payload = { payment_id: paymentId, note: note || null };
+      const data = await api('/api/bursar/receipts', { method: 'POST', body: JSON.stringify(payload) });
+      toast('Receipt generated successfully.');
+      closeReceiptModal();
+      $('receiptForm').reset();
+      if (data.receipt_url || data.url) window.open(data.receipt_url || data.url, '_blank', 'noopener');
+      loadPage();
+    } catch (err) {
+      toast(err.message || 'Unable to generate receipt.', 'err');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = original;
+    }
+  });
 
   // ═══════════════════════════════════════════════════════
   // MANAGE FEE STRUCTURE MODAL
@@ -2064,6 +2163,7 @@
     if (feeModal.classList.contains('open')) closeFeeModal();
     if (detailModal.classList.contains('open')) closeDetailModal();
     if (rejectModal.classList.contains('open')) closeRejectModal();
+    if (receiptModal.classList.contains('open')) closeReceiptModal();
   });
 
   // Initial
