@@ -1802,11 +1802,26 @@
 
     try {
       const payload = { payment_id: paymentId, note: note || null };
-      const data = await api('/api/bursar/receipts', { method: 'POST', body: JSON.stringify(payload) });
+      const data = await api('/api/bursar/receipts', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
       toast('Receipt generated successfully.');
       closeReceiptModal();
       $('receiptForm').reset();
-      if (data.receipt_url || data.url) window.open(data.receipt_url || data.url, '_blank', 'noopener');
+
+      const url = data.receipt_url || data.url;
+      if (url && String(url).startsWith('data:text/html')) {
+        const comma = url.indexOf(',');
+        const html = decodeURIComponent(url.slice(comma + 1));
+        lastDocHtml = html;
+        const bodyMatch = html.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+        $('docViewTitle').textContent = 'Receipt';
+        $('docViewBody').innerHTML = bodyMatch ? bodyMatch[1] : html;
+        openDocModal();
+      } else if (url) {
+        window.open(url, '_blank', 'noopener');
+      }
       loadPage();
     } catch (err) {
       toast(err.message || 'Unable to generate receipt.', 'err');
