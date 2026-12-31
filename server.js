@@ -5471,28 +5471,49 @@ app.post('/api/bursar/payments/:id/reject', requireBursaryAuth, async (req, res,
 
 app.get('/api/bursar/payments/:id/receipt', requireBursaryAuth, async (req, res, next) => {
   try {
-    const { data: row, error } = await supabase.from('payments').select('*').eq('id', req.params.id).maybeSingle();
-    if (error) throw error;
+    const { data: row } = await supabase
+      .from('payments')
+      .select('*')
+      .eq('id', req.params.id)
+      .maybeSingle();
     if (!row) throw notFound('Payment not found');
-
-    const payment = shapePayment(row);
-    if (payment.status !== 'successful') {
-      throw badRequest('Receipt is only available for verified payments');
+    if (String(row.status || '').toLowerCase() !== 'successful') {
+      throw badRequest('Receipts can only be issued for verified payments');
     }
 
     let url = row.receipt_url || null;
     if (!url) {
-      const { data: receipt } = await supabase
+      const { data: rec } = await supabase
         .from('receipts')
-        .select('url')
+        .select('*')
         .eq('payment_id', row.id)
         .order('created_at', { ascending: false })
         .limit(1)
         .maybeSingle();
-      url = receipt?.url || null;
+      if (rec?.url) url = rec.url;
     }
 
-    res.json({ ok: true, receipt_url: url, url, payment });
+    if (!url) {
+      const ref = row.reference || row.id;
+      const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>RECEIPT ${ref}</title>
+<style>body{font-family:system-ui;padding:2rem;color:#142B4A}
+h1{margin:0 0 .5rem}.muted{color:#6B7C93}
+table{margin-top:1.5rem;border-collapse:collapse;width:100%}
+td,th{padding:.4rem .6rem;border-bottom:1px solid #E2E8F0;text-align:left}</style></head><body>
+<h1>Saint Academy — RECEIPT</h1>
+<p class="muted">Ref: ${ref}</p>
+<table>
+<tr><th>Student</th><td>${row.student_name || '—'}</td></tr>
+<tr><th>Class</th><td>${row.class_name || '—'}</td></tr>
+<tr><th>Amount</th><td>₦${Number(row.amount || 0).toLocaleString()}</td></tr>
+<tr><th>Method</th><td>${row.method || '—'}</td></tr>
+<tr><th>Date</th><td>${(row.verified_at || row.created_at || '').toString().slice(0, 10)}</td></tr>
+</table>
+</body></html>`;
+      url = 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
+    }
+
+    res.json({ receipt_url: url, url });
   } catch (err) {
     next(err);
   }

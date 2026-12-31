@@ -1077,12 +1077,23 @@
     #detailBody .detail-divider { background: none; margin: .5rem 0; }
     #rejectReason { resize: vertical; min-height: 100px; }
 
+    /* Receipt viewer modal */
+    #docViewModal .modal { max-width: 720px; width: 95%; max-height: 90vh; display: flex; flex-direction: column; padding: 1.25rem; }
+    #docViewBody { overflow: auto; flex: 1; padding: .5rem 0; min-height: 200px; }
+    #docViewBody iframe { width: 100%; height: 70vh; border: 0; border-radius: 8px; background: #fff; }
+    #docViewBody .doc-html-content { font-size: .85rem; line-height: 1.6; color: var(--text); }
+    #docViewBody .doc-html-content table { width: 100%; border-collapse: collapse; margin: .75rem 0; }
+    #docViewBody .doc-html-content th,
+    #docViewBody .doc-html-content td { padding: .4rem .5rem; border: 1px solid var(--border); font-size: .8rem; }
+    #docViewBody .doc-html-content th { background: #F8FAFD; font-weight: 600; }
+
     @media (max-width: 600px) {
       .modal-overlay { padding: 0; align-items: flex-end; }
-      .modal-overlay .modal, #feeStructureModal .modal { max-width: none !important; max-height: 94dvh; border-radius: 18px 18px 0 0; }
+      .modal-overlay .modal, #feeStructureModal .modal, #docViewModal .modal { max-width: none !important; max-height: 94dvh; border-radius: 18px 18px 0 0; }
       .fee-head { grid-template-columns: 1fr 110px 36px; }
       .fs-footer .modal-actions { width: 100%; }
       .fs-footer .btn { flex: 1; justify-content: center; }
+      #docViewBody iframe { height: 55vh; }
     }
 </style>
 </head>
@@ -1431,6 +1442,21 @@
   </div>
 </div>
 
+<!-- Receipt / Document Viewer Modal -->
+<div class="modal-overlay" id="docViewModal" role="dialog" aria-modal="true" aria-labelledby="docViewTitle">
+  <div class="modal" style="max-width:720px;width:95%;max-height:90vh;display:flex;flex-direction:column;">
+    <div class="modal-header" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;">
+      <h2 id="docViewTitle" style="margin:0;font-size:1.1rem;">Receipt</h2>
+      <button type="button" class="icon-btn" id="docViewClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="docViewBody" style="overflow:auto;flex:1;padding:1rem 0;"></div>
+    <div class="modal-actions" style="display:flex;justify-content:flex-end;gap:.5rem;">
+      <button type="button" class="btn btn-secondary" id="docViewClose2">Close</button>
+      <button type="button" class="btn btn-primary" id="docViewPrint"><i class="fa-solid fa-print"></i> Print</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
 <script type="module">
@@ -1569,6 +1595,7 @@
   let classesCache = [];
   let classesLoaded = false;
   let verifiedPaymentsCache = [];
+  let lastDocHtml = '';
 
   // ── Session display ────────────────────────────────────
   function renderActiveSession() {
@@ -1748,6 +1775,48 @@
   $('nextPage').addEventListener('click', () => { if (currentPage < totalPages) { currentPage += 1; loadPage(); } });
 
   // ═══════════════════════════════════════════════════════
+  // RECEIPT / DOCUMENT VIEWER MODAL
+  // ═══════════════════════════════════════════════════════
+  const docViewModal = $('docViewModal');
+
+  function openDocModal() {
+    if (!docViewModal) return;
+    docViewModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDocModal() {
+    if (!docViewModal) return;
+    docViewModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  if ($('docViewClose')) $('docViewClose').addEventListener('click', closeDocModal);
+  if ($('docViewClose2')) $('docViewClose2').addEventListener('click', closeDocModal);
+  if (docViewModal) {
+    docViewModal.addEventListener('click', (e) => {
+      if (e.target === docViewModal) closeDocModal();
+    });
+  }
+  if ($('docViewPrint')) {
+    $('docViewPrint').addEventListener('click', () => {
+      const w = window.open('', '_blank');
+      if (!w) { toast('Allow pop-ups to print.', 'err'); return; }
+      w.document.write(lastDocHtml || ($('docViewBody')?.innerHTML || ''));
+      w.document.close();
+      w.focus();
+      w.print();
+    });
+  }
+
+  function showHtmlReceipt(html, title) {
+    lastDocHtml = html;
+    if ($('docViewTitle')) $('docViewTitle').textContent = title || 'Receipt';
+    const bodyMatch = html.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+    if ($('docViewBody')) $('docViewBody').innerHTML = bodyMatch ? bodyMatch[1] : html;
+    openDocModal();
+  }
+
+  // ═══════════════════════════════════════════════════════
   // ISSUE RECEIPT MODAL
   // ═══════════════════════════════════════════════════════
   const receiptModal = $('receiptModal');
@@ -1814,13 +1883,18 @@
       if (url && String(url).startsWith('data:text/html')) {
         const comma = url.indexOf(',');
         const html = decodeURIComponent(url.slice(comma + 1));
-        lastDocHtml = html;
-        const bodyMatch = html.match(/<body[^>]*>([\s\S]*)<\/body>/i);
-        $('docViewTitle').textContent = 'Receipt';
-        $('docViewBody').innerHTML = bodyMatch ? bodyMatch[1] : html;
-        openDocModal();
+        showHtmlReceipt(html, 'Receipt');
       } else if (url) {
         window.open(url, '_blank', 'noopener');
+      } else {
+        const r = data.receipt || {};
+        const html = `<!DOCTYPE html><html><body>
+          <h1>Saint Academy — RECEIPT</h1>
+          <p>Ref: ${esc(r.reference || '')}</p>
+          <p>Student: ${esc(r.student_name || '')}</p>
+          <p>Amount: ${fmtNairaExact(r.amount)}</p>
+        </body></html>`;
+        showHtmlReceipt(html, 'Receipt');
       }
       loadPage();
     } catch (err) {
@@ -1867,7 +1941,6 @@
     document.body.style.overflow = '';
   }
 
-  // Wire the Manage Fee Structure button
   const manageBtn = $('manageFeeStructureBtn');
   if (manageBtn) manageBtn.addEventListener('click', openFeeModal);
 
@@ -2115,10 +2188,38 @@
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Loading…';
     try {
-      const data = await api(`/api/bursar/payments/${encodeURIComponent(id)}/receipt`);
+      // 1) Try existing receipt endpoint
+      try {
+        const data = await api(`/api/bursar/payments/${encodeURIComponent(id)}/receipt`);
+        const url = data.receipt_url || data.url;
+        if (url && String(url).startsWith('data:text/html')) {
+          const comma = url.indexOf(',');
+          showHtmlReceipt(decodeURIComponent(url.slice(comma + 1)), 'Receipt');
+          return;
+        }
+        if (url) { window.open(url, '_blank', 'noopener'); return; }
+      } catch (_) { /* fall through */ }
+
+      // 2) No stored receipt → issue one now, then show it
+      const data = await api('/api/bursar/receipts', {
+        method: 'POST',
+        body: JSON.stringify({ payment_id: id })
+      });
       const url = data.receipt_url || data.url;
-      if (url) window.open(url, '_blank', 'noopener');
-      else toast('Receipt not available.', 'err');
+      if (url && String(url).startsWith('data:text/html')) {
+        const comma = url.indexOf(',');
+        showHtmlReceipt(decodeURIComponent(url.slice(comma + 1)), 'Receipt');
+      } else if (url) {
+        window.open(url, '_blank', 'noopener');
+      } else {
+        const r = data.receipt || {};
+        showHtmlReceipt(`<!DOCTYPE html><html><body>
+          <h1>Saint Academy — RECEIPT</h1>
+          <p>Ref: ${esc(r.reference || '')}</p>
+          <p>Student: ${esc(r.student_name || '')}</p>
+          <p>Amount: ${fmtNairaExact(r.amount)}</p>
+        </body></html>`, 'Receipt');
+      }
     } catch (err) {
       toast(err.message || 'Unable to fetch receipt.', 'err');
     } finally {
@@ -2179,6 +2280,7 @@
     if (detailModal.classList.contains('open')) closeDetailModal();
     if (rejectModal.classList.contains('open')) closeRejectModal();
     if (receiptModal.classList.contains('open')) closeReceiptModal();
+    if (docViewModal?.classList.contains('open')) closeDocModal();
   });
 
   // Initial
