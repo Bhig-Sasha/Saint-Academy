@@ -1702,5 +1702,116 @@
   // Initial
   loadPage();
 </script>
+
+<!-- Saint Academy animations: paste this whole block just before </body> -->
+<style>
+  @view-transition { navigation: auto; }
+
+  @keyframes saUp    { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes saLeft  { from { opacity: 0; transform: translateX(-18px); } }
+  @keyframes saRight { from { opacity: 0; transform: translateX(22px); } }
+  @keyframes saPop   { from { opacity: 0; transform: scale(.92); } }
+  @keyframes saDrop  { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
+  @keyframes saShine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+  @keyframes saRipple { to { transform: scale(2.6); opacity: 0; } }
+  @keyframes saTime  { to { transform: scaleX(0); } }
+  @keyframes saFloat { 50% { transform: translateY(-6px); } }
+
+  /* Sidebar */
+  .nav-list .nav-item, .nav-title { animation: saLeft .5s var(--ease) backwards; }
+  .nav-list:nth-of-type(2) .nav-item:nth-child(1) { animation-delay: .1s; }
+  .nav-list:nth-of-type(2) .nav-item:nth-child(2) { animation-delay: .16s; }
+  .nav-list:nth-of-type(2) .nav-item:nth-child(3) { animation-delay: .22s; }
+  .account .nav-item { animation-delay: .28s; }
+
+  /* Page entrance */
+  .loaded .page-header > div:first-child { animation: saLeft .6s var(--ease) backwards; }
+  .loaded .header-actions { animation: saRight .6s var(--ease) .1s backwards; }
+  .loaded .summary > div { animation: saUp .6s var(--ease) backwards; }
+  .loaded .summary > div:nth-child(2) { animation-delay: .08s; }
+  .loaded .summary > div:nth-child(3) { animation-delay: .16s; }
+  .loaded .summary > div:nth-child(4) { animation-delay: .24s; }
+  .loaded .records .docs { animation: saUp .7s var(--ease) .25s backwards; }
+  .loaded .records .reports { animation: saRight .7s var(--ease) .35s backwards; }
+  .loaded .footer { animation: saUp .6s var(--ease) .5s backwards; }
+
+  /* Table rows replay on every search or filter */
+  #docsBody tr { animation: saUp .4s var(--ease) backwards; }
+  #docsBody tr:nth-child(2) { animation-delay: .05s; }
+  #docsBody tr:nth-child(3) { animation-delay: .1s; }
+  #docsBody tr:nth-child(4) { animation-delay: .15s; }
+  #docsBody tr:nth-child(5) { animation-delay: .2s; }
+  #docsBody tr:nth-child(n+6) { animation-delay: .25s; }
+  #docsBody td:first-child { transition: box-shadow .25s var(--ease), background .2s; }
+  #docsBody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--cyan); }
+  .doc-type-icon, .status-pill { transition: transform .35s var(--spring); }
+  #docsBody tr:hover .doc-type-icon { transform: rotate(-8deg) scale(1.12); }
+  #docsBody tr:hover .status-pill { transform: scale(1.06); }
+  .mini-btn i { transition: transform .25s var(--ease); }
+  .mini-btn:hover:not(:disabled) i:not(.fa-spin) { transform: translateX(3px); }
+  .empty-state i:not(.fa-spin) { animation: saFloat 2.4s ease-in-out infinite; }
+
+  /* Summary and report hover */
+  .summary > div { position: relative; transition: background .25s; }
+  .summary > div::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease);
+  }
+  .summary > div:hover { background: #F8FBFE; }
+  .summary > div:hover::after { transform: none; }
+  .rep-row { transition: padding .3s var(--ease), background .3s; }
+  .rep-row:hover { padding-left: .5rem; padding-right: .5rem; background: #F7FAFD; }
+
+  /* Buttons, tabs, dropdown */
+  .btn, .mini-btn, .status-tab { position: relative; overflow: hidden; }
+  .btn-primary::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
+    animation: saShine 3.5s ease-in-out infinite; pointer-events: none;
+  }
+  .sa-ripple {
+    position: absolute; border-radius: 50%; background: currentColor;
+    opacity: .25; transform: scale(0); pointer-events: none;
+    animation: saRipple .6s ease-out forwards;
+  }
+  .status-tab.active { animation: saPop .3s var(--spring); }
+  .student-suggestions:not([hidden]) { animation: saDrop .25s var(--ease); }
+
+  /* Modal fields appear one by one */
+  .modal-overlay.open form > * { animation: saUp .45s var(--ease) backwards; }
+  .modal-overlay.open form > :nth-child(2) { animation-delay: .06s; }
+  .modal-overlay.open form > :nth-child(3) { animation-delay: .12s; }
+  .modal-overlay.open form > :nth-child(4) { animation-delay: .18s; }
+  .modal-overlay.open form > :nth-child(5) { animation-delay: .24s; }
+  .modal-overlay.open form > :nth-child(n+6) { animation-delay: .3s; }
+
+  /* Toast countdown bar */
+  .toast { position: relative; overflow: hidden; }
+  .toast::after {
+    content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px;
+    background: rgba(255,255,255,.6); transform-origin: left;
+    animation: saTime 3.2s linear forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+    .btn-primary::after, .toast::after, .sa-ripple { display: none; }
+  }
+</style>
+<script>
+  // Click ripple on buttons
+  document.addEventListener('pointerdown', (e) => {
+    const btn = e.target.closest('.btn, .mini-btn, .status-tab');
+    if (!btn || btn.disabled) return;
+    const box = btn.getBoundingClientRect();
+    const size = Math.max(box.width, box.height);
+    const dot = document.createElement('span');
+    dot.className = 'sa-ripple';
+    dot.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - box.left - size / 2}px;top:${e.clientY - box.top - size / 2}px`;
+    btn.appendChild(dot);
+    setTimeout(() => dot.remove(), 650);
+  });
+</script>
 </body>
 </html>
