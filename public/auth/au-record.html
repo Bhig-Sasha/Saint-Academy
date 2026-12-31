@@ -871,6 +871,49 @@
       color: var(--muted);
     }
 
+    /* ── Document viewer modal ────────────────────────── */
+    #docViewModal .modal {
+      max-width: 720px;
+      width: 95%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem;
+    }
+    #docViewBody {
+      overflow: auto;
+      flex: 1;
+      padding: .5rem 0;
+      min-height: 200px;
+    }
+    #docViewBody iframe {
+      width: 100%;
+      height: 70vh;
+      border: 0;
+      border-radius: 8px;
+      background: #fff;
+    }
+    #docViewBody .doc-html-content {
+      font-size: .85rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    #docViewBody .doc-html-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: .75rem 0;
+    }
+    #docViewBody .doc-html-content th,
+    #docViewBody .doc-html-content td {
+      padding: .4rem .5rem;
+      border: 1px solid var(--border);
+      font-size: .8rem;
+    }
+    #docViewBody .doc-html-content th {
+      background: #F8FAFD;
+      font-weight: 600;
+    }
+
     /* ── Mobile table layout ──────────────────────────── */
     @media (max-width: 700px) {
       .docs .data-table { display: block; min-width: 0; }
@@ -943,10 +986,13 @@
       .footer { margin-top: 1.3rem; padding-top: 1rem; font-size: .72rem; text-align: center; }
       .toast-wrap { left: .75rem; right: .75rem; bottom: .75rem; }
       .toast { max-width: none; }
+      #docViewBody iframe { height: 55vh; }
     }
     @media (max-width: 540px) {
       .stats { grid-template-columns: 1fr; gap: .65rem; }
       .stat { align-items: center; }
+      #docViewModal .modal { padding: .9rem; width: 98%; }
+      #docViewBody iframe { height: 50vh; }
     }
     @media (max-width: 360px) {
       .main { padding: .75rem .65rem calc(1.75rem + env(safe-area-inset-bottom, 0px)); }
@@ -1043,7 +1089,6 @@
     </div>
 
     <div class="page-content">
-      <!-- Page header — simplified, only title and action buttons -->
       <div class="page-header">
         <div>
           <h1>Financial Records</h1>
@@ -1055,7 +1100,6 @@
         </div>
       </div>
 
-      <!-- Stats cards -->
       <section class="stats" aria-label="Financial overview">
         <div class="stat reveal" style="--i:1">
           <div class="stat-icon i-blue"><i class="fa-solid fa-file-invoice"></i></div>
@@ -1091,7 +1135,6 @@
         </div>
       </section>
 
-      <!-- Main documents panel only (reports moved to modal) -->
       <div class="records">
         <section class="panel docs" aria-label="Financial documents">
           <h2>Recent documents</h2>
@@ -1220,7 +1263,7 @@
   </div>
 </div>
 
-<!-- Reports Modal (new) -->
+<!-- Reports Modal -->
 <div class="modal-overlay" id="reportsModal" role="dialog" aria-modal="true" aria-labelledby="reportsModalTitle">
   <div class="modal" style="max-width: 700px;">
     <div class="modal-head">
@@ -1251,6 +1294,25 @@
         <button class="btn btn-secondary btn-sm" data-report="collection" data-format="pdf">PDF</button>
         <button class="btn btn-secondary btn-sm" data-report="collection" data-format="excel">Excel</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Document Viewer Modal (NEW) -->
+<div class="modal-overlay" id="docViewModal" role="dialog" aria-modal="true" aria-labelledby="docViewTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="docViewTitle">Document</div>
+      <button class="modal-close" id="docViewClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="docViewBody">
+      <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i> Loading…</div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" id="docViewClose2">Close</button>
+      <button type="button" class="btn btn-primary" id="docViewPrint">
+        <i class="fa-solid fa-print"></i> Print
+      </button>
     </div>
   </div>
 </div>
@@ -1518,37 +1580,87 @@
     docTimer = setTimeout(() => { docQuery = e.target.value.trim(); loadPage(); }, 280);
   });
 
+  // ── Document Viewer Modal ──────────────────────────────
+  const docViewModal = $('docViewModal');
+  let lastDocHtml = '';
+
+  function openDocModal() {
+    docViewModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDocModal() {
+    docViewModal.classList.remove('open');
+    document.body.style.overflow = '';
+    $('docViewBody').innerHTML = '';
+    lastDocHtml = '';
+  }
+
+  $('docViewClose').addEventListener('click', closeDocModal);
+  $('docViewClose2').addEventListener('click', closeDocModal);
+  docViewModal.addEventListener('click', (e) => {
+    if (e.target === docViewModal) closeDocModal();
+  });
+
+  $('docViewPrint').addEventListener('click', () => {
+    const w = window.open('', '_blank');
+    if (!w) { toast('Allow pop-ups to print.', 'err'); return; }
+    w.document.write(lastDocHtml || $('docViewBody').innerHTML);
+    w.document.close();
+    w.focus();
+    w.print();
+  });
+
+  async function viewDocument(id) {
+    openDocModal();
+    $('docViewTitle').textContent = 'Document';
+    $('docViewBody').innerHTML =
+      '<div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i> Loading…</div>';
+
+    try {
+      const data = await api(`/api/bursar/documents/${encodeURIComponent(id)}`);
+      const url = data.document_url || data.download_url || data.url || data.file_url;
+
+      if (!url) {
+        $('docViewBody').innerHTML =
+          '<div class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i>Document not available.</div>';
+        return;
+      }
+
+      // data:text/html → show inside modal (no new tab)
+      if (String(url).startsWith('data:text/html')) {
+        const comma = url.indexOf(',');
+        const raw = comma >= 0 ? url.slice(comma + 1) : '';
+        const html = decodeURIComponent(raw);
+        lastDocHtml = html;
+        const bodyMatch = html.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+        $('docViewBody').innerHTML = `<div class="doc-html-content">${bodyMatch ? bodyMatch[1] : html}</div>`;
+        const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+        if (titleMatch) $('docViewTitle').textContent = titleMatch[1].trim();
+        return;
+      }
+
+      // Real http(s) file (PDF, etc.) → iframe inside modal
+      lastDocHtml = '';
+      $('docViewBody').innerHTML =
+        `<iframe src="${esc(url)}" title="Document"></iframe>`;
+    } catch (err) {
+      $('docViewBody').innerHTML =
+        `<div class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i>${esc(err.message || 'Unable to load document.')}</div>`;
+    }
+  }
+
   // ── Documents action delegation ────────────────────────
   $('docsBody').addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-view]');
     if (btn) {
-      const id = btn.dataset.view;
-      const original = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
-      try {
-        const data = await api(`/api/bursar/documents/${encodeURIComponent(id)}`);
-        const url = data.document_url || data.download_url || data.url || data.file_url;
-        if (url) window.open(url, '_blank', 'noopener');
-        else toast('Document not available.', 'err');
-      } catch (err) {
-        toast(err.message || 'Unable to view document.', 'err');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = original;
-      }
+      e.preventDefault();
+      viewDocument(btn.dataset.view);
       return;
     }
     const row = e.target.closest('[data-detail]');
     if (row && !e.target.closest('[data-view]')) {
-      const id = row.dataset.detail;
-      try {
-        const data = await api(`/api/bursar/documents/${encodeURIComponent(id)}`);
-        const url = data.document_url || data.download_url || data.url || data.file_url;
-        if (url) window.open(url, '_blank', 'noopener');
-      } catch (err) {
-        toast(err.message || 'Unable to view document.', 'err');
-      }
+      e.preventDefault();
+      viewDocument(row.dataset.detail);
     }
   });
 
@@ -1775,7 +1887,7 @@
   $('reportsClose').addEventListener('click', closeReportsModal);
   reportsModal.addEventListener('click', (e) => { if (e.target === reportsModal) closeReportsModal(); });
 
-  // ── Report generation (inside modal) ───────────────────
+  // ── Report generation ──────────────────────────────────
   document.querySelectorAll('[data-report]').forEach(btn => {
     btn.addEventListener('click', async () => {
       const report = btn.dataset.report;
@@ -1816,9 +1928,10 @@
     if (invoiceModal.classList.contains('open')) closeInvoiceModal();
     if (receiptModal.classList.contains('open')) closeReceiptModal();
     if (reportsModal.classList.contains('open')) closeReportsModal();
+    if (docViewModal.classList.contains('open')) closeDocModal();
   });
 
-  // Close suggestions on outside click (bind once)
+  // Close suggestions on outside click
   if (!suggestionsBound.has('inv')) {
     document.addEventListener('click', (e) => {
       if (!e.target.closest('#invStudentSuggestions') && e.target !== $('invStudentSearch')) {
@@ -1832,7 +1945,7 @@
   loadPage();
 </script>
 
-<!-- Saint Academy animations: paste this whole block just before </body> -->
+<!-- Saint Academy animations -->
 <style>
   @view-transition { navigation: auto; }
 
@@ -1846,14 +1959,12 @@
   @keyframes saTime  { to { transform: scaleX(0); } }
   @keyframes saFloat { 50% { transform: translateY(-6px); } }
 
-  /* Sidebar */
   .nav-list .nav-item, .nav-title { animation: saLeft .5s var(--ease) backwards; }
   .nav-list:nth-of-type(2) .nav-item:nth-child(1) { animation-delay: .1s; }
   .nav-list:nth-of-type(2) .nav-item:nth-child(2) { animation-delay: .16s; }
   .nav-list:nth-of-type(2) .nav-item:nth-child(3) { animation-delay: .22s; }
   .account .nav-item { animation-delay: .28s; }
 
-  /* Page entrance */
   .loaded .page-header > div:first-child { animation: saLeft .6s var(--ease) backwards; }
   .loaded .header-actions { animation: saRight .6s var(--ease) .1s backwards; }
   .loaded .stats > .stat { animation: saUp .6s var(--ease) backwards; }
@@ -1863,7 +1974,6 @@
   .loaded .records .docs { animation: saUp .7s var(--ease) .25s backwards; }
   .loaded .footer { animation: saUp .6s var(--ease) .5s backwards; }
 
-  /* Table rows replay on every search or filter */
   #docsBody tr { animation: saUp .4s var(--ease) backwards; }
   #docsBody tr:nth-child(2) { animation-delay: .05s; }
   #docsBody tr:nth-child(3) { animation-delay: .1s; }
@@ -1879,11 +1989,9 @@
   .mini-btn:hover:not(:disabled) i:not(.fa-spin) { transform: translateX(3px); }
   .empty-state i:not(.fa-spin) { animation: saFloat 2.4s ease-in-out infinite; }
 
-  /* Report hover */
   .rep-row { transition: padding .3s var(--ease), background .3s; }
   .rep-row:hover { padding-left: .5rem; padding-right: .5rem; background: #F7FAFD; }
 
-  /* Buttons, tabs, dropdown */
   .btn, .mini-btn, .status-tab { position: relative; overflow: hidden; }
   .btn-primary::after {
     content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
@@ -1898,7 +2006,6 @@
   .status-tab.active { animation: saPop .3s var(--spring); }
   .student-suggestions:not([hidden]) { animation: saDrop .25s var(--ease); }
 
-  /* Modal fields appear one by one */
   .modal-overlay.open form > * { animation: saUp .45s var(--ease) backwards; }
   .modal-overlay.open form > :nth-child(2) { animation-delay: .06s; }
   .modal-overlay.open form > :nth-child(3) { animation-delay: .12s; }
@@ -1906,14 +2013,15 @@
   .modal-overlay.open form > :nth-child(5) { animation-delay: .24s; }
   .modal-overlay.open form > :nth-child(n+6) { animation-delay: .3s; }
 
-  /* Reports modal specific */
   #reportsModal .modal { animation: saPop .35s var(--spring); }
   #reportsModal .rep-row { animation: saUp .45s var(--ease) backwards; }
   #reportsModal .rep-row:nth-child(1) { animation-delay: .15s; }
   #reportsModal .rep-row:nth-child(2) { animation-delay: .22s; }
   #reportsModal .rep-row:nth-child(3) { animation-delay: .29s; }
 
-  /* Toast countdown bar */
+  #docViewModal .modal { animation: saPop .35s var(--spring); }
+  #docViewBody > * { animation: saUp .45s var(--ease) backwards; }
+
   .toast { position: relative; overflow: hidden; }
   .toast::after {
     content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px;
@@ -1927,7 +2035,6 @@
   }
 </style>
 <script>
-  // Click ripple on buttons
   document.addEventListener('pointerdown', (e) => {
     const btn = e.target.closest('.btn, .mini-btn, .status-tab');
     if (!btn || btn.disabled) return;
