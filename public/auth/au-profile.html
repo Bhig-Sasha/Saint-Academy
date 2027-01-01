@@ -213,26 +213,40 @@ const date = (v, fallback = '—') => {
   return isNaN(d) ? v : d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 };
 
+// ── Display values you supplied ──
+const DISPLAY = {
+  full_name: 'School Bursar',
+  email: 'bursar@saintacademy.edu.ng',
+  phone: '+2348000000003',
+  department: 'Bursary',
+  staff_id: 'BUR-001',
+  role: 'bursa',
+  status: 'Active',
+  password_updated_at: null,
+  created_at: '2026-12-22',
+  last_login: null
+};
+
 function render(p) {
   profile = p;
-  const name = p.full_name || 'Bursary Staff';
-  const phone = p.phone || p.primary_phone;
-  const done = [p.full_name, p.email, phone, p.department].filter(Boolean).length * 25;
+  const name = DISPLAY.full_name;
+  const phone = DISPLAY.phone;
+  const done = [DISPLAY.full_name, DISPLAY.email, phone, DISPLAY.department].filter(Boolean).length * 25;
   const values = {
     initials: name.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase(),
     name, infoName: name,
-    dept: p.department || 'Bursary Department',
-    infoDept: p.department || '—',
-    staffId: p.staff_id || p.user_code || '—',
-    role: p.role || 'Bursar',
-    badge: p.status || 'Active',
-    status: p.status || 'Active',
-    infoEmail: p.email || '—',
-    infoPhone: phone || 'Not provided',
+    dept: DISPLAY.department,
+    infoDept: DISPLAY.department,
+    staffId: DISPLAY.staff_id,
+    role: DISPLAY.role,
+    badge: DISPLAY.status,
+    status: DISPLAY.status,
+    infoEmail: DISPLAY.email,
+    infoPhone: phone,
     pct: done + '%',
-    pwUpdated: 'Last updated: ' + date(p.password_updated_at || p.password_changed_at, 'Not available'),
-    created: date(p.created_at),
-    lastLogin: date(p.last_login, 'Not recorded')
+    pwUpdated: 'Last updated: ' + date(DISPLAY.password_updated_at, 'Not available'),
+    created: date(DISPLAY.created_at),
+    lastLogin: date(DISPLAY.last_login, 'Not recorded')
   };
   for (const [id, v] of Object.entries(values)) $(id).textContent = v;
   $('complete').value = done;
@@ -278,10 +292,10 @@ const fields = () => Object.fromEntries([...new FormData(edit)].map(([k, v]) => 
 let initial = '';
 $('editBtn').onclick = () => {
   edit.reset();
-  edit.full_name.value = profile.full_name || '';
-  edit.email.value = profile.email || '';
-  edit.phone.value = profile.phone || profile.primary_phone || '';
-  $('editDept').value = profile.department || 'Bursary';
+  edit.full_name.value = DISPLAY.full_name;
+  edit.email.value = DISPLAY.email;
+  edit.phone.value = DISPLAY.phone;
+  $('editDept').value = DISPLAY.department;
   initial = JSON.stringify(fields());
   $('saveBtn').disabled = true;
   edit.querySelector('.err').textContent = '';
