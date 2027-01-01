@@ -153,10 +153,9 @@
       color: #B9C8DC;
       cursor: pointer;
       position: relative;
-      transition: background .25s var(--ease), color .25s var(--ease), transform .28s var(--ease);
+      transition: background .25s var(--ease), color .25s var(--ease);
     }
-    .nav-item:hover { background: rgba(255,255,255,.07); color: #fff; transform: translateX(4px); }
-    .nav-item:active { transform: translateX(2px) scale(.99); }
+    .nav-item:hover { background: rgba(255,255,255,.07); color: #fff; }
     .nav-item.active {
       background: linear-gradient(90deg,rgba(53,185,197,.22),rgba(53,185,197,.04));
       color: #fff;
@@ -170,8 +169,7 @@
       background: var(--cyan);
       box-shadow: 0 0 10px var(--cyan);
     }
-    .nav-icon { width: 20px; text-align: center; font-size: .9rem; flex-shrink: 0; transition: transform .3s var(--spring); }
-    .nav-item:hover .nav-icon { transform: scale(1.14); }
+    .nav-icon { width: 20px; text-align: center; font-size: .9rem; flex-shrink: 0; }
     .nav-item.active .nav-icon { color: var(--cyan); }
     .account { margin-top: auto; padding-top: 1rem; }
 
@@ -281,237 +279,148 @@
     /* ── Main content ────────────────────────────────── */
     .main {
       padding: 1.75rem 2.25rem calc(2rem + env(safe-area-inset-bottom, 0px));
-      max-width: 1200px;
+      max-width: 1120px;
       width: 100%;
       margin: 0 auto;
     }
 
-    /* ── Reveal animation ────────────────────────────── */
     .reveal {
       opacity: 0;
-      transform: translateY(22px) scale(.985);
-      transition: opacity .7s var(--ease), transform .75s var(--ease);
-      transition-delay: calc(var(--i,0)*90ms);
+      transform: translateY(20px) scale(.99);
+      transition: opacity .65s var(--ease), transform .7s var(--ease);
+      transition-delay: calc(var(--i,0)*80ms);
     }
     .loaded .reveal { opacity: 1; transform: none; }
 
     /* ── Page header ─────────────────────────────────── */
-    .page-header { margin-bottom: 1.5rem; }
+    .page-header { margin-bottom: 1.75rem; }
+    .page-eyebrow {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: .55rem;
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+    }
+    .page-eyebrow::before {
+      content: "";
+      width: 18px; height: 2px;
+      background: var(--cyan);
+      border-radius: 2px;
+    }
     .page-header h1 {
       font-size: 1.85rem;
       font-weight: 700;
       color: var(--navy);
       letter-spacing: -.02em;
       line-height: 1.15;
-      margin-bottom: .2rem;
+      margin-bottom: .35rem;
     }
     .page-header .subtitle {
-      font-size: .88rem;
+      font-size: .9rem;
       color: var(--muted);
+      max-width: 560px;
     }
 
-    /* ── Profile Hero ────────────────────────────────── */
+    /* ── Profile overview hero ───────────────────────── */
     .profile-hero {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
       color: #fff;
       border-radius: 20px;
-      padding: 1.85rem 2.1rem;
+      padding: 1.85rem 2rem;
       position: relative;
       overflow: hidden;
       margin-bottom: 1.35rem;
-      box-shadow: 0 26px 50px -34px rgba(11,27,49,.7);
-      animation: heroIn .8s var(--ease) backwards;
-    }
-    @keyframes heroIn {
-      from { opacity: 0; transform: translateY(24px) scale(.98); }
+      box-shadow: 0 22px 44px -30px rgba(11,27,49,.65);
     }
     .profile-hero::before {
       content: "";
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 88% -10%, rgba(53,185,197,.38), transparent 55%),
-        radial-gradient(circle at 4% 110%, rgba(52,120,200,.28), transparent 50%);
+        radial-gradient(circle at 92% -10%, rgba(53,185,197,.32), transparent 55%),
+        radial-gradient(circle at 2% 110%, rgba(52,120,200,.22), transparent 50%);
       pointer-events: none;
-    }
-    .profile-hero::after {
-      content: "";
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.06) 50%, transparent 65%);
-      background-size: 250% 100%;
-      animation: sheen 5.5s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes sheen {
-      0%, 100% { background-position: 150% 0; }
-      55% { background-position: -50% 0; }
     }
     .profile-hero-inner {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.4rem;
       flex-wrap: wrap;
       position: relative;
       z-index: 1;
     }
     .profile-avatar {
-      width: 88px; height: 88px;
-      border-radius: 22px;
+      width: 84px; height: 84px;
+      border-radius: 20px;
       background: linear-gradient(135deg, var(--blue), var(--cyan));
       display: grid; place-items: center;
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       font-weight: 800;
       color: #fff;
       flex-shrink: 0;
-      box-shadow: 0 16px 34px -12px rgba(53,185,197,.7), inset 0 0 0 1px rgba(255,255,255,.15);
+      box-shadow: 0 14px 30px -12px rgba(53,185,197,.65), inset 0 0 0 1px rgba(255,255,255,.15);
       position: relative;
-      animation: avatarIn .8s var(--spring) .1s backwards;
-      transition: transform .45s var(--spring);
     }
-    .profile-hero:hover .profile-avatar { transform: scale(1.05) rotate(-2deg); }
-    @keyframes avatarIn {
-      from { opacity: 0; transform: scale(.75) rotate(-8deg); }
-    }
-    .profile-avatar-badge {
-      position: absolute;
-      bottom: -5px; right: -5px;
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      background: #fff;
-      display: grid; place-items: center;
-      font-size: .74rem;
-      color: var(--ok);
-      box-shadow: 0 4px 10px -4px rgba(0,0,0,.3);
-      border: 2px solid var(--navy);
-      animation: badgePop .55s var(--spring) .55s backwards;
-    }
-    @keyframes badgePop {
-      from { opacity: 0; transform: scale(0) rotate(-30deg); }
-    }
-    .profile-info { flex: 1; min-width: 0; }
-    .profile-status-line {
-      display: inline-flex;
+    .profile-identity { flex: 1; min-width: 0; }
+    .profile-name-row {
+      display: flex;
       align-items: center;
-      gap: .45rem;
-      font-size: .72rem;
-      font-weight: 600;
-      color: #B8E5EA;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      margin-bottom: .55rem;
-      animation: fadeUp .6s var(--ease) .2s backwards;
-    }
-    .profile-status-line::before {
-      content: "";
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 0 4px rgba(53,185,197,.25);
-      animation: dotPulse 2s infinite;
-    }
-    @keyframes dotPulse {
-      0%, 100% { box-shadow: 0 0 0 4px rgba(53,185,197,.25); }
-      50% { box-shadow: 0 0 0 8px rgba(53,185,197,.08); }
+      gap: .75rem;
+      flex-wrap: wrap;
+      margin-bottom: .35rem;
     }
     .profile-name {
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 700;
       letter-spacing: -.02em;
       line-height: 1.2;
-      margin-bottom: .3rem;
-      animation: fadeUp .6s var(--ease) .28s backwards;
+    }
+    .profile-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .38rem;
+      font-size: .7rem;
+      font-weight: 600;
+      color: #B8E5EA;
+      background: rgba(53,185,197,.16);
+      border: 1px solid rgba(53,185,197,.32);
+      border-radius: 99px;
+      padding: .22rem .65rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+    .profile-status-badge::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
     }
     .profile-role {
       font-size: .9rem;
       color: #C2D3E8;
-      margin-bottom: .65rem;
-      animation: fadeUp .6s var(--ease) .36s backwards;
+      margin-bottom: .75rem;
     }
-    .profile-id-line {
+    .profile-meta-row {
       display: flex;
       flex-wrap: wrap;
       gap: .5rem .9rem;
       align-items: center;
       font-size: .78rem;
       color: #A9BED6;
-      animation: fadeUp .6s var(--ease) .44s backwards;
     }
-    .profile-id-line code {
+    .profile-meta-row code {
       background: rgba(255,255,255,.1);
       border: 1px solid rgba(255,255,255,.16);
-      padding: .2rem .6rem;
+      padding: .18rem .55rem;
       border-radius: 6px;
       font-family: 'SF Mono', 'Consolas', monospace;
       font-size: .74rem;
       color: #fff;
-      transition: background .25s, border-color .25s;
-    }
-    .profile-id-line code:hover { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.3); }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-    }
-
-    /* ── Meta row ─────────────────────────────────────── */
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-      margin-bottom: 1.35rem;
-    }
-    .meta-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 1.1rem 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: .9rem;
-      position: relative;
-      overflow: hidden;
-      transition: transform .38s var(--spring), box-shadow .35s var(--ease), border-color .3s var(--ease);
-    }
-    .meta-card::after {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 3px;
-      background: linear-gradient(180deg, var(--blue), var(--cyan));
-      opacity: 0;
-      transition: opacity .3s var(--ease);
-    }
-    .meta-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 34px -20px rgba(20,43,74,.32);
-      border-color: #CBD9EA;
-    }
-    .meta-card:hover::after { opacity: 1; }
-    .meta-icon {
-      width: 42px; height: 42px;
-      border-radius: 12px;
-      display: grid; place-items: center;
-      flex-shrink: 0;
-      font-size: .95rem;
-      transition: transform .4s var(--spring);
-    }
-    .meta-card:hover .meta-icon { transform: scale(1.1) rotate(-4deg); }
-    .meta-icon.role { background: #E8F0FB; color: var(--blue); }
-    .meta-icon.status { background: var(--ok-bg); color: var(--ok); }
-    .meta-body { flex: 1; min-width: 0; }
-    .meta-label {
-      font-size: .72rem;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      margin-bottom: .15rem;
-    }
-    .meta-value {
-      font-size: .94rem;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.2;
     }
 
     /* ── Panels ───────────────────────────────────────── */
@@ -523,14 +432,14 @@
       margin-bottom: 1.25rem;
       transition: box-shadow .35s var(--ease), border-color .35s var(--ease);
     }
-    .panel:hover { border-color: #D2DFEE; box-shadow: 0 14px 30px -20px rgba(20,43,74,.28); }
+    .panel:hover { border-color: #D2DFEE; box-shadow: 0 14px 30px -22px rgba(20,43,74,.25); }
     .panel-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 1rem;
       flex-wrap: wrap;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.35rem;
       padding-bottom: 1rem;
       border-bottom: 1px solid var(--border);
     }
@@ -545,69 +454,245 @@
       font-size: .82rem;
       color: var(--muted);
     }
+    .panel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--ok);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      border-radius: 99px;
+      padding: .28rem .7rem;
+      white-space: nowrap;
+    }
+    .panel-pill i { font-size: .65rem; }
 
     /* ── Info grid ────────────────────────────────────── */
     .info-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.1rem 1.5rem;
+      gap: 1.15rem 1.5rem;
       margin-bottom: 1.25rem;
     }
+    .info-item { min-width: 0; }
     .info-label {
-      font-size: .72rem;
+      font-size: .7rem;
       font-weight: 600;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: .04em;
-      margin-bottom: .35rem;
+      letter-spacing: .05em;
+      margin-bottom: .4rem;
+      display: flex;
+      align-items: center;
+      gap: .35rem;
     }
+    .info-label i { font-size: .62rem; color: var(--cyan); }
     .info-value {
       font-size: .92rem;
       font-weight: 500;
       color: var(--navy);
       padding: .65rem .85rem;
-      background: var(--bg);
+      background: #FAFBFD;
       border: 1px solid var(--border);
       border-radius: 10px;
       word-break: break-word;
-      min-height: 40px;
+      min-height: 42px;
       display: flex;
       align-items: center;
-      transition: border-color .22s var(--ease), background .22s var(--ease), transform .22s var(--ease);
-    }
-    .info-grid > div:hover .info-value {
-      border-color: var(--cyan-border);
-      background: #fff;
-      transform: translateX(3px);
     }
     .info-value.empty { color: var(--muted); font-style: italic; }
 
-    .panel-action-link {
-      display: inline-flex;
-      align-items: center;
-      gap: .4rem;
-      font-size: .82rem;
-      font-weight: 600;
-      color: var(--blue);
-      background: none;
-      border: none;
-      padding: .2rem .1rem;
-      cursor: pointer;
-      text-decoration: none;
-      position: relative;
-      transition: color .2s var(--ease);
-      white-space: nowrap;
-    }
-    .panel-action-link i { transition: transform .3s var(--spring); font-size: .78rem; }
-    .panel-action-link:hover i { transform: translateX(4px); }
-    .panel-action-link:hover { color: var(--navy); }
-
-    .edit-actions {
+    .panel-actions {
       display: flex;
       justify-content: flex-end;
       gap: .6rem;
       flex-wrap: wrap;
       padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Security card ────────────────────────────────── */
+    .security-card {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      padding: 1.15rem 1.25rem;
+      background: #FAFBFD;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      flex-wrap: wrap;
+    }
+    .security-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: #E8F0FB;
+      color: var(--blue);
+      display: grid; place-items: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .security-body { flex: 1; min-width: 180px; }
+    .security-title {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: .15rem;
+    }
+    .security-meta {
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    /* ── Activity list ────────────────────────────────── */
+    .activity-list { display: flex; flex-direction: column; gap: .65rem; }
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: .95rem 1.15rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FAFBFD;
+      transition: border-color .22s var(--ease), background .22s var(--ease);
+    }
+    .activity-item:hover { border-color: var(--cyan-border); background: #fff; }
+    .activity-icon {
+      width: 40px; height: 40px;
+      border-radius: 11px;
+      background: #E8F0FB;
+      color: var(--blue);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+      font-size: .9rem;
+    }
+    .activity-icon.ok { background: var(--ok-bg); color: var(--ok); }
+    .activity-body { flex: 1; min-width: 0; }
+    .activity-label { font-size: .84rem; font-weight: 700; color: var(--navy); margin-bottom: .1rem; }
+    .activity-desc { font-size: .76rem; color: var(--muted); }
+    .activity-value {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* ── Sign out section ─────────────────────────────── */
+    .signout-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.15rem 1.3rem;
+      border: 1px solid var(--danger-border);
+      border-radius: 13px;
+      background: var(--danger-bg);
+      flex-wrap: wrap;
+    }
+    .signout-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--danger);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+    .signout-body { flex: 1; min-width: 180px; }
+    .signout-title { font-size: .9rem; font-weight: 700; color: var(--navy); margin-bottom: .15rem; }
+    .signout-desc { font-size: .8rem; color: var(--muted); }
+
+    /* ── Buttons ──────────────────────────────────────── */
+    .btn {
+      font-size: .84rem; font-weight: 600;
+      padding: .62rem 1.1rem;
+      border-radius: 9px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform .25s var(--spring), background .2s, border-color .2s, box-shadow .25s var(--ease);
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+    }
+    .btn:active { transform: scale(.96); }
+    .btn i { font-size: .78rem; }
+    .btn-secondary { background: #fff; color: var(--navy); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--bg); box-shadow: 0 6px 14px -10px rgba(20,43,74,.25); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff;
+      box-shadow: 0 6px 16px -8px rgba(53,185,197,.55);
+    }
+    .btn-primary:hover { filter: brightness(1.05); transform: translateY(-1px); box-shadow: 0 10px 22px -10px rgba(53,185,197,.6); }
+    .btn-primary:disabled { opacity: .7; cursor: not-allowed; transform: none; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #9A2F2F; }
+
+    /* ── Modal ────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(11,27,49,.55);
+      backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.25rem;
+      opacity: 0; visibility: hidden;
+      transition: opacity .28s var(--ease), visibility .28s var(--ease);
+      z-index: 2000;
+    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      transform: translateY(20px) scale(.95);
+      transition: transform .45s var(--spring);
+      box-shadow: 0 30px 60px rgba(11,27,49,.35);
+    }
+    .modal-overlay.open .modal { transform: none; }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: .9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -.01em;
+    }
+    .modal-sub {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-top: .15rem;
+    }
+    .modal-close {
+      background: var(--bg);
+      border: 0;
+      color: var(--muted);
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      display: grid; place-items: center;
+      cursor: pointer;
+      transition: background .2s, color .2s, transform .25s var(--ease);
+      flex-shrink: 0;
+    }
+    .modal-close:hover { background: var(--danger-bg); color: var(--danger); transform: rotate(90deg); }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: .6rem;
+      flex-wrap: wrap;
+      margin-top: 1.1rem;
+      padding-top: .85rem;
       border-top: 1px solid var(--border);
     }
 
@@ -628,12 +713,17 @@
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 9px;
-      transition: border-color .18s, box-shadow .18s, transform .18s;
+      transition: border-color .18s, box-shadow .18s;
     }
     .form-input:focus, .form-select:focus {
       outline: none;
       border-color: var(--blue);
       box-shadow: 0 0 0 3px rgba(52,120,200,.12);
+    }
+    .form-input[readonly] {
+      background: var(--bg);
+      color: var(--muted);
+      cursor: not-allowed;
     }
     .form-hint {
       font-size: .74rem;
@@ -688,160 +778,6 @@
     .req-list li.met i { color: var(--ok); transform: scale(1.15); }
     .req-list li.met { color: var(--navy); font-weight: 600; }
 
-    /* ── Activity list ────────────────────────────────── */
-    .activity-list { display: flex; flex-direction: column; gap: .65rem; }
-    .activity-item {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: .95rem 1.15rem;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #FAFBFD;
-      transition: border-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
-    }
-    .activity-item:hover {
-      border-color: var(--cyan-border);
-      transform: translateX(4px);
-      box-shadow: 0 10px 22px -16px rgba(20,43,74,.3);
-    }
-    .activity-icon {
-      width: 40px; height: 40px;
-      border-radius: 11px;
-      background: #E8F0FB;
-      color: var(--blue);
-      display: grid; place-items: center;
-      flex-shrink: 0;
-      font-size: .9rem;
-      transition: transform .35s var(--spring);
-    }
-    .activity-item:hover .activity-icon { transform: scale(1.1) rotate(-5deg); }
-    .activity-icon.ok { background: var(--ok-bg); color: var(--ok); }
-    .activity-body { flex: 1; min-width: 0; }
-    .activity-label { font-size: .84rem; font-weight: 700; color: var(--navy); margin-bottom: .1rem; }
-    .activity-desc { font-size: .76rem; color: var(--muted); }
-    .activity-value {
-      font-size: .82rem;
-      font-weight: 600;
-      color: var(--navy);
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    /* ── Sign out section ─────────────────────────────── */
-    .signout-section {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1.15rem 1.3rem;
-      border: 1px solid var(--danger-border);
-      border-radius: 13px;
-      background: var(--danger-bg);
-      transition: border-color .25s, background .25s;
-    }
-    .signout-section:hover { border-color: #E5B5B5; background: #FCEBEB; }
-    .signout-icon {
-      width: 44px; height: 44px;
-      border-radius: 12px;
-      background: #fff;
-      color: var(--danger);
-      display: grid; place-items: center;
-      flex-shrink: 0;
-      font-size: 1rem;
-      transition: transform .35s var(--spring);
-    }
-    .signout-section:hover .signout-icon { transform: scale(1.08) rotate(-4deg); }
-    .signout-body { flex: 1; min-width: 0; }
-    .signout-title { font-size: .9rem; font-weight: 700; color: var(--navy); margin-bottom: .15rem; }
-    .signout-desc { font-size: .8rem; color: var(--muted); }
-
-    /* ── Buttons ──────────────────────────────────────── */
-    .btn {
-      font-size: .84rem; font-weight: 600;
-      padding: .62rem 1.1rem;
-      border-radius: 9px;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform .25s var(--spring), background .2s, border-color .2s, box-shadow .25s var(--ease);
-      display: inline-flex;
-      align-items: center;
-      gap: .4rem;
-    }
-    .btn:active { transform: scale(.96); }
-    .btn i { font-size: .78rem; }
-    .btn-secondary { background: #fff; color: var(--navy); border-color: var(--border); }
-    .btn-secondary:hover { background: var(--bg); box-shadow: 0 6px 14px -10px rgba(20,43,74,.25); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      color: #fff;
-      box-shadow: 0 6px 16px -8px rgba(53,185,197,.55);
-    }
-    .btn-primary:hover { filter: brightness(1.05); transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgba(53,185,197,.65); }
-    .btn-primary:disabled { opacity: .7; cursor: not-allowed; transform: none; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-danger:hover { background: #9A2F2F; transform: translateY(-2px); box-shadow: 0 10px 22px -12px rgba(179,58,58,.6); }
-
-    /* ── Modal ────────────────────────────────────────── */
-    .modal-overlay {
-      position: fixed; inset: 0;
-      background: rgba(11,27,49,.55);
-      backdrop-filter: blur(5px);
-      display: flex; align-items: center; justify-content: center;
-      padding: 1.25rem;
-      opacity: 0; visibility: hidden;
-      transition: opacity .28s var(--ease), visibility .28s var(--ease);
-      z-index: 2000;
-    }
-    .modal-overlay.open { opacity: 1; visibility: visible; }
-    .modal {
-      background: #fff;
-      border-radius: 18px;
-      max-width: 480px;
-      width: 100%;
-      max-height: 92vh;
-      overflow-y: auto;
-      padding: 1.5rem;
-      transform: translateY(20px) scale(.95);
-      transition: transform .45s var(--spring);
-      box-shadow: 0 30px 60px rgba(11,27,49,.35);
-    }
-    .modal-overlay.open .modal { transform: none; }
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .75rem;
-      margin-bottom: 1.1rem;
-      padding-bottom: .9rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .modal-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -.01em;
-    }
-    .modal-close {
-      background: var(--bg);
-      border: 0;
-      color: var(--muted);
-      width: 32px; height: 32px;
-      border-radius: 8px;
-      display: grid; place-items: center;
-      cursor: pointer;
-      transition: background .2s, color .2s, transform .25s var(--ease);
-    }
-    .modal-close:hover { background: var(--danger-bg); color: var(--danger); transform: rotate(90deg); }
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: .6rem;
-      flex-wrap: wrap;
-      margin-top: 1.1rem;
-      padding-top: .85rem;
-      border-top: 1px solid var(--border);
-    }
-
     /* ── Footer ───────────────────────────────────────── */
     .footer {
       margin-top: 1.75rem;
@@ -859,9 +795,9 @@
       border-radius: 16px;
     }
     @keyframes shimmer { to { background-position: -200% 0; } }
-    .sk-hero { height: 200px; margin-bottom: 1.35rem; border-radius: 20px; }
-    .sk-row { height: 86px; margin-bottom: 1.15rem; }
-    .sk-panel { height: 250px; margin-bottom: 1.25rem; }
+    .sk-hero { height: 180px; margin-bottom: 1.35rem; border-radius: 20px; }
+    .sk-row { height: 80px; margin-bottom: 1rem; }
+    .sk-panel { height: 220px; margin-bottom: 1.25rem; }
 
     .page-content { display: none; }
     .loaded .page-content { display: block; }
@@ -894,6 +830,52 @@
       transition: .22s var(--ease);
     }
     .retry-btn:hover { background: var(--danger); color: #fff; transform: translateY(-1px); }
+
+    /* ── Toast ────────────────────────────────────────── */
+    .toast-wrap {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 12px;
+      padding: .75rem 1rem;
+      font-size: .82rem;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(11,27,49,.35);
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      pointer-events: auto;
+      animation: toastIn .35s var(--spring);
+      max-width: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    .toast.ok { background: linear-gradient(135deg, #1E7A83, #2A9D8F); }
+    .toast.err { background: linear-gradient(135deg, #9A2F2F, #B33A3A); }
+    .toast i { font-size: .85rem; flex-shrink: 0; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) scale(.96); }
+      to { opacity: 1; transform: none; }
+    }
+    .toast.out { animation: toastOut .3s var(--ease) forwards; }
+    @keyframes toastOut {
+      to { opacity: 0; transform: translateY(10px) scale(.96); }
+    }
+    .toast::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px;
+      background: rgba(255,255,255,.6); transform-origin: left;
+      animation: toastTime 3.2s linear forwards;
+    }
+    @keyframes toastTime { to { transform: scaleX(0); } }
 
     /* ── Responsive ──────────────────────────────────── */
     @media (min-width: 1600px) {
@@ -932,20 +914,18 @@
       .main { padding: 1rem .9rem calc(2rem + env(safe-area-inset-bottom, 0px)); }
       .page-header h1 { font-size: 1.5rem; }
       .profile-hero { padding: 1.35rem 1.35rem; }
-      .profile-avatar { width: 70px; height: 70px; font-size: 1.55rem; border-radius: 18px; }
-      .profile-name { font-size: 1.28rem; }
-      .meta-grid { grid-template-columns: 1fr; gap: .75rem; }
-      .info-grid { grid-template-columns: 1fr; gap: .85rem; }
+      .profile-avatar { width: 68px; height: 68px; font-size: 1.5rem; border-radius: 17px; }
+      .profile-name { font-size: 1.2rem; }
+      .info-grid { grid-template-columns: 1fr; gap: .95rem; }
       .panel { padding: 1.15rem; border-radius: 15px; }
       .footer { margin-top: 1.3rem; padding-top: 1rem; font-size: .72rem; text-align: center; }
-      .signout-section { flex-wrap: wrap; }
-      .signout-body { min-width: 0; flex: 1 1 60%; }
+      .toast-wrap { left: .75rem; right: .75rem; bottom: .75rem; }
+      .toast { max-width: none; }
     }
     @media (max-width: 540px) {
       .form-row { grid-template-columns: 1fr; }
       .modal { padding: 1.2rem; }
       .profile-avatar { width: 58px; height: 58px; font-size: 1.3rem; border-radius: 15px; }
-      .profile-avatar-badge { width: 22px; height: 22px; font-size: .62rem; }
       .req-list { grid-template-columns: 1fr; }
       .activity-item { flex-wrap: wrap; }
       .activity-value { width: 100%; text-align: left; }
@@ -964,7 +944,6 @@
         transition-delay: 0s !important;
       }
       .reveal { opacity: 1; transform: none; }
-      .profile-hero, .profile-hero::after, .profile-avatar, .profile-avatar-badge { animation: none; }
     }
 </style>
 </head>
@@ -1042,131 +1021,89 @@
     </div>
 
     <div class="page-content">
-      <!-- Page header -->
+      <!-- 1. Page header -->
       <div class="page-header reveal" style="--i:0">
+        <div class="page-eyebrow">Account Management</div>
         <h1>My Profile</h1>
-        <div class="subtitle">Manage your personal information and account settings.</div>
+        <div class="subtitle">Manage your personal details, security preferences and account information.</div>
       </div>
 
-      <!-- Profile Hero -->
-      <section class="profile-hero reveal" style="--i:1" aria-label="Profile summary">
+      <!-- 2. Profile overview hero -->
+      <section class="profile-hero reveal" style="--i:1" aria-label="Profile overview">
         <div class="profile-hero-inner">
           <div class="profile-avatar" id="profileAvatar">
             <span id="profileInitials">B</span>
-            <span class="profile-avatar-badge"><i class="fa-solid fa-circle-check"></i></span>
           </div>
-          <div class="profile-info">
-            <div class="profile-status-line">Active Account</div>
-            <div class="profile-name" id="profileName">—</div>
-            <div class="profile-role" id="profileRole">Bursary Department</div>
-            <div class="profile-id-line">
+          <div class="profile-identity">
+            <div class="profile-name-row">
+              <div class="profile-name" id="profileName">—</div>
+              <span class="profile-status-badge" id="profileStatusBadge">Active</span>
+            </div>
+            <div class="profile-role" id="profileRole">—</div>
+            <div class="profile-meta-row">
               <span>Staff ID: <code id="profileId">—</code></span>
-              <span>Role: <code id="profileRoleCode">Bursar</code></span>
+              <span>Role: <code id="profileRoleCode">—</code></span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Meta row -->
-      <section class="meta-grid reveal" style="--i:2" aria-label="Account summary">
-        <div class="meta-card">
-          <div class="meta-icon role"><i class="fa-solid fa-user-tie"></i></div>
-          <div class="meta-body">
-            <div class="meta-label">Role</div>
-            <div class="meta-value" id="metaRole">Bursar</div>
-          </div>
-        </div>
-        <div class="meta-card">
-          <div class="meta-icon status"><i class="fa-solid fa-circle-check"></i></div>
-          <div class="meta-body">
-            <div class="meta-label">Account Status</div>
-            <div class="meta-value" id="metaStatus">Active</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Personal Information -->
-      <section class="panel reveal" style="--i:3" aria-label="Personal information">
+      <!-- 3. Personal Information -->
+      <section class="panel reveal" style="--i:2" aria-label="Personal information">
         <div class="panel-header">
           <div>
             <div class="panel-title">Personal Information</div>
-            <div class="panel-sub">Your basic personal and contact details.</div>
+            <div class="panel-sub">Your registered personal and contact information.</div>
           </div>
         </div>
         <div class="info-grid">
-          <div>
-            <div class="info-label">Full Name</div>
+          <div class="info-item">
+            <div class="info-label"><i class="fa-solid fa-user"></i> Full Name</div>
             <div class="info-value" id="infoName">—</div>
           </div>
-          <div>
-            <div class="info-label">Email Address</div>
+          <div class="info-item">
+            <div class="info-label"><i class="fa-solid fa-envelope"></i> Email Address</div>
             <div class="info-value" id="infoEmail">—</div>
           </div>
-          <div>
-            <div class="info-label">Phone Number</div>
+          <div class="info-item">
+            <div class="info-label"><i class="fa-solid fa-phone"></i> Phone Number</div>
             <div class="info-value" id="infoPhone">—</div>
           </div>
-          <div>
-            <div class="info-label">Department</div>
+          <div class="info-item">
+            <div class="info-label"><i class="fa-solid fa-building"></i> Department</div>
             <div class="info-value" id="infoDept">—</div>
           </div>
         </div>
-        <div class="edit-actions">
-          <button class="panel-action-link" id="editInfoBtn">
-            Edit Personal Information <i class="fa-solid fa-arrow-right"></i>
+        <div class="panel-actions">
+          <button class="btn btn-secondary" id="editInfoBtn">
+            <i class="fa-solid fa-pen"></i> Edit Profile
           </button>
         </div>
       </section>
 
-      <!-- Security & Password -->
-      <section class="panel reveal" style="--i:4" aria-label="Security and password">
+      <!-- 4. Security & Password -->
+      <section class="panel reveal" style="--i:3" aria-label="Security and password">
         <div class="panel-header">
           <div>
             <div class="panel-title">Security &amp; Password</div>
-            <div class="panel-sub">Update your password to keep your account secure.</div>
+            <div class="panel-sub">Protect your bursary account.</div>
           </div>
+          <span class="panel-pill"><i class="fa-solid fa-shield-halved"></i> Protected</span>
         </div>
-        <form id="passwordForm" novalidate>
-          <div class="password-fields">
-            <div class="password-field">
-              <label class="form-label" for="currentPassword">Current Password</label>
-              <input type="password" class="form-input" id="currentPassword" placeholder="••••••••••••" autocomplete="current-password" required />
-              <button type="button" class="toggle-eye" data-toggle="currentPassword" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
-            </div>
-            <div class="password-field">
-              <label class="form-label" for="newPassword">New Password</label>
-              <input type="password" class="form-input" id="newPassword" placeholder="••••••••••••" autocomplete="new-password" required />
-              <button type="button" class="toggle-eye" data-toggle="newPassword" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
-            </div>
-            <div class="password-field">
-              <label class="form-label" for="confirmPassword">Confirm New Password</label>
-              <input type="password" class="form-input" id="confirmPassword" placeholder="••••••••••••" autocomplete="new-password" required />
-              <button type="button" class="toggle-eye" data-toggle="confirmPassword" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
-            </div>
+        <div class="security-card">
+          <div class="security-icon"><i class="fa-solid fa-key"></i></div>
+          <div class="security-body">
+            <div class="security-title">Password</div>
+            <div class="security-meta" id="passwordUpdated">Last updated: Not available</div>
           </div>
-
-          <div class="password-requirements">
-            <b>Password requirements</b>
-            <ul class="req-list" id="passwordReqs">
-              <li data-req="length"><i class="fa-solid fa-circle"></i> At least 8 characters</li>
-              <li data-req="upper"><i class="fa-solid fa-circle"></i> One uppercase letter</li>
-              <li data-req="lower"><i class="fa-solid fa-circle"></i> One lowercase letter</li>
-              <li data-req="number"><i class="fa-solid fa-circle"></i> One number</li>
-              <li data-req="special"><i class="fa-solid fa-circle"></i> One special character</li>
-            </ul>
-          </div>
-
-          <div class="edit-actions">
-            <button type="submit" class="btn btn-primary" id="updatePasswordBtn">
-              <i class="fa-solid fa-key"></i> Update Password
-            </button>
-          </div>
-          <p role="alert" style="color:var(--danger);font-size:.8rem;margin-top:.75rem;" id="passwordError"></p>
-        </form>
+          <button class="btn btn-secondary" id="openPasswordModal">
+            <i class="fa-solid fa-lock"></i> Change Password
+          </button>
+        </div>
       </section>
 
-      <!-- Account Information -->
-      <section class="panel reveal" style="--i:5" aria-label="Account information">
+      <!-- 5. Account Information -->
+      <section class="panel reveal" style="--i:4" aria-label="Account information">
         <div class="panel-header">
           <div>
             <div class="panel-title">Account Information</div>
@@ -1175,6 +1112,22 @@
         </div>
         <div class="activity-list">
           <div class="activity-item">
+            <div class="activity-icon"><i class="fa-solid fa-calendar-plus"></i></div>
+            <div class="activity-body">
+              <div class="activity-label">Account Created</div>
+              <div class="activity-desc">Date the account was registered</div>
+            </div>
+            <div class="activity-value" id="actCreated">—</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon"><i class="fa-solid fa-right-to-bracket"></i></div>
+            <div class="activity-body">
+              <div class="activity-label">Last Login</div>
+              <div class="activity-desc">Most recent successful sign-in</div>
+            </div>
+            <div class="activity-value" id="actLastLogin">—</div>
+          </div>
+          <div class="activity-item">
             <div class="activity-icon ok"><i class="fa-solid fa-circle-check"></i></div>
             <div class="activity-body">
               <div class="activity-label">Account Status</div>
@@ -1182,32 +1135,16 @@
             </div>
             <div class="activity-value" id="actStatus">Active</div>
           </div>
-          <div class="activity-item">
-            <div class="activity-icon"><i class="fa-solid fa-right-to-bracket"></i></div>
-            <div class="activity-body">
-              <div class="activity-label">Last Login</div>
-              <div class="activity-desc">Most recent sign-in</div>
-            </div>
-            <div class="activity-value" id="actLastLogin">—</div>
-          </div>
-          <div class="activity-item">
-            <div class="activity-icon"><i class="fa-solid fa-calendar-plus"></i></div>
-            <div class="activity-body">
-              <div class="activity-label">Account Created</div>
-              <div class="activity-desc">Account creation date</div>
-            </div>
-            <div class="activity-value" id="actCreated">—</div>
-          </div>
         </div>
       </section>
 
-      <!-- Sign Out -->
-      <section class="panel reveal" style="--i:6" aria-label="Sign out">
+      <!-- 6. Sign Out -->
+      <section class="panel reveal" style="--i:5" aria-label="Sign out">
         <div class="signout-section">
           <div class="signout-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
           <div class="signout-body">
             <div class="signout-title">Sign Out</div>
-            <div class="signout-desc">Sign out of your Bursary Portal account securely.</div>
+            <div class="signout-desc">End your current Bursary Portal session securely.</div>
           </div>
           <button class="btn btn-danger" id="signOutBtn">
             <i class="fa-solid fa-right-from-bracket"></i> Sign Out of Account
@@ -1224,7 +1161,10 @@
 <div class="modal-overlay" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
   <div class="modal">
     <div class="modal-head">
-      <div class="modal-title" id="editModalTitle">Edit Personal Information</div>
+      <div>
+        <div class="modal-title" id="editModalTitle">Edit Personal Information</div>
+        <div class="modal-sub">Update your name, email and phone number.</div>
+      </div>
       <button class="modal-close" id="editClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <form id="editForm" novalidate>
@@ -1243,7 +1183,8 @@
       </div>
       <div class="form-field">
         <label class="form-label" for="editDept">Department</label>
-        <input type="text" class="form-input" id="editDept" placeholder="Bursary" />
+        <input type="text" class="form-input" id="editDept" readonly />
+        <div class="form-hint">Only an authorised management administrator can change this.</div>
       </div>
       <div class="modal-actions">
         <button type="button" class="btn btn-secondary" id="editCancel">Cancel</button>
@@ -1254,12 +1195,66 @@
   </div>
 </div>
 
+<!-- Change password modal -->
+<div class="modal-overlay" id="passwordModal" role="dialog" aria-modal="true" aria-labelledby="passwordModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="passwordModalTitle">Change Password</div>
+        <div class="modal-sub">Choose a strong password to protect your account.</div>
+      </div>
+      <button class="modal-close" id="passwordClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="passwordForm" novalidate>
+      <div class="password-fields">
+        <div class="password-field">
+          <label class="form-label" for="currentPassword">Current Password</label>
+          <input type="password" class="form-input" id="currentPassword" placeholder="••••••••••••" autocomplete="current-password" required />
+          <button type="button" class="toggle-eye" data-toggle="currentPassword" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+        </div>
+        <div class="password-field">
+          <label class="form-label" for="newPassword">New Password</label>
+          <input type="password" class="form-input" id="newPassword" placeholder="••••••••••••" autocomplete="new-password" required />
+          <button type="button" class="toggle-eye" data-toggle="newPassword" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+        </div>
+        <div class="password-field">
+          <label class="form-label" for="confirmPassword">Confirm New Password</label>
+          <input type="password" class="form-input" id="confirmPassword" placeholder="••••••••••••" autocomplete="new-password" required />
+          <button type="button" class="toggle-eye" data-toggle="confirmPassword" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+        </div>
+      </div>
+
+      <div class="password-requirements">
+        <b>Password requirements</b>
+        <ul class="req-list" id="passwordReqs">
+          <li data-req="length"><i class="fa-solid fa-circle"></i> At least 8 characters</li>
+          <li data-req="upper"><i class="fa-solid fa-circle"></i> One uppercase letter</li>
+          <li data-req="lower"><i class="fa-solid fa-circle"></i> One lowercase letter</li>
+          <li data-req="number"><i class="fa-solid fa-circle"></i> One number</li>
+          <li data-req="special"><i class="fa-solid fa-circle"></i> One special character</li>
+        </ul>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="passwordCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="updatePasswordBtn">
+          <i class="fa-solid fa-key"></i> Update Password
+        </button>
+      </div>
+      <p role="alert" style="color:var(--danger);font-size:.8rem;margin-top:.75rem;" id="passwordError"></p>
+    </form>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
 <script type="module">
   const env = import.meta.env;
   const API = (env.VITE_API_BASE_URL || '').replace(/\/$/, '');
   const TOKEN_KEY = 'saintAcademy_admin_token';
 
   const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const token = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
@@ -1301,6 +1296,19 @@
     return body;
   }
 
+  // Toast
+  function toast(message, type = 'ok') {
+    const wrap = $('toastWrap');
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.innerHTML = `<i class="fa-solid ${type === 'ok' ? 'fa-circle-check' : 'fa-circle-exclamation'}"></i><span>${esc(message)}</span>`;
+    wrap.appendChild(el);
+    setTimeout(() => {
+      el.classList.add('out');
+      setTimeout(() => el.remove(), 320);
+    }, 3200);
+  }
+
   // Sidebar drawer
   const sidebar = $('sidebar');
   const overlay = $('sidebarOverlay');
@@ -1336,20 +1344,18 @@
   // ── Render ─────────────────────────────────────────────
   function renderProfile(data) {
     profile = data;
-    const fullName = data.full_name || 'Bursar';
-    const staffId = data.staff_id || data.user_code || 'SA-BUR-001';
-    const roleLabel = 'Bursar';
+    const fullName = data.full_name || 'Bursary Staff';
+    const staffId = data.staff_id || data.user_code || '—';
+    const role = data.role || 'Bursar';
+    const status = data.status || 'Active';
 
     // Hero
     $('profileInitials').textContent = initialsFromName(fullName);
     $('profileName').textContent = fullName;
     $('profileRole').textContent = data.department || 'Bursary Department';
     $('profileId').textContent = staffId;
-    $('profileRoleCode').textContent = roleLabel;
-
-    // Meta
-    $('metaRole').textContent = roleLabel;
-    $('metaStatus').textContent = data.status || 'Active';
+    $('profileRoleCode').textContent = role;
+    $('profileStatusBadge').textContent = status;
 
     // Personal info
     $('infoName').textContent = fullName;
@@ -1358,12 +1364,16 @@
     const phoneEl = $('infoPhone');
     phoneEl.textContent = phone || 'Not provided';
     phoneEl.classList.toggle('empty', !phone);
-    $('infoDept').textContent = data.department || 'Bursary';
+    $('infoDept').textContent = data.department || '—';
+
+    // Security
+    const pwUpdated = data.password_updated_at || data.password_changed_at;
+    $('passwordUpdated').textContent = pwUpdated ? `Last updated: ${formatDate(pwUpdated)}` : 'Last updated: Not available';
 
     // Activity
-    $('actStatus').textContent = data.status || 'Active';
-    $('actLastLogin').textContent = data.last_login ? formatDate(data.last_login) : 'Not recorded';
     $('actCreated').textContent = data.created_at ? formatDate(data.created_at) : '—';
+    $('actLastLogin').textContent = data.last_login ? formatDate(data.last_login) : 'Not recorded';
+    $('actStatus').textContent = status;
   }
 
   async function loadProfile() {
@@ -1409,7 +1419,83 @@
   }
   $('newPassword').addEventListener('input', (e) => checkPasswordReqs(e.target.value));
 
-  // ── Password form submit ───────────────────────────────
+  // ── Edit personal information modal ────────────────────
+  const editModal = $('editModal');
+  function openEditModal() {
+    if (!profile) return;
+    $('editName').value = profile.full_name || '';
+    $('editEmail').value = profile.email || '';
+    $('editPhone').value = profile.phone || profile.primary_phone || '';
+    $('editDept').value = profile.department || 'Bursary';
+    editModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeEditModal() {
+    editModal.classList.remove('open');
+    document.body.style.overflow = '';
+    $('editError').textContent = '';
+  }
+  $('editInfoBtn').addEventListener('click', openEditModal);
+  $('editClose').addEventListener('click', closeEditModal);
+  $('editCancel').addEventListener('click', closeEditModal);
+  editModal.addEventListener('click', (e) => { if (e.target === editModal) closeEditModal(); });
+
+  $('editForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('editError').textContent = '';
+    const fullName = $('editName').value.trim();
+    const email = $('editEmail').value.trim();
+    const phone = $('editPhone').value.trim();
+
+    if (!fullName) { $('editName').focus(); return; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('editEmail').focus(); return; }
+
+    const btn = $('editSave');
+    const original = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+
+    try {
+      await api('/api/bursary/profile', {
+        method: 'PATCH',
+        body: JSON.stringify({ full_name: fullName, email, phone })
+      });
+      closeEditModal();
+      toast('Profile updated successfully.');
+      loadProfile();
+    } catch (err) {
+      $('editError').textContent = err.message || 'Unable to save changes.';
+      btn.disabled = false;
+      btn.textContent = original;
+    }
+  });
+
+  // ── Change password modal ──────────────────────────────
+  const passwordModal = $('passwordModal');
+  function openPasswordModal() {
+    passwordModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    $('passwordError').textContent = '';
+    setTimeout(() => $('currentPassword').focus(), 150);
+  }
+  function closePasswordModal() {
+    passwordModal.classList.remove('open');
+    document.body.style.overflow = '';
+    $('passwordForm').reset();
+    checkPasswordReqs('');
+    $('passwordError').textContent = '';
+    document.querySelectorAll('.toggle-eye').forEach(btn => {
+      const input = $(btn.dataset.toggle);
+      if (input) input.type = 'password';
+      btn.innerHTML = '<i class="fa-regular fa-eye"></i>';
+      btn.setAttribute('aria-label', 'Show password');
+    });
+  }
+  $('openPasswordModal').addEventListener('click', openPasswordModal);
+  $('passwordClose').addEventListener('click', closePasswordModal);
+  $('passwordCancel').addEventListener('click', closePasswordModal);
+  passwordModal.addEventListener('click', (e) => { if (e.target === passwordModal) closePasswordModal(); });
+
   $('passwordForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     $('passwordError').textContent = '';
@@ -1431,12 +1517,9 @@
         method: 'POST',
         body: JSON.stringify({ current_password: current, new_password: next })
       });
-      $('passwordForm').reset();
-      checkPasswordReqs('');
-      $('passwordError').textContent = '';
-      const btn2 = $('updatePasswordBtn');
-      btn2.innerHTML = '<i class="fa-solid fa-circle-check"></i> Password Updated';
-      setTimeout(() => { btn2.innerHTML = original; btn2.disabled = false; }, 2200);
+      closePasswordModal();
+      toast('Password updated successfully.');
+      loadProfile();
     } catch (err) {
       $('passwordError').textContent = err.message || 'Unable to update password.';
       btn.disabled = false;
@@ -1444,54 +1527,11 @@
     }
   });
 
-  // ── Edit personal information ──────────────────────────
-  const editModal = $('editModal');
-  function openEditModal() {
-    if (!profile) return;
-    $('editName').value = profile.full_name || '';
-    $('editEmail').value = profile.email || '';
-    $('editPhone').value = profile.phone || profile.primary_phone || '';
-    $('editDept').value = profile.department || 'Bursary';
-    editModal.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeEditModal() {
-    editModal.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  $('editInfoBtn').addEventListener('click', openEditModal);
-  $('editClose').addEventListener('click', closeEditModal);
-  $('editCancel').addEventListener('click', closeEditModal);
-  editModal.addEventListener('click', (e) => { if (e.target === editModal) closeEditModal(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && editModal.classList.contains('open')) closeEditModal(); });
-
-  $('editForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const fullName = $('editName').value.trim();
-    const email = $('editEmail').value.trim();
-    const phone = $('editPhone').value.trim();
-    const department = $('editDept').value.trim();
-
-    if (!fullName) { $('editName').focus(); return; }
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('editEmail').focus(); return; }
-
-    const btn = $('editSave');
-    const original = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = 'Saving…';
-
-    try {
-      await api('/api/bursary/profile', {
-        method: 'PATCH',
-        body: JSON.stringify({ full_name: fullName, email, phone, department })
-      });
-      closeEditModal();
-      loadProfile();
-    } catch (err) {
-      $('editError').textContent = err.message || 'Unable to save changes.';
-      btn.disabled = false;
-      btn.textContent = original;
-    }
+  // ── Escape closes modals ───────────────────────────────
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (editModal.classList.contains('open')) closeEditModal();
+    if (passwordModal.classList.contains('open')) closePasswordModal();
   });
 
   // ── Sign out ───────────────────────────────────────────
